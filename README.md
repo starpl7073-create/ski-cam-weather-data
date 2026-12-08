@@ -22,6 +22,6 @@ Collected by `scripts/kma_snow.py`; needs the repository secret `KMA_API_KEY` (�
 
 ## resort-status.json
 
-Official slope open/close counts from Korean resort websites (하이원, 모나 용평, 곤지암, 휘닉스 평창, 오크밸리), one request per resort per run.
+Official slope open/close counts from Korean resort websites (하이원, 모나 용평, 곤지암, 휘닉스 평창, 오크밸리, 알펜시아, 지산; 비발디파크는 당일 운영 여부만), one request per resort per run.
 Collected by `scripts/kr_resort_status.py`. A resort whose page cannot be read keeps its last entry, marked `stale`.
 Shown with a link to each resort's official status page.

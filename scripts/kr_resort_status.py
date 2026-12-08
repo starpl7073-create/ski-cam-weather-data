@@ -57,7 +57,24 @@ RESORTS = {
         "page": "https://oakvalley.co.kr/ski/introduction/slope",
         "json": "oak",
     },
+    # Page-specific formats.
+    "alpensia": {
+        "name": "알펜시아",
+        "url": "https://www.alpensia.com/ski/slope-now.do",
+        "custom": "alpensia",
+    },
+    "jisan": {
+        "name": "지산",
+        "url": "https://www.jisanresort.co.kr/w/ski/slopes/info.asp",
+        "custom": "jisan",
+    },
+    "vivaldi": {
+        "name": "비발디파크",
+        "url": "https://www.sonohotelsresorts.com/skiboard/status",
+        "custom": "vivaldi",
+    },
 }
+ALPENSIA_SLOPES = {"alpa": "알파", "bravo": "브라보", "charlie": "찰리", "delta": "델타", "eco": "에코", "foxtrot": "폭스트롯"}
 OPEN = re.compile(r"^\s*open\s*$", re.I)
 
 
@@ -190,7 +207,76 @@ def parse_oak(data):
     return slopes, stamp[:10] or None
 
 
+def strip_tags(html):
+    html = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", html)
+    return " ".join(re.sub(r"<[^>]+>", " ", html).split())
+
+
+def parse_alpensia(html):
+    # The page sets, per slope, the day/night operating date range and compares it with today.
+    today = datetime.now(KST).strftime("%Y%m%d")
+
+    def var(name):
+        m = re.search(r"var\s+" + name + r"\s*=\s*[\"']([^\"']*)[\"']", html)
+        return re.sub(r"\D", "", m.group(1)) if m else ""
+
+    def within(start, end):
+        return bool(start and end and start <= today <= end)
+
+    slopes = []
+    for key, name in ALPENSIA_SLOPES.items():
+        if not re.search(r"var\s+" + key + r"Sday\s*=", html):
+            continue
+        slopes.append({
+            "name": name,
+            "day": within(var(key + "Sday"), var(key + "Eday")),
+            "night": within(var(key + "Snight"), var(key + "Enight")),
+        })
+    return slopes, None
+
+
+def parse_jisan(html):
+    # Slopes are columns; rows are 주간/야간/심야; each cell is an open/close icon.
+    m = re.search(r"(?is)<table[^>]*>\s*<caption>[^<]*슬로프 오픈 현황[^<]*</caption>(.*?)</table>", html)
+    if not m:
+        raise RuntimeError("status table not found")
+    table = m.group(1)
+    head = re.search(r"(?is)<thead>(.*?)</thead>", table)
+    first_row = re.search(r"(?is)<tr[^>]*>(.*?)</tr>", head.group(1) if head else "")
+    names = [strip_tags(c) for c in re.findall(r"(?is)<th[^>]*>(.*?)</th>", first_row.group(1) if first_row else "")][1:]
+    body = re.search(r"(?is)<tbody>(.*?)</tbody>", table)
+    rows = re.findall(r"(?is)<tr[^>]*>(.*?)</tr>", body.group(1) if body else "")
+    slopes = [{"name": ("슬로프 " + n) if re.match(r"^\d", n) else n, "day": False, "night": False} for n in names if n]
+    for row in rows:
+        cells = re.findall(r"(?is)<t[dh][^>]*>(.*?)</t[dh]>", row)
+        if not cells:
+            continue
+        label = strip_tags(cells[0])
+        period = "day" if "주간" in label else "night"
+        for slope, cell_html in zip(slopes, cells[1:]):
+            src = " ".join(re.findall(r"(?i)src=[\"']([^\"']+)", cell_html)).lower()
+            if "open" in src and "close" not in src:
+                slope[period] = True
+    return slopes, None
+
+
+def parse_vivaldi(html):
+    # Only an overall day/night/late-night status per date is published, not per slope.
+    text = strip_tags(html)
+    i = text.find("오늘의 운영상황")
+    m = re.search(r"(\d{1,2})월\s*(\d{1,2})일[^주]{0,10}주간\s*(\S+)\s*야간\s*(\S+)\s*심야\s*(\S+)", text[i:] if i >= 0 else text)
+    if not m:
+        raise RuntimeError("today's status not found")
+    return {"day_text": m.group(3), "night_text": m.group(4), "late_text": m.group(5),
+            "board_date": f"{datetime.now(KST).year}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"}
+
+
 def parse(html, conf):
+    if conf.get("custom") in ("alpensia", "jisan"):
+        slopes, board_date = {"alpensia": parse_alpensia, "jisan": parse_jisan}[conf["custom"]](html)
+        if len(slopes) < 3:
+            raise RuntimeError(f"only {len(slopes)} slopes parsed")
+        return slopes, board_date
     if conf.get("json"):
         slopes, board_date = {"phoenix": parse_phoenix, "oak": parse_oak}[conf["json"]](json.loads(html))
         if len(slopes) < 3:
@@ -232,6 +318,14 @@ def main():
     out, ok = {}, 0
     for rid, conf in RESORTS.items():
         try:
+            if conf.get("custom") == "vivaldi":
+                summary = parse_vivaldi(fetch(conf["url"]))
+                out[rid] = {"status": "ok", "kind": "summary", "name": conf["name"], "source_url": conf["url"],
+                            "fetched_at_kst": now, **summary}
+                ok += 1
+                print(f"{rid}: day {summary['day_text']}, night {summary['night_text']}")
+                time.sleep(2)
+                continue
             slopes, board_date = parse(fetch(conf["url"]), conf)
             out[rid] = {
                 "status": "ok",
