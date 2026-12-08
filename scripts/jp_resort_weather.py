@@ -96,13 +96,9 @@ def parse_hakuba(html):
 # --- Official sites that load their resorts' reports from the yukiyama platform -----------
 # Only the ski area ids that each official page itself requests are used.
 YUKIYAMA_API = "https://web-api.yukiyama.biz/web-api/latest-weather/backward?lang=en&skiareaId={}"
-YUKIYAMA_RESORTS = {
-    # Niseko United official "Weather & Lift Status" page
-    "hanazono": (379, "Niseko United 공식", "https://www.niseko.ne.jp/en/niseko-lift-status/"),
-    "hirafu": (390, "Niseko United 공식", "https://www.niseko.ne.jp/en/niseko-lift-status/"),
-    "annupuri": (393, "Niseko United 공식", "https://www.niseko.ne.jp/en/niseko-lift-status/"),
-    "niseko_village": (394, "Niseko United 공식", "https://www.niseko.ne.jp/en/niseko-lift-status/"),
-}
+# The yukiyama data service does not answer requests from servers (only from the
+# official pages in a browser), so no resorts are collected from it here.
+YUKIYAMA_RESORTS = {}
 TOP_WORDS = re.compile(r"top|peak|summit|山頂|頂上|上部", re.I)
 
 
