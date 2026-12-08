@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Collect KMA ASOS snow depth near each Korean ski resort.
+
+Writes kma-snow.json. Standard library only. Needs the KMA API Hub key in the
+KMA_API_KEY environment variable (a GitHub Actions secret); without it the
+script exits quietly so the workflow stays green until the key is added.
+
+Source: 기상청 API허브 (stn_snow.php for snow-measuring stations,
+kma_sfctm2.php for ASOS hourly observations). 공공누리 제1유형: 출처 표시.
+Korean resorts run mostly on machine-made snow, so these are natural-snow
+reference values near the resort, not slope conditions.
+"""
+import json
+import math
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+BASE = os.environ.get("KMA_BASE", "https://apihub.kma.go.kr/api/typ01/url")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESORTS = os.path.join(ROOT, "data", "resorts_kr.json")
+OUTPUT = os.environ.get("KMA_OUTPUT", os.path.join(ROOT, "kma-snow.json"))
+MAX_KM = float(os.environ.get("KMA_MAX_KM", "40"))
+KST = timezone(timedelta(hours=9))
+ATTRIBUTION = "출처: 기상청 API허브 (종관기상관측 ASOS)"
+# kma_sfctm2.php column positions (whitespace separated)
+COL = {"tm": 0, "stn": 1, "ta": 11, "sd_hr3": 19, "sd_day": 20, "sd_tot": 21}
+
+
+def fetch(endpoint, params, key, retries=3):
+    query = urllib.parse.urlencode({**params, "authKey": key})
+    url = f"{BASE.rstrip('/')}/{endpoint}?{query}"
+    last = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "ski-cam-weather-data (GitHub Actions)"})
+            with urllib.request.urlopen(req, timeout=30) as res:
+                text = res.read().decode("euc-kr", errors="replace")
+            if text.lstrip().startswith("{"):
+                # The hub answers errors as JSON (e.g. 403 when the API is not applied for).
+                raise RuntimeError(f"{endpoint}: {text.strip()[:200]}")
+            return text
+        except Exception as error:  # noqa: BLE001
+            last = error
+            time.sleep(3 * (attempt + 1))
+    # Never print the URL: it carries the key.
+    raise RuntimeError(f"fetch failed: {endpoint}: {last}")
+
+
+def number(token):
+    try:
+        value = float(token)
+    except (TypeError, ValueError):
+        return None
+    return None if value <= -9 else value
+
+
+def km(lat1, lon1, lat2, lon2):
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp, dl = p2 - p1, math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * 6371.0 * math.asin(math.sqrt(a))
+
+
+def data_lines(text):
+    return [line for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#")]
+
+
+def main():
+    key = os.environ.get("KMA_API_KEY", "").strip()
+    if not key:
+        print("KMA_API_KEY not set; skipping Korean snow collection.")
+        return
+
+    resorts = json.load(open(RESORTS, encoding="utf-8"))
+
+    stations = {}
+    for line in data_lines(fetch("stn_snow.php", {"stn": "", "mode": "0", "help": "0"}, key)):
+        parts = line.split()
+        if len(parts) < 7:
+            continue
+        try:
+            stations[parts[0]] = {"lon": float(parts[1]), "lat": float(parts[2]), "alt": float(parts[4]), "name": parts[6]}
+        except ValueError:
+            continue
+
+    observations, observed = {}, None
+    for line in data_lines(fetch("kma_sfctm2.php", {"stn": "0", "help": "0"}, key)):
+        parts = line.split()
+        if len(parts) <= COL["sd_tot"] or parts[COL["stn"]] not in stations:
+            continue
+        observed = observed or parts[COL["tm"]]
+        observations[parts[COL["stn"]]] = {
+            "snow_depth_cm": number(parts[COL["sd_tot"]]),
+            "snowfall_day_cm": number(parts[COL["sd_day"]]),
+            "snowfall_3h_cm": number(parts[COL["sd_hr3"]]),
+            "temperature_c": number(parts[COL["ta"]]),
+        }
+    if len(observations) < 30 or not observed:
+        raise RuntimeError(f"only {len(observations)} ASOS snow stations found; refusing to publish")
+    observed_at = datetime.strptime(observed, "%Y%m%d%H%M").replace(tzinfo=KST)
+
+    out = {}
+    for rid, resort in sorted(resorts.items()):
+        sid = min(observations, key=lambda s: km(resort["lat"], resort["lon"], stations[s]["lat"], stations[s]["lon"]))
+        meta = stations[sid]
+        distance = km(resort["lat"], resort["lon"], meta["lat"], meta["lon"])
+        if distance > MAX_KM:
+            out[rid] = {"status": "no_station_within_range", "nearest_km": round(distance, 1)}
+            continue
+        out[rid] = {
+            "status": "ok",
+            "station_id": sid,
+            "station_name": meta["name"],
+            "station_alt_m": round(meta["alt"]),
+            "distance_km": round(distance, 1),
+            **observations[sid],
+        }
+
+    payload = {
+        "source": "KMA ASOS hourly snow depth (기상청 종관기상관측 적설)",
+        "attribution": ATTRIBUTION,
+        "note": "인근 기상청 관측소의 자연 적설이며, 인공설 슬로프 상황과 다릅니다. 값이 없으면 적설 없음 또는 미관측입니다.",
+        "observed_at_kst": observed_at.isoformat(),
+        "generated_at_kst": datetime.now(KST).isoformat(timespec="seconds"),
+        "max_station_km": MAX_KM,
+        "resorts": out,
+    }
+    tmp = OUTPUT + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    os.replace(tmp, OUTPUT)
+    matched = sum(1 for v in out.values() if v["status"] == "ok")
+    print(f"observed {observed_at.isoformat()} · {len(observations)} stations · {matched}/{len(out)} resorts matched")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as error:  # noqa: BLE001
+        print(f"ERROR: {error}", file=sys.stderr)
+        sys.exit(1)

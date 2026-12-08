@@ -11,3 +11,11 @@ Collected by `.github/workflows/jma-snow.yml` → `scripts/jma_snow.py` (Python 
 - Station values, not slope measurements.
 - 出典：気象庁ホームページ（アメダス）のデータを加工して作成
 - To add or move a resort, edit `data/resorts_jp.json` (`lat`, `lon`).
+
+## kma-snow.json
+
+Hourly natural snow depth from KMA ASOS (기상청 종관기상관측) at the nearest snow-measuring station (within 40 km) for each Korean resort in `data/resorts_kr.json`.
+Collected by `scripts/kma_snow.py`; needs the repository secret `KMA_API_KEY` (기상청 API허브 인증키). Without it the step is skipped.
+
+- Korean resorts run mostly on machine-made snow: these are natural-snow reference values, not slope conditions.
+- 출처: 기상청 API허브 (공공누리 제1유형)
