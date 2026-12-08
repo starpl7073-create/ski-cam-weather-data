@@ -747,6 +747,52 @@ def parse_kokusai(html):
                         "source_name": "삿포로 국제 스키장 공식 (신설=전날 밤부터)", "source_url": KOKUSAI_URL}}
 
 
+# --- Inawashiro: CONDITION bar on the official top page ------------------------------------
+INAWASHIRO_URL = "https://www.inawashiro-ski.com/"
+
+
+def parse_inawashiro(html):
+    box = re.search(r'(?s)topCondition-card(.*?)(?:topCondition-card|</section>)', html)
+    if not box:
+        raise RuntimeError("condition bar not found")
+    b = box.group(1)
+    rows = {}
+    pairs = re.findall(r'(?s)<div>([^<]{1,8})</div>\s*(?:<span[^>]*>\(?([^<)]*)\)?</span>\s*</div>)?\s*<div[^>]*>([^<]*)</div>', b)
+    for label, area, value in pairs:
+        rows[label.strip() + (area or "").strip()] = value.strip()
+    date = re.search(r"(\d{4})/(\d{2})/(\d{2})", b)
+    temp = num(rows.get("気温"))
+    if temp is None:
+        return {}
+    w = rows.get("天気")
+    w = None if w in (None, "", "-") else w
+    return {"inawashiro": {"weather": weather_ko(w) if w else None, "weather_raw": w, "temperature_c": temp,
+                           "snow_depth_cm": num(rows.get("積雪ベースエリア")),
+                           "top_snow_depth_cm": num(rows.get("積雪スカイエリア")),
+                           "reported_at": "-".join(date.groups()) if date else None,
+                           "source_name": "이나와시로 스키장 공식", "source_url": INAWASHIRO_URL}}
+
+
+# --- Kamui Ski Links: "本日のゲレンデ" band on the official top page ------------------------
+KAMUI_URL = "https://www.kamui-skilinks.com/"
+
+
+def parse_kamui(html):
+    box = re.search(r'(?s)today-status-band__conditions(.*?)today-status-band__ops', html)
+    if not box:
+        raise RuntimeError("status band not found")
+    b = box.group(1)
+    rows = {clean(k): clean(v) for k, v in re.findall(r'(?s)<dt>(.*?)</dt>\s*<dd>(.*?)</dd>', b)}
+    weather = re.search(r'visually-hidden">([^<]*)<', b)
+    stamp = re.search(r'updated-at">\s*(\d{4})\.(\d{2})\.(\d{2})\s+(\d{1,2}:\d{2})', html)
+    w = clean(weather.group(1)) if weather else None
+    return {"kamui": {"weather": weather_ko(w) if w else None, "weather_raw": w,
+                      "top_temperature_c": num(rows.get("山頂")), "temperature_c": num(rows.get("山麓")),
+                      "snow_depth_cm": num(rows.get("積雪")), "snowfall_24h_cm": num(rows.get("新雪")),
+                      "reported_at": f"{stamp.group(1)}-{stamp.group(2)}-{stamp.group(3)} {int(stamp.group(4).split(':')[0]):02d}:{stamp.group(4).split(':')[1]}" if stamp else None,
+                      "source_name": "카무이 스키링크스 공식", "source_url": KAMUI_URL}}
+
+
 SOURCES = [
     ("hakuba", HAKUBA_URL, parse_hakuba),
     ("shiga", SHIGA_URL, parse_shiga),
@@ -774,6 +820,8 @@ SOURCES = [
     ("kurumayama", KURUMAYAMA_URL, parse_kurumayama),
     ("tangram", TANGRAM_URL, parse_tangram),
     ("kokusai", KOKUSAI_URL, parse_kokusai),
+    ("inawashiro", INAWASHIRO_URL, parse_inawashiro),
+    ("kamui", KAMUI_URL, parse_kamui),
     *yukiyama_sources(),
 ]
 
