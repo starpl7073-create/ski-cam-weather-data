@@ -849,6 +849,29 @@ def parse_oze_iwakura(html):
                                "source_name": "오제 이와쿠라 공식", "source_url": OZE_IWAKURA_URL}}
 
 
+# --- Katashina Kogen: indicator bar on the official winter top page ------------------------
+KATASHINA_URL = "https://katashinakogen.co.jp/winter/"
+
+
+def parse_katashina(html):
+    box = re.search(r'(?s)class="indicator">(.*?)class="condition"', html)
+    if not box:
+        raise RuntimeError("indicator not found")
+    b = box.group(1)
+    temp = re.search(r'(?s)class="temp">.*?<b>\s*(-?\d+(?:\.\d+)?)\s*</b>', b)
+    snow = re.search(r'(?s)class="snow">.*?<b>\s*(\d+(?:\.\d+)?)\s*</b>', b)
+    weather = re.search(r'(?s)class="weather">.*?<br>\s*([^<]*)<', b)
+    date = re.search(r'date-dnum">(\d{1,2})/(\d{1,2})<', b)
+    if not temp:
+        return {}
+    w = clean(weather.group(1)) if weather else None
+    return {"gt_katashina": {"weather": weather_ko(w) if w else None, "weather_raw": w,
+                             "temperature_c": float(temp.group(1)),
+                             "snow_depth_cm": float(snow.group(1)) if snow else None,
+                             "reported_at": jp_date(*date.groups()) if date else None,
+                             "source_name": "가타시나 고원 공식", "source_url": KATASHINA_URL}}
+
+
 SOURCES = [
     ("hakuba", HAKUBA_URL, parse_hakuba),
     ("shiga", SHIGA_URL, parse_shiga),
@@ -881,6 +904,7 @@ SOURCES = [
     ("kusatsu", KUSATSU_URL, parse_kusatsu),
     ("hodaigi", HODAIGI_URL, parse_hodaigi),
     ("oze_iwakura", OZE_IWAKURA_URL, parse_oze_iwakura),
+    ("katashina", KATASHINA_URL, parse_katashina),
     *yukiyama_sources(),
 ]
 
