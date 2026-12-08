@@ -2,8 +2,9 @@ name: JMA snow depth
 
 on:
   schedule:
-    # Every hour at :23 (UTC cron; JMA publishes the hourly snow depth a few minutes after the hour).
-    - cron: "23 * * * *"
+    # Twice an hour (:08 and :38 UTC cron). GitHub can delay or skip scheduled runs under load,
+    # so a second slot keeps the hourly snow depth from going stale.
+    - cron: "8,38 * * * *"
   workflow_dispatch:
 
 permissions:
