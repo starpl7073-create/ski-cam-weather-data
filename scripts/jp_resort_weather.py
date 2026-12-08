@@ -729,6 +729,24 @@ def parse_tangram(html):
                            "source_name": "탄그램 스키서커스 공식", "source_url": TANGRAM_URL}}
 
 
+# --- Sapporo Kokusai: "realtime" condition tiles on the official top page ------------------
+KOKUSAI_URL = "https://www.sapporo-kokusai.jp/"
+
+
+def parse_kokusai(html):
+    tiles = re.findall(r'(?s)realtime__text_large">(.*?)realtime__text_small">\s*<p>([^<]*)</p>', html)
+    rows = {label.strip().upper(): clean(value.split("</div>")[0] if "</div>" in value else value) for value, label in tiles}
+    rows = {k: clean(re.sub(r'(?s)^.*?realtime__text_count">', "", v)) for k, v in rows.items()}
+    if "TEMPERATURE" not in rows:
+        raise RuntimeError("realtime tiles not found")
+    wind = num(rows.get("WIND"))
+    return {"kokusai": {"temperature_c": num(rows.get("TEMPERATURE")),
+                        "top_snow_depth_cm": num(rows.get("SNOW ACCUMULATION")),
+                        "snowfall_24h_cm": num(rows.get("SNOWFALL")),
+                        "wind": f"{wind:g}m/s" if wind is not None else None,
+                        "source_name": "삿포로 국제 스키장 공식 (신설=전날 밤부터)", "source_url": KOKUSAI_URL}}
+
+
 SOURCES = [
     ("hakuba", HAKUBA_URL, parse_hakuba),
     ("shiga", SHIGA_URL, parse_shiga),
@@ -755,6 +773,7 @@ SOURCES = [
     ("fujimi_panorama", FUJIMI_PANORAMA_URL, parse_fujimi_panorama),
     ("kurumayama", KURUMAYAMA_URL, parse_kurumayama),
     ("tangram", TANGRAM_URL, parse_tangram),
+    ("kokusai", KOKUSAI_URL, parse_kokusai),
     *yukiyama_sources(),
 ]
 
