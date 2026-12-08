@@ -44,6 +44,19 @@ RESORTS = {
         "caption": "슬로프 오픈 현황",
         "name_cols": [0], "day": 2, "night": 3, "late": 4,
     },
+    # JSON endpoints that the resorts' own slope pages load (public, no key).
+    "phoenix": {
+        "name": "휘닉스 평창",
+        "url": "https://phoenixhnr.co.kr/api/snowpark/slope",
+        "page": "https://phoenixhnr.co.kr/static/pyeongchang/snowpark/slope-lift",
+        "json": "phoenix",
+    },
+    "oak": {
+        "name": "오크밸리",
+        "url": "https://api.oakvalley.co.kr/api/v1/skis/slopes",
+        "page": "https://oakvalley.co.kr/ski/introduction/slope",
+        "json": "oak",
+    },
 }
 OPEN = re.compile(r"^\s*open\s*$", re.I)
 
@@ -131,7 +144,7 @@ class TableGrid(HTMLParser):
 
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9", "Accept": "application/json, text/html;q=0.9"})
     with urllib.request.urlopen(req, timeout=30) as res:
         raw = res.read()
         charset = res.headers.get_content_charset() or "utf-8"
@@ -142,7 +155,47 @@ def cell(row, index):
     return row[index] if index is not None and index < len(row) else ""
 
 
+def parse_phoenix(data):
+    # One item per slope and operating period; items without slopeOpenYn are closed.
+    slopes = {}
+    for item in data:
+        name = (item.get("slopeNm") or "").strip()
+        if not name:
+            continue
+        entry = slopes.setdefault(name, {"name": name, "day": False, "night": False})
+        if item.get("slopeOpenYn") == "Y":
+            period = item.get("slopeOpenDivNm") or ""
+            if "야간" in period or "심야" in period:
+                entry["night"] = True
+            else:
+                entry["day"] = True
+    return list(slopes.values()), None
+
+
+def parse_oak(data):
+    # Time slots 1-2 are daytime (09-17), 3-5 are evening/night (from 17:00).
+    body = data.get("data") or {}
+    slopes = []
+    for group in body.get("groups") or []:
+        for item in group.get("items") or []:
+            name = (item.get("name") or "").strip()
+            if not name:
+                continue
+            slopes.append({
+                "name": f"슬로프 {name}",
+                "day": bool(item.get("open1") or item.get("open2")),
+                "night": bool(item.get("open3") or item.get("open4") or item.get("open5")),
+            })
+    stamp = data.get("dateTime") or ""
+    return slopes, stamp[:10] or None
+
+
 def parse(html, conf):
+    if conf.get("json"):
+        slopes, board_date = {"phoenix": parse_phoenix, "oak": parse_oak}[conf["json"]](json.loads(html))
+        if len(slopes) < 3:
+            raise RuntimeError(f"only {len(slopes)} slopes parsed")
+        return slopes, board_date
     grid = TableGrid()
     grid.feed(html)
     table = next((t for t in grid.tables if conf["caption"] in t["caption"]), None)
@@ -183,7 +236,7 @@ def main():
             out[rid] = {
                 "status": "ok",
                 "name": conf["name"],
-                "source_url": conf["url"],
+                "source_url": conf.get("page", conf["url"]),
                 "fetched_at_kst": now,
                 "board_date": board_date,
                 "total": len(slopes),
