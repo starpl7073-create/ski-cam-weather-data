@@ -11,6 +11,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
@@ -162,7 +163,8 @@ def parse_shiga(html):
 
 
 def num(value):
-    m = re.search(r"-?\d+(?:\.\d+)?", value or "")
+    value = unicodedata.normalize("NFKC", value or "").replace("−", "-").replace("ー", "")
+    m = re.search(r"-?\d+(?:\.\d+)?", value)
     return float(m.group(0)) if m else None
 
 
@@ -615,6 +617,118 @@ def parse_okuibuki(html):
                               "source_name": "그란스노 오쿠이부키 공식", "source_url": OKUIBUKI_URL}}
 
 
+# --- Yuzawa Kogen: date / temperature / wind box on the official top page -----------------
+YUZAWA_KOGEN_URL = "https://www.yuzawakogen.com/"
+
+
+def parse_yuzawa_kogen(html):
+    temp = re.search(r'(?s)mvBox-col--temp">.*?mvBox-weather__value">\s*(-?\d+(?:\.\d+)?)', html)
+    if not temp:
+        raise RuntimeError("weather box not found")
+    wind = re.search(r'(?s)mvBox-col--wind">.*?mvBox-weather__value">(.*?)</span>', html)
+    date = re.search(r'mvBox-date__date">(\d{1,2})/(\d{1,2})<', html)
+    w = clean(wind.group(1)) if wind else None
+    return {"ni_yuzawa_kogen": {"temperature_c": float(temp.group(1)),
+                                "wind": WIND_KO.get(w, w) if w else None,
+                                "reported_at": jp_date(*date.groups()) if date else None,
+                                "source_name": "유자와 고원 스키장 공식", "source_url": YUZAWA_KOGEN_URL}}
+
+
+# --- Tambara Ski Park: "TODAY'S CONDITION" list on the official winter top page ------------
+TAMBARA_URL = "https://www.tambara.co.jp/winter/"
+
+
+def parse_tambara(html):
+    box = re.search(r'(?s)s25-conditionsTitle(.*?)<!--/con', html) or re.search(r'(?s)s25-conditionsTitle(.*?)</section>', html)
+    if not box:
+        raise RuntimeError("conditions box not found")
+    b = box.group(1)
+    rows = {clean(k): clean(v) for k, v in re.findall(r'(?s)<div>\s*<span>([^<]*)</span>\s*<span>(.*?)</span>\s*</div>', b)}
+    date = re.search(r"(\d{4})/(\d{2})/(\d{2})", b)
+    if "気温" not in rows:
+        raise RuntimeError("temperature not found")
+    w = rows.get("天候") or None
+    return {"gt_tambara": {"weather": weather_ko(w) if w else None, "weather_raw": w,
+                           "temperature_c": num(rows.get("気温")),
+                           "snow_depth_cm": num(rows.get("積雪")),
+                           "reported_at": "-".join(date.groups()) if date else None,
+                           "source_name": "탄바라 스키파크 공식", "source_url": TAMBARA_URL}}
+
+
+# --- Sugadaira Kogen: today's box on the official top page ---------------------------------
+SUGADAIRA_URL = "https://sugadaira-snowresort.com/"
+
+
+def parse_sugadaira(html):
+    box = re.search(r'(?s)block-info01">(.*?)block-info-lift', html)
+    if not box:
+        raise RuntimeError("info box not found")
+    rows = {clean(k): clean(v) for k, v in re.findall(r'(?s)<dt>(.*?)</dt>\s*<dd>(.*?)</dd>', box.group(1))}
+    temp = num(rows.get("気温"))
+    if temp is None:
+        return {}
+    return {"ng_sugadaira": {"temperature_c": temp, "snow_depth_cm": num(rows.get("積雪")),
+                             "source_name": "스가다이라 고원 공식", "source_url": SUGADAIRA_URL}}
+
+
+# --- Fujimi Panorama: "山頂付近の天気" table on the official snow top page --------------------
+FUJIMI_PANORAMA_URL = "https://www.fujimipanorama.com/snow/"
+
+
+def parse_fujimi_panorama(html):
+    box = re.search(r'(?s)山頂付近の天気(.*?)</table>', html)
+    if not box:
+        raise RuntimeError("weather table not found")
+    b = box.group(1)
+    rows = {clean(k): clean(v) for k, v in re.findall(r'(?s)<th[^>]*>(.*?)</th>\s*<td[^>]*>(.*?)</td>', b)}
+    stamp = re.search(r"(\d{1,2})/(\d{1,2})\s+(\d{1,2}:\d{2})更新", b)
+    w = rows.get("天気") or None
+    temp = num(rows.get("気温"))
+    if temp is None:
+        return {}
+    return {"ng_fujimi_panorama": {"weather": weather_ko(w) if w else None, "weather_raw": w,
+                                   "top_temperature_c": temp, "top_snow_depth_cm": num(rows.get("積雪")),
+                                   "reported_at": jp_date(*stamp.groups()) if stamp else None,
+                                   "source_name": "후지미 파노라마 공식 (산정 부근)", "source_url": FUJIMI_PANORAMA_URL}}
+
+
+# --- Kurumayama Kogen SKYPARK: "ゲレンデ状況 TODAY" list on the official winter page --------
+KURUMAYAMA_URL = "https://winter.kurumayama-skypark.com/"
+
+
+def parse_kurumayama(html):
+    rows = {clean(k): clean(v) for k, v in re.findall(r'(?s)gs2627__k">(.*?)</span>\s*<span class="gs2627__v">(.*?)</span>', html)}
+    if not rows:
+        raise RuntimeError("today list not found")
+    temp = num(rows.get("現在の気温"))
+    if temp is None:
+        return {}
+    w = rows.get("天気")
+    w = None if w in (None, "", "ー", "-") else w
+    return {"ng_kurumayama": {"weather": weather_ko(w) if w else None, "weather_raw": w,
+                              "temperature_c": temp, "snow_depth_cm": num(rows.get("積雪")),
+                              "source_name": "구루마야마 고원 SKYPARK 공식", "source_url": KURUMAYAMA_URL}}
+
+
+# --- Tangram Ski Circus: "SKI AREA CONDITION" box on the official ski top page -------------
+TANGRAM_URL = "https://www.tangram.jp/ski/"
+
+
+def parse_tangram(html):
+    box = re.search(r'(?s)conditionArea(.*?)cdLift', html)
+    if not box:
+        raise RuntimeError("condition box not found")
+    b = box.group(1)
+    rows = {clean(k): clean(v) for k, v in re.findall(r'(?s)<th>(.*?)</th>\s*<td>(.*?)</td>', b)}
+    weather = re.search(r'(?s)cdWeather">.*?</p>\s*<p>([^<]*)</p>', b)
+    stamp = re.search(r"(\d{4})\.(\d{2})\.(\d{2})\s+(\d{1,2}:\d{2})", b)
+    w = clean(weather.group(1)) if weather else None
+    return {"ng_tangram": {"weather": weather_ko(w) if w else None, "weather_raw": w,
+                           "temperature_c": num(rows.get("気温")), "snow_depth_cm": num(rows.get("積雪")),
+                           "reported_at": f"{stamp.group(1)}-{stamp.group(2)}-{stamp.group(3)} {int(stamp.group(4).split(':')[0]):02d}:{stamp.group(4).split(':')[1]}" if stamp else None,
+                           "source_name": "탄그램 스키서커스 공식", "source_url": TANGRAM_URL}}
+
+
 SOURCES = [
     ("hakuba", HAKUBA_URL, parse_hakuba),
     ("shiga", SHIGA_URL, parse_shiga),
@@ -635,6 +749,12 @@ SOURCES = [
     ("dynaland", DYNALAND_URL, parse_dynaland),
     ("meiho", MEIHO_URL, parse_meiho),
     ("okuibuki", OKUIBUKI_URL, parse_okuibuki),
+    ("yuzawa_kogen", YUZAWA_KOGEN_URL, parse_yuzawa_kogen),
+    ("tambara", TAMBARA_URL, parse_tambara),
+    ("sugadaira", SUGADAIRA_URL, parse_sugadaira),
+    ("fujimi_panorama", FUJIMI_PANORAMA_URL, parse_fujimi_panorama),
+    ("kurumayama", KURUMAYAMA_URL, parse_kurumayama),
+    ("tangram", TANGRAM_URL, parse_tangram),
     *yukiyama_sources(),
 ]
 
