@@ -38,7 +38,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add jma-snow.json
-          [ -f kma-snow.json ] && git add kma-snow.json
+          if [ -f kma-snow.json ]; then git add kma-snow.json; fi
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Update snow depth snapshots"
           for i in 1 2 3; do
