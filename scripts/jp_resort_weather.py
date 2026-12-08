@@ -32,7 +32,8 @@ WEATHER_KO = [
 
 JA_PARTS = [("大雪", "폭설"), ("吹雪", "눈보라"), ("暴風雨", "폭풍우"), ("小雪", "약한 눈"), ("小雨", "약한 비"),
             ("晴れ", "맑음"), ("晴", "맑음"), ("くもり", "흐림"), ("曇り", "흐림"), ("曇", "흐림"),
-            ("みぞれ", "진눈깨비"), ("雨", "비"), ("雪", "눈"), ("霧", "안개")]
+            ("みぞれ", "진눈깨비"), ("雨", "비"), ("雪", "눈"), ("霧", "안개"), ("きり", "안개"),
+            ("はれ", "맑음"), ("ゆき", "눈"), ("あめ", "비"), ("ふぶき", "눈보라")]
 
 
 def weather_ko(label):
@@ -253,7 +254,10 @@ def jp_date(month, day, hm=None):
     now = datetime.now(JST)
     year = now.year - 1 if int(month) > now.month + 1 else now.year
     out = f"{year}-{int(month):02d}-{int(day):02d}"
-    return out + (f" {hm}" if hm else "")
+    if hm:
+        h, m = hm.split(":")
+        out += f" {int(h):02d}:{m}"
+    return out
 
 
 # --- Nozawa Onsen: snow information table per area on the official course page ------------
@@ -417,6 +421,200 @@ def yukiyama_sources():
                lambda body, rid=rid, name=name, page=page: {rid: parse_yukiyama(body, name, page)})
 
 
+# --- Ishiuchi Maruyama: today's status box on the official top page ----------------------
+ISHIUCHI_URL = "https://ishiuchi.or.jp/winter/"
+
+
+def parse_ishiuchi(html):
+    box = re.search(r'(?s)<span[^>]*>気温</span>\s*<p[^>]*>\s*<span[^>]*>\s*(-?\d+(?:\.\d+)?)\s*</span>\s*℃(.*?)</ul>', html)
+    if not box:
+        raise RuntimeError("status box not found")
+    wind = re.search(r'(?s)<span[^>]*>風</span>\s*<p[^>]*>(.*?)</p>', box.group(0) + box.group(2))
+    stamp = re.search(r'(?s)l-status-modal__data[^>]*>\s*(\d{1,2})/(\d{1,2})', html)
+    return {"ni_ishiuchi": {"temperature_c": float(box.group(1)),
+                            "wind": WIND_KO.get(clean(wind.group(1)), clean(wind.group(1))) if wind else None,
+                            "reported_at": jp_date(*stamp.groups()) if stamp else None,
+                            "source_name": "이시우치 마루야마 스키장 공식", "source_url": ISHIUCHI_URL}}
+
+
+WIND_KO = {"おだやか": "잔잔함", "やや強い": "약간 강함", "強い": "강함", "強風": "강풍", "無風": "무풍"}
+
+
+# --- Madarao: snow and weather box on the official top page (Iiyama city's Madarao station)
+MADARAO_URL = "https://www.madarao.jp/ski/"
+
+
+def parse_madarao(html):
+    field = {clean(k): clean(v) for k, v in re.findall(r'(?s)<dt>(.*?)</dt>\s*<dd>(.*?)</dd>', html)}
+    stamp = re.search(r"(\d{1,2})/(\d{1,2})\s*(\d{1,2}:\d{2})", field.get("積雪・気象状況", ""))
+    if "気温" not in field:
+        raise RuntimeError("weather box not found")
+    weather = field.get("天候")
+    weather = None if weather in (None, "", "-") else weather
+    return {"ng_madarao": {"weather": weather_ko(weather) if weather else None, "weather_raw": weather,
+                           "temperature_c": num(field.get("気温")),
+                           "snow_depth_cm": num(field.get("積雪")), "snowfall_24h_cm": num(field.get("降雪（24H）")),
+                           "reported_at": jp_date(*stamp.groups()) if stamp else None,
+                           "source_name": "마다라오 공식 (이이야마시 마다라오 관측소)", "source_url": MADARAO_URL}}
+
+
+DIR_KO = {"北": "북", "南": "남", "東": "동", "西": "서"}
+
+
+def hakkoda_wind(text):
+    """'東 E　25m/s' -> '동 25m/s' (the ropeway writes the direction in kanji and English)."""
+    if not text:
+        return None
+    m = re.search(r"([北南東西]{1,3}).*?(\d+(?:\.\d+)?\s*m/s)", text)
+    if not m:
+        return text
+    return "".join(DIR_KO[c] for c in m.group(1)) + "풍 " + m.group(2).replace(" ", "")
+
+
+# --- Hakkoda Ropeway: summit conditions table the ropeway posts on its top page -----------
+HAKKODA_URL = "https://hakkoda-ropeway.jp/"
+
+
+def parse_hakkoda(html):
+    box = re.search(r'(?s)Summit Weather Conditions(.*?)</table>', html)
+    if not box:
+        raise RuntimeError("summit table not found")
+    cells = [clean(c) for c in re.findall(r'(?s)<td[^>]*>(.*?)</td>', box.group(1))]
+    row = {cells[i].split()[0]: cells[i + 1] for i in range(0, len(cells) - 1, 2) if cells[i]}
+    w = row.get("天候", "")
+    temps = re.findall(r"(-?\d+(?:\.\d+)?)\s*℃", w)
+    if not temps:
+        return {}
+    label = re.split(r"[（(]|-?\d", w)[0].strip() or None
+    return {"hakkoda": {"weather": weather_ko(label) if label else None, "weather_raw": label,
+                        "top_temperature_c": float(temps[0]),
+                        "temperature_c": float(temps[1]) if len(temps) > 1 else None,
+                        "wind": hakkoda_wind(row.get("風速")),
+                        "source_name": "핫코다 로프웨이 공식 (산정역)", "source_url": HAKKODA_URL}}
+
+
+# --- Marunuma Kogen: weather box and ropeway summit/base panel on the official top page ----
+MARUNUMA_URL = "https://www.marunuma.jp/winter/"
+
+
+def parse_marunuma(html):
+    head = re.search(r"(\d{4})/(\d{1,2})/(\d{1,2})\s*(\d{1,2}:\d{2})の予報", html)
+    cards = re.findall(r'(?s)weatherpanel-card-name">(.*?)</h3>.*?weatherpanel-card-weather-name">(.*?)</p>.*?weatherpanel-card-value[^>]*>\s*(-?\d+(?:\.\d+)?)', html)
+    snow = re.search(r'(?s)積雪量</h4>\s*<p[^>]*>\s*(-?\d+(?:\.\d+)?)', html)
+    if not cards:
+        raise RuntimeError("weather panel not found")
+    top = next((c for c in cards if "山頂" in c[0]), None)
+    base = next((c for c in cards if "山麓" in c[0]), None)
+    main = base or top
+    w = clean(main[1])
+    return {"gt_marunuma": {"weather": weather_ko(w), "weather_raw": w,
+                            "temperature_c": float(base[2]) if base else None,
+                            "top_temperature_c": float(top[2]) if top else None,
+                            "snow_depth_cm": float(snow.group(1)) if snow else None,
+                            "reported_at": f"{head.group(1)}-{int(head.group(2)):02d}-{int(head.group(3)):02d} {head.group(4)}" if head else None,
+                            "source_name": "마루누마 고원 공식 (게시 예보값)", "source_url": MARUNUMA_URL}}
+
+
+# --- Kawaba: "現在のスキー場" block on the official top page ---------------------------------
+KAWABA_URL = "https://www.kawaba.co.jp/"
+
+
+def parse_kawaba(html):
+    box = re.search(r'(?s)weather-block(.*?)</dl>', html)
+    if not box:
+        raise RuntimeError("weather block not found")
+    b = box.group(1)
+    def field(cls):
+        m = re.search(r'(?s)weather-%s">(.*?)</dd>' % cls, b)
+        return clean(m.group(1)) if m else ""
+    icon = re.search(r'weather/img_([a-z_]+)\.svg', b)
+    stamp = re.search(r"(\d{4})/(\d{2})/(\d{2})/(\d{1,2}:\d{2})", b)
+    label = icon.group(1).replace("_", " ") if icon else None
+    wind = num(field("wind"))
+    return {"gt_kawaba": {"weather": weather_ko(label) if label else None, "weather_raw": label,
+                          "temperature_c": num(field("temperature")),
+                          "snow_depth_cm": num(field("amount")),
+                          "wind": f"{wind:g}m/s" if wind is not None else None,
+                          "reported_at": f"{stamp.group(1)}-{stamp.group(2)}-{stamp.group(3)} {stamp.group(4)}" if stamp else None,
+                          "source_name": "가와바 스키장 공식", "source_url": KAWABA_URL}}
+
+
+# --- Takasu Snow Park / Dynaland: shared condition box on each official top page ----------
+TAKASU_URL = "https://www.takasu.gr.jp/"
+DYNALAND_URL = "https://www.dynaland.co.jp/"
+
+
+def condition_box(html, rid, name, url):
+    box = re.search(r'(?s)condition-body(.*?)condition-img', html)
+    if not box:
+        raise RuntimeError("condition box not found")
+    b = box.group(1)
+    year = re.search(r'class="year">(\d{4})', b)
+    date = re.search(r'class="date">(\d{1,2})\.(\d{1,2})', b)
+    hour = re.search(r'class="hour">(AM|PM)(\d{1,2}):(\d{2})', b)
+    weather = re.search(r'(?s)class="weather">.*?</figure>([^<]*)<', b)
+    temp = re.search(r'(?s)class="temperature">.*?</figure>\s*(-?\d+(?:\.\d+)?)?\s*<span>', b)
+    snow = re.search(r'(?s)class="snow">.*?</figure>\s*(\d+(?:\.\d+)?)?\s*<span>', b)
+    stamp = None
+    if year and date:
+        stamp = f"{year.group(1)}-{int(date.group(1)):02d}-{int(date.group(2)):02d}"
+        if hour:
+            h = int(hour.group(2)) % 12 + (12 if hour.group(1) == "PM" else 0)
+            stamp += f" {h:02d}:{hour.group(3)}"
+    w = clean(weather.group(1)) if weather else None
+    return {rid: {"weather": weather_ko(w) if w else None, "weather_raw": w or None,
+                  "temperature_c": float(temp.group(1)) if temp and temp.group(1) else None,
+                  "snow_depth_cm": float(snow.group(1)) if snow and snow.group(1) else None,
+                  "reported_at": stamp, "source_name": name, "source_url": url}}
+
+
+def parse_takasu(html):
+    return condition_box(html, "gh_takasu", "다카스 스노파크 공식", TAKASU_URL)
+
+
+def parse_dynaland(html):
+    return condition_box(html, "gh_dynaland", "다이나랜드 공식", DYNALAND_URL)
+
+
+# --- Meiho: weather, summit/base temperature and snow on the official winter top page -----
+MEIHO_URL = "https://www.meihoski.co.jp/winter/"
+
+
+def parse_meiho(html):
+    rows = {clean(k): clean(v) for k, v in re.findall(r'(?s)p-topInfoClimate__term">(.*?)</dt>\s*<dd[^>]*>(.*?)</dd>', html)}
+    if not rows:
+        raise RuntimeError("climate box not found")
+    weather = re.search(r'p-topInfoWeather__weatherText">([^<]*)<', html)
+    stamp = re.search(r'p-topInfoWeather__update">\s*(\d{1,2})/(\d{1,2})\s*(\d{1,2}:\d{2})', html)
+    w = clean(weather.group(1)) if weather else None
+    return {"gh_meihou": {"weather": weather_ko(w) if w else None, "weather_raw": w,
+                          "top_temperature_c": num(rows.get("気温山頂") or rows.get("気温 山頂")),
+                          "temperature_c": num(rows.get("気温山麓") or rows.get("気温 山麓")),
+                          "snow_depth_cm": num(rows.get("積雪")),
+                          "reported_at": jp_date(*stamp.groups()) if stamp else None,
+                          "source_name": "메이호 스키장 공식", "source_url": MEIHO_URL}}
+
+
+# --- Grand Snow Okuibuki: today's box on the official top page ----------------------------
+OKUIBUKI_URL = "https://www.okuibuki.co.jp/"
+
+
+def parse_okuibuki(html):
+    items = {clean(k): clean(v) for k, v in re.findall(r'(?s)lcl-open-item__ttl">(.*?)</dt>\s*<dd[^>]*>(.*?)</dd>', html)}
+    if "気温" not in items:
+        raise RuntimeError("today box not found")
+    icon = re.search(r'ico_weather_([a-z_]+)', html)
+    month = re.search(r'lcl-open-date__month">(\d{1,2})<', html)
+    day = re.search(r'lcl-open-date__day">(\d{1,2})<', html)
+    upd = re.search(r'lcl-open-day__update">(\d{1,2}:\d{2})', html)
+    label = icon.group(1).replace("_", " ") if icon else None
+    return {"kc_grand_snow": {"weather": weather_ko(label) if label else None, "weather_raw": label,
+                              "temperature_c": num(items.get("気温")),
+                              "snow_depth_cm": num(items.get("積雪")),
+                              "reported_at": jp_date(month.group(1), day.group(1), upd.group(1) if upd else None) if month and day else None,
+                              "source_name": "그란스노 오쿠이부키 공식", "source_url": OKUIBUKI_URL}}
+
+
 SOURCES = [
     ("hakuba", HAKUBA_URL, parse_hakuba),
     ("shiga", SHIGA_URL, parse_shiga),
@@ -428,6 +626,15 @@ SOURCES = [
     ("zao", ZAO_URL, parse_zao),
     ("appi", APPI_URL, parse_appi),
     ("geto", GETO_URL, parse_geto),
+    ("ishiuchi", ISHIUCHI_URL, parse_ishiuchi),
+    ("madarao", MADARAO_URL, parse_madarao),
+    ("hakkoda", HAKKODA_URL, parse_hakkoda),
+    ("marunuma", MARUNUMA_URL, parse_marunuma),
+    ("kawaba", KAWABA_URL, parse_kawaba),
+    ("takasu", TAKASU_URL, parse_takasu),
+    ("dynaland", DYNALAND_URL, parse_dynaland),
+    ("meiho", MEIHO_URL, parse_meiho),
+    ("okuibuki", OKUIBUKI_URL, parse_okuibuki),
     *yukiyama_sources(),
 ]
 
