@@ -24,3 +24,9 @@ Collected by `scripts/kma_snow.py`; needs the repository secret `KMA_API_KEY` (�
 
 Weather shown on Korean resorts' own official homepages (모나 용평, 알펜시아, 무주 덕유산, 오투리조트), read from the resort's own site only.
 Collected by `scripts/kr_resort_weather.py`. A resort whose page cannot be read keeps its last entry, marked `stale`.
+
+## jp-resort-weather.json
+
+Weather and snow depth published on Japanese resorts' official sites, keyed by SNOW EYE resort id.
+Sources so far: Hakuba Valley official weather page (10 resorts), Niseko United official weather page (4 areas; the same data endpoint the page itself loads).
+Collected by `scripts/jp_resort_weather.py`. A source that fails keeps its resorts' last entries, marked `stale`.
