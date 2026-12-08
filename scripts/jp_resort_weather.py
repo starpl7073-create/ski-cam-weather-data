@@ -12,6 +12,7 @@ import re
 import sys
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -55,12 +56,19 @@ def weather_ko(label):
     return label or None
 
 
-def fetch(url):
+def fetch(url, attempts=3):
+    """Japanese resort sites sometimes stall on connections from overseas runners, so retry."""
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en,ja;q=0.8"})
-    with urllib.request.urlopen(req, timeout=30) as res:
-        raw = res.read()
-        charset = res.headers.get_content_charset() or "utf-8"
-    return raw.decode(charset, errors="replace")
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as res:
+                raw = res.read()
+                charset = res.headers.get_content_charset() or "utf-8"
+            return raw.decode(charset, errors="replace")
+        except OSError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(5 * (attempt + 1))
 
 
 def clean(value):
@@ -432,16 +440,25 @@ def main():
         previous = {}
     out = {rid: {**entry, "status": "stale"} for rid, entry in previous.items() if entry.get("status") in ("ok", "stale")}
     ok_sources = 0
-    for name, url, parser in SOURCES:
-        try:
-            parsed = parser(fetch(url))
+
+    def collect(source):
+        name, url, parser = source
+        return name, parser(fetch(url))
+
+    # Each source is a different site, so fetch them side by side; one slow site no longer holds up the rest.
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures = {pool.submit(collect, source): source[0] for source in SOURCES}
+        for future in as_completed(futures):
+            name = futures[future]
+            try:
+                _, parsed = future.result()
+            except Exception as error:  # noqa: BLE001 - keep going with the other sources
+                print(f"{name}: ERROR {type(error).__name__}: {error}", file=sys.stderr)
+                continue
             for rid, entry in parsed.items():
                 out[rid] = {"status": "ok", "fetched_at_jst": now, **entry}
             ok_sources += 1
             print(f"{name}: {len(parsed)} resorts")
-        except Exception as error:  # noqa: BLE001 - keep going with the other sources
-            print(f"{name}: ERROR {type(error).__name__}: {error}", file=sys.stderr)
-        time.sleep(1)
     if not out:
         raise RuntimeError("no resort weather collected")
     payload = {
