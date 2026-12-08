@@ -28,5 +28,5 @@ Collected by `scripts/kr_resort_weather.py`. A resort whose page cannot be read 
 ## jp-resort-weather.json
 
 Weather and snow depth published on Japanese resorts' official sites, keyed by SNOW EYE resort id.
-Sources so far: Hakuba Valley official weather page (10 resorts).
+Sources so far: Hakuba Valley (10), Shiga Kogen (16), Rusutsu, Kiroro, Tomamu, Nozawa Onsen, Ryuoo, Zao Onsen, APPI, Geto Kogen — each from its official site.
 Collected by `scripts/jp_resort_weather.py`. A source that fails keeps its resorts' last entries, marked `stale`.
