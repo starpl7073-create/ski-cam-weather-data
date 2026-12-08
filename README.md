@@ -19,3 +19,9 @@ Collected by `scripts/kma_snow.py`; needs the repository secret `KMA_API_KEY` (�
 
 - Korean resorts run mostly on machine-made snow: these are natural-snow reference values, not slope conditions.
 - 출처: 기상청 API허브 (공공누리 제1유형)
+
+## resort-status.json
+
+Official slope open/close counts from Korean resort websites (하이원, 모나 용평, 곤지암), one request per resort per run.
+Collected by `scripts/kr_resort_status.py`. A resort whose page cannot be read keeps its last entry, marked `stale`.
+Shown with a link to each resort's official status page.

@@ -1,4 +1,4 @@
-name: Snow depth (JMA + KMA)
+name: Snow depth and slope status
 
 on:
   schedule:
@@ -33,12 +33,17 @@ jobs:
         env:
           KMA_API_KEY: ${{ secrets.KMA_API_KEY }}
         run: python scripts/kma_snow.py
+      - name: Collect official slope status (Korean resorts)
+        id: status
+        continue-on-error: true
+        run: python scripts/kr_resort_status.py
       - name: Commit snapshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add jma-snow.json
           if [ -f kma-snow.json ]; then git add kma-snow.json; fi
+          if [ -f resort-status.json ]; then git add resort-status.json; fi
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Update snow depth snapshots"
           for i in 1 2 3; do
