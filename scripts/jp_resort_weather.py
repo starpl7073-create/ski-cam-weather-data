@@ -793,6 +793,62 @@ def parse_kamui(html):
                       "source_name": "카무이 스키링크스 공식", "source_url": KAMUI_URL}}
 
 
+# --- Kusatsu Onsen: Tenguyama box on the official winter top page --------------------------
+KUSATSU_URL = "https://www.932-onsen.com/winter/"
+
+
+def parse_kusatsu(html):
+    rows = {clean(k): clean(v) for k, v in re.findall(r'(?s)top_tenki_name">([^<]*)</p>\s*<p class="top_tenki_item">(.*?)</p>', html)}
+    if not rows:
+        raise RuntimeError("tenki box not found")
+    return {"gt_kusatsu": {"temperature_c": num(rows.get("気温")), "snow_depth_cm": num(rows.get("積雪")),
+                           "source_name": "구사쓰 온천 스키장 공식 (기온은 사이트가 받아 쓰는 외부 값)", "source_url": KUSATSU_URL}}
+
+
+# --- Minakami Hodaigi: "TODAY'S CONDITION" box on the official top page --------------------
+HODAIGI_URL = "https://hodaigi.jp/"
+
+
+def parse_hodaigi(html):
+    box = re.search(r'(?s)b01__fv_condition_info(.*?)spblock', html)
+    if not box:
+        raise RuntimeError("condition box not found")
+    b = box.group(1)
+    rows = {clean(re.sub(r"<span.*?</span>", "", k)): clean(v) for k, v in re.findall(r'(?s)<dt[^>]*>(.*?)</dt>\s*<dd[^>]*>(.*?)</dd>', b)}
+    stamp = re.search(r"(\d{4})\.(\d{1,2})\.(\d{1,2})\s+(\d{1,2}:\d{2})", b)
+    temp = num(rows.get("気温"))
+    if temp is None:
+        return {}
+    return {"gt_minakami_hodaigi": {"temperature_c": temp, "snow_depth_cm": num(rows.get("積雪")),
+                                    "snowfall_24h_cm": num(rows.get("過去24h積雪量")),
+                                    "reported_at": f"{stamp.group(1)}-{int(stamp.group(2)):02d}-{int(stamp.group(3)):02d} {int(stamp.group(4).split(':')[0]):02d}:{stamp.group(4).split(':')[1]}" if stamp else None,
+                                    "source_name": "미나카미 호다이기 공식", "source_url": HODAIGI_URL}}
+
+
+# --- Oze Iwakura: condition panel on the official ski top page -----------------------------
+OZE_IWAKURA_URL = "https://www.oze-iwakura.co.jp/ski/"
+
+
+def parse_oze_iwakura(html):
+    box = re.search(r'(?s)class="status-before">(.*?status-after.*?</dl>)', html)
+    if not box:
+        raise RuntimeError("status panel not found")
+    b = box.group(1)
+    vals = {clean(k): float(v) for k, v in re.findall(r'(?s)<p>([^<]*)<span><em>(-?\d+(?:\.\d+)?)</em>', b)}
+    weather = re.search(r'(?s)class="weather">.*?</i>([^<]*)<', b)
+    month = re.search(r'class="month">(\d{1,2})<', b)
+    day = re.search(r'class="day">(\d{1,2})<', b)
+    hm = re.search(r"(\d{1,2}:\d{2})\s*update", b)
+    if "山麓" not in vals and "山頂" not in vals:
+        return {}
+    w = clean(weather.group(1)) if weather else None
+    return {"gt_oze_iwakura": {"weather": weather_ko(w) if w else None, "weather_raw": w,
+                               "temperature_c": vals.get("山麓"), "top_temperature_c": vals.get("山頂"),
+                               "snow_depth_cm": vals.get("ベース"), "top_snow_depth_cm": vals.get("上部"),
+                               "reported_at": jp_date(month.group(1), day.group(1), hm.group(1) if hm else None) if month and day else None,
+                               "source_name": "오제 이와쿠라 공식", "source_url": OZE_IWAKURA_URL}}
+
+
 SOURCES = [
     ("hakuba", HAKUBA_URL, parse_hakuba),
     ("shiga", SHIGA_URL, parse_shiga),
@@ -822,6 +878,9 @@ SOURCES = [
     ("kokusai", KOKUSAI_URL, parse_kokusai),
     ("inawashiro", INAWASHIRO_URL, parse_inawashiro),
     ("kamui", KAMUI_URL, parse_kamui),
+    ("kusatsu", KUSATSU_URL, parse_kusatsu),
+    ("hodaigi", HODAIGI_URL, parse_hodaigi),
+    ("oze_iwakura", OZE_IWAKURA_URL, parse_oze_iwakura),
     *yukiyama_sources(),
 ]
 
