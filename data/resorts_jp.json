@@ -1,0 +1,1962 @@
+{
+ "hakuba": {
+  "name": "하쿠바 밸리 전체",
+  "name_en": "Hakuba Valley",
+  "region": "나가노",
+  "lat": 36.698,
+  "lon": 137.862
+ },
+ "tsugaike": {
+  "name": "츠가이케",
+  "name_en": "Tsugaike Mountain Resort",
+  "region": "나가노",
+  "lat": 36.753,
+  "lon": 137.872
+ },
+ "happo": {
+  "name": "핫포원",
+  "name_en": "Hakuba Happo-One",
+  "region": "나가노",
+  "lat": 36.702,
+  "lon": 137.835
+ },
+ "cortina": {
+  "name": "하쿠바 코르티나",
+  "name_en": "Hakuba Cortina",
+  "region": "나가노",
+  "lat": 36.773,
+  "lon": 137.889
+ },
+ "goryu": {
+  "name": "하쿠바 고류 / 47",
+  "name_en": "Hakuba Goryu / Hakuba 47",
+  "region": "나가노",
+  "lat": 36.663,
+  "lon": 137.838
+ },
+ "niseko": {
+  "name": "니세코",
+  "name_en": "Niseko United",
+  "region": "홋카이도",
+  "lat": 42.863,
+  "lon": 140.698
+ },
+ "hirafu": {
+  "name": "니세코 그랜드 히라후",
+  "name_en": null,
+  "region": "홋카이도",
+  "lat": 42.864,
+  "lon": 140.699
+ },
+ "hanazono": {
+  "name": "니세코 하나조노",
+  "name_en": null,
+  "region": "홋카이도",
+  "lat": 42.883,
+  "lon": 140.704
+ },
+ "niseko_village": {
+  "name": "니세코 빌리지",
+  "name_en": null,
+  "region": "홋카이도",
+  "lat": 42.847,
+  "lon": 140.683
+ },
+ "annupuri": {
+  "name": "니세코 안누푸리",
+  "name_en": null,
+  "region": "홋카이도",
+  "lat": 42.845,
+  "lon": 140.641
+ },
+ "rusutsu": {
+  "name": "루스츠 리조트",
+  "name_en": null,
+  "region": "홋카이도",
+  "lat": 42.749,
+  "lon": 140.898
+ },
+ "kiroro": {
+  "name": "키로로 스노우 월드",
+  "name_en": null,
+  "region": "홋카이도",
+  "lat": 43.069,
+  "lon": 140.989
+ },
+ "furano": {
+  "name": "후라노 스키 리조트",
+  "name_en": null,
+  "region": "홋카이도",
+  "lat": 43.323,
+  "lon": 142.354
+ },
+ "tomamu": {
+  "name": "호시노 리조트 토마무",
+  "name_en": null,
+  "region": "홋카이도",
+  "lat": 43.063,
+  "lon": 142.629
+ },
+ "teine": {
+  "name": "삿포로 테이네",
+  "name_en": null,
+  "region": "홋카이도",
+  "lat": 43.077,
+  "lon": 141.209
+ },
+ "bankei": {
+  "name": "삿포로 반케이 스키장",
+  "name_en": "Sapporo Bankei Ski Area",
+  "region": "홋카이도",
+  "lat": 43.0304,
+  "lon": 141.2781
+ },
+ "kokusai": {
+  "name": "삿포로 국제 스키장",
+  "name_en": null,
+  "region": "홋카이도",
+  "lat": 43.072,
+  "lon": 141.082
+ },
+ "kamui": {
+  "name": "카무이 스키 링크스",
+  "name_en": null,
+  "region": "홋카이도",
+  "lat": 43.704,
+  "lon": 142.185
+ },
+ "asahidake": {
+  "name": "아사히다케",
+  "name_en": null,
+  "region": "홋카이도",
+  "lat": 43.657,
+  "lon": 142.853
+ },
+ "sahoro": {
+  "name": "사호로 리조트",
+  "name_en": null,
+  "region": "홋카이도",
+  "lat": 43.174,
+  "lon": 142.809
+ },
+ "nayoro": {
+  "name": "나요로 피야시리 스키장",
+  "name_en": "Nayoro Piyashiri",
+  "region": "홋카이도",
+  "lat": 44.37,
+  "lon": 142.456667
+ },
+ "niseko_moiwa": {
+  "name": "니세코 모이와 스키 리조트",
+  "name_en": "Niseko Moiwa Ski Resort",
+  "region": "홋카이도",
+  "lat": 42.8554,
+  "lon": 140.6327
+ },
+ "asarigawa": {
+  "name": "아사리가와온센 스키장",
+  "name_en": "Asarigawa Onsen Ski Resort",
+  "region": "홋카이도",
+  "lat": 43.1383,
+  "lon": 141.0261
+ },
+ "mount_racey": {
+  "name": "마운트 레이시 스키장",
+  "name_en": "Mount Racey Ski Area",
+  "region": "홋카이도",
+  "lat": 43.04638,
+  "lon": 141.97745
+ },
+ "santa_present": {
+  "name": "산타 프레젠트 파크",
+  "name_en": "Santa Present Park",
+  "region": "홋카이도",
+  "lat": 43.7585,
+  "lon": 142.2992
+ },
+ "hakodate_nanae": {
+  "name": "하코다테 나나에 스노우 파크",
+  "name_en": "Hakodate Nanae Snow Park",
+  "region": "홋카이도",
+  "lat": 41.9731,
+  "lon": 140.7571
+ },
+ "hk_sapporo_moiwayama_ski_resort": {
+  "name": "삿포로 모이와야마 스키장",
+  "name_en": "Sapporo Moiwayama Ski Resort",
+  "region": "홋카이도",
+  "lat": 43.01237,
+  "lon": 141.33313
+ },
+ "hk_fus_snow_area": {
+  "name": "Fu’s 스노우 에어리어",
+  "name_en": "Fu's Snow Area",
+  "region": "홋카이도",
+  "lat": 42.95416,
+  "lon": 141.27944
+ },
+ "hk_dynasty_ski_resort": {
+  "name": "다이너스티 스키 리조트",
+  "name_en": "Dynasty Ski Resort",
+  "region": "홋카이도",
+  "lat": 42.9315,
+  "lon": 141.45157
+ },
+ "hk_hokkaido_green_land_white_park": {
+  "name": "홋카이도 그린랜드 화이트 파크",
+  "name_en": "Hokkaido Green Land White Park",
+  "region": "홋카이도",
+  "lat": 43.16926,
+  "lon": 141.78225
+ },
+ "hk_iwamizawa_haginoyama_citizen_ski_area": {
+  "name": "이와미자와 하기노야마 시민 스키장",
+  "name_en": "Iwamizawa Haginoyama Citizen Ski Area",
+  "region": "홋카이도",
+  "lat": 43.16547,
+  "lon": 141.81015
+ },
+ "hk_mt_kamoi_kokusai_ski_resort": {
+  "name": "가모이다케 국제 스키장",
+  "name_en": "Mt. Kamoi Kokusai Ski Resort",
+  "region": "홋카이도",
+  "lat": 43.52054,
+  "lon": 142.01914
+ },
+ "hk_kitanaganuma_ski_area": {
+  "name": "기타나가누마 스키장",
+  "name_en": "Kitanaganuma Ski Area",
+  "region": "홋카이도",
+  "lat": 43.0393,
+  "lon": 141.74409
+ },
+ "hk_snow_cruise_onze": {
+  "name": "스노우 크루즈 온즈",
+  "name_en": "Snow Cruise Onze",
+  "region": "홋카이도",
+  "lat": 43.14596,
+  "lon": 141.13226
+ },
+ "hk_hidaka_kokusai_ski_resort": {
+  "name": "히다카 국제 스키장",
+  "name_en": "Hidaka Kokusai Ski Area",
+  "region": "홋카이도",
+  "lat": 42.8705,
+  "lon": 142.44652
+ },
+ "hk_karurus_onsen_sanlaiva_ski_area": {
+  "name": "가루루스온센 산라이바 스키장",
+  "name_en": "Karurusu Onsen Sanlaiva Ski Area",
+  "region": "홋카이도",
+  "lat": 42.52164,
+  "lon": 141.10473
+ },
+ "hk_usujiri_ski_area": {
+  "name": "우스지리 스키장",
+  "name_en": "Usujiri Ski Area",
+  "region": "홋카이도",
+  "lat": 41.92999,
+  "lon": 140.93853
+ },
+ "hk_greenpia_onuma": {
+  "name": "그린피아 오누마 스키장",
+  "name_en": "Greenpia Onuma",
+  "region": "홋카이도",
+  "lat": 42.00104,
+  "lon": 140.60146
+ },
+ "hk_shibetsu_city_hinata_ski_area": {
+  "name": "시베쓰 히나타 스키장",
+  "name_en": "Shibetsu City Hinata Ski Area",
+  "region": "홋카이도",
+  "lat": 44.26556,
+  "lon": 142.34376
+ },
+ "hk_kokusetsu_miinamifurano_ski_area": {
+  "name": "미나미후라노 국설 스키장",
+  "name_en": "Kokusetsu Minamifurano Ski Area",
+  "region": "홋카이도",
+  "lat": 43.15981,
+  "lon": 142.55871
+ },
+ "hk_wassamu_higashiyama_ski_area": {
+  "name": "왓사무 히가시야마 스키장",
+  "name_en": "Wassamu Higashiyama Ski Area",
+  "region": "홋카이도",
+  "lat": 44.03414,
+  "lon": 142.41369
+ },
+ "hk_mashike_choei_shokanbetsudake_ski_area": {
+  "name": "마시케 쇼칸베쓰다케 스키장",
+  "name_en": "Mashike Choei Shokanbetsudake Ski Area",
+  "region": "홋카이도",
+  "lat": 43.80962,
+  "lon": 141.52895
+ },
+ "hk_wakkanai_city_komadori_ski_area": {
+  "name": "왓카나이 고마도리 스키장",
+  "name_en": "Wakkanai City Komadori Ski Area",
+  "region": "홋카이도",
+  "lat": 45.38683,
+  "lon": 141.68712
+ },
+ "hk_toyotomi_onsen_ski_area": {
+  "name": "도요토미온센 스키장",
+  "name_en": "Toyotomi Onsen Ski Area",
+  "region": "홋카이도",
+  "lat": 45.07405,
+  "lon": 141.84196
+ },
+ "hk_mombetsu_city_oyama_ski_area": {
+  "name": "몬베쓰 오야마 스키장",
+  "name_en": "Mombetsu City Oyama Ski Area",
+  "region": "홋카이도",
+  "lat": 44.34794,
+  "lon": 143.33251
+ },
+ "hk_nukabira_gensenkyo_ski_area": {
+  "name": "누카비라 겐센쿄 스키장",
+  "name_en": "Nukabira Gensenkyo Ski Area",
+  "region": "홋카이도",
+  "lat": 43.36389,
+  "lon": 143.18703
+ },
+ "hk_memuro_ski_resort": {
+  "name": "메무로 스키 리조트",
+  "name_en": "Memuro Ski Resort",
+  "region": "홋카이도",
+  "lat": 42.83077,
+  "lon": 142.9885
+ },
+ "hk_shibetsu_choei_kanayama_ski_area": {
+  "name": "시베쓰 가나야마 스키장",
+  "name_en": "Shibetsu Choei Kanayama Ski Area",
+  "region": "홋카이도",
+  "lat": 43.74316,
+  "lon": 144.92735
+ },
+ "hk_f_village_snow_park": {
+  "name": "F빌리지 스노우 파크",
+  "name_en": "F VILLAGE Snow Park",
+  "region": "홋카이도",
+  "lat": 42.985474,
+  "lon": 141.562836
+ },
+ "kurodake": {
+  "name": "다이세츠잔 소운쿄·쿠로다케 스키장",
+  "name_en": "Daisetsuzan Sounkyo Kurodake Ski Area",
+  "region": "홋카이도",
+  "lat": 43.7064,
+  "lon": 142.9327
+ },
+ "pippu": {
+  "name": "피푸 스키장",
+  "name_en": null,
+  "region": "홋카이도",
+  "lat": 43.876,
+  "lon": 142.473
+ },
+ "hakkoda": {
+  "name": "핫코다",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 40.677,
+  "lon": 140.853
+ },
+ "aomori_spring": {
+  "name": "아오모리 스프링",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 40.665,
+  "lon": 140.279
+ },
+ "owani": {
+  "name": "오와니 온천",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 40.514,
+  "lon": 140.571
+ },
+ "appi": {
+  "name": "앗피고원",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 40.002,
+  "lon": 140.969
+ },
+ "shizukuishi": {
+  "name": "시즈쿠이시",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 39.774,
+  "lon": 140.935
+ },
+ "geto": {
+  "name": "게토고원",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 39.236,
+  "lon": 140.907
+ },
+ "amihari": {
+  "name": "아미하리 온천",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 39.827,
+  "lon": 140.927
+ },
+ "hachimantai": {
+  "name": "하치만타이 리조트",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 39.899,
+  "lon": 140.974
+ },
+ "tazawako": {
+  "name": "타자와코",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 39.761,
+  "lon": 140.755
+ },
+ "tengamori": {
+  "name": "텐가모리 스키장",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 39.159,
+  "lon": 140.6185
+ },
+ "jeunesse_kurikoma": {
+  "name": "주네스 구리코마",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 39.1614,
+  "lon": 140.73
+ },
+ "moriyoshi": {
+  "name": "모리요시산 아니",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 39.963,
+  "lon": 140.522
+ },
+ "eboshi": {
+  "name": "미야기 자오 에보시",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 38.122,
+  "lon": 140.546
+ },
+ "spring_valley": {
+  "name": "스프링밸리 센다이 이즈미",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 38.414,
+  "lon": 140.714
+ },
+ "onikobe": {
+  "name": "오니코베",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 38.807,
+  "lon": 140.655
+ },
+ "zao_onsen": {
+  "name": "자오 온천",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 38.166,
+  "lon": 140.399
+ },
+ "tengendai": {
+  "name": "텐겐다이 고원",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 37.767,
+  "lon": 140.127
+ },
+ "gassan": {
+  "name": "갓산",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 38.503,
+  "lon": 140.006
+ },
+ "kurobushi": {
+  "name": "구로후시 고원 정글정글",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 38.435,
+  "lon": 140.493
+ },
+ "grandeco": {
+  "name": "그란데코",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 37.674,
+  "lon": 140.129
+ },
+ "nekoma": {
+  "name": "네코마 마운틴",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 37.625,
+  "lon": 140.076
+ },
+ "inawashiro": {
+  "name": "이나와시로",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 37.578,
+  "lon": 140.082
+ },
+ "minowa": {
+  "name": "미노와",
+  "name_en": null,
+  "region": "도호쿠",
+  "lat": 37.653,
+  "lon": 140.258
+ },
+ "ni_gala": {
+  "name": "갈라 유자와",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.95,
+  "lon": 138.8
+ },
+ "ni_akakura_kanko": {
+  "name": "아카쿠라 관광 리조트",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.89,
+  "lon": 138.164
+ },
+ "ni_naeba": {
+  "name": "나에바",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.79,
+  "lon": 138.784
+ },
+ "ni_arai": {
+  "name": "롯데 아라이 리조트",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.99,
+  "lon": 138.19
+ },
+ "ni_kagura": {
+  "name": "카구라",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.851,
+  "lon": 138.769
+ },
+ "ni_akakura_onsen": {
+  "name": "아카쿠라 온천",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.893,
+  "lon": 138.169
+ },
+ "ni_suginohara": {
+  "name": "묘코 스기노하라",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.864,
+  "lon": 138.129
+ },
+ "ni_joetsu_kokusai": {
+  "name": "조에츠 국제",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 37.028,
+  "lon": 138.835
+ },
+ "ni_ikenotaira": {
+  "name": "이케노타이라 온천 알펜블릭",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.876,
+  "lon": 138.147
+ },
+ "ni_maiko": {
+  "name": "마이코 스노우 리조트",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.986,
+  "lon": 138.825
+ },
+ "ni_yuzawa_kogen": {
+  "name": "유자와 고원",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.932,
+  "lon": 138.783
+ },
+ "ni_yuzawa_nakazato": {
+  "name": "유자와 나카자토",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.908,
+  "lon": 138.848
+ },
+ "ni_ishiuchi": {
+  "name": "이시우치 마루야마",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.969,
+  "lon": 138.803
+ },
+ "ni_kandatsu": {
+  "name": "칸다츠 스노우 리조트",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.925,
+  "lon": 138.818
+ },
+ "ni_hakkaisan": {
+  "name": "무이카마치 핫카이산",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 37.101,
+  "lon": 138.974
+ },
+ "ni_charmant": {
+  "name": "샤르망 히우치",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.984,
+  "lon": 138.025
+ },
+ "ni_iwappara": {
+  "name": "이와파라",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.937,
+  "lon": 138.842
+ },
+ "ni_naspa": {
+  "name": "나스파 스키가든",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.927,
+  "lon": 138.802
+ },
+ "ni_tainai": {
+  "name": "타이나이",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 38.015,
+  "lon": 139.489
+ },
+ "ni_cupid": {
+  "name": "큐피드 밸리",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 37.07,
+  "lon": 138.53
+ },
+ "ni_muica": {
+  "name": "무이카 스노우 리조트",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 37.061,
+  "lon": 138.873
+ },
+ "ni_yuzawa_park": {
+  "name": "유자와 파크",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.916,
+  "lon": 138.839
+ },
+ "ni_okutadami": {
+  "name": "오쿠타다미 마루야마",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 37.154,
+  "lon": 139.219
+ },
+ "ni_suhara": {
+  "name": "스하라",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 37.325,
+  "lon": 139.041
+ },
+ "ni_mikawa": {
+  "name": "미카와 온천",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 37.701,
+  "lon": 139.34
+ },
+ "ni_seaside": {
+  "name": "이토이가와 시사이드 밸리",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.978,
+  "lon": 137.847
+ },
+ "ni_seki": {
+  "name": "세키 온천",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.904,
+  "lon": 138.159
+ },
+ "ni_runrun": {
+  "name": "큐카무라 묘코 룬룬",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.903,
+  "lon": 138.141
+ },
+ "ni_shiozawa": {
+  "name": "샤토 시오자와",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 37.004,
+  "lon": 138.812
+ },
+ "ni_koide": {
+  "name": "코이데",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 37.223,
+  "lon": 138.964
+ },
+ "ni_budoh": {
+  "name": "부도 스노우 리조트",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 38.375,
+  "lon": 139.494
+ },
+ "ni_matsunoyama": {
+  "name": "마츠노야마 온천",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 37.06,
+  "lon": 138.612
+ },
+ "ni_greenpia": {
+  "name": "뉴 그린피아 츠난",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.993,
+  "lon": 138.661
+ },
+ "ni_ninox": {
+  "name": "니녹스 스노우 파크",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 37.934,
+  "lon": 139.369
+ },
+ "ni_hakkai_sanroku": {
+  "name": "핫카이 산로쿠",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 37.172,
+  "lon": 138.973
+ },
+ "ni_nagaoka": {
+  "name": "나가오카 시영",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 37.421,
+  "lon": 138.884
+ },
+ "ni_matsudai": {
+  "name": "마츠다이 패밀리",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 37.133,
+  "lon": 138.611
+ },
+ "ni_yakushi": {
+  "name": "야쿠시",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 37.255,
+  "lon": 139.041
+ },
+ "ni_tochio": {
+  "name": "토치오 패밀리",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 37.48,
+  "lon": 138.993
+ },
+ "ni_snowwood": {
+  "name": "나카자토 스노우 우드",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 36.901,
+  "lon": 138.849
+ },
+ "ni_koshi": {
+  "name": "코시 고원",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 37.322,
+  "lon": 138.893
+ },
+ "ni_takayanagi": {
+  "name": "타카야나기 가루루",
+  "name_en": null,
+  "region": "니가타",
+  "lat": 37.223,
+  "lon": 138.614
+ },
+ "ng_iwatake": {
+  "name": "하쿠바 이와타케",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.72,
+  "lon": 137.858
+ },
+ "ng_norikura": {
+  "name": "하쿠바 노리쿠라 온천",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.77,
+  "lon": 137.878
+ },
+ "ng_sanosaka": {
+  "name": "하쿠바 사노사카",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.644,
+  "lon": 137.843
+ },
+ "ng_jiigatake": {
+  "name": "지이가타케",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.56,
+  "lon": 137.842
+ },
+ "ng_kashimayari": {
+  "name": "카시마야리",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.593,
+  "lon": 137.836
+ },
+ "ng_hakuba47": {
+  "name": "하쿠바 47",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.669,
+  "lon": 137.829
+ },
+ "ng_nozawa": {
+  "name": "노자와 온천",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.922,
+  "lon": 138.451
+ },
+ "ng_madarao": {
+  "name": "마다라오 고원",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.851,
+  "lon": 138.287
+ },
+ "ng_tangram": {
+  "name": "탕그램 스키 서커스",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.859,
+  "lon": 138.257
+ },
+ "ng_togari": {
+  "name": "토가리 온천",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.945,
+  "lon": 138.387
+ },
+ "ng_kijimadaira": {
+  "name": "스노 리조트 로맨스의 신",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.823,
+  "lon": 138.409
+ },
+ "ng_ryuo": {
+  "name": "류오 스키 파크",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.787,
+  "lon": 138.449
+ },
+ "ng_xjam": {
+  "name": "X-JAM 타카이후지",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.793,
+  "lon": 138.425
+ },
+ "ng_yomase": {
+  "name": "요마세 온천",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.795,
+  "lon": 138.414
+ },
+ "ng_iizuna": {
+  "name": "이이즈나 리조트",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.738,
+  "lon": 138.183
+ },
+ "ng_togakushi": {
+  "name": "토가쿠시",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.756,
+  "lon": 138.069
+ },
+ "ng_kurohime": {
+  "name": "쿠로히메 고원",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.823,
+  "lon": 138.169
+ },
+ "ng_makinoiri": {
+  "name": "더 기지마 스노파크",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.857,
+  "lon": 138.393
+ },
+ "ng_sakae": {
+  "name": "사카에 클럽",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.978,
+  "lon": 138.572
+ },
+ "ng_ninja": {
+  "name": "미네노하라 고원 스키장",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.676,
+  "lon": 138.091
+ },
+ "ng_shiga_yakebitai": {
+  "name": "시가고원 야케비타이야마",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.743,
+  "lon": 138.519
+ },
+ "ng_shiga_okushiga": {
+  "name": "시가고원 오쿠시가 고원",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.77,
+  "lon": 138.522
+ },
+ "ng_shiga_ichinose": {
+  "name": "시가고원 이치노세 패밀리",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.734,
+  "lon": 138.516
+ },
+ "ng_shiga_takamagahara": {
+  "name": "시가고원 타카마가하라",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.731,
+  "lon": 138.507
+ },
+ "ng_shiga_higashidate": {
+  "name": "시가고원 히가시다테야마",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.722,
+  "lon": 138.503
+ },
+ "ng_shiga_nishidate": {
+  "name": "시가고원 니시다테야마",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.725,
+  "lon": 138.495
+ },
+ "ng_shiga_terakoya": {
+  "name": "시가고원 테라코야",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.724,
+  "lon": 138.516
+ },
+ "ng_shiga_yokoteyama": {
+  "name": "시가고원 요코테야마",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.669,
+  "lon": 138.526
+ },
+ "ng_shiga_shibutoge": {
+  "name": "시가고원 시부토게",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.667,
+  "lon": 138.535
+ },
+ "ng_shiga_kumanoyu": {
+  "name": "시가고원 쿠마노유",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.677,
+  "lon": 138.52
+ },
+ "ng_shiga_sunvalley": {
+  "name": "시가고원 선밸리",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.716,
+  "lon": 138.489
+ },
+ "ng_shiga_maruiike": {
+  "name": "시가고원 마루이케",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.719,
+  "lon": 138.489
+ },
+ "ng_shiga_hasuiike": {
+  "name": "시가고원 하스이케",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.718,
+  "lon": 138.494
+ },
+ "ng_shiga_giant": {
+  "name": "시가고원 자이언트",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.721,
+  "lon": 138.496
+ },
+ "ng_shiga_bunadaira": {
+  "name": "시가고원 부나히라",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.717,
+  "lon": 138.5
+ },
+ "ng_shiga_kidoike": {
+  "name": "시가고원 키도이케",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.697,
+  "lon": 138.502
+ },
+ "ng_sugadaira": {
+  "name": "스가다이라 고원",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.528,
+  "lon": 138.326
+ },
+ "ng_karuizawa": {
+  "name": "가루이자와 프린스 호텔",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.336,
+  "lon": 138.637
+ },
+ "ng_asama2000": {
+  "name": "타카미네 마운틴 파크",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.411,
+  "lon": 138.472
+ },
+ "ng_yunomaru": {
+  "name": "유노마루 스키장",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.431,
+  "lon": 138.428
+ },
+ "ng_saku_parada": {
+  "name": "사쿠 스키 가든 파라다",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.288,
+  "lon": 138.523
+ },
+ "ng_ontake2240": {
+  "name": "온타케 스키장",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 35.858,
+  "lon": 137.498
+ },
+ "ng_kisofukushima": {
+  "name": "기소후쿠시마",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 35.942,
+  "lon": 137.633
+ },
+ "ng_yabuhara": {
+  "name": "야부하라 고원",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 35.956,
+  "lon": 137.694
+ },
+ "ng_kaidakogen": {
+  "name": "카이다 고원 마이아",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 35.896,
+  "lon": 137.557
+ },
+ "ng_nomugitoge": {
+  "name": "노무기 고개",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.052,
+  "lon": 137.647
+ },
+ "ng_mt_norikura": {
+  "name": "마운트 노리쿠라",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.119,
+  "lon": 137.616
+ },
+ "ng_asahi_prime": {
+  "name": "아사히 프라임",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.095,
+  "lon": 137.836
+ },
+ "ng_ina": {
+  "name": "이나 스키 리조트",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 35.838,
+  "lon": 137.914
+ },
+ "ng_heavens": {
+  "name": "헤븐스 소노하라",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 35.46,
+  "lon": 137.676
+ },
+ "ng_jiro": {
+  "name": "지부자카 고원 스키장",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 35.356,
+  "lon": 137.673
+ },
+ "ng_hiraya": {
+  "name": "히라야 고원 스키장",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 35.329,
+  "lon": 137.635
+ },
+ "ng_fujimi_panorama": {
+  "name": "후지미 파노라마",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 35.914,
+  "lon": 138.186
+ },
+ "ng_fujimi_kogen": {
+  "name": "후지미 고원",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 35.941,
+  "lon": 138.303
+ },
+ "ng_pilatus": {
+  "name": "필라투스 다테시나",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.07,
+  "lon": 138.313
+ },
+ "ng_shirakaba_2in1": {
+  "name": "시라카바 2in1",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.108,
+  "lon": 138.255
+ },
+ "ng_shirakaba_royal": {
+  "name": "시라카바호 로열힐",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.099,
+  "lon": 138.24
+ },
+ "ng_kurumayama": {
+  "name": "쿠루마야마 고원",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.102,
+  "lon": 138.209
+ },
+ "ng_blanche": {
+  "name": "블랑슈 타카야마",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.137,
+  "lon": 138.217
+ },
+ "ng_echo_valley": {
+  "name": "에코 밸리",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.12,
+  "lon": 138.222
+ },
+ "ng_tateshina": {
+  "name": "다테시나 도큐 스키장",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.05,
+  "lon": 138.275
+ },
+ "ng_chateraise": {
+  "name": "샤토레제 스키 밸리 노베야마",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 35.96,
+  "lon": 138.474
+ },
+ "ng_koumi": {
+  "name": "샤토레제 스키 밸리 고우미",
+  "name_en": null,
+  "region": "나가노",
+  "lat": 36.051,
+  "lon": 138.479
+ },
+ "gt_marunuma": {
+  "name": "마루누마 고원",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.814,
+  "lon": 139.332
+ },
+ "gt_kawaba": {
+  "name": "카와바",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.78,
+  "lon": 139.109
+ },
+ "gt_tambara": {
+  "name": "탄바라 스키 파크",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.771,
+  "lon": 139.052
+ },
+ "gt_oze_iwakura": {
+  "name": "오제 이와쿠라",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.826,
+  "lon": 139.211
+ },
+ "gt_oze_tokura": {
+  "name": "스노우 파크 오제 토쿠라",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.842,
+  "lon": 139.243
+ },
+ "gt_katashina": {
+  "name": "카타시나 고원",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.807,
+  "lon": 139.223
+ },
+ "gt_hotaka": {
+  "name": "호타카 보쿠조",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.804,
+  "lon": 139.176
+ },
+ "gt_minakami_hodaigi": {
+  "name": "미나카미 호다이기",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.843,
+  "lon": 139.027
+ },
+ "gt_minakami_kogen": {
+  "name": "미나카미 고원 스키 리조트",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.848,
+  "lon": 139.05
+ },
+ "gt_tanigawadake": {
+  "name": "Mt.T 타니가와다케",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.837,
+  "lon": 138.964
+ },
+ "gt_okutone": {
+  "name": "오쿠토네 스노우 파크",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.809,
+  "lon": 138.992
+ },
+ "gt_norn": {
+  "name": "노른 미나카미",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.741,
+  "lon": 138.968
+ },
+ "gt_white_valley": {
+  "name": "화이트밸리 미나카미",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.777,
+  "lon": 138.958
+ },
+ "gt_akasawa": {
+  "name": "아카사와 스키장",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.72,
+  "lon": 138.882
+ },
+ "gt_kusatsu": {
+  "name": "쿠사츠 온천",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.632,
+  "lon": 138.585
+ },
+ "gt_manza": {
+  "name": "만자 온천",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.646,
+  "lon": 138.51
+ },
+ "gt_palcall": {
+  "name": "팔콜 츠마고이",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.567,
+  "lon": 138.457
+ },
+ "gt_karuizawa_snow": {
+  "name": "가루이자와 스노우 파크",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.424,
+  "lon": 138.631
+ },
+ "gt_hunter": {
+  "name": "헌터마운틴 시오바라",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.929,
+  "lon": 139.755
+ },
+ "gt_edelwaiss": {
+  "name": "에델바이스 스키 리조트",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.904,
+  "lon": 139.748
+ },
+ "gt_mtjeans": {
+  "name": "마운트 진즈 나스",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 37.119,
+  "lon": 139.976
+ },
+ "gt_nikko_yumoto": {
+  "name": "닛코 유모토 온천",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.808,
+  "lon": 139.426
+ },
+ "gt_nikko_kirifuri": {
+  "name": "닛코 기리후리 고원 스키장",
+  "name_en": null,
+  "region": "군마·도치기",
+  "lat": 36.799,
+  "lon": 139.606
+ },
+ "gh_takasu": {
+  "name": "다카스 스노우 파크",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 35.961,
+  "lon": 136.881
+ },
+ "gh_dynaland": {
+  "name": "다이나랜드",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 35.951,
+  "lon": 136.869
+ },
+ "gh_washigatake": {
+  "name": "와시가타케",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 35.944,
+  "lon": 136.908
+ },
+ "gh_whitepia": {
+  "name": "화이트피아 다카스",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 35.943,
+  "lon": 136.935
+ },
+ "gh_hirugano": {
+  "name": "히루가노 고원",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.007,
+  "lon": 136.901
+ },
+ "gh_meihou": {
+  "name": "메이호",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 35.915,
+  "lon": 137.052
+ },
+ "gh_gujo_vacances": {
+  "name": "구조 바캉스 무라 스키장",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 35.945,
+  "lon": 136.934
+ },
+ "gh_winghills": {
+  "name": "윙힐스 시로토리",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 35.939,
+  "lon": 136.831
+ },
+ "gh_snowwave": {
+  "name": "스노우웨이브 파크 시라토리 고원",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 35.95,
+  "lon": 136.828
+ },
+ "gh_ski_jam": {
+  "name": "스키잼 가쓰야마",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.084,
+  "lon": 136.584
+ },
+ "gh_fukui_izumi": {
+  "name": "후쿠이 이즈미",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 35.909,
+  "lon": 136.663
+ },
+ "gh_kuzuryu": {
+  "name": "쿠즈류",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 35.897,
+  "lon": 136.683
+ },
+ "gh_imajo365": {
+  "name": "이마조 365",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 35.787,
+  "lon": 136.217
+ },
+ "gh_karigahara": {
+  "name": "카리가하라 스키장",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.052,
+  "lon": 136.488
+ },
+ "gh_haku": {
+  "name": "하쿠산 이치리노 온천 스키장",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.276,
+  "lon": 136.65
+ },
+ "gh_seymour": {
+  "name": "하쿠산 세이모어 스키장",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.288,
+  "lon": 136.624
+ },
+ "gh_shishiku": {
+  "name": "시시쿠 고원",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.444,
+  "lon": 136.638
+ },
+ "gh_iozen": {
+  "name": "이오젠 시영 스키장",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.56,
+  "lon": 136.803
+ },
+ "gh_yamabiko": {
+  "name": "나나오 코로사 스키장",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 37.025,
+  "lon": 136.969
+ },
+ "gh_ushidake": {
+  "name": "우시다케 온천 스키장",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.574,
+  "lon": 137.023
+ },
+ "gh_tateyama": {
+  "name": "다테야마 산로쿠",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.577,
+  "lon": 137.398
+ },
+ "gh_raicho": {
+  "name": "라이초 밸리",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.577,
+  "lon": 137.396
+ },
+ "gh_gokurakuzaka": {
+  "name": "고쿠라쿠자카",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.572,
+  "lon": 137.392
+ },
+ "gh_unazuki": {
+  "name": "우나즈키 스노파크",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.818,
+  "lon": 137.587
+ },
+ "gh_iotani": {
+  "name": "이오타니",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.678,
+  "lon": 137.174
+ },
+ "gh_tonami": {
+  "name": "토나미 유메노타이라 스키장",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.585,
+  "lon": 136.996
+ },
+ "gh_nanto": {
+  "name": "타이라 스키장",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.431,
+  "lon": 136.947
+ },
+ "gh_toga": {
+  "name": "도가",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.46,
+  "lon": 137.039
+ },
+ "gh_takaoka": {
+  "name": "다카오카 쿠로가와",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.737,
+  "lon": 137.025
+ },
+ "gh_hidasugikogen": {
+  "name": "히다 후나야마 스노우 리조트 아르코피아",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.008,
+  "lon": 137.265
+ },
+ "gh_montdeus": {
+  "name": "몬데우스 파크 스키장",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.061,
+  "lon": 137.25
+ },
+ "gh_hida_nagareha": {
+  "name": "히다 나가레하",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.365,
+  "lon": 137.188
+ },
+ "gh_honoki": {
+  "name": "히다 호노키다이라 스키장",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.166,
+  "lon": 137.564
+ },
+ "gh_hirayu": {
+  "name": "히라유 온천",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.187,
+  "lon": 137.55
+ },
+ "gh_charlotte": {
+  "name": "히다 타카야마 스키장",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 36.115,
+  "lon": 137.39
+ },
+ "gh_ciao": {
+  "name": "차오 온타케 스노우 리조트",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 35.941,
+  "lon": 137.489
+ },
+ "gh_kuni": {
+  "name": "쿠니미다케",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 35.56,
+  "lon": 136.461
+ },
+ "gh_ibuki": {
+  "name": "이비 고원 카이즈키",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 35.556,
+  "lon": 136.465
+ },
+ "gh_snowpark": {
+  "name": "스노우파크 도카이",
+  "name_en": null,
+  "region": "기후·호쿠리쿠",
+  "lat": 35.708,
+  "lon": 136.747
+ },
+ "kc_biwako_valley": {
+  "name": "비와코 밸리",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.21,
+  "lon": 135.884
+ },
+ "kc_grand_snow": {
+  "name": "그란 스노우 오쿠이부키",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.531,
+  "lon": 136.402
+ },
+ "kc_hakodateyama": {
+  "name": "하코다테야마",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.451,
+  "lon": 136.035
+ },
+ "kc_yogo": {
+  "name": "요고 고원",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.689,
+  "lon": 136.166
+ },
+ "kc_kunizakai": {
+  "name": "쿠니자카이 고원",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.512,
+  "lon": 136.079
+ },
+ "kc_makino": {
+  "name": "마키노 고원",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.501,
+  "lon": 136.038
+ },
+ "kc_akaguri": {
+  "name": "아카구리사키 오토캠핑장 (스키장 아님)",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.485,
+  "lon": 135.616
+ },
+ "kc_hyogomine": {
+  "name": "효노센 국제",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.37,
+  "lon": 134.522
+ },
+ "kc_hachikita": {
+  "name": "하치키타 고원",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.442,
+  "lon": 134.558
+ },
+ "kc_hachi": {
+  "name": "하치 고원",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.404,
+  "lon": 134.536
+ },
+ "kc_skyvalley": {
+  "name": "스카이 밸리",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.441,
+  "lon": 134.552
+ },
+ "kc_hyperbowl": {
+  "name": "하이퍼볼 도하쿠",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.425,
+  "lon": 134.526
+ },
+ "kc_up_kannabe": {
+  "name": "업 칸나베",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.51,
+  "lon": 134.664
+ },
+ "kc_oku_kannabe": {
+  "name": "오쿠 칸나베",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.511,
+  "lon": 134.663
+ },
+ "kc_manba": {
+  "name": "만바",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.485,
+  "lon": 134.67
+ },
+ "kc_banshu_tokura": {
+  "name": "반슈 토쿠라",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.272,
+  "lon": 134.553
+ },
+ "kc_chikusa": {
+  "name": "치쿠사 고원",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.172,
+  "lon": 134.424
+ },
+ "kc_wakasugi": {
+  "name": "와카스기 고원 오야",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.313,
+  "lon": 134.597
+ },
+ "kc_mineyama": {
+  "name": "미네야마 고원",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.163,
+  "lon": 134.689
+ },
+ "kc_rokko": {
+  "name": "롯코산 스노우 파크",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 34.758,
+  "lon": 135.253
+ },
+ "kc_omoya": {
+  "name": "오지로",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.432,
+  "lon": 134.497
+ },
+ "kc_kannabe": {
+  "name": "칸나베 고원",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.507,
+  "lon": 134.67
+ },
+ "kc_daisen": {
+  "name": "다이센 화이트 리조트",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.386,
+  "lon": 133.536
+ },
+ "kc_okudaisen": {
+  "name": "오쿠다이센 (휴업)",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.35,
+  "lon": 133.564
+ },
+ "kc_kagamiganaru": {
+  "name": "카가미가나루 스키장",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.363,
+  "lon": 133.559
+ },
+ "kc_hanamiyama": {
+  "name": "하나미야마",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.155,
+  "lon": 133.384
+ },
+ "kc_hyonosen_tottori": {
+  "name": "와카사 효노센",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.352,
+  "lon": 134.472
+ },
+ "kc_daisen_masu": {
+  "name": "다이센 마스미즈 고원",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.38,
+  "lon": 133.52
+ },
+ "kc_neko": {
+  "name": "네코야마",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.067,
+  "lon": 133.167
+ },
+ "kc_mizuho": {
+  "name": "미즈호 하이랜드",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 34.798,
+  "lon": 132.252
+ },
+ "kc_osorakan": {
+  "name": "오소라칸 스노우 파크",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 34.59,
+  "lon": 132.128
+ },
+ "kc_megahira": {
+  "name": "메가히라",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 34.508,
+  "lon": 132.135
+ },
+ "kc_yawatakogen": {
+  "name": "야와타 하이랜드 191 리조트",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 34.685,
+  "lon": 132.169
+ },
+ "kc_geihoku": {
+  "name": "게이호쿠 국제 (장기 휴업)",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 34.707,
+  "lon": 132.185
+ },
+ "kc_saioto": {
+  "name": "유토피아 사이오토",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 34.718,
+  "lon": 132.253
+ },
+ "kc_dogoyama": {
+  "name": "도고야마 고원",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.047,
+  "lon": 133.124
+ },
+ "kc_ibara": {
+  "name": "이바라 (스키장 실체 미확인)",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 34.578,
+  "lon": 133.467
+ },
+ "kc_hirusen": {
+  "name": "히루젠 베어 밸리",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.321,
+  "lon": 133.636
+ },
+ "kc_onbara": {
+  "name": "온바라 고원",
+  "name_en": null,
+  "region": "간사이·주고쿠",
+  "lat": 35.268,
+  "lon": 134.069
+ }
+}
