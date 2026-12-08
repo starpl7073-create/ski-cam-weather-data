@@ -33,10 +33,13 @@ RESORTS = {
 }
 
 
-def fetch(url, ajax=False):
+def fetch(url, ajax=False, referer=None):
     headers = {"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"}
     if ajax:
         headers["X-Requested-With"] = "XMLHttpRequest"
+        headers["Accept"] = "application/json, text/javascript, */*; q=0.01"
+    if referer:
+        headers["Referer"] = referer
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=30) as res:
         raw = res.read()
@@ -110,7 +113,8 @@ def main():
     out, ok = {}, 0
     for rid, conf in RESORTS.items():
         try:
-            values = PARSERS[conf["parser"]](fetch(conf["url"], ajax=conf["parser"] == "alpensia"))
+            ajax = conf["parser"] == "alpensia"
+            values = PARSERS[conf["parser"]](fetch(conf["url"], ajax=ajax, referer=conf["page"] if ajax else None))
             t = values.get("temperature_c")
             if t is None or not -40 <= t <= 45:
                 raise RuntimeError(f"implausible temperature {t}")
@@ -118,7 +122,7 @@ def main():
             ok += 1
             print(f"{rid}: {values}")
         except Exception as error:  # noqa: BLE001 - keep going with the other resorts
-            print(f"{rid}: ERROR {error}", file=sys.stderr)
+            print(f"{rid}: ERROR {type(error).__name__}: {error}", file=sys.stderr)
             if previous.get(rid, {}).get("status") in ("ok", "stale"):
                 out[rid] = {**previous[rid], "status": "stale"}
         time.sleep(2)
