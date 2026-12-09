@@ -14,6 +14,10 @@ on:
         description: "Rebuild even if this ECMWF run is already published"
         type: boolean
         default: false
+      seed_from:
+        description: "Optional YYYYMMDDHH: rebuild from this older run up to the newest, so the past days are filled"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -38,12 +42,25 @@ jobs:
           git clone --quiet --depth 1 --branch forecast \
             "https://github.com/${GITHUB_REPOSITORY}.git" out || mkdir -p out
           rm -rf out/.git
+      - name: Fill the past days from older runs (manual)
+        if: inputs.seed_from != ''
+        env:
+          SEED: ${{ inputs.seed_from }}
+          ECMWF_CONCURRENCY: "4"
+        run: |
+          latest=$(node -e "import('./scripts/forecast/ecmwf-factory.mjs').then(m=>m.latestRun()).then(r=>console.log(r.date+String(r.hour).padStart(2,'0')))")
+          run="$SEED"
+          while [ "$run" \< "$latest" ]; do
+            ECMWF_RUN="$run" node scripts/forecast/build.mjs --out out --force || echo "::warning::run $run skipped"
+            d="${run:0:8}"; h="${run:8:2}"
+            if [ "$h" = "00" ]; then run="${d}12"; else run="$(date -u -d "${d} + 1 day" +%Y%m%d)00"; fi
+          done
       - name: Build from the newest ECMWF run
         id: build
         env:
           ECMWF_CONCURRENCY: "4"
         run: |
-          result=$(node scripts/forecast/build.mjs --out out ${{ inputs.force && '--force' || '' }})
+          result=$(node scripts/forecast/build.mjs --out out ${{ (inputs.force || inputs.seed_from != '') && '--force' || '' }})
           echo "result=$result" >> "$GITHUB_OUTPUT"
       - name: Publish to the forecast branch
         if: steps.build.outputs.result == 'built'
