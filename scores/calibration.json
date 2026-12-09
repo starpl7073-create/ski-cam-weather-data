@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T04:11:43.963Z",
+ "updated": "2026-12-09T04:41:15.468Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -11,11 +11,11 @@
  "regions": {
   "hokkaido": {
    "factor": 1,
-   "raw": 1.36,
-   "pairs": 1,
-   "resorts": 1,
-   "observedCm": 16,
-   "forecastCm": 12
+   "raw": 1,
+   "pairs": 0,
+   "resorts": 0,
+   "observedCm": 0,
+   "forecastCm": 0
   },
   "tohoku": {
    "factor": 1,
@@ -28,9 +28,9 @@
   "central": {
    "factor": 1,
    "raw": 1,
-   "pairs": 1,
-   "resorts": 1,
-   "observedCm": 27,
+   "pairs": 0,
+   "resorts": 0,
+   "observedCm": 0,
    "forecastCm": 0
   },
   "hokuriku_gifu": {

@@ -55,6 +55,95 @@
    "snow24": null,
    "temp": -3,
    "source": "자오온천 스키장 공식"
+  },
+  "gt_katashina": {
+   "at": "2026-12-09 08:00",
+   "snow24": null,
+   "temp": 5,
+   "source": "가타시나 고원 공식",
+   "assumedTime": true
+  },
+  "gt_tambara": {
+   "at": "2026-12-09 08:00",
+   "snow24": null,
+   "temp": 2,
+   "source": "탄바라 스키파크 공식",
+   "assumedTime": true
+  },
+  "hirafu": {
+   "at": "2026-12-09 07:40",
+   "snow24": 0,
+   "temp": null,
+   "source": "니세코 그랑 히라후 공식"
+  },
+  "ng_shiga_ichinose": {
+   "at": "2026-12-09 08:00",
+   "snow24": null,
+   "temp": 3,
+   "source": "시가고원 공식",
+   "assumedTime": true
+  },
+  "ng_shiga_kumanoyu": {
+   "at": "2026-12-09 08:00",
+   "snow24": null,
+   "temp": 1,
+   "source": "시가고원 공식",
+   "assumedTime": true
+  },
+  "ng_shiga_shibutoge": {
+   "at": "2026-12-09 08:00",
+   "snow24": null,
+   "temp": 4,
+   "source": "시가고원 공식",
+   "assumedTime": true
+  },
+  "ng_shiga_takamagahara": {
+   "at": "2026-12-09 08:00",
+   "snow24": null,
+   "temp": 2,
+   "source": "시가고원 공식",
+   "assumedTime": true
+  },
+  "ng_shiga_yakebitai": {
+   "at": "2026-12-09 08:00",
+   "snow24": null,
+   "temp": 1,
+   "source": "시가고원 공식",
+   "assumedTime": true
+  },
+  "ng_shiga_yokoteyama": {
+   "at": "2026-12-09 08:00",
+   "snow24": null,
+   "temp": 5,
+   "source": "시가고원 공식",
+   "assumedTime": true
+  },
+  "ni_ishiuchi": {
+   "at": "2026-12-09 08:00",
+   "snow24": null,
+   "temp": 13,
+   "source": "이시우치 마루야마 스키장 공식",
+   "assumedTime": true
+  },
+  "ni_yuzawa_kogen": {
+   "at": "2026-12-09 08:00",
+   "snow24": null,
+   "temp": 10,
+   "source": "유자와 고원 스키장 공식",
+   "assumedTime": true
+  },
+  "niseko": {
+   "at": "2026-12-09 07:40",
+   "snow24": 0,
+   "temp": null,
+   "source": "니세코 그랑 히라후 공식"
+  },
+  "rusutsu": {
+   "at": "2026-12-09 08:00",
+   "snow24": 0,
+   "temp": -3,
+   "source": "루스츠 리조트 공식 (웨스트 산)",
+   "assumedTime": true
   }
  }
 }
