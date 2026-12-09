@@ -144,6 +144,14 @@
    "temp": -3,
    "source": "루스츠 리조트 공식 (웨스트 산)",
    "assumedTime": true
+  },
+  "kamui": {
+   "at": "2026-12-09 13:42",
+   "snow24": 0,
+   "temp": -4,
+   "tempTop": -6,
+   "tempLevel": "base",
+   "source": "카무이 스키링크스 공식"
   }
  }
 }
