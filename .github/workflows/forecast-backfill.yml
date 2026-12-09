@@ -35,6 +35,9 @@ jobs:
         env:
           FROM: ${{ inputs.from }}
           TO: ${{ inputs.to }}
+          ECMWF_MAX_STEP: "192"   # scoring uses lead days 1-8
+          ECMWF_CONCURRENCY: "8"
+          GFS_TAIL: "off"
         run: |
           run="$FROM"
           while [ "$run" \< "$TO" ] || [ "$run" = "$TO" ]; do
@@ -57,9 +60,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add scores
+          # only the archives: summary.json/calibration.json are rebuilt by the snow-depth workflow (no conflicts)
+          git add scores/forecast scores/observed
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Backfill SNOW EYE forecast scoring"
+          git checkout -- scores 2>/dev/null || true   # drop the locally rebuilt summary before pulling
           for i in 1 2 3; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
             sleep 5

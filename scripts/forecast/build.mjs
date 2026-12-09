@@ -162,7 +162,8 @@ export async function build({ points, out = OUT, res = RES, force = FORCE, fetch
   log(`building ECMWF ${RES} run ${runIso} for ${ids.length} points`);
   const { steps, series } = await collectPoints(ids.map(id => points[id]), {
     ...run, resolution: RES, concurrency, fetchImpl, log,
-    pressure: process.env.ECMWF_PRESSURE === 'off' ? [] : PRESSURE_LEVELS, gusts: true
+    pressure: process.env.ECMWF_PRESSURE === 'off' ? [] : PRESSURE_LEVELS, gusts: true,
+    maxStep: Number(process.env.ECMWF_MAX_STEP) || Infinity // backfill for scoring only needs the first days
   });
   // GFS fills the 36 h after the ECMWF run ends (ECMWF open data stops at 360 h) so day 16 is complete.
   const lastMs = runMs + steps[steps.length - 1] * 3600000;

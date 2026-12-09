@@ -84,8 +84,8 @@ export const PRESSURE_PARAMS = ['t', 'r', 'gh', 'u', 'v'];
 // Collect 2t, 2d, 10 m wind (10u/10v), gusts (10fg) and accumulated tp at every step for every point, plus model
 // orography; with `pressure`, also t/r/gh/u/v on the pressure levels (stored as e.g. 't850').
 export async function collectPoints(points, { date, hour, resolution = '0p1', fetchImpl = fetch, concurrency = 2, log = () => {},
-  pressure = [], gusts = false } = {}) {
-  const steps = runSteps(hour);
+  pressure = [], gusts = false, maxStep = Infinity } = {}) {
+  const steps = runSteps(hour).filter(step => step <= maxStep);
   const opts = { fetchImpl };
   const series = points.map(() => ({ z: null, steps: {} }));
   const jobs = [];
