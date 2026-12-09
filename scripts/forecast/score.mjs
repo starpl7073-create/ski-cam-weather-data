@@ -66,16 +66,49 @@ export function archiveRun(index, files, stations) {
   for (const [sid, st] of Object.entries(stations)) {
     const entry = files[st.resort];
     if (!entry) continue;
-    out.stations[sid] = { resort: st.resort, alt: st.alt, km: st.km, name: st.name, days: dailyAt(entry, st.alt) };
+    const raw = entry.pfactor ? { ...entry, p: entry.p.map(v => v / entry.pfactor) } : entry; // score the raw model
+    out.stations[sid] = { resort: st.resort, alt: st.alt, km: st.km, name: st.name, days: dailyAt(raw, st.alt) };
   }
   return out;
+}
+
+// ---- regions and learned precipitation factors ----
+// Regions by location (the factory only knows coordinates). Korea has no AMeDAS stations and keeps 1.
+export function regionOf([lat, lon]) {
+  if (lon < 130) return 'korea';
+  if (lat >= 41.4) return 'hokkaido';
+  if (lat >= 37.7) return 'tohoku';
+  if (lon >= 137.7) return 'central';      // Niigata, Nagano, Gunma, Tochigi
+  if (lon >= 136.0) return 'hokuriku_gifu'; // Toyama, Ishikawa, Fukui, Gifu
+  return 'west';                            // Shiga, Hyogo, Tottori, Okayama, Hiroshima, Shimane
+}
+export const CALIBRATION = { minPairs: 10, shrink: 30, min: 0.7, max: 1.4, snowyCm: 3 };
+// Learns how much more (or less) snow fell than the raw forecast said, per region, from snowy days at lead 1-3.
+// Shrunk towards 1 (n / (n + 30)) and kept within 0.7-1.4 so one storm cannot swing it; 1 until 10 snowy pairs.
+export function learnFactors(pairs, points) {
+  const groups = {};
+  for (const x of pairs) {
+    if (!['1', '2', '3'].includes(x.lead) || (x.obs < CALIBRATION.snowyCm && x.fc < CALIBRATION.snowyCm) || !points[x.resort]) continue;
+    const g = (groups[regionOf(points[x.resort])] ??= { n: 0, obs: 0, fc: 0 });
+    g.n++; g.obs += x.obs; g.fc += x.fc;
+  }
+  const factors = {};
+  for (const region of ['hokkaido', 'tohoku', 'central', 'hokuriku_gifu', 'west', 'korea']) {
+    const g = groups[region] || { n: 0, obs: 0, fc: 0 };
+    const raw = g.fc > 0 ? g.obs / g.fc : 1;
+    const used = g.n >= CALIBRATION.minPairs
+      ? Math.min(CALIBRATION.max, Math.max(CALIBRATION.min, 1 + (raw - 1) * g.n / (g.n + CALIBRATION.shrink))) : 1;
+    factors[region] = { factor: Math.round(used * 100) / 100, raw: Math.round(raw * 100) / 100, pairs: g.n,
+      observedCm: Math.round(g.obs), forecastCm: Math.round(g.fc) };
+  }
+  return factors;
 }
 
 // ---- scoring ----
 const leadOf = (run, date) => Math.floor((Date.parse(date + 'T00:00:00+09:00') - Date.parse(run)) / 86400000) + 1;
 const bucket = lead => (lead <= 1 ? '1' : lead <= 2 ? '2' : lead <= 3 ? '3' : lead <= 5 ? '4-5' : lead <= 7 ? '6-7' : '8+');
 
-export function summarize(forecasts, observed) {
+export function summarize(forecasts, observed, points = null) {
   // pairs: newest run per (station, date, lead bucket)
   const pairs = new Map();
   for (const f of forecasts) {
@@ -116,6 +149,7 @@ export function summarize(forecasts, observed) {
   return { updated: new Date().toISOString(), observedDays: dates.length, from: dates[0] || null, to: dates.at(-1) || null,
     note: 'Lead 1 = forecast for the next Japan day. Snowfall is AMeDAS 24 h snowfall (from snow-depth increase), so it reads low in settling snow. ratioObsToForecast > 1: forecast too low.',
     byLead, snowyDaysLead1to3: stat(snowy), snowiestStations: stations,
+    ...(points ? { learnedFactors: learnFactors(all, points) } : {}),
     worstMisses: snowy.filter(x => x.lead === '1').sort((a, b) => Math.abs(b.fc - b.obs) - Math.abs(a.fc - a.obs)).slice(0, 15)
       .map(({ sid, name, resort, date, fc, obs, precip }) => ({ station: sid, name, resort, date, forecastCm: fc, observedCm: obs, precipMm: precip })) };
 }
@@ -174,7 +208,12 @@ async function observe({ now = Date.now(), days = Number(process.env.OBSERVE_DAY
   try { for (const f of (await readdir(join(SCORES, 'forecast'))).sort()) forecasts.push(await readJson(join(SCORES, 'forecast', f))); } catch {}
   const observed = {};
   for (const f of (await readdir(join(SCORES, 'observed'))).sort()) { const o = await readJson(join(SCORES, 'observed', f)); observed[o.date] = o.stations; }
-  await writeFile(join(SCORES, 'summary.json'), JSON.stringify(summarize(forecasts, observed), null, 1));
+  const { points } = await readJson(join(ROOT, 'data', 'forecast_points.json'));
+  const summary = summarize(forecasts, observed, points);
+  await writeFile(join(SCORES, 'summary.json'), JSON.stringify(summary, null, 1));
+  // what the factory applies on its next build
+  await writeFile(join(SCORES, 'calibration.json'), JSON.stringify({ updated: summary.updated, rule: CALIBRATION,
+    note: 'Precipitation multiplier per region, learned from AMeDAS snowfall on snowy days (lead 1-3).', regions: summary.learnedFactors }, null, 1));
   log(`summary from ${forecasts.length} runs, ${Object.keys(observed).length} observed days`);
 }
 

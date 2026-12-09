@@ -127,3 +127,39 @@ test('scoring: daily snow at the station height, paired with AMeDAS, snowy days 
   assert.equal(s.byLead['2'].ge5cm.falseAlarm, 1);
   assert.equal(s.snowiestStations[0].station, '48141');
 });
+
+test('learning: regional factor from snowy days, shrunk, bounded, and only after enough cases; scoring undoes it', async () => {
+  const { learnFactors, regionOf, archiveRun } = await import('../scripts/forecast/score.mjs');
+  const points = { kiroro: [43.069, 140.989], ng_nozawa: [36.922, 138.451], kc_daisen: [35.386, 133.536], yongpyong: [37.646, 128.681], gh_takasu: [36.0006, 136.8632] };
+  assert.equal(regionOf(points.kiroro), 'hokkaido');
+  assert.equal(regionOf(points.ng_nozawa), 'central');
+  assert.equal(regionOf(points.kc_daisen), 'west');
+  assert.equal(regionOf(points.yongpyong), 'korea');
+  assert.equal(regionOf(points.gh_takasu), 'hokuriku_gifu');
+  const pair = (resort, fc, obs) => ({ lead: '1', resort, fc, obs });
+  const few = learnFactors(Array(5).fill(pair('kiroro', 10, 20)), points);
+  assert.equal(few.hokkaido.factor, 1, 'not enough snowy days yet');
+  const many = learnFactors([...Array(30).fill(pair('kiroro', 10, 15)), ...Array(5).fill(pair('kiroro', 0, 0))], points);
+  assert.equal(many.hokkaido.pairs, 30, 'dry days are not counted');
+  assert.equal(many.hokkaido.raw, 1.5);
+  assert.equal(many.hokkaido.factor, 1.25, 'shrunk halfway at 30 pairs');
+  assert.equal(learnFactors(Array(300).fill(pair('ng_nozawa', 10, 40)), points).central.factor, 1.4, 'capped');
+  assert.equal(many.korea.factor, 1);
+  const entry = { z: 1000, start: '2026-12-08T22:00', t: Array(48).fill(-50), rh: Array(48).fill(95), p: Array(48).fill(125), pfactor: 1.25 };
+  const a = archiveRun({ run: '2026-12-08T12:00:00.000Z' }, { kiroro: entry }, { '1': { resort: 'kiroro', alt: 1000, km: 1, name: 'x' } });
+  assert.equal(a.stations['1'].days['2026-12-09'][1], 24, 'scored on the raw 1.00 mm per hour');
+});
+
+test('factory applies the learned factor to precipitation and records it', async () => {
+  const out = await mkdtemp(join(tmpdir(), 'fc-'));
+  const ecmwf = fakeEcmwf();
+  const points = { kiroro: [43.069, 140.989], yongpyong: [37.646, 128.681] };
+  const calibration = { regions: { hokkaido: { factor: 1.2 }, korea: { factor: 1 } } };
+  await build({ points, out, fetchImpl: ecmwf.fetchImpl, now: Date.parse('2026-12-08T09:00:00Z'), runId: undefined, calibration });
+  const k = JSON.parse(await readFile(join(out, 'ecmwf', 'kiroro.json'), 'utf8'));
+  const y = JSON.parse(await readFile(join(out, 'ecmwf', 'yongpyong.json'), 'utf8'));
+  assert.equal(k.pfactor, 1.2);
+  assert.equal(k.p[0], 60);
+  assert.equal(y.pfactor, undefined);
+  assert.equal(y.p[0], 50);
+});

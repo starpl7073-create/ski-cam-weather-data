@@ -5,6 +5,7 @@
 //   <out>/ecmwf/<id>.json  { id, run, start, z, grid, t[], rh[], p[] }
 //     start  first hour, Japan local time (YYYY-MM-DDTHH:00); one value per hour after that
 //     past   how many of those hours come from earlier runs (up to 96 h before this run)
+//     pfactor  learned precipitation multiplier already applied to p (scores/calibration.json), if not 1
 //     z      model grid height (m): a slope at height h gets t + (z - h) * 0.0065
 //     t      2 m temperature at the grid height, 0.1 °C (integer)
 //     rh     2 m relative humidity, % (integer)
@@ -17,6 +18,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collectPoints, latestRun } from './ecmwf-factory.mjs';
+import { regionOf } from './score.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const arg = (name, fallback) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : fallback);
@@ -78,7 +80,7 @@ export function checkPoint(entry) {
 }
 
 export async function build({ points, out = OUT, res = RES, force = FORCE, fetchImpl = fetch, now = Date.now(),
-  runId = process.env.ECMWF_RUN, concurrency = Number(process.env.ECMWF_CONCURRENCY || 4) } = {}) {
+  runId = process.env.ECMWF_RUN, concurrency = Number(process.env.ECMWF_CONCURRENCY || 4), calibration = null } = {}) {
   const OUT = out, RES = res, FORCE = force;
   const ids = Object.keys(points);
   const run = runId
@@ -100,6 +102,11 @@ export async function build({ points, out = OUT, res = RES, force = FORCE, fetch
   for (let i = 0; i < ids.length; i++) {
     const point = series[i];
     let entry = { id: ids[i], run: runIso, z: Math.round(point.z), grid: point.grid, ...hourlyAtGrid(point, steps, runMs) };
+    // learned precipitation factor for the region (scores/calibration.json); the scoring undoes it
+    const factor = calibration?.regions?.[regionOf(points[ids[i]])]?.factor;
+    if (Number.isFinite(factor) && factor !== 1 && factor >= 0.5 && factor <= 2) {
+      entry = { ...entry, pfactor: factor, p: entry.p.map(v => Math.round(v * factor)) };
+    }
     try { entry = keepPast(entry, JSON.parse(await readFile(join(OUT, 'ecmwf', ids[i] + '.json'), 'utf8'))); } catch {}
     checkPoint(entry);
     await writeFile(join(OUT, 'ecmwf', ids[i] + '.json'), JSON.stringify(entry));
@@ -116,7 +123,9 @@ export async function build({ points, out = OUT, res = RES, force = FORCE, fetch
 
 async function main() {
   const { points } = JSON.parse(await readFile(join(ROOT, 'data', 'forecast_points.json'), 'utf8'));
-  process.stdout.write(await build({ points }) + '\n');
+  let calibration = null;
+  try { calibration = JSON.parse(await readFile(join(ROOT, 'scores', 'calibration.json'), 'utf8')); } catch {}
+  process.stdout.write(await build({ points, calibration }) + '\n');
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
