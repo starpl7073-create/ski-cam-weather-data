@@ -211,7 +211,7 @@ test('resort reports: morning snapshot, paired with the run before, factor and t
   assert.equal(pairs.kiroro.temp[0].fc, Math.round((-10 + (562 - 525) * 0.0065) * 10) / 10);
   const one = learnResorts(pairs);
   assert.equal(one.kiroro.pfactor, 1, 'one report is not enough');
-  const many = learnResorts({ kiroro: { snow: Array(8).fill({ obs: 20, fc: 10 }), temp: Array(10).fill({ obs: -5, fc: -7 }) } });
+  const many = learnResorts({ kiroro: { snow: Array(8).fill({ obs: 20, fc: 10 }), temp: Array(10).fill({ obs: -5, fc: -7, level: 'base' }) } });
   assert.equal(many.kiroro.pfactor, 1.5, 'raw 2.0 shrunk halfway at 8 snowy reports');
   assert.equal(many.kiroro.tbias, 1, '+2 C shrunk halfway at 10 readings');
   assert.equal(learnResorts({ x: { snow: Array(100).fill({ obs: 50, fc: 5 }), temp: [] } }).x.pfactor, 2.5, 'capped');
@@ -394,4 +394,14 @@ test('Korea: hourly KMA snow depth -> 24 h rises to 08:00 at the station height 
   assert.equal(o.temp, -0.5);
   const learned = learnResorts({ yongpyong: { snow: Array(10).fill({ obs: 16.8, fc: 30, kind: 'kma_depth' }), temp: [] } });
   assert.equal(learned.yongpyong.pfactor, 1, 'depth increase does not set the factor');
+});
+
+test('temperature bias only from readings at a known height; unknown ones say where they fit', async () => {
+  const { learnResorts } = await import('../scripts/forecast/score.mjs');
+  // Tomamu-like: -11.5 reported, base forecast -5.7, summit -9.9: looks like a summit reading
+  const r = learnResorts({ tomamu: { snow: [], temp: Array(6).fill({ obs: -11.5, fc: -5.7, fcMid: -7.7, fcTop: -9.9, level: null }) } }).tomamu;
+  assert.equal(r.tbias, 0, 'not applied');
+  assert.equal(r.unknownHeightReadings, 6);
+  assert.equal(r.thermometerFits[0].level, 'top');
+  assert.equal(r.thermometerFits[0].meanDiff, -1.6);
 });

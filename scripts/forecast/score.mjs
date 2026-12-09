@@ -182,9 +182,16 @@ export function resortPairs(forecasts, resortObserved, levels) {
         if (fc !== null) p.snow.push({ at: o.at, obs: o.snow24, fc: Math.round(fc * 10) / 10, ...(o.level ? { level: o.level } : {}),
           ...(o.manual ? { manual: true } : {}), ...(o.kind ? { kind: o.kind } : {}) });
       }
+      const r1 = v => (v === null ? null : Math.round(v * 10) / 10);
       if (Number.isFinite(o.temp)) {
+        const level = Number.isFinite(o.height) ? 'station' : o.tempLevel || null;
         const fc = forecastAt(f, endMs, hOf(2));
-        if (fc !== null) p.temp.push({ at: o.at, obs: o.temp, fc: Math.round(fc * 10) / 10 });
+        if (fc !== null) p.temp.push({ at: o.at, obs: o.temp, fc: r1(fc), level,
+          ...(Number.isFinite(o.height) ? {} : { fcTop: r1(forecastAt(f, endMs, lv[0])), fcMid: r1(forecastAt(f, endMs, lv[1])) }) });
+      }
+      if (Number.isFinite(o.tempTop)) {
+        const fc = forecastAt(f, endMs, lv[0]);
+        if (fc !== null) p.temp.push({ at: o.at, obs: o.tempTop, fc: r1(fc), level: 'top' });
       }
     }
   }
@@ -227,12 +234,22 @@ export function learnResorts(pairs) {
       const w = snowy.length / (snowy.length + RESORT_RULE.snowShrink);
       pfactor = Math.min(RESORT_RULE.maxFactor, Math.max(RESORT_RULE.minFactor, 1 + (raw - 1) * w));
     }
-    const diffs = temp.map(x => x.obs - x.fc), mean = diffs.length ? diffs.reduce((a, v) => a + v, 0) / diffs.length : 0;
+    // the bias is learned only from readings whose height is known (base with a separate summit reading, the summit
+    // reading itself, or a KMA station); for the others, report the height they fit best and leave them out
+    const known = temp.filter(x => x.level);
+    const unknown = temp.filter(x => !x.level && Number.isFinite(x.fcTop));
+    const fit = unknown.length ? ['top', 'mid', 'base'].map(lvl => {
+      const key = { top: 'fcTop', mid: 'fcMid', base: 'fc' }[lvl];
+      const d = unknown.map(x => x.obs - x[key]);
+      return { level: lvl, meanDiff: Math.round(d.reduce((a, v) => a + v, 0) / d.length * 10) / 10 };
+    }).sort((a, b) => Math.abs(a.meanDiff) - Math.abs(b.meanDiff)) : null;
+    const diffs = known.map(x => x.obs - x.fc), mean = diffs.length ? diffs.reduce((a, v) => a + v, 0) / diffs.length : 0;
     const tbias = diffs.length >= RESORT_RULE.minTempPairs
       ? Math.max(-RESORT_RULE.maxBias, Math.min(RESORT_RULE.maxBias, mean * diffs.length / (diffs.length + RESORT_RULE.tempShrink))) : 0;
     out[id] = { pfactor: Math.round(pfactor * 100) / 100, tbias: Math.round(tbias * 10) / 10,
       snowyPairs: snowy.length, observedCm: Math.round(sumO), forecastCm: Math.round(sumF), rawRatio: raw === null ? null : Math.round(raw * 100) / 100,
-      tempPairs: diffs.length, rawTempDiff: diffs.length ? Math.round(mean * 10) / 10 : null };
+      tempPairs: diffs.length, rawTempDiff: diffs.length ? Math.round(mean * 10) / 10 : null,
+      ...(fit ? { unknownHeightReadings: unknown.length, thermometerFits: fit } : {}) };
   }
   return out;
 }
@@ -404,7 +421,11 @@ export function collectReports(weather, now = Date.now()) {
     const depth = Math.max(...[r.snow_depth_cm, r.top_snow_depth_cm].filter(Number.isFinite));
     if (snow24 !== null && Number.isFinite(depth) && snow24 > depth + 5) snow24 = null;
     if (snow24 === null && temp === null) continue;
-    (byDate[stamp.slice(0, 10)] ??= {})[id] = { at: stamp, snow24, temp, source: r.source_name, ...(stamp !== r.reported_at ? { assumedTime: true } : {}) };
+    // where the thermometer is: a page that also gives a summit temperature shows the base in `temperature_c`;
+    // otherwise unknown (a summit, mid-mountain or valley reading all look the same)
+    const tempTop = Number.isFinite(r.top_temperature_c) ? r.top_temperature_c : null;
+    (byDate[stamp.slice(0, 10)] ??= {})[id] = { at: stamp, snow24, temp, ...(tempTop !== null ? { tempTop, tempLevel: 'base' } : {}),
+      source: r.source_name, ...(stamp !== r.reported_at ? { assumedTime: true } : {}) };
   }
   return byDate;
 }
