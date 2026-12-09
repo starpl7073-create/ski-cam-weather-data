@@ -379,3 +379,19 @@ test('scoring uses the same slope weather as the site (pressure levels above the
   assert.equal(slopeAt(f, 0, 760).t, -2 + 59 * 0.0065, 'below the model ground: 2 m + lapse');
   assert.equal(slopeAt({ ...f, pl: undefined }, 0, 1440).t, -2 - 621 * 0.0065, 'old files: lapse only');
 });
+
+test('Korea: hourly KMA snow depth -> 24 h rises to 08:00 at the station height (scored, not a factor)', async () => {
+  const { addKmaHour, kmaObservations, learnResorts } = await import('../scripts/forecast/score.mjs');
+  const days = { '2026-12-08': { resorts: {} }, '2026-12-09': { resorts: {} } };
+  const depth = [0, 0, 0.4, 1, 3, 6, 6, 5.5, 8, 10, 12, 13, 13.1, 14, 15, 15, 16, 16, 16.3, 16, 16, 16, 16, 16];
+  for (let k = 0; k < 24; k++) {
+    const h = 9 + k, date = h < 24 ? '2026-12-08' : '2026-12-09', hh = String(h % 24).padStart(2, '0');
+    addKmaHour(days[date], { observed_at_kst: `${date}T${hh}:00:00+09:00`, resorts: { yongpyong: { status: 'ok', station_name: '대관령', station_id: '100', station_alt_m: 772, distance_km: 4.8, snow_depth_cm: depth[k], temperature_c: -0.5 } } });
+  }
+  const o = kmaObservations(days, '2026-12-09').yongpyong;
+  assert.equal(o.height, 772);
+  assert.equal(o.snow24, 16.8, 'rises add up, the 0.5 cm settling is not subtracted');
+  assert.equal(o.temp, -0.5);
+  const learned = learnResorts({ yongpyong: { snow: Array(10).fill({ obs: 16.8, fc: 30, kind: 'kma_depth' }), temp: [] } });
+  assert.equal(learned.yongpyong.pfactor, 1, 'depth increase does not set the factor');
+});

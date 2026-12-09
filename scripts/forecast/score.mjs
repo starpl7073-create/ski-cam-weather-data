@@ -176,12 +176,14 @@ export function resortPairs(forecasts, resortObserved, levels) {
       if (!run) continue;
       const f = run.resorts[id], p = (pairs[id] ??= { snow: [], temp: [] });
       const at3 = { top: 0, mid: 1, base: 2 };
+      const hOf = def => (Number.isFinite(o.height) ? o.height : lv[at3[o.level] ?? def]);
       if (Number.isFinite(o.snow24)) {
-        const fc = forecastWindow(f, endMs, Number.isFinite(o.hours) ? o.hours : 24, lv[at3[o.level] ?? 1]);
-        if (fc !== null) p.snow.push({ at: o.at, obs: o.snow24, fc: Math.round(fc * 10) / 10, ...(o.level ? { level: o.level } : {}), ...(o.manual ? { manual: true } : {}) });
+        const fc = forecastWindow(f, endMs, Number.isFinite(o.hours) ? o.hours : 24, hOf(1));
+        if (fc !== null) p.snow.push({ at: o.at, obs: o.snow24, fc: Math.round(fc * 10) / 10, ...(o.level ? { level: o.level } : {}),
+          ...(o.manual ? { manual: true } : {}), ...(o.kind ? { kind: o.kind } : {}) });
       }
       if (Number.isFinite(o.temp)) {
-        const fc = forecastAt(f, endMs, lv[2]);
+        const fc = forecastAt(f, endMs, hOf(2));
         if (fc !== null) p.temp.push({ at: o.at, obs: o.temp, fc: Math.round(fc * 10) / 10 });
       }
     }
@@ -216,7 +218,8 @@ export function learnRegionsFromResorts(pairs, points) {
 export function learnResorts(pairs) {
   const out = {};
   for (const [id, { snow, temp }] of Object.entries(pairs)) {
-    const snowy = snow.filter(x => x.obs >= RESORT_RULE.snowyCm || x.fc >= RESORT_RULE.snowyCm);
+    // snow-depth increase (Korean stations) reads low in settling snow: scored, but it does not set the factor
+    const snowy = snow.filter(x => x.kind !== 'kma_depth' && (x.obs >= RESORT_RULE.snowyCm || x.fc >= RESORT_RULE.snowyCm));
     const sumO = snowy.reduce((a, x) => a + x.obs, 0), sumF = snowy.reduce((a, x) => a + x.fc, 0);
     const raw = sumF > 0.5 ? sumO / sumF : null;
     let pfactor = 1;
@@ -355,9 +358,20 @@ async function observe({ now = Date.now(), days = Number(process.env.OBSERVE_DAY
       ((resortObserved['manual:' + e.at.slice(0, 10)] ??= {}))[e.resort] = { ...e, manual: true };
     }
   } catch {}
+  try {
+    const kmaDays = {};
+    for (const f of (await readdir(join(SCORES, 'kr_observed'))).sort()) kmaDays[f.slice(0, 10)] = await readJson(join(SCORES, 'kr_observed', f));
+    for (const date of Object.keys(kmaDays)) {
+      const obs = kmaObservations(kmaDays, date);
+      if (Object.keys(obs).length) resortObserved['kma:' + date] = obs;
+    }
+  } catch {}
   const { levels } = await readJson(join(ROOT, 'data', 'resort_levels.json'));
   const rPairs = resortPairs(forecasts, resortObserved, levels);
   summary.resorts = learnResorts(rPairs);
+  // Korea: KMA station snow-depth rises vs our forecast at the station height (for reading, not applied)
+  summary.koreaCheck = Object.fromEntries(Object.entries(rPairs).map(([id, p]) => [id, p.snow.filter(x => x.kind === 'kma_depth').slice(-10)])
+    .filter(([, list]) => list.length));
   summary.resortRule = RESORT_RULE;
   summary.regionsFromResorts = learnRegionsFromResorts(rPairs, points);
   summary.amedasRatioDiagnostic = summary.learnedFactors; // not applied
@@ -394,7 +408,53 @@ export function collectReports(weather, now = Date.now()) {
   }
   return byDate;
 }
+// Korea: KMA ASOS station near each resort, hourly snow depth and temperature (one entry per hour).
+export function addKmaHour(day, kma) {
+  const hour = kma.observed_at_kst?.slice(11, 13);
+  if (!hour) return 0;
+  let added = 0;
+  for (const [id, r] of Object.entries(kma.resorts || {})) {
+    if (r.status !== 'ok' || !Number.isFinite(r.station_alt_m)) continue;
+    const st = (day.resorts[id] ??= { station: r.station_name, station_id: r.station_id, alt: r.station_alt_m, km: r.distance_km, hours: {} });
+    if (st.hours[hour]) continue;
+    st.hours[hour] = [Number.isFinite(r.snow_depth_cm) ? r.snow_depth_cm : null, Number.isFinite(r.temperature_c) ? r.temperature_c : null];
+    added++;
+  }
+  return added;
+}
+// New snow for the 24 h to 08:00 of `date`: the rises of the hourly snow depth added up (a lower bound: settling
+// and melting hide some), plus the 08:00 temperature, at the station's height.
+export function kmaObservations(days, date) {
+  const prev = new Date(Date.parse(date + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10);
+  const out = {};
+  for (const id of new Set([...Object.keys(days[prev]?.resorts || {}), ...Object.keys(days[date]?.resorts || {})])) {
+    const series = [];
+    for (let h = 9; h <= 23; h++) series.push(days[prev]?.resorts?.[id]?.hours?.[String(h).padStart(2, '0')]?.[0]);
+    for (let h = 0; h <= 8; h++) series.push(days[date]?.resorts?.[id]?.hours?.[String(h).padStart(2, '0')]?.[0]);
+    const st = days[date]?.resorts?.[id] || days[prev]?.resorts?.[id];
+    const known = series.filter(Number.isFinite);
+    const temp8 = days[date]?.resorts?.[id]?.hours?.['08']?.[1];
+    if (known.length < 18 && !Number.isFinite(temp8)) continue;
+    let rise = 0, last = null;
+    for (const v of series) { if (!Number.isFinite(v)) continue; if (last !== null && v > last) rise += v - last; last = v; }
+    out[id] = { at: date + ' 08:00', hours: 24, height: st.alt, kind: 'kma_depth', source: 'KMA ' + st.station,
+      snow24: known.length >= 18 ? Math.round(rise * 10) / 10 : null, temp: Number.isFinite(temp8) ? temp8 : null };
+  }
+  return out;
+}
+
 async function resorts({ now = Date.now() } = {}) {
+  try {
+    const kma = await readJson(join(ROOT, 'kma-snow.json'));
+    const date = kma.observed_at_kst?.slice(0, 10);
+    if (date) {
+      await mkdir(join(SCORES, 'kr_observed'), { recursive: true });
+      const path = join(SCORES, 'kr_observed', date + '.json');
+      let day = { date, note: 'KMA ASOS hourly snow depth (cm) and temperature (C) near Korean resorts: hours[HH] = [depth, temp]', resorts: {} };
+      try { day = await readJson(path); } catch {}
+      if (addKmaHour(day, kma)) await writeFile(path, JSON.stringify(day));
+    }
+  } catch (error) { log('KMA hours not kept: ' + error.message); }
   const weather = await readJson(join(ROOT, 'jp-resort-weather.json'));
   await mkdir(join(SCORES, 'resort_observed'), { recursive: true });
   for (const [date, reports] of Object.entries(collectReports(weather, now))) {
