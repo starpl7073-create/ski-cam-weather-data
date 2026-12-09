@@ -4,7 +4,7 @@ import { mkdtemp, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { runSteps, fileBase } from '../scripts/forecast/ecmwf-factory.mjs';
-import { build } from '../scripts/forecast/build.mjs';
+import { build, keepPast } from '../scripts/forecast/build.mjs';
 
 // Synthetic simple-packed GRIB2 (template 5.0) on a 1-degree grid, so the whole pipeline runs offline.
 function simpleGrib(value) {
@@ -87,4 +87,19 @@ test('every SNOW EYE point is listed with sane coordinates', async () => {
   assert.ok(ids.length >= 300);
   for (const id of ['goryu', 'ng_nozawa', 'hirafu', 'yongpyong', 'gh_takasu']) assert.ok(points[id], id);
   for (const [lat, lon] of Object.values(points)) assert.ok(lat > 30 && lat < 46 && lon > 125 && lon < 146);
+});
+
+test('earlier runs are kept in front as the past days (up to 96 h), only for the same grid point', () => {
+  const prev = { z: 1464, start: '2026-12-07T10:00', t: Array(360).fill(-20), rh: Array(360).fill(80), p: Array(360).fill(5) };
+  const next = { z: 1464, start: '2026-12-08T22:00', t: Array(360).fill(-10), rh: Array(360).fill(90), p: Array(360).fill(1) };
+  const kept = keepPast(next, prev);
+  assert.equal(kept.start, '2026-12-07T10:00');
+  assert.equal(kept.past, 36);
+  assert.equal(kept.t.length, 396);
+  assert.equal(kept.t[35], -20);
+  assert.equal(kept.t[36], -10);
+  const longAgo = { ...prev, start: '2026-12-01T10:00', t: Array(900).fill(-20), rh: Array(900).fill(80), p: Array(900).fill(5) };
+  assert.equal(keepPast(next, longAgo).past, 96, 'trimmed to 96 h');
+  assert.equal(keepPast(next, { ...prev, z: 900 }), next, 'grid point changed');
+  assert.equal(keepPast(next, { ...prev, start: '2026-11-20T10:00' }), next, 'gap between runs');
 });

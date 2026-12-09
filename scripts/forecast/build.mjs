@@ -4,6 +4,7 @@
 // samples every SNOW EYE weather point. Writes one small JSON per resort, at the model's own grid height:
 //   <out>/ecmwf/<id>.json  { id, run, start, z, grid, t[], rh[], p[] }
 //     start  first hour, Japan local time (YYYY-MM-DDTHH:00); one value per hour after that
+//     past   how many of those hours come from earlier runs (up to 96 h before this run)
 //     z      model grid height (m): a slope at height h gets t + (z - h) * 0.0065
 //     t      2 m temperature at the grid height, 0.1 °C (integer)
 //     rh     2 m relative humidity, % (integer)
@@ -48,6 +49,25 @@ export function hourlyAtGrid(point, steps, runMs) {
   return out;
 }
 
+const hourMs = 3600000;
+const hourOf = stamp => Date.parse(stamp + ':00Z');
+const stampOf = ms => new Date(ms).toISOString().slice(0, 13) + ':00';
+export const PAST_HOURS = 96;
+
+// The past days: hours of earlier runs before the new run's first hour (the first 12 h of each run, the
+// most accurate part) are kept in front, up to PAST_HOURS, so the page can show the last 3 days.
+// Only kept when the grid point is the same.
+export function keepPast(entry, previous) {
+  if (!previous || previous.z !== entry.z || !Array.isArray(previous.t)) return entry;
+  const start = hourOf(entry.start), prevStart = hourOf(previous.start);
+  if (!Number.isFinite(prevStart) || prevStart >= start) return entry;
+  const from = Math.max(prevStart, start - PAST_HOURS * hourMs);
+  const a = (from - prevStart) / hourMs, b = Math.min((start - prevStart) / hourMs, previous.t.length);
+  if (b <= a || b < (start - prevStart) / hourMs) return entry; // gap between runs: do not join
+  return { ...entry, start: stampOf(from), past: b - a,
+    t: [...previous.t.slice(a, b), ...entry.t], rh: [...previous.rh.slice(a, b), ...entry.rh], p: [...previous.p.slice(a, b), ...entry.p] };
+}
+
 export function checkPoint(entry) {
   const n = entry.t.length;
   if (n < 72 || entry.rh.length !== n || entry.p.length !== n) throw new Error(`${entry.id}: bad length ${n}`);
@@ -79,7 +99,8 @@ export async function build({ points, out = OUT, res = RES, force = FORCE, fetch
   await mkdir(join(OUT, 'ecmwf'), { recursive: true });
   for (let i = 0; i < ids.length; i++) {
     const point = series[i];
-    const entry = { id: ids[i], run: runIso, z: Math.round(point.z), grid: point.grid, ...hourlyAtGrid(point, steps, runMs) };
+    let entry = { id: ids[i], run: runIso, z: Math.round(point.z), grid: point.grid, ...hourlyAtGrid(point, steps, runMs) };
+    try { entry = keepPast(entry, JSON.parse(await readFile(join(OUT, 'ecmwf', ids[i] + '.json'), 'utf8'))); } catch {}
     checkPoint(entry);
     await writeFile(join(OUT, 'ecmwf', ids[i] + '.json'), JSON.stringify(entry));
   }
