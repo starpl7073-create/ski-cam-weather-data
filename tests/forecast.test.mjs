@@ -171,7 +171,8 @@ test('resort reports: morning snapshot, paired with the run before, factor and t
     kiroro: { status: 'ok', reported_at: '2026-12-09 08:00', snowfall_24h_cm: 16, temperature_c: -5, source_name: 'Kiroro' },
     old: { status: 'ok', reported_at: '2026-12-03 09:16', snowfall_24h_cm: 0 },
     nodate: { status: 'ok', reported_at: '2026-12-09', snowfall_24h_cm: 5 },
-    night: { status: 'ok', reported_at: '2026-12-09 02:00', snowfall_24h_cm: 5 } } };
+    night: { status: 'ok', reported_at: '2026-12-09 02:00', snowfall_24h_cm: 5 },
+    posted: { status: 'ok', reported_at: '2026-12-09 07:15', snowfall_24h_cm: 5, source_name: '마루누마 고원 공식 (게시 예보값)' } } };
   const reports = collectReports(weather, now);
   assert.deepEqual(Object.keys(reports), ['2026-12-09']);
   assert.deepEqual(Object.keys(reports['2026-12-09']), ['kiroro']);
