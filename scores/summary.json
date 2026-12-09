@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T22:49:43.880Z",
+ "updated": "2026-12-09T23:19:23.084Z",
  "observedDays": 6,
  "from": "2026-12-03",
  "to": "2026-12-09",
@@ -1244,8 +1244,8 @@
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null,
+   "tempPairs": 2,
+   "rawTempDiff": 0.4,
    "unknownHeightReadings": 1,
    "thermometerFits": [
     {
@@ -1321,19 +1321,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 1,
+   "unknownHeightReadings": 2,
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -2.2
+     "meanDiff": -0.6
     },
     {
      "level": "mid",
-     "meanDiff": -4.4
+     "meanDiff": -2.4
     },
     {
      "level": "base",
-     "meanDiff": -6.7
+     "meanDiff": -4.1
     }
    ]
   },
@@ -1606,19 +1606,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 1,
+   "unknownHeightReadings": 2,
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 2.9
+     "meanDiff": 3.3
     },
     {
      "level": "mid",
-     "meanDiff": 5.4
+     "meanDiff": 5.8
     },
     {
      "level": "top",
-     "meanDiff": 8
+     "meanDiff": 8.3
     }
    ]
   },
@@ -1674,8 +1674,8 @@
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null
+   "tempPairs": 1,
+   "rawTempDiff": -0.7
   },
   "high1": {
    "pfactor": 1,
@@ -1684,8 +1684,8 @@
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null
+   "tempPairs": 1,
+   "rawTempDiff": -1
   },
   "jisan": {
    "pfactor": 1,
@@ -1694,8 +1694,8 @@
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null
+   "tempPairs": 1,
+   "rawTempDiff": -1.6
   },
   "o2": {
    "pfactor": 1,
@@ -1704,8 +1704,8 @@
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null
+   "tempPairs": 1,
+   "rawTempDiff": -0.6
   },
   "oak": {
    "pfactor": 1,
@@ -1714,8 +1714,8 @@
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null
+   "tempPairs": 1,
+   "rawTempDiff": -0.6
   },
   "yongpyong": {
    "pfactor": 1,
@@ -1724,8 +1724,8 @@
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null
+   "tempPairs": 1,
+   "rawTempDiff": -0.9
   }
  },
  "koreaCheck": {
@@ -1738,7 +1738,7 @@
    },
    {
     "at": "2026-12-10 08:00",
-    "obs": 20.9,
+    "obs": 25.1,
     "fc": 25.5,
     "kind": "kma_depth"
    }
@@ -1752,7 +1752,7 @@
    },
    {
     "at": "2026-12-10 08:00",
-    "obs": 7.8,
+    "obs": 10.1,
     "fc": 9.1,
     "kind": "kma_depth"
    }
@@ -1780,7 +1780,7 @@
    },
    {
     "at": "2026-12-10 08:00",
-    "obs": 7.8,
+    "obs": 10.1,
     "fc": 22.8,
     "kind": "kma_depth"
    }
@@ -1808,7 +1808,7 @@
    },
    {
     "at": "2026-12-10 08:00",
-    "obs": 20.9,
+    "obs": 25.1,
     "fc": 20.8,
     "kind": "kma_depth"
    }
@@ -1867,10 +1867,10 @@
   },
   "korea": {
    "factor": 1,
-   "raw": 0.72,
+   "raw": 0.84,
    "pairs": 7,
    "resorts": 4,
-   "observedCm": 75,
+   "observedCm": 88,
    "forecastCm": 104
   }
  },

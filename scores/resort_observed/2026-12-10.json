@@ -121,6 +121,33 @@
    "temp": -9,
    "source": "루스츠 리조트 공식 (웨스트 산)",
    "assumedTime": true
+  },
+  "gt_oze_iwakura": {
+   "at": "2026-12-10 08:17",
+   "snow24": null,
+   "temp": 2.8,
+   "tempTop": 0.4,
+   "tempLevel": "base",
+   "source": "오제 이와쿠라 공식"
+  },
+  "kc_grand_snow": {
+   "at": "2026-12-10 08:00",
+   "snow24": null,
+   "temp": 6,
+   "source": "그란스노 오쿠이부키 공식"
+  },
+  "ni_yuzawa_kogen": {
+   "at": "2026-12-10 08:00",
+   "snow24": null,
+   "temp": 10,
+   "source": "유자와 고원 스키장 공식",
+   "assumedTime": true
+  },
+  "tomamu": {
+   "at": "2026-12-10 08:15",
+   "snow24": null,
+   "temp": -12.7,
+   "source": "호시노 리조트 토마무 공식"
   }
  }
 }
