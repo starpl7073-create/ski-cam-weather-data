@@ -168,6 +168,31 @@ export function resortPairs(forecasts, resortObserved, levels) {
   }
   return pairs;
 }
+// Region factor for resorts without their own reports: from the reporting resorts of that region (slope snow).
+// AMeDAS stations sit low and measure snow-depth increase, which reads low in settling snow, so their ratio
+// (learnFactors above) is kept as a diagnostic only and never lowers slope snow.
+export const REGION_RULE = { minPairs: 5, shrink: 15, min: 0.7, max: 2.0 };
+export function learnRegionsFromResorts(pairs, points) {
+  const groups = {};
+  for (const [id, { snow }] of Object.entries(pairs)) {
+    if (!points[id]) continue;
+    const g = (groups[regionOf(points[id])] ??= { n: 0, obs: 0, fc: 0, resorts: 0 });
+    const snowy = snow.filter(x => x.obs >= RESORT_RULE.snowyCm || x.fc >= RESORT_RULE.snowyCm);
+    if (snowy.length) g.resorts++;
+    for (const x of snowy) { g.n++; g.obs += x.obs; g.fc += x.fc; }
+  }
+  const out = {};
+  for (const region of ['hokkaido', 'tohoku', 'central', 'hokuriku_gifu', 'west', 'korea']) {
+    const g = groups[region] || { n: 0, obs: 0, fc: 0, resorts: 0 };
+    const raw = g.fc > 0.5 ? g.obs / g.fc : 1;
+    const factor = region !== 'korea' && g.n >= REGION_RULE.minPairs
+      ? Math.min(REGION_RULE.max, Math.max(REGION_RULE.min, 1 + (raw - 1) * g.n / (g.n + REGION_RULE.shrink))) : 1;
+    out[region] = { factor: Math.round(factor * 100) / 100, raw: Math.round(raw * 100) / 100, pairs: g.n, resorts: g.resorts,
+      observedCm: Math.round(g.obs), forecastCm: Math.round(g.fc) };
+  }
+  return out;
+}
+
 export function learnResorts(pairs) {
   const out = {};
   for (const [id, { snow, temp }] of Object.entries(pairs)) {
@@ -307,11 +332,14 @@ async function observe({ now = Date.now(), days = Number(process.env.OBSERVE_DAY
   const rPairs = resortPairs(forecasts, resortObserved, levels);
   summary.resorts = learnResorts(rPairs);
   summary.resortRule = RESORT_RULE;
+  summary.regionsFromResorts = learnRegionsFromResorts(rPairs, points);
+  summary.amedasRatioDiagnostic = summary.learnedFactors; // not applied
+  delete summary.learnedFactors;
   await writeFile(join(SCORES, 'summary.json'), JSON.stringify(summary, null, 1));
   // what the factory applies on its next build
   await writeFile(join(SCORES, 'calibration.json'), JSON.stringify({ updated: summary.updated, rule: CALIBRATION,
-    note: 'Precipitation multiplier per region (AMeDAS snowfall, snowy days, lead 1-3); per resort, precipitation multiplier and temperature bias from the resort\'s own reports (these win over the region).',
-    regions: summary.learnedFactors, resorts: Object.fromEntries(Object.entries(summary.resorts).filter(([, r]) => r.pfactor !== 1 || r.tbias !== 0)
+    note: 'Per resort: precipitation multiplier and temperature bias from the resort\'s own reports. Per region (resorts without reports): multiplier from the reporting resorts of the region. AMeDAS is scored but not applied.',
+    regions: summary.regionsFromResorts, resorts: Object.fromEntries(Object.entries(summary.resorts).filter(([, r]) => r.pfactor !== 1 || r.tbias !== 0)
       .map(([id, r]) => [id, { pfactor: r.pfactor, tbias: r.tbias }])) }, null, 1));
   log(`summary from ${forecasts.length} runs, ${Object.keys(observed).length} observed days`);
 }

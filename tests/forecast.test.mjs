@@ -210,3 +210,16 @@ test('factory applies a resort\'s own factor and temperature bias over the regio
   assert.equal(raw.p[0], 50);
   assert.equal(raw.t[0], Math.round((2 - 1 / 120) * 10));
 });
+
+test('region factor comes from resort reports (slopes), not from low AMeDAS stations', async () => {
+  const { learnRegionsFromResorts } = await import('../scripts/forecast/score.mjs');
+  const points = { kiroro: [43.069, 140.989], kokusai: [43.072, 141.082], yongpyong: [37.646, 128.681] };
+  const pairs = { kiroro: { snow: Array(10).fill({ obs: 16, fc: 8 }), temp: [] }, kokusai: { snow: Array(5).fill({ obs: 15, fc: 7.5 }), temp: [] },
+    yongpyong: { snow: Array(20).fill({ obs: 10, fc: 5 }), temp: [] } };
+  const r = learnRegionsFromResorts(pairs, points);
+  assert.equal(r.hokkaido.pairs, 15);
+  assert.equal(r.hokkaido.resorts, 2);
+  assert.equal(r.hokkaido.factor, 1.5, 'raw 2.0, 15 pairs, halfway');
+  assert.equal(r.korea.factor, 1, 'korea never adjusted by region');
+  assert.equal(learnRegionsFromResorts({ kiroro: { snow: Array(3).fill({ obs: 16, fc: 8 }), temp: [] } }, points).hokkaido.factor, 1);
+});
