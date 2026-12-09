@@ -425,6 +425,27 @@ def yukiyama_sources():
                lambda body, rid=rid, name=name, page=page: {rid: parse_yukiyama(body, name, page)})
 
 
+# --- Niseko Grand Hirafu: snow box on the official snow page (static HTML; temperatures are filled in by script,
+# so only new snow and depths are read) -----------------------------------------------------------------------
+HIRAFU_URL = "https://en.grand-hirafu.jp/snow/"
+
+
+def parse_hirafu(html):
+    stamp = re.search(r'<time datetime="(\d{4}-\d{2}-\d{2})T(\d{1,2}:\d{2})"[^>]*data-snow-datetime', html)
+    new = re.search(r'(?s)24H Snowfall.*?data-snow-cm="(-?\d+(?:\.\d+)?)"', html)
+    summit = re.search(r'(?s)>Summit<.*?data-snow-cm="(\d+(?:\.\d+)?)"', html)
+    base = re.search(r'(?s)>Base<!----></span>\s*<span[^>]*data-snow-cm="(\d+(?:\.\d+)?)"', html)
+    if not stamp or not new:
+        raise RuntimeError("snow box not found")
+    h, m = stamp.group(2).split(":")
+    entry = {"snowfall_24h_cm": float(new.group(1)),
+             "top_snow_depth_cm": float(summit.group(1)) if summit else None,
+             "snow_depth_cm": float(base.group(1)) if base else None,
+             "reported_at": f"{stamp.group(1)} {int(h):02d}:{m}",
+             "source_name": "니세코 그랑 히라후 공식", "source_url": HIRAFU_URL}
+    return {"hirafu": entry, "niseko": dict(entry)}
+
+
 # --- Ishiuchi Maruyama: today's status box on the official top page ----------------------
 ISHIUCHI_URL = "https://ishiuchi.or.jp/winter/"
 
@@ -881,6 +902,7 @@ SOURCES = [
     ("kiroro", KIRORO_URL, parse_kiroro),
     ("tomamu", TOMAMU_URL, parse_tomamu),
     ("nozawa", NOZAWA_URL, parse_nozawa),
+    ("hirafu", HIRAFU_URL, parse_hirafu),
     ("ryuo", RYUO_URL, parse_ryuo),
     ("zao", ZAO_URL, parse_zao),
     ("appi", APPI_URL, parse_appi),

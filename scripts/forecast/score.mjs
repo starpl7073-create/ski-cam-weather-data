@@ -387,7 +387,8 @@ export function collectReports(weather, now = Date.now()) {
     let snow24 = Number.isFinite(r.snowfall_24h_cm) ? r.snowfall_24h_cm : null;
     const temp = Number.isFinite(r.temperature_c) ? r.temperature_c : null;
     // more new snow than snow on the ground is a wrong reading (e.g. 27 cm new on a 0 cm base)
-    if (snow24 !== null && Number.isFinite(r.snow_depth_cm) && snow24 > r.snow_depth_cm + 5) snow24 = null;
+    const depth = Math.max(...[r.snow_depth_cm, r.top_snow_depth_cm].filter(Number.isFinite));
+    if (snow24 !== null && Number.isFinite(depth) && snow24 > depth + 5) snow24 = null;
     if (snow24 === null && temp === null) continue;
     (byDate[stamp.slice(0, 10)] ??= {})[id] = { at: stamp, snow24, temp, source: r.source_name, ...(stamp !== r.reported_at ? { assumedTime: true } : {}) };
   }
