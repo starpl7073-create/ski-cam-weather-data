@@ -944,7 +944,12 @@ def main():
 
     def collect(source):
         name, url, parser = source
-        return name, parser(fetch(url))
+        body = fetch(url)
+        try:
+            return name, parser(body)
+        except Exception as error:  # say what the page looked like, so a changed or blocked page can be told apart
+            title = re.search(r"(?is)<title[^>]*>(.*?)</title>", body or "")
+            raise RuntimeError(f"{type(error).__name__}: {error} (page: {len(body or '')} chars, title {clean(title.group(1))[:60] if title else '-'!r})") from error
 
     # Each source is a different site, so fetch them side by side; one slow site no longer holds up the rest.
     with ThreadPoolExecutor(max_workers=6) as pool:
