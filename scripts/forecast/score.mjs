@@ -82,7 +82,9 @@ export function archiveRun(index, files, stations, resortFiles = {}) {
     const offset = Math.max(0, (Date.parse(index.run) - Date.parse(entry.start + ':00Z')) / 3600000 + 9 + 1);
     const a = Math.round(offset), b = a + RESORT_ARCHIVE_HOURS;
     out.resorts[id] = { z: entry.z, start: new Date(Date.parse(entry.start + ':00Z') + a * 3600000).toISOString().slice(0, 13) + ':00',
-      t: entry.t.slice(a, b), rh: entry.rh.slice(a, b), p: entry.p.map(v => Math.round(v)).slice(a, b) };
+      t: entry.t.slice(a, b), rh: entry.rh.slice(a, b), p: entry.p.map(v => Math.round(v)).slice(a, b),
+      ...(entry.pl ? { pl: { levels: entry.pl.levels, gh: entry.pl.gh.map(x => x.slice(a, b)), t: entry.pl.t.map(x => x.slice(a, b)),
+        r: entry.pl.r.map(x => x.slice(a, b)) } } : {}) };
   }
   for (const [sid, st] of Object.entries(stations)) {
     const entry = files[st.resort];
@@ -131,19 +133,35 @@ export function learnFactors(pairs, points) {
 export const RESORT_RULE = { snowyCm: 3, minSnowPairs: 3, snowShrink: 8, minFactor: 0.5, maxFactor: 2.5,
   minTempPairs: 5, tempShrink: 10, maxBias: 3 };
 const at = stamp => Date.parse(stamp.replace(' ', 'T') + ':00Z'); // Japan local stamps compared as-is
+// Temperature/humidity at a slope height, the same way the SNOW EYE server does it (elevation-forecast.mjs
+// snowEyeRows): 2 m value + 0.65 C/100 m near the model ground, the pressure-level profile from 500 m above it.
+export function slopeAt(f, i, height) {
+  const tS = f.t[i] / 10 + (f.z - height) * LAPSE, rhS = f.rh[i];
+  if (!f.pl) return { t: tS, rh: rhS };
+  const pts = f.pl.levels.map((_, li) => ({ gh: f.pl.gh[li]?.[i], t: f.pl.t[li]?.[i], r: f.pl.r[li]?.[i] }))
+    .filter(x => [x.gh, x.t, x.r].every(Number.isFinite)).sort((a, b) => a.gh - b.gh);
+  for (let k = 1; k < pts.length; k++) {
+    const a = pts[k - 1], b = pts[k];
+    if (height < a.gh || height > b.gh) continue;
+    const q = (height - a.gh) / (b.gh - a.gh || 1), w = Math.max(0, Math.min(1, (height - f.z) / 500));
+    return { t: w * (a.t + (b.t - a.t) * q) / 10 + (1 - w) * tS, rh: w * (a.r + (b.r - a.r) * q) + (1 - w) * rhS };
+  }
+  return { t: tS, rh: rhS };
+}
 function forecastWindow(f, endMs, hours, height) {
   const start = at(f.start);
   let snow = 0, n = 0;
   for (let i = 0; i < f.t.length; i++) {
     const h = start + i * 3600000;
     if (h <= endMs - hours * 3600000 || h > endMs) continue;
-    snow += snowCm(f.p[i] / 100, f.t[i] / 10 + (f.z - height) * LAPSE, f.rh[i]); n++;
+    const s = slopeAt(f, i, height);
+    snow += snowCm(f.p[i] / 100, s.t, s.rh); n++;
   }
   return n === hours ? snow : null;
 }
 function forecastAt(f, ms, height) {
   const i = Math.round((ms - at(f.start)) / 3600000);
-  return i >= 0 && i < f.t.length ? f.t[i] / 10 + (f.z - height) * LAPSE : null;
+  return i >= 0 && i < f.t.length ? slopeAt(f, i, height).t : null;
 }
 export function resortPairs(forecasts, resortObserved, levels) {
   const runs = forecasts.filter(f => f.resorts).sort((a, b) => (a.run < b.run ? 1 : -1)); // newest first

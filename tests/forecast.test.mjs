@@ -371,3 +371,11 @@ test('past and GFS tail hours keep the pressure-level arrays aligned (null where
   assert.equal(tail.pl.t[2][372], null);
   assert.equal(tail.g[372], null);
 });
+
+test('scoring uses the same slope weather as the site (pressure levels above the model ground)', async () => {
+  const { slopeAt } = await import('../scripts/forecast/score.mjs');
+  const f = { z: 819, t: [-20], rh: [90], pl: { levels: [925, 850], gh: [[750], [1500]], t: [[-20], [10]], r: [[85], [99]] } };
+  assert.ok(Math.abs(slopeAt(f, 0, 1440).t - 0.76) < 0.01, 'summit from the profile (inversion)');
+  assert.equal(slopeAt(f, 0, 760).t, -2 + 59 * 0.0065, 'below the model ground: 2 m + lapse');
+  assert.equal(slopeAt({ ...f, pl: undefined }, 0, 1440).t, -2 - 621 * 0.0065, 'old files: lapse only');
+});
