@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T08:43:05.733Z",
+ "updated": "2026-12-09T09:12:44.325Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -51,11 +51,11 @@
   },
   "korea": {
    "factor": 1,
-   "raw": 0.93,
-   "pairs": 4,
-   "resorts": 4,
-   "observedCm": 26,
-   "forecastCm": 28
+   "raw": 0.68,
+   "pairs": 3,
+   "resorts": 3,
+   "observedCm": 18,
+   "forecastCm": 26
   }
  },
  "resorts": {}

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T08:43:05.733Z",
+ "updated": "2026-12-09T09:12:44.325Z",
  "observedDays": 5,
  "from": "2026-12-03",
  "to": "2026-12-08",
@@ -1526,16 +1526,6 @@
    "tempPairs": 0,
    "rawTempDiff": null
   },
-  "elysian": {
-   "pfactor": 1,
-   "tbias": 0,
-   "snowyPairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null
-  },
   "high1": {
    "pfactor": 1,
    "tbias": 0,
@@ -1547,26 +1537,6 @@
    "rawTempDiff": null
   },
   "jisan": {
-   "pfactor": 1,
-   "tbias": 0,
-   "snowyPairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null
-  },
-  "konjiam": {
-   "pfactor": 1,
-   "tbias": 0,
-   "snowyPairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null
-  },
-  "muju": {
    "pfactor": 1,
    "tbias": 0,
    "snowyPairs": 0,
@@ -1596,36 +1566,6 @@
    "tempPairs": 0,
    "rawTempDiff": null
   },
-  "phoenix": {
-   "pfactor": 1,
-   "tbias": 0,
-   "snowyPairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null
-  },
-  "vivaldi": {
-   "pfactor": 1,
-   "tbias": 0,
-   "snowyPairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null
-  },
-  "welli": {
-   "pfactor": 1,
-   "tbias": 0,
-   "snowyPairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null
-  },
   "yongpyong": {
    "pfactor": 1,
    "tbias": 0,
@@ -1646,14 +1586,6 @@
     "kind": "kma_depth"
    }
   ],
-  "elysian": [
-   {
-    "at": "2026-12-09 08:00",
-    "obs": 0,
-    "fc": 0,
-    "kind": "kma_depth"
-   }
-  ],
   "high1": [
    {
     "at": "2026-12-09 08:00",
@@ -1670,22 +1602,6 @@
     "kind": "kma_depth"
    }
   ],
-  "konjiam": [
-   {
-    "at": "2026-12-09 08:00",
-    "obs": 0,
-    "fc": 0,
-    "kind": "kma_depth"
-   }
-  ],
-  "muju": [
-   {
-    "at": "2026-12-09 08:00",
-    "obs": 0,
-    "fc": 0,
-    "kind": "kma_depth"
-   }
-  ],
   "o2": [
    {
     "at": "2026-12-09 08:00",
@@ -1695,30 +1611,6 @@
    }
   ],
   "oak": [
-   {
-    "at": "2026-12-09 08:00",
-    "obs": 0,
-    "fc": 0,
-    "kind": "kma_depth"
-   }
-  ],
-  "phoenix": [
-   {
-    "at": "2026-12-09 08:00",
-    "obs": 8.7,
-    "fc": 2.1,
-    "kind": "kma_depth"
-   }
-  ],
-  "vivaldi": [
-   {
-    "at": "2026-12-09 08:00",
-    "obs": 0,
-    "fc": 0,
-    "kind": "kma_depth"
-   }
-  ],
-  "welli": [
    {
     "at": "2026-12-09 08:00",
     "obs": 0,
@@ -1788,11 +1680,11 @@
   },
   "korea": {
    "factor": 1,
-   "raw": 0.93,
-   "pairs": 4,
-   "resorts": 4,
-   "observedCm": 26,
-   "forecastCm": 28
+   "raw": 0.68,
+   "pairs": 3,
+   "resorts": 3,
+   "observedCm": 18,
+   "forecastCm": 26
   }
  },
  "amedasRatioDiagnostic": {
