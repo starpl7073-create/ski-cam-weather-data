@@ -152,6 +152,13 @@
    "tempTop": -6,
    "tempLevel": "base",
    "source": "카무이 스키링크스 공식"
+  },
+  "inawashiro": {
+   "at": "2026-12-09 08:00",
+   "snow24": null,
+   "temp": 4,
+   "source": "이나와시로 스키장 공식",
+   "assumedTime": true
   }
  }
 }
