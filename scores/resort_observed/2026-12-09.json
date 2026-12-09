@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-09",
+ "resorts": {
+  "appi": {
+   "at": "2026-12-09 11:11",
+   "snow24": 0,
+   "temp": 1,
+   "source": "앗피고원 공식"
+  },
+  "gh_dynaland": {
+   "at": "2026-12-09 07:00",
+   "snow24": null,
+   "temp": 7,
+   "source": "다이나랜드 공식"
+  },
+  "gt_minakami_hodaigi": {
+   "at": "2026-12-09 07:30",
+   "snow24": 0,
+   "temp": 4,
+   "source": "미나카미 호다이기 공식"
+  },
+  "gt_oze_iwakura": {
+   "at": "2026-12-09 07:53",
+   "snow24": null,
+   "temp": 5.3,
+   "source": "오제 이와쿠라 공식"
+  },
+  "kc_grand_snow": {
+   "at": "2026-12-09 06:30",
+   "snow24": null,
+   "temp": 8,
+   "source": "그란스노 오쿠이부키 공식"
+  },
+  "kiroro": {
+   "at": "2026-12-09 08:00",
+   "snow24": 16,
+   "temp": -5,
+   "source": "키로로 공식"
+  },
+  "ng_madarao": {
+   "at": "2026-12-09 10:50",
+   "snow24": 27,
+   "temp": 2.8,
+   "source": "마다라오 공식 (이이야마시 마다라오 관측소)"
+  },
+  "tomamu": {
+   "at": "2026-12-09 09:00",
+   "snow24": null,
+   "temp": -11.5,
+   "source": "호시노 리조트 토마무 공식"
+  },
+  "zao_onsen": {
+   "at": "2026-12-09 08:53",
+   "snow24": null,
+   "temp": -3,
+   "source": "자오온천 스키장 공식"
+  }
+ }
+}

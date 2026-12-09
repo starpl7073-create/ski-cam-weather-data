@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T01:49:25.991Z",
+ "updated": "2026-12-09T02:12:06.382Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -7,33 +7,37 @@
   "max": 1.4,
   "snowyCm": 3
  },
- "note": "Reset by hand on 2026-12-09: region factors now come from resort reports (AMeDAS is scored but not applied).",
+ "note": "Per resort: precipitation multiplier and temperature bias from the resort's own reports. Per region (resorts without reports): multiplier from the reporting resorts of the region. AMeDAS is scored but not applied.",
  "regions": {
   "hokkaido": {
    "factor": 1,
-   "raw": 0.83,
-   "pairs": 82,
-   "observedCm": 422,
-   "forecastCm": 506
+   "raw": 1.36,
+   "pairs": 1,
+   "resorts": 1,
+   "observedCm": 16,
+   "forecastCm": 12
   },
   "tohoku": {
    "factor": 1,
-   "raw": 0.27,
-   "pairs": 3,
-   "observedCm": 6,
-   "forecastCm": 23
+   "raw": 1,
+   "pairs": 0,
+   "resorts": 0,
+   "observedCm": 0,
+   "forecastCm": 0
   },
   "central": {
    "factor": 1,
    "raw": 1,
-   "pairs": 0,
-   "observedCm": 0,
+   "pairs": 1,
+   "resorts": 1,
+   "observedCm": 27,
    "forecastCm": 0
   },
   "hokuriku_gifu": {
    "factor": 1,
    "raw": 1,
    "pairs": 0,
+   "resorts": 0,
    "observedCm": 0,
    "forecastCm": 0
   },
@@ -41,6 +45,7 @@
    "factor": 1,
    "raw": 1,
    "pairs": 0,
+   "resorts": 0,
    "observedCm": 0,
    "forecastCm": 0
   },
@@ -48,6 +53,7 @@
    "factor": 1,
    "raw": 1,
    "pairs": 0,
+   "resorts": 0,
    "observedCm": 0,
    "forecastCm": 0
   }

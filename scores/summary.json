@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T01:49:25.991Z",
+ "updated": "2026-12-09T02:12:06.382Z",
  "observedDays": 5,
  "from": "2026-12-03",
  "to": "2026-12-08",
@@ -898,50 +898,6 @@
    }
   }
  ],
- "learnedFactors": {
-  "hokkaido": {
-   "factor": 0.88,
-   "raw": 0.83,
-   "pairs": 82,
-   "observedCm": 422,
-   "forecastCm": 506
-  },
-  "tohoku": {
-   "factor": 1,
-   "raw": 0.27,
-   "pairs": 3,
-   "observedCm": 6,
-   "forecastCm": 23
-  },
-  "central": {
-   "factor": 1,
-   "raw": 1,
-   "pairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0
-  },
-  "hokuriku_gifu": {
-   "factor": 1,
-   "raw": 1,
-   "pairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0
-  },
-  "west": {
-   "factor": 1,
-   "raw": 1,
-   "pairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0
-  },
-  "korea": {
-   "factor": 1,
-   "raw": 1,
-   "pairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0
-  }
- },
  "worstMisses": [
   {
    "station": "22036",
@@ -1079,7 +1035,78 @@
    "precipMm": 2.6
   }
  ],
- "resorts": {},
+ "resorts": {
+  "appi": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 1,
+   "rawTempDiff": -0.4
+  },
+  "gh_dynaland": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 1,
+   "rawTempDiff": 1.6
+  },
+  "gt_oze_iwakura": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 1,
+   "rawTempDiff": -0.3
+  },
+  "kiroro": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 1,
+   "observedCm": 16,
+   "forecastCm": 12,
+   "rawRatio": 1.36,
+   "tempPairs": 1,
+   "rawTempDiff": -0.4
+  },
+  "ng_madarao": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 1,
+   "observedCm": 27,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 1,
+   "rawTempDiff": -0.9
+  },
+  "tomamu": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 1,
+   "rawTempDiff": -6.7
+  },
+  "zao_onsen": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 1,
+   "rawTempDiff": -5.1
+  }
+ },
  "resortRule": {
   "snowyCm": 3,
   "minSnowPairs": 3,
@@ -1089,5 +1116,99 @@
   "minTempPairs": 5,
   "tempShrink": 10,
   "maxBias": 3
+ },
+ "regionsFromResorts": {
+  "hokkaido": {
+   "factor": 1,
+   "raw": 1.36,
+   "pairs": 1,
+   "resorts": 1,
+   "observedCm": 16,
+   "forecastCm": 12
+  },
+  "tohoku": {
+   "factor": 1,
+   "raw": 1,
+   "pairs": 0,
+   "resorts": 0,
+   "observedCm": 0,
+   "forecastCm": 0
+  },
+  "central": {
+   "factor": 1,
+   "raw": 1,
+   "pairs": 1,
+   "resorts": 1,
+   "observedCm": 27,
+   "forecastCm": 0
+  },
+  "hokuriku_gifu": {
+   "factor": 1,
+   "raw": 1,
+   "pairs": 0,
+   "resorts": 0,
+   "observedCm": 0,
+   "forecastCm": 0
+  },
+  "west": {
+   "factor": 1,
+   "raw": 1,
+   "pairs": 0,
+   "resorts": 0,
+   "observedCm": 0,
+   "forecastCm": 0
+  },
+  "korea": {
+   "factor": 1,
+   "raw": 1,
+   "pairs": 0,
+   "resorts": 0,
+   "observedCm": 0,
+   "forecastCm": 0
+  }
+ },
+ "amedasRatioDiagnostic": {
+  "hokkaido": {
+   "factor": 0.88,
+   "raw": 0.83,
+   "pairs": 82,
+   "observedCm": 422,
+   "forecastCm": 506
+  },
+  "tohoku": {
+   "factor": 1,
+   "raw": 0.27,
+   "pairs": 3,
+   "observedCm": 6,
+   "forecastCm": 23
+  },
+  "central": {
+   "factor": 1,
+   "raw": 1,
+   "pairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0
+  },
+  "hokuriku_gifu": {
+   "factor": 1,
+   "raw": 1,
+   "pairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0
+  },
+  "west": {
+   "factor": 1,
+   "raw": 1,
+   "pairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0
+  },
+  "korea": {
+   "factor": 1,
+   "raw": 1,
+   "pairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0
+  }
  }
 }
