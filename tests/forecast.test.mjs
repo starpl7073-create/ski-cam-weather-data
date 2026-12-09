@@ -394,6 +394,13 @@ test('Korea: hourly KMA snow depth -> 24 h rises to 08:00 at the station height 
   assert.equal(o.temp, -0.5);
   addKmaHour(days['2026-12-09'], { observed_at_kst: '2026-12-09T08:00:00+09:00', resorts: { phoenix: { status: 'ok', station_name: '대관령', station_id: '100', station_alt_m: 772, distance_km: 36.2, snow_depth_cm: 16, temperature_c: -0.5 } } });
   assert.equal(kmaObservations(days, '2026-12-09').phoenix, undefined, 'a station 36 km away is not the resort');
+  // 08:00 and 09:00 not collected: the rise from the 07:00 depth still counts
+  const g = { '2026-12-09': { resorts: {} }, '2026-12-10': { resorts: {} } };
+  const put = (date, hh, depth) => addKmaHour(g[date], { observed_at_kst: `${date}T${hh}:00:00+09:00`, resorts: { yongpyong: { status: 'ok', station_name: '대관령', station_id: '100', station_alt_m: 772, distance_km: 4.8, snow_depth_cm: depth, temperature_c: -1 } } });
+  put('2026-12-09', '07', 8.6);
+  for (let h = 10; h <= 23; h++) put('2026-12-09', String(h), 11.6 + (h - 10));
+  for (let h = 0; h <= 8; h++) put('2026-12-10', '0' + h, 25 + h);
+  assert.equal(kmaObservations(g, '2026-12-10').yongpyong.snow24, 24.4);
   const learned = learnResorts({ yongpyong: { snow: Array(10).fill({ obs: 16.8, fc: 30, kind: 'kma_depth' }), temp: [] } });
   assert.equal(learned.yongpyong.pfactor, 1, 'depth increase does not set the factor');
 });

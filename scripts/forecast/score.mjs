@@ -453,6 +453,8 @@ export function kmaObservations(days, date) {
     const series = [];
     // KMA leaves the depth empty when there is no snow on the ground: an hour that was reported counts as 0
     const depthAt = (d, h) => { const e = days[d]?.resorts?.[id]?.hours?.[String(h).padStart(2, '0')]; return e ? (Number.isFinite(e[0]) ? e[0] : 0) : undefined; };
+    // start from the 08:00 depth (07:00 if that hour was not collected) so a gap at the start is not lost
+    series.push(depthAt(prev, 8) ?? depthAt(prev, 7));
     for (let h = 9; h <= 23; h++) series.push(depthAt(prev, h));
     for (let h = 0; h <= 8; h++) series.push(depthAt(date, h));
     const st = days[date]?.resorts?.[id] || days[prev]?.resorts?.[id];
@@ -460,7 +462,7 @@ export function kmaObservations(days, date) {
     if (Number.isFinite(st?.km) && st.km > KMA_MAX_KM) continue;
     const known = series.filter(Number.isFinite);
     const temp8 = days[date]?.resorts?.[id]?.hours?.['08']?.[1];
-    if (known.length < 18 && !Number.isFinite(temp8)) continue;
+    if (known.length < 18 && !Number.isFinite(temp8)) continue; // ~3/4 of the hours
     let rise = 0, last = null;
     for (const v of series) { if (!Number.isFinite(v)) continue; if (last !== null && v > last) rise += v - last; last = v; }
     out[id] = { at: date + ' 08:00', hours: 24, height: st.alt, kind: 'kma_depth', source: 'KMA ' + st.station,
