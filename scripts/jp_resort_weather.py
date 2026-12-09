@@ -779,7 +779,8 @@ INAWASHIRO_URL = "https://www.inawashiro-ski.com/"
 
 
 def parse_inawashiro(html):
-    box = re.search(r'(?s)topCondition-card(.*?)(?:topCondition-card|</section>)', html)
+    # the condition bar is followed by another card, the end of the section, or (since Dec 2026) the slider controls
+    box = re.search(r'(?s)topCondition-card(.*?)(?:topCondition-card|</section>|carousel-control|$)', html)
     if not box:
         raise RuntimeError("condition bar not found")
     b = box.group(1)
