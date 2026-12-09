@@ -445,6 +445,7 @@ export function addKmaHour(day, kma) {
 }
 // New snow for the 24 h to 08:00 of `date`: the rises of the hourly snow depth added up (a lower bound: settling
 // and melting hide some), plus the 08:00 temperature, at the station's height.
+export const KMA_MAX_KM = 15;
 export function kmaObservations(days, date) {
   const prev = new Date(Date.parse(date + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10);
   const out = {};
@@ -455,6 +456,8 @@ export function kmaObservations(days, date) {
     for (let h = 9; h <= 23; h++) series.push(depthAt(prev, h));
     for (let h = 0; h <= 8; h++) series.push(depthAt(date, h));
     const st = days[date]?.resorts?.[id] || days[prev]?.resorts?.[id];
+    // A station far from the resort sees other weather (Daegwallyeong is 36 km from Phoenix, over the ridge)
+    if (Number.isFinite(st?.km) && st.km > KMA_MAX_KM) continue;
     const known = series.filter(Number.isFinite);
     const temp8 = days[date]?.resorts?.[id]?.hours?.['08']?.[1];
     if (known.length < 18 && !Number.isFinite(temp8)) continue;

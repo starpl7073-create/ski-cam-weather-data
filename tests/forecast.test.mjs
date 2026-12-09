@@ -392,6 +392,8 @@ test('Korea: hourly KMA snow depth -> 24 h rises to 08:00 at the station height 
   assert.equal(o.height, 772);
   assert.equal(o.snow24, 16.8, 'rises add up, the 0.5 cm settling is not subtracted');
   assert.equal(o.temp, -0.5);
+  addKmaHour(days['2026-12-09'], { observed_at_kst: '2026-12-09T08:00:00+09:00', resorts: { phoenix: { status: 'ok', station_name: '대관령', station_id: '100', station_alt_m: 772, distance_km: 36.2, snow_depth_cm: 16, temperature_c: -0.5 } } });
+  assert.equal(kmaObservations(days, '2026-12-09').phoenix, undefined, 'a station 36 km away is not the resort');
   const learned = learnResorts({ yongpyong: { snow: Array(10).fill({ obs: 16.8, fc: 30, kind: 'kma_depth' }), temp: [] } });
   assert.equal(learned.yongpyong.pfactor, 1, 'depth increase does not set the factor');
 });
