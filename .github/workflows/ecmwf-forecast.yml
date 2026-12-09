@@ -7,7 +7,10 @@ name: SNOW EYE forecast (ECMWF)
 # runs on this repository, so the snow-depth workflow also starts this one when a new run is out.
 on:
   schedule:
-    - cron: "17 8,9,20,21 * * *"
+    # the 0.1° runs land on the AWS mirror whole at about 09:35 (00z) and 21:35 (12z) UTC; the half-hourly
+    # snow-depth workflow usually starts the build first, these are the backstop
+    - cron: "52 9,21 * * *"
+    - cron: "23 10,22 * * *"
   workflow_dispatch:
     inputs:
       force:
