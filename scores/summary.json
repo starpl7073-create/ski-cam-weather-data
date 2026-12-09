@@ -1,0 +1,1011 @@
+{
+ "updated": "2026-12-09T01:27:29.159Z",
+ "observedDays": 5,
+ "from": "2026-12-03",
+ "to": "2026-12-08",
+ "note": "Lead 1 = forecast for the next Japan day. Snowfall is AMeDAS 24 h snowfall (from snow-depth increase), so it reads low in settling snow. ratioObsToForecast > 1: forecast too low.",
+ "byLead": {
+  "1": {
+   "n": 107,
+   "maeCm": 0.9,
+   "totalForecastCm": 210,
+   "totalObservedCm": 146,
+   "ratioObsToForecast": 0.7,
+   "ge5cm": {
+    "observed": 15,
+    "hit": 14,
+    "miss": 1,
+    "falseAlarm": 8,
+    "hitRate": 93
+   },
+   "ge10cm": {
+    "observed": 2,
+    "hit": 2,
+    "miss": 0,
+    "falseAlarm": 2,
+    "hitRate": 100
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  "2": {
+   "n": 107,
+   "maeCm": 0.9,
+   "totalForecastCm": 225,
+   "totalObservedCm": 146,
+   "ratioObsToForecast": 0.65,
+   "ge5cm": {
+    "observed": 15,
+    "hit": 14,
+    "miss": 1,
+    "falseAlarm": 10,
+    "hitRate": 93
+   },
+   "ge10cm": {
+    "observed": 2,
+    "hit": 2,
+    "miss": 0,
+    "falseAlarm": 3,
+    "hitRate": 100
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  "3": null,
+  "4-5": null,
+  "6-7": null,
+  "8+": null
+ },
+ "snowyDaysLead1to3": {
+  "n": 48,
+  "maeCm": 3.3,
+  "totalForecastCm": 386,
+  "totalObservedCm": 277,
+  "ratioObsToForecast": 0.72,
+  "ge5cm": {
+   "observed": 30,
+   "hit": 28,
+   "miss": 2,
+   "falseAlarm": 18,
+   "hitRate": 93
+  },
+  "ge10cm": {
+   "observed": 4,
+   "hit": 4,
+   "miss": 0,
+   "falseAlarm": 5,
+   "hitRate": 100
+  },
+  "ge20cm": {
+   "observed": 0,
+   "hit": 0,
+   "miss": 0,
+   "falseAlarm": 0,
+   "hitRate": null
+  }
+ },
+ "snowiestStations": [
+  {
+   "station": "22036",
+   "name": "Hidaka",
+   "resort": "hk_hidaka_kokusai_ski_resort",
+   "n": 2,
+   "maeCm": 7.2,
+   "totalForecastCm": 22,
+   "totalObservedCm": 36,
+   "ratioObsToForecast": 1.66,
+   "ge5cm": {
+    "observed": 2,
+    "hit": 2,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   },
+   "ge10cm": {
+    "observed": 2,
+    "hit": 2,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "20421",
+   "name": "Memuro",
+   "resort": "hk_memuro_ski_resort",
+   "n": 2,
+   "maeCm": 4,
+   "totalForecastCm": 30,
+   "totalObservedCm": 22,
+   "ratioObsToForecast": 0.73,
+   "ge5cm": {
+    "observed": 2,
+    "hit": 2,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   },
+   "ge10cm": {
+    "observed": 2,
+    "hit": 2,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "20356",
+   "name": "Shintoku",
+   "resort": "sahoro",
+   "n": 2,
+   "maeCm": 2.2,
+   "totalForecastCm": 22,
+   "totalObservedCm": 18,
+   "ratioObsToForecast": 0.81,
+   "ge5cm": {
+    "observed": 2,
+    "hit": 2,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 2,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "14206",
+   "name": "Eniwa-Shimamatsu",
+   "resort": "hk_f_village_snow_park",
+   "n": 2,
+   "maeCm": 0.3,
+   "totalForecastCm": 17,
+   "totalObservedCm": 16,
+   "ratioObsToForecast": 0.96,
+   "ge5cm": {
+    "observed": 2,
+    "hit": 2,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "16286",
+   "name": "Kimobetsu",
+   "resort": "rusutsu",
+   "n": 2,
+   "maeCm": 1.7,
+   "totalForecastCm": 13,
+   "totalObservedCm": 16,
+   "ratioObsToForecast": 1.26,
+   "ge5cm": {
+    "observed": 2,
+    "hit": 2,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "17112",
+   "name": "Mombetsu",
+   "resort": "hk_mombetsu_city_oyama_ski_area",
+   "n": 2,
+   "maeCm": 1.1,
+   "totalForecastCm": 15,
+   "totalObservedCm": 16,
+   "ratioObsToForecast": 1.04,
+   "ge5cm": {
+    "observed": 2,
+    "hit": 2,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "14191",
+   "name": "Koganeyu",
+   "resort": "hk_fus_snow_area",
+   "n": 2,
+   "maeCm": 0.5,
+   "totalForecastCm": 15,
+   "totalObservedCm": 14,
+   "ratioObsToForecast": 0.93,
+   "ge5cm": {
+    "observed": 2,
+    "hit": 2,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "15442",
+   "name": "Yubari",
+   "resort": "mount_racey",
+   "n": 2,
+   "maeCm": 2.3,
+   "totalForecastCm": 19,
+   "totalObservedCm": 14,
+   "ratioObsToForecast": 0.76,
+   "ge5cm": {
+    "observed": 2,
+    "hit": 2,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "16206",
+   "name": "Rankoshi",
+   "resort": "annupuri",
+   "n": 2,
+   "maeCm": 1.7,
+   "totalForecastCm": 11,
+   "totalObservedCm": 14,
+   "ratioObsToForecast": 1.32,
+   "ge5cm": {
+    "observed": 2,
+    "hit": 2,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "18174",
+   "name": "Nemuro-Nakashibetsu",
+   "resort": "hk_shibetsu_choei_kanayama_ski_area",
+   "n": 2,
+   "maeCm": 0.7,
+   "totalForecastCm": 15,
+   "totalObservedCm": 14,
+   "ratioObsToForecast": 0.91,
+   "ge5cm": {
+    "observed": 2,
+    "hit": 2,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "12691",
+   "name": "Ikutora",
+   "resort": "hk_kokusetsu_miinamifurano_ski_area",
+   "n": 2,
+   "maeCm": 6.4,
+   "totalForecastCm": 25,
+   "totalObservedCm": 12,
+   "ratioObsToForecast": 0.48,
+   "ge5cm": {
+    "observed": 2,
+    "hit": 2,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 2,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "11176",
+   "name": "Toyotomi",
+   "resort": "hk_toyotomi_onsen_ski_area",
+   "n": 2,
+   "maeCm": 1.2,
+   "totalForecastCm": 8,
+   "totalObservedCm": 10,
+   "ratioObsToForecast": 1.19,
+   "ge5cm": {
+    "observed": 2,
+    "hit": 1,
+    "miss": 1,
+    "falseAlarm": 0,
+    "hitRate": 50
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "12626",
+   "name": "Furano",
+   "resort": "furano",
+   "n": 2,
+   "maeCm": 3.7,
+   "totalForecastCm": 17,
+   "totalObservedCm": 10,
+   "ratioObsToForecast": 0.57,
+   "ge5cm": {
+    "observed": 2,
+    "hit": 2,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "14163",
+   "name": "Sapporo",
+   "resort": "bankei",
+   "n": 2,
+   "maeCm": 2.1,
+   "totalForecastCm": 14,
+   "totalObservedCm": 10,
+   "ratioObsToForecast": 0.7,
+   "ge5cm": {
+    "observed": 2,
+    "hit": 2,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "16217",
+   "name": "Kutchan",
+   "resort": "hanazono",
+   "n": 2,
+   "maeCm": 0.5,
+   "totalForecastCm": 10,
+   "totalObservedCm": 10,
+   "ratioObsToForecast": 0.99,
+   "ge5cm": {
+    "observed": 2,
+    "hit": 1,
+    "miss": 1,
+    "falseAlarm": 0,
+    "hitRate": 50
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "15356",
+   "name": "Iwamizawa",
+   "resort": "hk_hokkaido_green_land_white_park",
+   "n": 2,
+   "maeCm": 3.1,
+   "totalForecastCm": 14,
+   "totalObservedCm": 8,
+   "ratioObsToForecast": 0.56,
+   "ge5cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 2,
+    "hitRate": null
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "16091",
+   "name": "Otaru",
+   "resort": "asarigawa",
+   "n": 2,
+   "maeCm": 3.4,
+   "totalForecastCm": 15,
+   "totalObservedCm": 8,
+   "ratioObsToForecast": 0.54,
+   "ge5cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 2,
+    "hitRate": null
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "20186",
+   "name": "Nukabiragensenkyo",
+   "resort": "hk_nukabira_gensenkyo_ski_area",
+   "n": 2,
+   "maeCm": 6.6,
+   "totalForecastCm": 21,
+   "totalObservedCm": 8,
+   "ratioObsToForecast": 0.38,
+   "ge5cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 2,
+    "hitRate": null
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 1,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "21312",
+   "name": "Noboribetsu",
+   "resort": "hk_karurus_onsen_sanlaiva_ski_area",
+   "n": 2,
+   "maeCm": 4.2,
+   "totalForecastCm": 16,
+   "totalObservedCm": 8,
+   "ratioObsToForecast": 0.49,
+   "ge5cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 2,
+    "hitRate": null
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "12471",
+   "name": "Sounkyo",
+   "resort": "kurodake",
+   "n": 2,
+   "maeCm": 5.6,
+   "totalForecastCm": 15,
+   "totalObservedCm": 4,
+   "ratioObsToForecast": 0.26,
+   "ge5cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 2,
+    "hitRate": null
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "15241",
+   "name": "Takikawa",
+   "resort": "hk_mt_kamoi_kokusai_ski_resort",
+   "n": 2,
+   "maeCm": 4.4,
+   "totalForecastCm": 13,
+   "totalObservedCm": 4,
+   "ratioObsToForecast": 0.31,
+   "ge5cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 2,
+    "hitRate": null
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "31482",
+   "name": "Sukayu",
+   "resort": "hakkoda",
+   "n": 2,
+   "maeCm": 4.9,
+   "totalForecastCm": 14,
+   "totalObservedCm": 4,
+   "ratioObsToForecast": 0.29,
+   "ge5cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 2,
+    "hitRate": null
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "23191",
+   "name": "Lake Onuma",
+   "resort": "hakodate_nanae",
+   "n": 1,
+   "maeCm": 4.6,
+   "totalForecastCm": 6,
+   "totalObservedCm": 1,
+   "ratioObsToForecast": 0.18,
+   "ge5cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 1,
+    "hitRate": null
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "12442",
+   "name": "Asahikawa",
+   "resort": "santa_present",
+   "n": 1,
+   "maeCm": 6.3,
+   "totalForecastCm": 6,
+   "totalObservedCm": 0,
+   "ratioObsToForecast": 0,
+   "ge5cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 1,
+    "hitRate": null
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "15161",
+   "name": "Fukagawa",
+   "resort": "kamui",
+   "n": 2,
+   "maeCm": 6.6,
+   "totalForecastCm": 13,
+   "totalObservedCm": 0,
+   "ratioObsToForecast": 0,
+   "ge5cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 2,
+    "hitRate": null
+   },
+   "ge10cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  }
+ ],
+ "worstMisses": [
+  {
+   "station": "22036",
+   "name": "Hidaka",
+   "resort": "hk_hidaka_kokusai_ski_resort",
+   "date": "2026-12-08",
+   "forecastCm": 10,
+   "observedCm": 18,
+   "precipMm": 8.5
+  },
+  {
+   "station": "15161",
+   "name": "Fukagawa",
+   "resort": "kamui",
+   "date": "2026-12-08",
+   "forecastCm": 6.2,
+   "observedCm": 0,
+   "precipMm": 5.3
+  },
+  {
+   "station": "12691",
+   "name": "Ikutora",
+   "resort": "hk_kokusetsu_miinamifurano_ski_area",
+   "date": "2026-12-08",
+   "forecastCm": 12.1,
+   "observedCm": 6,
+   "precipMm": 9.5
+  },
+  {
+   "station": "20186",
+   "name": "Nukabiragensenkyo",
+   "resort": "hk_nukabira_gensenkyo_ski_area",
+   "date": "2026-12-08",
+   "forecastCm": 9.7,
+   "observedCm": 4,
+   "precipMm": 7.2
+  },
+  {
+   "station": "16091",
+   "name": "Otaru",
+   "resort": "asarigawa",
+   "date": "2026-12-08",
+   "forecastCm": 8.7,
+   "observedCm": 4,
+   "precipMm": 8.5
+  },
+  {
+   "station": "12471",
+   "name": "Sounkyo",
+   "resort": "kurodake",
+   "date": "2026-12-08",
+   "forecastCm": 6.5,
+   "observedCm": 2,
+   "precipMm": 5.3
+  },
+  {
+   "station": "31482",
+   "name": "Sukayu",
+   "resort": "hakkoda",
+   "date": "2026-12-08",
+   "forecastCm": 6.5,
+   "observedCm": 2,
+   "precipMm": 21.5
+  },
+  {
+   "station": "20421",
+   "name": "Memuro",
+   "resort": "hk_memuro_ski_resort",
+   "date": "2026-12-08",
+   "forecastCm": 15.3,
+   "observedCm": 11,
+   "precipMm": 13.1
+  },
+  {
+   "station": "15241",
+   "name": "Takikawa",
+   "resort": "hk_mt_kamoi_kokusai_ski_resort",
+   "date": "2026-12-08",
+   "forecastCm": 6.2,
+   "observedCm": 2,
+   "precipMm": 5.5
+  },
+  {
+   "station": "21312",
+   "name": "Noboribetsu",
+   "resort": "hk_karurus_onsen_sanlaiva_ski_area",
+   "date": "2026-12-08",
+   "forecastCm": 7.8,
+   "observedCm": 4,
+   "precipMm": 7.7
+  },
+  {
+   "station": "12626",
+   "name": "Furano",
+   "resort": "furano",
+   "date": "2026-12-08",
+   "forecastCm": 8.2,
+   "observedCm": 5,
+   "precipMm": 7.1
+  },
+  {
+   "station": "15356",
+   "name": "Iwamizawa",
+   "resort": "hk_hokkaido_green_land_white_park",
+   "date": "2026-12-08",
+   "forecastCm": 6.8,
+   "observedCm": 4,
+   "precipMm": 6.2
+  },
+  {
+   "station": "14163",
+   "name": "Sapporo",
+   "resort": "bankei",
+   "date": "2026-12-08",
+   "forecastCm": 7.2,
+   "observedCm": 5,
+   "precipMm": 6.7
+  },
+  {
+   "station": "11176",
+   "name": "Toyotomi",
+   "resort": "hk_toyotomi_onsen_ski_area",
+   "date": "2026-12-08",
+   "forecastCm": 3,
+   "observedCm": 5,
+   "precipMm": 2.6
+  },
+  {
+   "station": "16286",
+   "name": "Kimobetsu",
+   "resort": "rusutsu",
+   "date": "2026-12-08",
+   "forecastCm": 6,
+   "observedCm": 8,
+   "precipMm": 5.7
+  }
+ ]
+}
