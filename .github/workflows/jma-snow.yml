@@ -48,6 +48,13 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         run: python scripts/jp_resort_weather.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Score the SNOW EYE forecast against AMeDAS snowfall
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node scripts/forecast/score.mjs observe
       - name: Commit snapshots
         run: |
           git config user.name "github-actions[bot]"
@@ -56,6 +63,7 @@ jobs:
           if [ -f kma-snow.json ]; then git add kma-snow.json; fi
           if [ -f resort-weather.json ]; then git add resort-weather.json; fi
           if [ -f jp-resort-weather.json ]; then git add jp-resort-weather.json; fi
+          if [ -d scores ]; then git add scores; fi
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Update snow depth snapshots"
           for i in 1 2 3; do

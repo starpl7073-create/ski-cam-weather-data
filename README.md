@@ -42,3 +42,9 @@ Published to the `forecast` branch, replaced on every run:
 SNOW EYE turns this into top/mid/base snow with its own formula. The half-hourly snow-depth workflow starts the build when a new ECMWF run is out.
 
 - 출처: Contains modified ECMWF IFS open data (CC BY 4.0) — https://www.ecmwf.int/en/forecasts/datasets/open-data
+
+## scores/ — SNOW EYE forecast scoring
+
+- `scores/forecast/<run>.json` — each forecast run's daily snowfall at the AMeDAS snow station near each resort (station height), written right after the build.
+- `scores/observed/<date>.json` — AMeDAS 24 h snowfall for that Japan day (map at 00:00 JST next day).
+- `scores/summary.json` — accuracy by lead day (mean error, observed/forecast ratio, hit rate for ≥5/10/20 cm days), snowy days only (lead 1–3), the snowiest stations and the worst misses. Rebuilt every half hour by the snow-depth workflow.

@@ -103,3 +103,27 @@ test('earlier runs are kept in front as the past days (up to 96 h), only for the
   assert.equal(keepPast(next, { ...prev, z: 900 }), next, 'grid point changed');
   assert.equal(keepPast(next, { ...prev, start: '2026-11-20T10:00' }), next, 'gap between runs');
 });
+
+test('scoring: daily snow at the station height, paired with AMeDAS, snowy days counted', async () => {
+  const { dailyAt, stationsFrom, archiveRun, summarize, snowCm } = await import('../scripts/forecast/score.mjs');
+  assert.equal(snowCm(10, -5, 95), 12.5, '10 mm at -5 C -> 12.5 cm');
+  assert.equal(snowCm(10, 8, 60), 0, 'rain');
+  // 2026-12-09 00:00 JST hour belongs to 12-08; a full 12-09 day needs hours 01..24
+  const entry = { z: 1000, start: '2026-12-08T22:00', t: Array(72).fill(-50), rh: Array(72).fill(95), p: Array(72).fill(100) };
+  const days = dailyAt(entry, 1000);
+  assert.deepEqual(Object.keys(days), ['2026-12-09', '2026-12-10']);
+  assert.equal(days['2026-12-09'][1], 24, '24 mm');
+  assert.equal(days['2026-12-09'][0], Math.round(24 * 1.25 * 10) / 10);
+  const stations = stationsFrom({ resorts: {
+    goryu: { status: 'ok', station_id: '48141', station_alt_m: 703, distance_km: 5, station_name_en: 'Hakuba' },
+    happo: { status: 'ok', station_id: '48141', station_alt_m: 703, distance_km: 2, station_name_en: 'Hakuba' },
+    x: { status: 'no_station_within_range' } } });
+  assert.deepEqual(Object.keys(stations), ['48141']);
+  assert.equal(stations['48141'].resort, 'happo', 'closest resort');
+  const a = archiveRun({ run: '2026-12-08T12:00:00.000Z' }, { happo: entry }, stations);
+  const s = summarize([a], { '2026-12-09': { '48141': 25 }, '2026-12-10': { '48141': 2 } });
+  assert.equal(s.byLead['1'].n, 1);
+  assert.equal(s.byLead['1'].ge20cm.hit, 1);
+  assert.equal(s.byLead['2'].ge5cm.falseAlarm, 1);
+  assert.equal(s.snowiestStations[0].station, '48141');
+});

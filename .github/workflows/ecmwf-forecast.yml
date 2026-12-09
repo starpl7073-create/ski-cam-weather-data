@@ -62,3 +62,18 @@ jobs:
           git -c user.name="github-actions[bot]" -c user.email="41898283+github-actions[bot]@users.noreply.github.com" \
             commit -qm "ECMWF $(node -p "require('./index.json').run")"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" forecast
+      - name: Archive the run for scoring against AMeDAS
+        if: steps.build.outputs.result == 'built'
+        continue-on-error: true
+        run: |
+          node scripts/forecast/score.mjs archive --out out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add scores
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Archive SNOW EYE forecast for scoring"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 5
+          done
+          exit 1
