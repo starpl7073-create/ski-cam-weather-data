@@ -39,6 +39,17 @@ function fakeEcmwf() {
     const base = fileBase('https://data.ecmwf.int/forecasts', '20261208', 0, '0p1', step);
     files.set(base + '.index', index.map(l => JSON.stringify(l)).join('\n'));
     files.set(base + '.grib2', grib);
+    // pressure levels: t falls 6.5 K per km from 2 C at 1464 m, gh by level, r 95 %, wind 6/8 m/s
+    const pl = [];
+    for (const [L, gh] of [[1000, 100], [925, 750], [850, 1500], [700, 3000]]) {
+      for (const [param, v] of [['t', 273.15 + 2 - (gh - 1464) * 0.0065], ['r', 95], ['gh', gh], ['u', 6], ['v', 8]]) pl.push([param, String(L), simpleGrib(v)]);
+    }
+    let off = 0; const pidx = [], pparts = [];
+    for (const [param, levelist, bytes] of pl) { pidx.push({ param, levelist, _offset: off, _length: bytes.length }); pparts.push(bytes); off += bytes.length; }
+    const pg = new Uint8Array(off); let q = 0; for (const b of pparts) { pg.set(b, q); q += b.length; }
+    const pbase = fileBase('https://data.ecmwf.int/forecasts', '20261208', 0, '0p1', step, 'pl');
+    files.set(pbase + '.index', pidx.map(l => JSON.stringify(l)).join('\n'));
+    files.set(pbase + '.grib2', pg);
   }
   let gribRequests = 0;
   const fetchImpl = async (url, options = {}) => {
@@ -61,7 +72,7 @@ test('one run gives every resort a compact hourly file, each field downloaded on
   const points = { goryu: [36.663, 137.838], ng_nozawa: [36.922, 138.451], yongpyong: [37.646, 128.681] };
   const now = Date.parse('2026-12-08T09:00:00Z');
   assert.equal(await build({ points, out, fetchImpl: ecmwf.fetchImpl, now, runId: undefined, concurrency: 2 }), 'built');
-  const fields = runSteps(0).length * 5 + 1;
+  const fields = runSteps(0).length * (5 + 20) + 1;
   assert.equal(ecmwf.count(), fields, 'points share the downloads');
   const g = JSON.parse(await readFile(join(out, 'ecmwf', 'goryu.json'), 'utf8'));
   assert.equal(g.run, '2026-12-08T00:00:00.000Z');
@@ -72,6 +83,11 @@ test('one run gives every resort a compact hourly file, each field downloaded on
   assert.equal(g.t[0], Math.round((2 - 1 / 120) * 10));
   assert.ok(g.rh.every(v => v > 85 && v <= 100));
   assert.equal(g.w[0], 50, '3/4 m/s components -> 5 m/s');
+  assert.deepEqual(g.pl.levels, [1000, 925, 850, 700]);
+  assert.equal(g.pl.gh[2][0], 1500);
+  assert.equal(g.pl.ws[2][0], 100);
+  assert.equal(g.pl.t[2].length, 360);
+  assert.equal(g.g[0], null, 'no gusts in the fake data');
   const index = JSON.parse(await readFile(join(out, 'index.json'), 'utf8'));
   assert.equal(index.points, 3);
   assert.equal(index.hours, 360);
@@ -335,4 +351,18 @@ test('operator webcam check is scored at the height it was made (top) over its o
   assert.equal(p.level, 'top');
   assert.equal(p.manual, true);
   assert.ok(p.fc > 30, 'about 29 mm at -12 C on top');
+});
+
+test('past and GFS tail hours keep the pressure-level arrays aligned (null where unknown)', async () => {
+  const { keepPast, appendTail, seriesNames, getSeries } = await import('../scripts/forecast/build.mjs');
+  const pl = n => ({ levels: [1000, 925, 850, 700], gh: Array(4).fill(0).map(() => Array(n).fill(1500)), t: Array(4).fill(0).map(() => Array(n).fill(-50)),
+    r: Array(4).fill(0).map(() => Array(n).fill(90)), ws: Array(4).fill(0).map(() => Array(n).fill(80)) });
+  const mk = (start, n) => ({ z: 1464, start, t: Array(n).fill(-50), rh: Array(n).fill(90), p: Array(n).fill(0), w: Array(n).fill(30), g: Array(n).fill(90), pl: pl(n) });
+  const kept = keepPast(mk('2026-12-08T22:00', 360), mk('2026-12-08T10:00', 360));
+  assert.equal(kept.past, 12);
+  for (const name of seriesNames(kept)) assert.equal(getSeries(kept, name).length, 372, name);
+  const tail = appendTail(kept, { z: 1000, times: [Date.UTC(2026, 11, 23, 13) ], t: [-5], rh: [80], p: [0.1], w: [4] }, { ms: Date.UTC(2026, 11, 8, 18) });
+  for (const name of seriesNames(tail)) assert.equal(getSeries(tail, name).length, 373, name);
+  assert.equal(tail.pl.t[2][372], null);
+  assert.equal(tail.g[372], null);
 });

@@ -21,10 +21,10 @@ export function runSteps(hour) {
   return steps;
 }
 
-export function fileBase(mirror, date, hour, resolution, step) {
+export function fileBase(mirror, date, hour, resolution, step, kind = 'sfc') {
   const hh = String(hour).padStart(2, '0');
   const stream = hour === 0 || hour === 12 ? 'oper' : 'scda';
-  return `${mirror}/${date}/${hh}z/ifs/${resolution}/${stream}/${date}${hh}0000-${step}h-${stream}-fc${resolution === '0p1' ? '-sfc' : ''}`;
+  return `${mirror}/${date}/${hh}z/ifs/${resolution}/${stream}/${date}${hh}0000-${step}h-${stream}-fc${resolution === '0p1' ? '-' + kind : ''}`;
 }
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -47,13 +47,13 @@ async function fetchWithRetry(urls, options, check, { fetchImpl = fetch, attempt
   throw lastError;
 }
 
-async function readIndex(date, hour, resolution, step, opts) {
-  const urls = MIRRORS.map(m => fileBase(m, date, hour, resolution, step) + '.index');
+async function readIndex(date, hour, resolution, step, opts, kind = 'sfc') {
+  const urls = MIRRORS.map(m => fileBase(m, date, hour, resolution, step, kind) + '.index');
   return fetchWithRetry(urls, {}, async r => (await r.text()).trim().split('\n').map(line => JSON.parse(line)), opts);
 }
 
-async function readField(date, hour, resolution, step, entry, opts) {
-  const urls = MIRRORS.map(m => fileBase(m, date, hour, resolution, step) + '.grib2');
+async function readField(date, hour, resolution, step, entry, opts, kind = 'sfc') {
+  const urls = MIRRORS.map(m => fileBase(m, date, hour, resolution, step, kind) + '.grib2');
   const range = `bytes=${entry._offset}-${entry._offset + entry._length - 1}`;
   return fetchWithRetry(urls, { headers: { Range: range } }, async r => {
     if (r.status !== 206) throw new Error('Range not honoured');
@@ -77,25 +77,38 @@ export async function latestRun({ now = Date.now(), resolution = '0p1', fetchImp
   throw new Error('No complete ECMWF run found');
 }
 
-// Collect 2t, 2d, 10 m wind (10u/10v) and accumulated tp at every step for every point, plus model orography.
-export async function collectPoints(points, { date, hour, resolution = '0p1', fetchImpl = fetch, concurrency = 2, log = () => {} } = {}) {
+// Pressure levels that cover ski slopes (about 100 m, 750 m, 1,500 m and 3,000 m) and what is read on them.
+export const PRESSURE_LEVELS = [1000, 925, 850, 700];
+export const PRESSURE_PARAMS = ['t', 'r', 'gh', 'u', 'v'];
+
+// Collect 2t, 2d, 10 m wind (10u/10v), gusts (10fg) and accumulated tp at every step for every point, plus model
+// orography; with `pressure`, also t/r/gh/u/v on the pressure levels (stored as e.g. 't850').
+export async function collectPoints(points, { date, hour, resolution = '0p1', fetchImpl = fetch, concurrency = 2, log = () => {},
+  pressure = [], gusts = false } = {}) {
   const steps = runSteps(hour);
   const opts = { fetchImpl };
   const series = points.map(() => ({ z: null, steps: {} }));
   const jobs = [];
-  for (const step of steps) for (const param of ['2t', '2d', 'tp', '10u', '10v', ...(step === 0 ? ['z'] : [])]) jobs.push([step, param]);
+  for (const step of steps) {
+    for (const param of ['2t', '2d', 'tp', '10u', '10v', ...(step === 0 ? ['z'] : []), ...(gusts && step > 0 ? ['10fg'] : [])]) jobs.push([step, 'sfc', param, null]);
+    for (const level of pressure) for (const param of PRESSURE_PARAMS) jobs.push([step, 'pl', param, level]);
+  }
   const indexes = new Map();
   let next = 0, done = 0;
   const worker = async () => {
     while (next < jobs.length) {
-      const [step, param] = jobs[next++];
-      if (!indexes.has(step)) indexes.set(step, readIndex(date, hour, resolution, step, opts));
-      const entry = (await indexes.get(step)).find(line => line.param === param);
-      if (!entry) throw new Error(`Missing ${param} at step ${step}`);
-      const bytes = await readField(date, hour, resolution, step, entry, opts);
+      const [step, kind, param, level] = jobs[next++];
+      const key = step + kind;
+      if (!indexes.has(key)) indexes.set(key, readIndex(date, hour, resolution, step, opts, kind));
+      const entry = (await indexes.get(key)).find(line => line.param === param && (level === null || String(line.levelist) === String(level)));
+      if (!entry) {
+        if (param === '10fg') continue; // gusts are optional
+        throw new Error(`Missing ${param}${level ?? ''} at step ${step}`);
+      }
+      const bytes = await readField(date, hour, resolution, step, entry, opts, kind);
       valuesAt(bytes, points).forEach((p, i) => {
         if (param === 'z') { series[i].z = p.value / 9.80665; series[i].grid = [p.lat, p.lon]; }
-        else (series[i].steps[step] ??= {})[param] = p.value;
+        else (series[i].steps[step] ??= {})[level === null ? param : param + level] = p.value;
       });
       if (++done % 20 === 0) log(`${done}/${jobs.length}`);
     }

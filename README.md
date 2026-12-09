@@ -37,7 +37,7 @@ Collected by `scripts/jp_resort_weather.py`. A source that fails keeps its resor
 Published to the `forecast` branch, replaced on every run:
 
 - `index.json` — run time, build time, number of points
-- `ecmwf/<resort id>.json` — `start` (first hour, Japan time), `z` (model grid height, m), `t` (2 m temperature at that height, 0.1 °C), `rh` (%), `p` (precipitation in the hour, 0.01 mm). For a slope at height h: t + (z − h) × 0.0065.
+- `ecmwf/<resort id>.json` — `start` (first hour, Japan time), `z` (model grid height, m), `t` (2 m temperature at that height, 0.1 °C), `rh` (%), `p` (precipitation in the hour, 0.01 mm), `w` (10 m wind, 0.1 m/s), `g` (gust), and `pl`: the air above on the 1000/925/850/700 hPa levels (`gh` height m, `t`, `r` %, `ws` wind) so the slope heights get the model's real temperature, humidity and wind instead of a fixed 0.65 °C per 100 m.
 
 The 36 h after the ECMWF run ends (its open data stops at 360 h) come from NOAA GFS 0.25° (public domain, AWS open-data mirror) moved to the same grid height (`tail` in the file), so day 16 is complete.
 

@@ -13,6 +13,9 @@
 //     rh     2 m relative humidity, % (integer)
 //     p      precipitation in the hour ending at that time, 0.01 mm (integer)
 //     w      10 m wind speed, 0.1 m/s (integer; null where a source had none)
+//     g      10 m wind gust (max over the model step), 0.1 m/s
+//     pl     the air above, per pressure level: {levels:[1000,925,850,700], gh (m), t (0.1 °C), r (%), ws (0.1 m/s)},
+//            each an array per level; lets SNOW EYE use the real temperature, humidity and wind at slope height
 //   <out>/index.json  { run, built, model, points, attribution }
 // The SNOW EYE page/server turns this into top/mid/base rows and snow with its own formula.
 //
@@ -20,7 +23,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { collectPoints, latestRun } from './ecmwf-factory.mjs';
+import { collectPoints, latestRun, PRESSURE_LEVELS } from './ecmwf-factory.mjs';
 import { regionOf } from './score.mjs';
 import { gfsHourly, latestGfsRun } from './gfs.mjs';
 
@@ -38,7 +41,9 @@ const jst = ms => new Date(ms + 9 * 3600000).toISOString().slice(0, 13) + ':00';
 // Hourly values at the grid height. 2t/2d are interpolated between steps; accumulated tp is spread evenly
 // over each step interval (the value at hh:00 is the preceding hour, as in Open-Meteo).
 export function hourlyAtGrid(point, steps, runMs) {
-  const out = { start: jst(runMs + (steps[0] + 1) * 3600000), t: [], rh: [], p: [], w: [] };
+  const out = { start: jst(runMs + (steps[0] + 1) * 3600000), t: [], rh: [], p: [], w: [], g: [] };
+  const levels = PRESSURE_LEVELS.filter(L => Number.isFinite(point.steps[steps[0]]?.['t' + L]));
+  if (levels.length) out.pl = { levels, gh: levels.map(() => []), t: levels.map(() => []), r: levels.map(() => []), ws: levels.map(() => []) };
   for (let k = 1; k < steps.length; k++) {
     const a = steps[k - 1], b = steps[k], A = point.steps[a], B = point.steps[b];
     if (!A || !B) throw new Error(`missing step ${a}/${b}`);
@@ -52,6 +57,14 @@ export function hourlyAtGrid(point, steps, runMs) {
       out.p.push(Math.round(rain * 100));
       const u = A['10u'] + (B['10u'] - A['10u']) * w, v = A['10v'] + (B['10v'] - A['10v']) * w;
       out.w.push(Number.isFinite(u) && Number.isFinite(v) ? Math.round(Math.hypot(u, v) * 10) : null);
+      out.g.push(Number.isFinite(B['10fg']) ? Math.round(B['10fg'] * 10) : null); // max gust over the step
+      levels.forEach((L, li) => {
+        const lin = k => A[k + L] + (B[k + L] - A[k + L]) * w;
+        out.pl.gh[li].push(Math.round(lin('gh')));
+        out.pl.t[li].push(Math.round((lin('t') - 273.15) * 10));
+        out.pl.r[li].push(Math.round(Math.max(0, Math.min(100, lin('r')))));
+        out.pl.ws[li].push(Math.round(Math.hypot(lin('u'), lin('v')) * 10));
+      });
     }
   }
   return out;
@@ -73,8 +86,8 @@ export function appendTail(entry, g, gfsRun) {
     expect += hourMs;
   });
   if (!t.length) return entry;
-  return { ...entry, t: [...entry.t, ...t], rh: [...entry.rh, ...rh], p: [...entry.p, ...p],
-    ...(entry.w ? { w: [...entry.w, ...wind] } : {}),
+  const add = { t, rh, p, w: wind };
+  return { ...mapSeries(entry, (arr, name) => [...arr, ...(add[name] || Array(t.length).fill(null))]),
     tail: { model: 'gfs', run: new Date(gfsRun.ms).toISOString(), hours: t.length } };
 }
 const hourOf = stamp => Date.parse(stamp + ':00Z');
@@ -84,6 +97,27 @@ export const PAST_HOURS = 96;
 // The past days: hours of earlier runs before the new run's first hour (the first 12 h of each run, the
 // most accurate part) are kept in front, up to PAST_HOURS, so the page can show the last 3 days.
 // Only kept when the grid point is the same.
+// Every hourly array of a file, by name ('t', 'rh', 'p', 'w', 'g', 'pl.t.2', ...), so past/tail hours stay aligned.
+export function seriesNames(entry) {
+  const names = ['t', 'rh', 'p', 'w', 'g'].filter(k => Array.isArray(entry[k]));
+  if (entry.pl) for (const k of ['gh', 't', 'r', 'ws']) entry.pl.levels.forEach((_, li) => names.push(`pl.${k}.${li}`));
+  return names;
+}
+export function getSeries(entry, name) {
+  if (!name.startsWith('pl.')) return entry[name];
+  const [, k, li] = name.split('.');
+  return entry.pl?.[k]?.[Number(li)];
+}
+export function mapSeries(entry, fn) {
+  const out = { ...entry };
+  for (const k of ['t', 'rh', 'p', 'w', 'g']) if (Array.isArray(entry[k])) out[k] = fn(entry[k], k);
+  if (entry.pl) {
+    out.pl = { ...entry.pl };
+    for (const k of ['gh', 't', 'r', 'ws']) out.pl[k] = entry.pl[k].map((arr, li) => fn(arr, `pl.${k}.${li}`));
+  }
+  return out;
+}
+
 export function keepPast(entry, previous) {
   if (!previous || previous.z !== entry.z || !Array.isArray(previous.t)) return entry;
   const start = hourOf(entry.start), prevStart = hourOf(previous.start);
@@ -91,9 +125,11 @@ export function keepPast(entry, previous) {
   const from = Math.max(prevStart, start - PAST_HOURS * hourMs);
   const a = (from - prevStart) / hourMs, b = Math.min((start - prevStart) / hourMs, previous.t.length);
   if (b <= a || b < (start - prevStart) / hourMs) return entry; // gap between runs: do not join
-  return { ...entry, start: stampOf(from), past: b - a,
-    t: [...previous.t.slice(a, b), ...entry.t], rh: [...previous.rh.slice(a, b), ...entry.rh], p: [...previous.p.slice(a, b), ...entry.p],
-    ...(entry.w ? { w: [...(Array.isArray(previous.w) ? previous.w.slice(a, b) : Array(b - a).fill(null)), ...entry.w] } : {}) };
+  const samePl = JSON.stringify(previous.pl?.levels) === JSON.stringify(entry.pl?.levels);
+  return { ...mapSeries(entry, (arr, name) => {
+    const prev = name.startsWith('pl.') && !samePl ? null : getSeries(previous, name);
+    return [...(Array.isArray(prev) && prev.length >= b ? prev.slice(a, b) : Array(b - a).fill(null)), ...arr];
+  }), start: stampOf(from), past: b - a };
 }
 
 export function checkPoint(entry) {
@@ -103,6 +139,7 @@ export function checkPoint(entry) {
   if (entry.t.some(v => !Number.isInteger(v) || v < -600 || v > 450)) throw new Error(`${entry.id}: bad t`);
   if (entry.rh.some(v => !Number.isInteger(v) || v < 0 || v > 100)) throw new Error(`${entry.id}: bad rh`);
   if (entry.p.some(v => !Number.isInteger(v) || v < 0 || v > 20000)) throw new Error(`${entry.id}: bad p`);
+  for (const name of seriesNames(entry)) if (getSeries(entry, name).length !== n) throw new Error(`${entry.id}: ${name} length`);
   if (entry.w && (entry.w.length !== n || entry.w.some(v => v !== null && (!Number.isInteger(v) || v < 0 || v > 1000)))) throw new Error(`${entry.id}: bad w`);
 }
 
@@ -124,7 +161,8 @@ export async function build({ points, out = OUT, res = RES, force = FORCE, fetch
   }
   log(`building ECMWF ${RES} run ${runIso} for ${ids.length} points`);
   const { steps, series } = await collectPoints(ids.map(id => points[id]), {
-    ...run, resolution: RES, concurrency, fetchImpl, log
+    ...run, resolution: RES, concurrency, fetchImpl, log,
+    pressure: process.env.ECMWF_PRESSURE === 'off' ? [] : PRESSURE_LEVELS, gusts: true
   });
   // GFS fills the 36 h after the ECMWF run ends (ECMWF open data stops at 360 h) so day 16 is complete.
   const lastMs = runMs + steps[steps.length - 1] * 3600000;

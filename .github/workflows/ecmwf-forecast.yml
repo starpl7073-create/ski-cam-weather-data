@@ -46,7 +46,7 @@ jobs:
         if: inputs.seed_from != ''
         env:
           SEED: ${{ inputs.seed_from }}
-          ECMWF_CONCURRENCY: "4"
+          ECMWF_CONCURRENCY: "8"
         run: |
           latest=$(node -e "import('./scripts/forecast/ecmwf-factory.mjs').then(m=>m.latestRun()).then(r=>console.log(r.date+String(r.hour).padStart(2,'0')))")
           run="$SEED"
@@ -58,7 +58,7 @@ jobs:
       - name: Build from the newest ECMWF run
         id: build
         env:
-          ECMWF_CONCURRENCY: "4"
+          ECMWF_CONCURRENCY: "8"
         run: |
           result=$(node scripts/forecast/build.mjs --out out ${{ (inputs.force || inputs.seed_from != '') && '--force' || '' }})
           echo "result=$result" >> "$GITHUB_OUTPUT"
