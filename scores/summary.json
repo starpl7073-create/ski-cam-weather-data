@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T01:27:29.159Z",
+ "updated": "2026-12-09T01:40:20.075Z",
  "observedDays": 5,
  "from": "2026-12-03",
  "to": "2026-12-08",
@@ -871,6 +871,50 @@
    }
   }
  ],
+ "learnedFactors": {
+  "hokkaido": {
+   "factor": 0.79,
+   "raw": 0.69,
+   "pairs": 57,
+   "observedCm": 283,
+   "forecastCm": 412
+  },
+  "tohoku": {
+   "factor": 1,
+   "raw": 0.29,
+   "pairs": 2,
+   "observedCm": 4,
+   "forecastCm": 14
+  },
+  "central": {
+   "factor": 1,
+   "raw": 1,
+   "pairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0
+  },
+  "hokuriku_gifu": {
+   "factor": 1,
+   "raw": 1,
+   "pairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0
+  },
+  "west": {
+   "factor": 1,
+   "raw": 1,
+   "pairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0
+  },
+  "korea": {
+   "factor": 1,
+   "raw": 1,
+   "pairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0
+  }
+ },
  "worstMisses": [
   {
    "station": "22036",
