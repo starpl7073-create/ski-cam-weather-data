@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-10",
+ "resorts": {
+  "gt_katashina": {
+   "at": "2026-12-10 08:00",
+   "snow24": null,
+   "temp": 2,
+   "source": "가타시나 고원 공식",
+   "assumedTime": true
+  },
+  "gt_tambara": {
+   "at": "2026-12-10 08:00",
+   "snow24": null,
+   "temp": 2,
+   "source": "탄바라 스키파크 공식",
+   "assumedTime": true
+  },
+  "kiroro": {
+   "at": "2026-12-10 08:00",
+   "snow24": 16,
+   "temp": -5,
+   "tempTop": -8,
+   "tempLevel": "base",
+   "source": "키로로 공식"
+  },
+  "ng_shiga_ichinose": {
+   "at": "2026-12-10 08:00",
+   "snow24": null,
+   "temp": 3,
+   "source": "시가고원 공식",
+   "assumedTime": true
+  },
+  "ng_shiga_kumanoyu": {
+   "at": "2026-12-10 08:00",
+   "snow24": null,
+   "temp": 1,
+   "source": "시가고원 공식",
+   "assumedTime": true
+  },
+  "ng_shiga_shibutoge": {
+   "at": "2026-12-10 08:00",
+   "snow24": null,
+   "temp": 4,
+   "source": "시가고원 공식",
+   "assumedTime": true
+  },
+  "ng_shiga_takamagahara": {
+   "at": "2026-12-10 08:00",
+   "snow24": null,
+   "temp": 2,
+   "source": "시가고원 공식",
+   "assumedTime": true
+  },
+  "ng_shiga_yakebitai": {
+   "at": "2026-12-10 08:00",
+   "snow24": null,
+   "temp": 1,
+   "source": "시가고원 공식",
+   "assumedTime": true
+  },
+  "ng_shiga_yokoteyama": {
+   "at": "2026-12-10 08:00",
+   "snow24": null,
+   "temp": 5,
+   "source": "시가고원 공식",
+   "assumedTime": true
+  }
+ }
+}
