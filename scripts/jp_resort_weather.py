@@ -380,7 +380,15 @@ def parse_geto(html):
 YUKIYAMA_API = "https://web-api.yukiyama.biz/web-api/latest-weather/backward?lang=en&skiareaId={}"
 # The yukiyama data service does not answer requests from servers (only from the
 # official pages in a browser), so no resorts are collected from it here.
-YUKIYAMA_RESORTS = {}
+# Ski areas whose official pages load their weather from yukiyama (skiareaId found in the official page's requests).
+NISEKO_PAGE = "https://www.niseko.ne.jp/en/niseko-lift-status/"
+YUKIYAMA_RESORTS = {
+    "hirafu": (390, "니세코 그랑 히라후 공식", NISEKO_PAGE),
+    "niseko": (390, "니세코 그랑 히라후 공식", NISEKO_PAGE),
+    "hanazono": (379, "니세코 하나조노 공식", NISEKO_PAGE),
+    "annupuri": (393, "니세코 안누푸리 공식", NISEKO_PAGE),
+    "niseko_village": (394, "니세코 빌리지 공식", NISEKO_PAGE),
+}
 TOP_WORDS = re.compile(r"top|peak|summit|山頂|頂上|上部", re.I)
 
 
