@@ -357,14 +357,21 @@ async function observe({ now = Date.now(), days = Number(process.env.OBSERVE_DAY
 export function collectReports(weather, now = Date.now()) {
   const byDate = {};
   for (const [id, r] of Object.entries(weather.resorts || {})) {
-    if (r.status !== 'ok' || typeof r.reported_at !== 'string' || !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(r.reported_at)) continue;
+    if (r.status !== 'ok' || typeof r.reported_at !== 'string') continue;
+    // date-only reports are the morning report of that day: taken as 08:00
+    const stamp = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(r.reported_at) ? r.reported_at
+      : /^\d{4}-\d{2}-\d{2}$/.test(r.reported_at) ? r.reported_at + ' 08:00' : null;
+    if (!stamp) continue;
     // measurements only: skip sources that post a forecast or someone else's value (e.g. '게시 예보값', '외부 값')
     if (/예보|외부|forecast/i.test(r.source_name || '')) continue;
-    const ms = at(r.reported_at), hour = Number(r.reported_at.slice(11, 13));
+    const ms = at(stamp), hour = Number(stamp.slice(11, 13));
     if (now + 9 * 3600000 - ms > 20 * 3600000 || hour < 5) continue;
-    const snow24 = Number.isFinite(r.snowfall_24h_cm) ? r.snowfall_24h_cm : null, temp = Number.isFinite(r.temperature_c) ? r.temperature_c : null;
+    let snow24 = Number.isFinite(r.snowfall_24h_cm) ? r.snowfall_24h_cm : null;
+    const temp = Number.isFinite(r.temperature_c) ? r.temperature_c : null;
+    // more new snow than snow on the ground is a wrong reading (e.g. 27 cm new on a 0 cm base)
+    if (snow24 !== null && Number.isFinite(r.snow_depth_cm) && snow24 > r.snow_depth_cm + 5) snow24 = null;
     if (snow24 === null && temp === null) continue;
-    (byDate[r.reported_at.slice(0, 10)] ??= {})[id] = { at: r.reported_at, snow24, temp, source: r.source_name };
+    (byDate[stamp.slice(0, 10)] ??= {})[id] = { at: stamp, snow24, temp, source: r.source_name, ...(stamp !== r.reported_at ? { assumedTime: true } : {}) };
   }
   return byDate;
 }

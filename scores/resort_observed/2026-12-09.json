@@ -39,9 +39,10 @@
   },
   "ng_madarao": {
    "at": "2026-12-09 10:50",
-   "snow24": 27,
+   "snow24": null,
    "temp": 2.8,
-   "source": "마다라오 공식 (이이야마시 마다라오 관측소)"
+   "source": "마다라오 공식 (이이야마시 마다라오 관측소)",
+   "note": "27 cm new on a 0 cm base: dropped"
   },
   "tomamu": {
    "at": "2026-12-09 09:00",

@@ -187,12 +187,17 @@ test('resort reports: morning snapshot, paired with the run before, factor and t
   const weather = { resorts: {
     kiroro: { status: 'ok', reported_at: '2026-12-09 08:00', snowfall_24h_cm: 16, temperature_c: -5, source_name: 'Kiroro' },
     old: { status: 'ok', reported_at: '2026-12-03 09:16', snowfall_24h_cm: 0 },
-    nodate: { status: 'ok', reported_at: '2026-12-09', snowfall_24h_cm: 5 },
+    dateonly: { status: 'ok', reported_at: '2026-12-09', snowfall_24h_cm: 5, snow_depth_cm: 40 },
+    wrong: { status: 'ok', reported_at: '2026-12-09 12:10', snowfall_24h_cm: 27, snow_depth_cm: 0, temperature_c: 2.8 },
     night: { status: 'ok', reported_at: '2026-12-09 02:00', snowfall_24h_cm: 5 },
     posted: { status: 'ok', reported_at: '2026-12-09 07:15', snowfall_24h_cm: 5, source_name: '마루누마 고원 공식 (게시 예보값)' } } };
   const reports = collectReports(weather, now);
   assert.deepEqual(Object.keys(reports), ['2026-12-09']);
-  assert.deepEqual(Object.keys(reports['2026-12-09']), ['kiroro']);
+  assert.deepEqual(Object.keys(reports['2026-12-09']).sort(), ['dateonly', 'kiroro', 'wrong']);
+  assert.equal(reports['2026-12-09'].dateonly.at, '2026-12-09 08:00');
+  assert.equal(reports['2026-12-09'].dateonly.assumedTime, true);
+  assert.equal(reports['2026-12-09'].wrong.snow24, null, '27 cm new on a 0 cm base is dropped');
+  assert.equal(reports['2026-12-09'].wrong.temp, 2.8);
   // forecast file at grid height 562 m, -10 C, 0.4 mm/h all the time; run 2026-12-07 12 UTC (21 JST)
   const file = { z: 562, start: '2026-12-07T22:00', t: Array(200).fill(-100), rh: Array(200).fill(90), p: Array(200).fill(40) };
   const run = archiveRun({ run: '2026-12-07T12:00:00.000Z' }, {}, {}, { kiroro: file });
