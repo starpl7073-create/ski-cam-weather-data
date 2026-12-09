@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T05:41:46.514Z",
+ "updated": "2026-12-09T06:12:14.250Z",
  "observedDays": 5,
  "from": "2026-12-03",
  "to": "2026-12-08",
@@ -1515,9 +1515,226 @@
    "rawRatio": null,
    "tempPairs": 2,
    "rawTempDiff": 1.8
+  },
+  "alpensia": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null
+  },
+  "elysian": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null
+  },
+  "high1": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null
+  },
+  "jisan": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null
+  },
+  "konjiam": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null
+  },
+  "muju": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null
+  },
+  "o2": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null
+  },
+  "oak": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null
+  },
+  "phoenix": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null
+  },
+  "vivaldi": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null
+  },
+  "welli": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null
+  },
+  "yongpyong": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null
   }
  },
- "koreaCheck": {},
+ "koreaCheck": {
+  "alpensia": [
+   {
+    "at": "2026-12-09 08:00",
+    "obs": 8.7,
+    "fc": 10.6,
+    "kind": "kma_depth"
+   }
+  ],
+  "elysian": [
+   {
+    "at": "2026-12-09 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth"
+   }
+  ],
+  "high1": [
+   {
+    "at": "2026-12-09 08:00",
+    "obs": 0.3,
+    "fc": 2.9,
+    "kind": "kma_depth"
+   }
+  ],
+  "jisan": [
+   {
+    "at": "2026-12-09 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth"
+   }
+  ],
+  "konjiam": [
+   {
+    "at": "2026-12-09 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth"
+   }
+  ],
+  "muju": [
+   {
+    "at": "2026-12-09 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth"
+   }
+  ],
+  "o2": [
+   {
+    "at": "2026-12-09 08:00",
+    "obs": 0.3,
+    "fc": 6.3,
+    "kind": "kma_depth"
+   }
+  ],
+  "oak": [
+   {
+    "at": "2026-12-09 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth"
+   }
+  ],
+  "phoenix": [
+   {
+    "at": "2026-12-09 08:00",
+    "obs": 8.7,
+    "fc": 2.1,
+    "kind": "kma_depth"
+   }
+  ],
+  "vivaldi": [
+   {
+    "at": "2026-12-09 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth"
+   }
+  ],
+  "welli": [
+   {
+    "at": "2026-12-09 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth"
+   }
+  ],
+  "yongpyong": [
+   {
+    "at": "2026-12-09 08:00",
+    "obs": 8.7,
+    "fc": 9.3,
+    "kind": "kma_depth"
+   }
+  ]
+ },
  "resortRule": {
   "snowyCm": 3,
   "minSnowPairs": 3,
@@ -1571,11 +1788,11 @@
   },
   "korea": {
    "factor": 1,
-   "raw": 1,
-   "pairs": 0,
-   "resorts": 0,
-   "observedCm": 0,
-   "forecastCm": 0
+   "raw": 0.93,
+   "pairs": 4,
+   "resorts": 4,
+   "observedCm": 26,
+   "forecastCm": 28
   }
  },
  "amedasRatioDiagnostic": {
