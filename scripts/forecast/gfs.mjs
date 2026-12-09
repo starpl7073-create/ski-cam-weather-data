@@ -36,7 +36,8 @@ export function parseIdx(text) {
     param: f[3], level: f[4], time: f[5]
   }));
 }
-const RECORDS = { t: ['TMP', '2 m above ground'], rh: ['RH', '2 m above ground'], p: ['APCP', 'surface'], z: ['HGT', 'surface'] };
+const RECORDS = { t: ['TMP', '2 m above ground'], rh: ['RH', '2 m above ground'], p: ['APCP', 'surface'], z: ['HGT', 'surface'],
+  u: ['UGRD', '10 m above ground'], v: ['VGRD', '10 m above ground'] };
 
 // Newest run whose 384 h file is out (runs every 6 h, complete about 5 h later).
 export async function latestGfsRun({ now = Date.now(), fetchImpl = fetch } = {}) {
@@ -79,7 +80,7 @@ export async function gfsHourly(points, fromMs, toMs, { run, fetchImpl = fetch, 
     log(`GFS f${step}`);
   }
   return points.map((_, i) => {
-    const out = { z: z[i], times: [], t: [], rh: [], p: [] };
+    const out = { z: z[i], times: [], t: [], rh: [], p: [], w: [] };
     for (let k = 1; k < steps.length; k++) {
       const a = steps[k - 1], b = steps[k], A = series[i][a], B = series[i][b];
       // precipitation in (a, b]: B's bucket minus A's when both are in the same bucket
@@ -93,6 +94,8 @@ export async function gfsHourly(points, fromMs, toMs, { run, fetchImpl = fetch, 
         out.t.push(A.t + (B.t - A.t) * w - 273.15);
         out.rh.push(Math.max(0, Math.min(100, A.rh + (B.rh - A.rh) * w)));
         out.p.push(Math.max(0, inc) / (b - a));
+        const u = A.u + (B.u - A.u) * w, v = A.v + (B.v - A.v) * w;
+        out.w.push(Number.isFinite(u) && Number.isFinite(v) ? Math.hypot(u, v) : null);
       }
     }
     return out;

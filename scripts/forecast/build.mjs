@@ -12,6 +12,7 @@
 //     t      2 m temperature at the grid height, 0.1 °C (integer)
 //     rh     2 m relative humidity, % (integer)
 //     p      precipitation in the hour ending at that time, 0.01 mm (integer)
+//     w      10 m wind speed, 0.1 m/s (integer; null where a source had none)
 //   <out>/index.json  { run, built, model, points, attribution }
 // The SNOW EYE page/server turns this into top/mid/base rows and snow with its own formula.
 //
@@ -37,7 +38,7 @@ const jst = ms => new Date(ms + 9 * 3600000).toISOString().slice(0, 13) + ':00';
 // Hourly values at the grid height. 2t/2d are interpolated between steps; accumulated tp is spread evenly
 // over each step interval (the value at hh:00 is the preceding hour, as in Open-Meteo).
 export function hourlyAtGrid(point, steps, runMs) {
-  const out = { start: jst(runMs + (steps[0] + 1) * 3600000), t: [], rh: [], p: [] };
+  const out = { start: jst(runMs + (steps[0] + 1) * 3600000), t: [], rh: [], p: [], w: [] };
   for (let k = 1; k < steps.length; k++) {
     const a = steps[k - 1], b = steps[k], A = point.steps[a], B = point.steps[b];
     if (!A || !B) throw new Error(`missing step ${a}/${b}`);
@@ -49,6 +50,8 @@ export function hourlyAtGrid(point, steps, runMs) {
       out.t.push(Math.round(t * 10));
       out.rh.push(Math.round(relativeHumidity(t, td)));
       out.p.push(Math.round(rain * 100));
+      const u = A['10u'] + (B['10u'] - A['10u']) * w, v = A['10v'] + (B['10v'] - A['10v']) * w;
+      out.w.push(Number.isFinite(u) && Number.isFinite(v) ? Math.round(Math.hypot(u, v) * 10) : null);
     }
   }
   return out;
@@ -61,15 +64,17 @@ export const TAIL_HOURS = 36;
 // last ECMWF hour, without gaps.
 export function appendTail(entry, g, gfsRun) {
   const lastStamp = hourOf(entry.start) + (entry.t.length - 1) * hourMs; // Japan time as UTC-stamped ms
-  const t = [], rh = [], p = [];
+  const t = [], rh = [], p = [], wind = [];
   let expect = lastStamp + hourMs;
   g.times.forEach((ms, k) => {
     if (ms + 9 * hourMs !== expect) return;
     t.push(Math.round((g.t[k] + (g.z - entry.z) * 0.0065) * 10)); rh.push(Math.round(g.rh[k])); p.push(Math.round(g.p[k] * 100));
+    wind.push(Number.isFinite(g.w?.[k]) ? Math.round(g.w[k] * 10) : null);
     expect += hourMs;
   });
   if (!t.length) return entry;
   return { ...entry, t: [...entry.t, ...t], rh: [...entry.rh, ...rh], p: [...entry.p, ...p],
+    ...(entry.w ? { w: [...entry.w, ...wind] } : {}),
     tail: { model: 'gfs', run: new Date(gfsRun.ms).toISOString(), hours: t.length } };
 }
 const hourOf = stamp => Date.parse(stamp + ':00Z');
@@ -87,7 +92,8 @@ export function keepPast(entry, previous) {
   const a = (from - prevStart) / hourMs, b = Math.min((start - prevStart) / hourMs, previous.t.length);
   if (b <= a || b < (start - prevStart) / hourMs) return entry; // gap between runs: do not join
   return { ...entry, start: stampOf(from), past: b - a,
-    t: [...previous.t.slice(a, b), ...entry.t], rh: [...previous.rh.slice(a, b), ...entry.rh], p: [...previous.p.slice(a, b), ...entry.p] };
+    t: [...previous.t.slice(a, b), ...entry.t], rh: [...previous.rh.slice(a, b), ...entry.rh], p: [...previous.p.slice(a, b), ...entry.p],
+    ...(entry.w ? { w: [...(Array.isArray(previous.w) ? previous.w.slice(a, b) : Array(b - a).fill(null)), ...entry.w] } : {}) };
 }
 
 export function checkPoint(entry) {
@@ -97,6 +103,7 @@ export function checkPoint(entry) {
   if (entry.t.some(v => !Number.isInteger(v) || v < -600 || v > 450)) throw new Error(`${entry.id}: bad t`);
   if (entry.rh.some(v => !Number.isInteger(v) || v < 0 || v > 100)) throw new Error(`${entry.id}: bad rh`);
   if (entry.p.some(v => !Number.isInteger(v) || v < 0 || v > 20000)) throw new Error(`${entry.id}: bad p`);
+  if (entry.w && (entry.w.length !== n || entry.w.some(v => v !== null && (!Number.isInteger(v) || v < 0 || v > 1000)))) throw new Error(`${entry.id}: bad w`);
 }
 
 export async function build({ points, out = OUT, res = RES, force = FORCE, fetchImpl = fetch, now = Date.now(),

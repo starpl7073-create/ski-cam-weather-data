@@ -77,13 +77,13 @@ export async function latestRun({ now = Date.now(), resolution = '0p1', fetchImp
   throw new Error('No complete ECMWF run found');
 }
 
-// Collect 2t, 2d and accumulated tp at every step for every point, plus model orography.
+// Collect 2t, 2d, 10 m wind (10u/10v) and accumulated tp at every step for every point, plus model orography.
 export async function collectPoints(points, { date, hour, resolution = '0p1', fetchImpl = fetch, concurrency = 2, log = () => {} } = {}) {
   const steps = runSteps(hour);
   const opts = { fetchImpl };
   const series = points.map(() => ({ z: null, steps: {} }));
   const jobs = [];
-  for (const step of steps) for (const param of ['2t', '2d', 'tp', ...(step === 0 ? ['z'] : [])]) jobs.push([step, param]);
+  for (const step of steps) for (const param of ['2t', '2d', 'tp', '10u', '10v', ...(step === 0 ? ['z'] : [])]) jobs.push([step, param]);
   const indexes = new Map();
   let next = 0, done = 0;
   const worker = async () => {

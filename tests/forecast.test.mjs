@@ -29,7 +29,7 @@ function simpleGrib(value) {
 
 
 function fakeEcmwf() {
-  const fields = step => ({ '2t': 273.15 + 2 - step / 120, '2d': 273.15 + 1 - step / 120, tp: step * 0.0005, z: 1464 * 9.80665 });
+  const fields = step => ({ '2t': 273.15 + 2 - step / 120, '2d': 273.15 + 1 - step / 120, tp: step * 0.0005, '10u': 3, '10v': 4, z: 1464 * 9.80665 });
   const files = new Map();
   for (const step of runSteps(0)) {
     const msgs = Object.entries(fields(step)).filter(([p]) => p !== 'z' || step === 0).map(([p, v]) => [p, simpleGrib(v)]);
@@ -61,7 +61,7 @@ test('one run gives every resort a compact hourly file, each field downloaded on
   const points = { goryu: [36.663, 137.838], ng_nozawa: [36.922, 138.451], yongpyong: [37.646, 128.681] };
   const now = Date.parse('2026-12-08T09:00:00Z');
   assert.equal(await build({ points, out, fetchImpl: ecmwf.fetchImpl, now, runId: undefined, concurrency: 2 }), 'built');
-  const fields = runSteps(0).length * 3 + 1;
+  const fields = runSteps(0).length * 5 + 1;
   assert.equal(ecmwf.count(), fields, 'points share the downloads');
   const g = JSON.parse(await readFile(join(out, 'ecmwf', 'goryu.json'), 'utf8'));
   assert.equal(g.run, '2026-12-08T00:00:00.000Z');
@@ -71,6 +71,7 @@ test('one run gives every resort a compact hourly file, each field downloaded on
   assert.equal(g.p[0], 50, '0.5 mm per hour as 0.01 mm');
   assert.equal(g.t[0], Math.round((2 - 1 / 120) * 10));
   assert.ok(g.rh.every(v => v > 85 && v <= 100));
+  assert.equal(g.w[0], 50, '3/4 m/s components -> 5 m/s');
   const index = JSON.parse(await readFile(join(out, 'index.json'), 'utf8'));
   assert.equal(index.points, 3);
   assert.equal(index.hours, 360);
@@ -294,7 +295,8 @@ test('GFS fills the hours after the ECMWF run (day 16), moved to the ECMWF grid 
   for (let step = 351; step <= 384; step += 3) {
     const bucket = Math.floor((step - 1) / 6) * 6;
     const recs = [['TMP', '2 m above ground', `${step} hour fcst`, field(263.15)], ['RH', '2 m above ground', `${step} hour fcst`, field(90)],
-      ['APCP', 'surface', `${bucket}-${step} hour acc fcst`, field((step - bucket) * 1)], ['HGT', 'surface', `${step} hour fcst`, field(1000)]];
+      ['APCP', 'surface', `${bucket}-${step} hour acc fcst`, field((step - bucket) * 1)], ['HGT', 'surface', `${step} hour fcst`, field(1000)],
+      ['UGRD', '10 m above ground', `${step} hour fcst`, field(6)], ['VGRD', '10 m above ground', `${step} hour fcst`, field(8)]];
     let off = 0; const lines = [], parts = [];
     recs.forEach(([p, l, t, b], k) => { lines.push(`${k + 1}:${off}:d=2026120812:${p}:${l}:${t}:`); parts.push(b); off += b.length; });
     lines.push(`${recs.length + 1}:${off}:d=2026120812:END:x:y:`);
@@ -313,8 +315,10 @@ test('GFS fills the hours after the ECMWF run (day 16), moved to the ECMWF grid 
   assert.equal(g.times[0], from + 3600000);
   assert.ok(g.p.every(v => Math.abs(v - 1) < 1e-9), '1 mm per hour from the 6 h buckets');
   assert.ok(Math.abs(g.t[0] + 10) < 0.1);
-  const entry = { z: 1464, start: '2026-12-08T22:00', t: Array(360).fill(-50), rh: Array(360).fill(80), p: Array(360).fill(0) };
+  const entry = { z: 1464, start: '2026-12-08T22:00', t: Array(360).fill(-50), rh: Array(360).fill(80), p: Array(360).fill(0), w: Array(360).fill(30) };
   const e = appendTail(entry, g, run);
+  assert.equal(e.w.length, 384);
+  assert.equal(e.w[383], 100, 'GFS 6/8 m/s -> 10 m/s');
   assert.equal(e.t.length, 384);
   assert.equal(e.t[360], Math.round((g.t[0] + (1000 - 1464) * 0.0065) * 10), 'GFS 1000 m -> ECMWF 1464 m');
   assert.equal(e.p[383], 100);
