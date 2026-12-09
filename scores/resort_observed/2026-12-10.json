@@ -148,6 +148,25 @@
    "snow24": null,
    "temp": -12.7,
    "source": "호시노 리조트 토마무 공식"
+  },
+  "gt_kawaba": {
+   "at": "2026-12-10 08:21",
+   "snow24": null,
+   "temp": 2,
+   "source": "가와바 스키장 공식"
+  },
+  "ng_ryuo": {
+   "at": "2026-12-10 08:00",
+   "snow24": null,
+   "temp": 1,
+   "source": "류오 스키 파크 공식",
+   "assumedTime": true
+  },
+  "zao_onsen": {
+   "at": "2026-12-10 08:43",
+   "snow24": null,
+   "temp": -3,
+   "source": "자오온천 스키장 공식"
   }
  }
 }
