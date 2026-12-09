@@ -1,0 +1,67 @@
+name: SNOW EYE forecast backfill (scoring)
+
+# Rebuilds past ECMWF runs (the AWS open-data mirror keeps them) only to archive them for scoring,
+# so the accuracy check does not have to wait for new days. Does not touch the forecast branch.
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: "First run, YYYYMMDDHH (HH = 00 or 12)"
+        required: true
+      to:
+        description: "Last run, YYYYMMDDHH"
+        required: true
+      observe_days:
+        description: "Days of AMeDAS snowfall to fetch (JMA keeps recent days only)"
+        default: "10"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forecast-backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build and archive past runs
+        env:
+          FROM: ${{ inputs.from }}
+          TO: ${{ inputs.to }}
+        run: |
+          run="$FROM"
+          while [ "$run" \< "$TO" ] || [ "$run" = "$TO" ]; do
+            if [ -f "scores/forecast/${run}.json" ]; then echo "have $run"; else
+              mkdir -p "tmp/$run"
+              if ECMWF_RUN="$run" node scripts/forecast/build.mjs --out "tmp/$run" --force; then
+                node scripts/forecast/score.mjs archive --out "tmp/$run" || true
+              else
+                echo "::warning::run $run not available"
+              fi
+            fi
+            d="${run:0:8}"; h="${run:8:2}"
+            if [ "$h" = "00" ]; then run="${d}12"; else run="$(date -u -d "${d} + 1 day" +%Y%m%d)00"; fi
+          done
+      - name: Observed snowfall and summary
+        env:
+          OBSERVE_DAYS: ${{ inputs.observe_days }}
+        run: node scripts/forecast/score.mjs observe
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add scores
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Backfill SNOW EYE forecast scoring"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 5
+          done
+          exit 1

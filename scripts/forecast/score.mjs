@@ -149,7 +149,7 @@ async function fetchJma(path) {
   return null;
 }
 
-async function observe({ now = Date.now(), days = 7 } = {}) {
+async function observe({ now = Date.now(), days = Number(process.env.OBSERVE_DAYS || 7) } = {}) {
   await mkdir(join(SCORES, 'observed'), { recursive: true });
   const have = new Set((await readdir(join(SCORES, 'observed'))).map(f => f.slice(0, 10)));
   const stations = stationsFrom(await readJson(join(ROOT, 'jma-snow.json')));
