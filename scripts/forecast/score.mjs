@@ -450,8 +450,10 @@ export function kmaObservations(days, date) {
   const out = {};
   for (const id of new Set([...Object.keys(days[prev]?.resorts || {}), ...Object.keys(days[date]?.resorts || {})])) {
     const series = [];
-    for (let h = 9; h <= 23; h++) series.push(days[prev]?.resorts?.[id]?.hours?.[String(h).padStart(2, '0')]?.[0]);
-    for (let h = 0; h <= 8; h++) series.push(days[date]?.resorts?.[id]?.hours?.[String(h).padStart(2, '0')]?.[0]);
+    // KMA leaves the depth empty when there is no snow on the ground: an hour that was reported counts as 0
+    const depthAt = (d, h) => { const e = days[d]?.resorts?.[id]?.hours?.[String(h).padStart(2, '0')]; return e ? (Number.isFinite(e[0]) ? e[0] : 0) : undefined; };
+    for (let h = 9; h <= 23; h++) series.push(depthAt(prev, h));
+    for (let h = 0; h <= 8; h++) series.push(depthAt(date, h));
     const st = days[date]?.resorts?.[id] || days[prev]?.resorts?.[id];
     const known = series.filter(Number.isFinite);
     const temp8 = days[date]?.resorts?.[id]?.hours?.['08']?.[1];
