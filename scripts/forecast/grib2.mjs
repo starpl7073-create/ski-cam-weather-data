@@ -1,5 +1,5 @@
-// Minimal GRIB2 reader for ECMWF open data: regular lat/lon grids (template 3.0) packed with
-// simple packing (5.0) or CCSDS/AEC (5.42, the ECMWF default). No dependencies.
+// Minimal GRIB2 reader for ECMWF and NOAA GFS open data: regular lat/lon grids (template 3.0) packed with
+// simple packing (5.0), CCSDS/AEC (5.42, the ECMWF default) or complex packing with spatial differencing (5.2/5.3, GFS). No dependencies.
 // Only the samples up to the highest requested grid index are decoded, so a point over Japan
 // costs about a third of a global field.
 
@@ -28,6 +28,15 @@ export function parseMessage(bytes) {
       g.npts = dv.getUint32(o + 5); g.packing = dv.getUint16(o + 9);
       g.R = dv.getFloat32(o + 11); g.E = sm16(o + 15); g.D = sm16(o + 17); g.nbits = buf[o + 19];
       if (g.packing === 42) { g.flags = buf[o + 21]; g.J = buf[o + 22]; g.rsi = dv.getUint16(o + 23); }
+      else if (g.packing === 2 || g.packing === 3) {
+        // complex packing (5.2) and complex packing with spatial differencing (5.3): NOAA GFS default
+        g.missingMode = buf[o + 22];
+        g.ng = dv.getUint32(o + 31); g.refWidth = buf[o + 35]; g.widthBits = buf[o + 36];
+        g.refLength = dv.getUint32(o + 37); g.lengthIncrement = buf[o + 41]; g.lastLength = dv.getUint32(o + 42);
+        g.lengthBits = buf[o + 46];
+        if (g.packing === 3) { g.order = buf[o + 47]; g.extraOctets = buf[o + 48]; }
+        if (g.missingMode !== 0) throw new Error('Missing-value management is not supported');
+      }
       else if (g.packing !== 0) throw new Error('Unsupported packing ' + g.packing);
     } else if (section === 6) {
       g.bitmap = buf[o + 5];
@@ -135,12 +144,55 @@ function decodeSimple(data, nbits, count) {
   return out;
 }
 
+// Complex packing (GRIB2 5.2 / 5.3). Returns the unscaled integers for the whole field.
+export function decodeComplex(g) {
+  const data = g.data, n = g.npts;
+  let pos = 0;
+  const bits = nb => { let v = 0; for (let b = 0; b < nb; b++, pos++) v = v * 2 + ((data[pos >> 3] >> (7 - (pos & 7))) & 1); return v; };
+  const align = () => { if (pos & 7) pos += 8 - (pos & 7); };
+  const signed = nb => { const v = bits(nb), top = 2 ** (nb - 1); return v >= top ? -(v - top) : v; };
+  const first = [];
+  let minsd = 0;
+  if (g.packing === 3 && g.order > 0) {
+    const nb = g.extraOctets * 8;
+    for (let k = 0; k < g.order; k++) first.push(signed(nb));
+    minsd = signed(nb);
+  }
+  const refs = new Array(g.ng);
+  for (let k = 0; k < g.ng; k++) refs[k] = bits(g.nbits);
+  align();
+  const widths = new Array(g.ng);
+  for (let k = 0; k < g.ng; k++) widths[k] = g.refWidth + bits(g.widthBits);
+  align();
+  const lengths = new Array(g.ng);
+  for (let k = 0; k < g.ng; k++) lengths[k] = g.refLength + bits(g.lengthBits) * g.lengthIncrement;
+  if (g.ng) lengths[g.ng - 1] = g.lastLength;
+  align();
+  const out = new Float64Array(n);
+  let m = 0;
+  for (let k = 0; k < g.ng && m < n; k++) {
+    const w = widths[k], L = lengths[k], ref = refs[k];
+    if (w === 0) { for (let i = 0; i < L && m < n; i++) out[m++] = ref; }
+    else for (let i = 0; i < L && m < n; i++) out[m++] = ref + bits(w);
+  }
+  if (m !== n) throw new Error(`complex packing: ${m} of ${n} values`);
+  if (g.packing === 3 && g.order === 1) {
+    out[0] = first[0];
+    for (let i = 1; i < n; i++) out[i] = out[i] + minsd + out[i - 1];
+  } else if (g.packing === 3 && g.order === 2) {
+    out[0] = first[0]; out[1] = first[1];
+    for (let i = 2; i < n; i++) out[i] = out[i] + minsd + 2 * out[i - 1] - out[i - 2];
+  }
+  return out;
+}
+
 // Values (physical units) at the given [lat, lon] points, nearest grid point.
 export function valuesAt(message, points) {
   const g = typeof message.npts === 'number' ? message : parseMessage(message);
   const located = points.map(([lat, lon]) => gridIndex(g, lat, lon));
   if (g.nbits === 0) return located.map(p => ({ ...p, value: g.R / 10 ** g.D }));
   const count = Math.max(...located.map(p => p.index)) + 1;
-  const raw = g.packing === 42 ? decodeAec(g.data, g.nbits, g.J, g.rsi, g.flags, count) : decodeSimple(g.data, g.nbits, count);
+  const raw = g.packing === 42 ? decodeAec(g.data, g.nbits, g.J, g.rsi, g.flags, count)
+    : g.packing === 2 || g.packing === 3 ? decodeComplex(g) : decodeSimple(g.data, g.nbits, count);
   return located.map(p => ({ ...p, value: (g.R + raw[p.index] * 2 ** g.E) / 10 ** g.D }));
 }

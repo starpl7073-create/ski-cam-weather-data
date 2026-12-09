@@ -7,6 +7,7 @@
 //     past   how many of those hours come from earlier runs (up to 96 h before this run)
 //     pfactor  learned precipitation multiplier already applied to p (scores/calibration.json), if not 1
 //     tbias    learned temperature correction (°C) already added to t, if not 0
+//     tail     the last hours come from NOAA GFS 0.25° (public domain): {model, run, hours}
 //     z      model grid height (m): a slope at height h gets t + (z - h) * 0.0065
 //     t      2 m temperature at the grid height, 0.1 °C (integer)
 //     rh     2 m relative humidity, % (integer)
@@ -20,6 +21,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collectPoints, latestRun } from './ecmwf-factory.mjs';
 import { regionOf } from './score.mjs';
+import { gfsHourly, latestGfsRun } from './gfs.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const arg = (name, fallback) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : fallback);
@@ -53,6 +55,23 @@ export function hourlyAtGrid(point, steps, runMs) {
 }
 
 const hourMs = 3600000;
+export const TAIL_HOURS = 36;
+
+// GFS hours moved from the GFS grid height to the ECMWF grid height of the file; only hours right after the
+// last ECMWF hour, without gaps.
+export function appendTail(entry, g, gfsRun) {
+  const lastStamp = hourOf(entry.start) + (entry.t.length - 1) * hourMs; // Japan time as UTC-stamped ms
+  const t = [], rh = [], p = [];
+  let expect = lastStamp + hourMs;
+  g.times.forEach((ms, k) => {
+    if (ms + 9 * hourMs !== expect) return;
+    t.push(Math.round((g.t[k] + (g.z - entry.z) * 0.0065) * 10)); rh.push(Math.round(g.rh[k])); p.push(Math.round(g.p[k] * 100));
+    expect += hourMs;
+  });
+  if (!t.length) return entry;
+  return { ...entry, t: [...entry.t, ...t], rh: [...entry.rh, ...rh], p: [...entry.p, ...p],
+    tail: { model: 'gfs', run: new Date(gfsRun.ms).toISOString(), hours: t.length } };
+}
 const hourOf = stamp => Date.parse(stamp + ':00Z');
 const stampOf = ms => new Date(ms).toISOString().slice(0, 13) + ':00';
 export const PAST_HOURS = 96;
@@ -81,7 +100,8 @@ export function checkPoint(entry) {
 }
 
 export async function build({ points, out = OUT, res = RES, force = FORCE, fetchImpl = fetch, now = Date.now(),
-  runId = process.env.ECMWF_RUN, concurrency = Number(process.env.ECMWF_CONCURRENCY || 4), calibration = null } = {}) {
+  runId = process.env.ECMWF_RUN, concurrency = Number(process.env.ECMWF_CONCURRENCY || 4), calibration = null, gfs = process.env.GFS_TAIL !== 'off',
+  gfsFetch = fetchImpl } = {}) {
   const OUT = out, RES = res, FORCE = force;
   const ids = Object.keys(points);
   const run = runId
@@ -99,10 +119,20 @@ export async function build({ points, out = OUT, res = RES, force = FORCE, fetch
   const { steps, series } = await collectPoints(ids.map(id => points[id]), {
     ...run, resolution: RES, concurrency, fetchImpl, log
   });
+  // GFS fills the 36 h after the ECMWF run ends (ECMWF open data stops at 360 h) so day 16 is complete.
+  const lastMs = runMs + steps[steps.length - 1] * 3600000;
+  let tail = null, gfsRun = null;
+  if (gfs) {
+    try {
+      gfsRun = await latestGfsRun({ fetchImpl: gfsFetch, now });
+      tail = await gfsHourly(ids.map(id => points[id]), lastMs, lastMs + TAIL_HOURS * 3600000, { run: gfsRun, fetchImpl: gfsFetch, log });
+    } catch (error) { log('GFS tail skipped: ' + (error?.message || error)); tail = null; }
+  }
   await mkdir(join(OUT, 'ecmwf'), { recursive: true });
   for (let i = 0; i < ids.length; i++) {
     const point = series[i];
     let entry = { id: ids[i], run: runIso, z: Math.round(point.z), grid: point.grid, ...hourlyAtGrid(point, steps, runMs) };
+    if (tail?.[i]) entry = appendTail(entry, tail[i], gfsRun);
     // learned corrections (scores/calibration.json): the resort's own (from its reports) win over the region's.
     // The scoring undoes them, so they never learn from themselves.
     const own = calibration?.resorts?.[ids[i]];

@@ -224,3 +224,99 @@ test('region factor comes from resort reports (slopes), not from low AMeDAS stat
   assert.equal(r.korea.factor, 1, 'korea never adjusted by region');
   assert.equal(learnRegionsFromResorts({ kiroro: { snow: Array(3).fill({ obs: 16, fc: 8 }), temp: [] } }, points).hokkaido.factor, 1);
 });
+
+// ---- GFS complex packing (5.3, order 2) ----
+function bitWriter() {
+  const bytes = []; let cur = 0, n = 0;
+  const put = (v, nb) => { for (let b = nb - 1; b >= 0; b--) { cur = cur * 2 + (Math.floor(v / 2 ** b) & 1); if (++n === 8) { bytes.push(cur); cur = 0; n = 0; } } };
+  const align = () => { while (n) put(0, 1); };
+  return { put, align, bytes: () => { align(); return Uint8Array.from(bytes); } };
+}
+export function complexGrib(values, { ni, nj, E = 0, D = 1, groupLength = 7 }) {
+  // values are physical; store x = round(value * 10^D) with R = 0 after differencing
+  const ints = values.map(v => Math.round(v * 10 ** D));
+  const d = ints.map((v, i) => (i < 2 ? 0 : v - 2 * ints[i - 1] + ints[i - 2]));
+  const tail = d.slice(2), minsd = Math.min(...tail);
+  const g = d.map((v, i) => (i < 2 ? 0 : v - minsd));
+  const groups = [];
+  for (let i = 0; i < g.length; i += groupLength) groups.push(g.slice(i, i + groupLength));
+  const refs = groups.map(x => Math.min(...x));
+  const widths = groups.map((x, k) => { const span = Math.max(...x) - refs[k]; return span ? Math.ceil(Math.log2(span + 1)) : 0; });
+  const nbits = Math.max(1, Math.ceil(Math.log2(Math.max(...refs) + 1))), widthBits = Math.max(1, Math.ceil(Math.log2(Math.max(...widths) + 1)));
+  const extra = 3;
+  const w = bitWriter();
+  const signed = (v, nb) => w.put(v < 0 ? 2 ** (nb - 1) + -v : v, nb);
+  signed(ints[0], extra * 8); signed(ints[1], extra * 8); signed(minsd, extra * 8);
+  refs.forEach(r => w.put(r, nbits)); w.align();
+  widths.forEach(x => w.put(x, widthBits)); w.align();
+  groups.forEach(() => w.put(0, 1)); w.align(); // scaled lengths all 0 -> groupLength (+ true last length)
+  groups.forEach((x, k) => x.forEach(v => w.put(v - refs[k], widths[k])));
+  const data = w.bytes();
+  const s3 = new Uint8Array(72), d3 = new DataView(s3.buffer);
+  d3.setUint32(0, 72); s3[4] = 3; d3.setUint32(6, ni * nj); d3.setUint16(12, 0);
+  d3.setUint32(30, ni); d3.setUint32(34, nj); d3.setUint32(46, 90e6); d3.setUint32(50, 0);
+  d3.setUint32(55, 0x80000000 | 90e6); d3.setUint32(59, (360 - 360 / ni) * 1e6); d3.setUint32(63, 360 / ni * 1e6); d3.setUint32(67, 180 / (nj - 1) * 1e6); s3[71] = 0;
+  const s5 = new Uint8Array(49), d5 = new DataView(s5.buffer);
+  d5.setUint32(0, 49); s5[4] = 5; d5.setUint32(5, ni * nj); d5.setUint16(9, 3); d5.setFloat32(11, 0);
+  d5.setUint16(15, E < 0 ? 0x8000 | -E : E); d5.setUint16(17, D); s5[19] = nbits; s5[21] = 1; s5[22] = 0;
+  d5.setUint32(31, groups.length); s5[35] = 0; s5[36] = widthBits; d5.setUint32(37, groupLength); s5[41] = 1;
+  d5.setUint32(42, groups.at(-1).length); s5[46] = 1; s5[47] = 2; s5[48] = extra;
+  const s6 = new Uint8Array([0, 0, 0, 6, 6, 255]);
+  const s7 = new Uint8Array(5 + data.length); new DataView(s7.buffer).setUint32(0, s7.length); s7[4] = 7; s7.set(data, 5);
+  const body = [s3, s5, s6, s7], total = 16 + body.reduce((a, x) => a + x.length, 0) + 4;
+  const out = new Uint8Array(total); out.set([71, 82, 73, 66, 0, 0, 0, 2]); new DataView(out.buffer).setUint32(12, total);
+  let o = 16; for (const x of body) { out.set(x, o); o += x.length; } out.set([55, 55, 55, 55], o);
+  return out;
+}
+
+test('decodes GRIB2 complex packing with 2nd-order spatial differencing (GFS)', async () => {
+  const { valuesAt, parseMessage } = await import('../scripts/forecast/grib2.mjs');
+  const ni = 36, nj = 19; // 10-degree grid
+  const values = Array.from({ length: ni * nj }, (_, k) => {
+    const j = Math.floor(k / ni), i = k % ni;
+    return Math.round((273.15 + 30 * Math.cos((90 - j * 10) * Math.PI / 180) - 0.3 * i + (k % 5) * 0.7) * 10) / 10;
+  });
+  const bytes = complexGrib(values, { ni, nj, D: 1 });
+  assert.equal(parseMessage(bytes).packing, 3);
+  const pts = [[90, 0], [40, 140], [0, 350], [-90, 10], [30, 120]];
+  const got = valuesAt(bytes, pts).map(p => Math.round(p.value * 10) / 10);
+  const want = pts.map(([lat, lon]) => values[Math.round((90 - lat) / 10) * ni + Math.round(lon / 10) % ni]);
+  assert.deepEqual(got, want);
+});
+
+test('GFS fills the hours after the ECMWF run (day 16), moved to the ECMWF grid height', async () => {
+  const { gfsHourly, gfsUrl, parseIdx } = await import('../scripts/forecast/gfs.mjs');
+  const { appendTail } = await import('../scripts/forecast/build.mjs');
+  const ni = 36, nj = 19;
+  const field = v => complexGrib(Array(ni * nj).fill(v), { ni, nj, D: 1 });
+  const run = { date: '20261208', hour: 12, ms: Date.UTC(2026, 11, 8, 12) };
+  const files = new Map();
+  for (let step = 351; step <= 384; step += 3) {
+    const bucket = Math.floor((step - 1) / 6) * 6;
+    const recs = [['TMP', '2 m above ground', `${step} hour fcst`, field(263.15)], ['RH', '2 m above ground', `${step} hour fcst`, field(90)],
+      ['APCP', 'surface', `${bucket}-${step} hour acc fcst`, field((step - bucket) * 1)], ['HGT', 'surface', `${step} hour fcst`, field(1000)]];
+    let off = 0; const lines = [], parts = [];
+    recs.forEach(([p, l, t, b], k) => { lines.push(`${k + 1}:${off}:d=2026120812:${p}:${l}:${t}:`); parts.push(b); off += b.length; });
+    lines.push(`${recs.length + 1}:${off}:d=2026120812:END:x:y:`);
+    const all = new Uint8Array(off); let o = 0; for (const b of parts) { all.set(b, o); o += b.length; }
+    files.set(gfsUrl(run.date, run.hour, step) + '.idx', lines.join('\n')); files.set(gfsUrl(run.date, run.hour, step), all);
+  }
+  assert.equal(parseIdx(files.get(gfsUrl(run.date, run.hour, 360) + '.idx'))[2].time, '354-360 hour acc fcst');
+  const fetchImpl = async (url, opt = {}) => {
+    const body = files.get(String(url)); if (!body) return new Response(null, { status: 404 });
+    if (typeof body === 'string') return new Response(body);
+    const [, a, b] = opt.headers.Range.match(/bytes=(\d+)-(\d+)/); return new Response(body.slice(+a, +b + 1), { status: 206 });
+  };
+  const from = run.ms + 360 * 3600000, to = from + 24 * 3600000;
+  const [g] = await gfsHourly([[36.66, 137.84]], from, to, { run, fetchImpl });
+  assert.equal(g.times.length, 24);
+  assert.equal(g.times[0], from + 3600000);
+  assert.ok(g.p.every(v => Math.abs(v - 1) < 1e-9), '1 mm per hour from the 6 h buckets');
+  assert.ok(Math.abs(g.t[0] + 10) < 0.1);
+  const entry = { z: 1464, start: '2026-12-08T22:00', t: Array(360).fill(-50), rh: Array(360).fill(80), p: Array(360).fill(0) };
+  const e = appendTail(entry, g, run);
+  assert.equal(e.t.length, 384);
+  assert.equal(e.t[360], Math.round((g.t[0] + (1000 - 1464) * 0.0065) * 10), 'GFS 1000 m -> ECMWF 1464 m');
+  assert.equal(e.p[383], 100);
+  assert.deepEqual(e.tail, { model: 'gfs', run: '2026-12-08T12:00:00.000Z', hours: 24 });
+});
