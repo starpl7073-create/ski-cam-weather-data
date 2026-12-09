@@ -153,12 +153,14 @@ export function resortPairs(forecasts, resortObserved, levels) {
       const lv = levels[id];
       if (!lv || !o.at) continue;
       const endMs = at(o.at);
-      const run = runs.find(f => f.resorts[id] && Date.parse(f.run) + 9 * 3600000 <= endMs - 25 * 3600000);
+      const hours = Number.isFinite(o.hours) ? o.hours : 24;
+      const run = runs.find(f => f.resorts[id] && Date.parse(f.run) + 9 * 3600000 <= endMs - (hours + 1) * 3600000);
       if (!run) continue;
       const f = run.resorts[id], p = (pairs[id] ??= { snow: [], temp: [] });
+      const at3 = { top: 0, mid: 1, base: 2 };
       if (Number.isFinite(o.snow24)) {
-        const fc = forecastWindow(f, endMs, 24, lv[1]);
-        if (fc !== null) p.snow.push({ at: o.at, obs: o.snow24, fc: Math.round(fc * 10) / 10 });
+        const fc = forecastWindow(f, endMs, Number.isFinite(o.hours) ? o.hours : 24, lv[at3[o.level] ?? 1]);
+        if (fc !== null) p.snow.push({ at: o.at, obs: o.snow24, fc: Math.round(fc * 10) / 10, ...(o.level ? { level: o.level } : {}), ...(o.manual ? { manual: true } : {}) });
       }
       if (Number.isFinite(o.temp)) {
         const fc = forecastAt(f, endMs, lv[2]);
@@ -276,6 +278,7 @@ async function archive(out) {
   }
   let reporting = [];
   try { reporting = Object.keys((await readJson(join(ROOT, 'jp-resort-weather.json'))).resorts || {}); } catch {}
+  try { reporting = [...new Set([...reporting, ...(await readJson(join(ROOT, 'data', 'watch_resorts.json'))).resorts])]; } catch {}
   const resortFiles = {};
   for (const id of reporting) { try { resortFiles[id] = await readJson(join(out, 'ecmwf', id + '.json')); } catch {} }
   const result = archiveRun(index, files, stations, resortFiles);
@@ -327,6 +330,12 @@ async function observe({ now = Date.now(), days = Number(process.env.OBSERVE_DAY
   const resortObserved = {};
   try {
     for (const f of (await readdir(join(SCORES, 'resort_observed'))).sort()) resortObserved[f.slice(0, 10)] = (await readJson(join(SCORES, 'resort_observed', f))).resorts;
+  } catch {}
+  // operator checks (webcam, visits): scores/manual_observed.json {entries: [{resort, at, snow24, hours, level, note}]}
+  try {
+    for (const e of (await readJson(join(SCORES, 'manual_observed.json'))).entries || []) {
+      ((resortObserved['manual:' + e.at.slice(0, 10)] ??= {}))[e.resort] = { ...e, manual: true };
+    }
   } catch {}
   const { levels } = await readJson(join(ROOT, 'data', 'resort_levels.json'));
   const rPairs = resortPairs(forecasts, resortObserved, levels);

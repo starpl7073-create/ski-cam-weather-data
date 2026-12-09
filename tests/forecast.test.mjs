@@ -324,3 +324,15 @@ test('GFS fills the hours after the ECMWF run (day 16), moved to the ECMWF grid 
   assert.equal(e.p[383], 100);
   assert.deepEqual(e.tail, { model: 'gfs', run: '2026-12-08T12:00:00.000Z', hours: 24 });
 });
+
+test('operator webcam check is scored at the height it was made (top) over its own hours', async () => {
+  const { resortPairs, archiveRun } = await import('../scripts/forecast/score.mjs');
+  const file = { z: 819, start: '2026-12-07T22:00', t: Array(200).fill(-80), rh: Array(200).fill(95), p: Array(200).fill(100) };
+  const run = archiveRun({ run: '2026-12-07T12:00:00.000Z' }, {}, {}, { yongpyong: file });
+  const levels = { yongpyong: [1440, 1100, 760] };
+  const obs = { 'manual:2026-12-09': { yongpyong: { at: '2026-12-09 11:00', hours: 29, level: 'top', snow24: 2, manual: true } } };
+  const p = resortPairs([run], obs, levels).yongpyong.snow[0];
+  assert.equal(p.level, 'top');
+  assert.equal(p.manual, true);
+  assert.ok(p.fc > 30, 'about 29 mm at -12 C on top');
+});
