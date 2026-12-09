@@ -63,6 +63,21 @@ jobs:
             sleep 5
           done
           exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Start the SNOW EYE forecast build when a new ECMWF run is out
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(node scripts/forecast/needs_build.mjs)" = "yes" ]; then
+            curl -fsS -X POST \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/ecmwf-forecast.yml/dispatches" \
+              -d "{\"ref\":\"${GITHUB_REF_NAME}\"}" && echo "forecast build started"
+          fi
       # GitHub has not been starting the scheduled runs for this repository, so every run
       # waits out the rest of its 30 minutes and then starts the next one itself. The
       # concurrency group above keeps this to a single chain even if the schedule wakes up.

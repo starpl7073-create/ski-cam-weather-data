@@ -1,0 +1,64 @@
+name: SNOW EYE forecast (ECMWF)
+
+# Builds the SNOW EYE 15-day forecast for every resort from ECMWF IFS open data (CC BY 4.0)
+# and publishes it to the `forecast` branch (one commit, replaced each run, so history does not grow):
+#   https://raw.githubusercontent.com/<owner>/<repo>/forecast/ecmwf/<resort id>.json
+# The 00 and 12 UTC runs reach 15 days and are complete about 8 h later. GitHub often skips scheduled
+# runs on this repository, so the snow-depth workflow also starts this one when a new run is out.
+on:
+  schedule:
+    - cron: "17 8,9,20,21 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild even if this ECMWF run is already published"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ecmwf-forecast
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test the factory
+        run: node --test tests/forecast.test.mjs
+      - name: Load the published forecast
+        run: |
+          git clone --quiet --depth 1 --branch forecast \
+            "https://github.com/${GITHUB_REPOSITORY}.git" out || mkdir -p out
+          rm -rf out/.git
+      - name: Build from the newest ECMWF run
+        id: build
+        env:
+          ECMWF_CONCURRENCY: "4"
+        run: |
+          result=$(node scripts/forecast/build.mjs --out out ${{ inputs.force && '--force' || '' }})
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+      - name: Publish to the forecast branch
+        if: steps.build.outputs.result == 'built'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          cat > README.md <<'MD'
+          # SNOW EYE forecast (generated)
+          Built by `.github/workflows/ecmwf-forecast.yml` on the main branch. Do not edit.
+          Contains modified ECMWF IFS open data (CC BY 4.0): https://www.ecmwf.int/en/forecasts/datasets/open-data
+          MD
+          git init -q
+          git checkout -q -b forecast
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898283+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "ECMWF $(node -p "require('./index.json').run")"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" forecast

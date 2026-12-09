@@ -30,3 +30,15 @@ Collected by `scripts/kr_resort_weather.py`. A resort whose page cannot be read 
 Weather and snow depth published on Japanese resorts' official sites, keyed by SNOW EYE resort id.
 Sources so far: Hakuba Valley (10), Shiga Kogen (16), Rusutsu, Kiroro, Tomamu, Nozawa Onsen, Ryuoo, Zao Onsen, APPI, Geto Kogen — each from its official site.
 Collected by `scripts/jp_resort_weather.py`. A source that fails keeps its resorts' last entries, marked `stale`.
+
+## forecast branch — SNOW EYE forecast (ECMWF)
+
+15-day hourly forecast for every SNOW EYE weather point (`data/forecast_points.json`), built from ECMWF IFS open data (0.1°) twice a day by `.github/workflows/ecmwf-forecast.yml` → `scripts/forecast/build.mjs` (Node, no dependencies).
+Published to the `forecast` branch, replaced on every run:
+
+- `index.json` — run time, build time, number of points
+- `ecmwf/<resort id>.json` — `start` (first hour, Japan time), `z` (model grid height, m), `t` (2 m temperature at that height, 0.1 °C), `rh` (%), `p` (precipitation in the hour, 0.01 mm). For a slope at height h: t + (z − h) × 0.0065.
+
+SNOW EYE turns this into top/mid/base snow with its own formula. The half-hourly snow-depth workflow starts the build when a new ECMWF run is out.
+
+- 출처: Contains modified ECMWF IFS open data (CC BY 4.0) — https://www.ecmwf.int/en/forecasts/datasets/open-data

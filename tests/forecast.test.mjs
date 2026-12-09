@@ -1,0 +1,90 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { runSteps, fileBase } from '../scripts/forecast/ecmwf-factory.mjs';
+import { build } from '../scripts/forecast/build.mjs';
+
+// Synthetic simple-packed GRIB2 (template 5.0) on a 1-degree grid, so the whole pipeline runs offline.
+function simpleGrib(value) {
+  const ni = 360, nj = 181, nbits = 16, E = -6, R = value - 10; // raw * 2^-6 + R
+  const raw = Math.round((value - R) * 2 ** 6);
+  const s3 = new Uint8Array(72), d3 = new DataView(s3.buffer);
+  d3.setUint32(0, 72); s3[4] = 3; d3.setUint32(6, ni * nj); d3.setUint16(12, 0);
+  d3.setUint32(30, ni); d3.setUint32(34, nj); d3.setUint32(46, 90e6); d3.setUint32(50, 0);
+  d3.setUint32(55, 0x80000000 | 90e6); d3.setUint32(59, 359e6); d3.setUint32(63, 1e6); d3.setUint32(67, 1e6); s3[71] = 0;
+  const s5 = new Uint8Array(21), d5 = new DataView(s5.buffer);
+  d5.setUint32(0, 21); s5[4] = 5; d5.setUint32(5, ni * nj); d5.setUint16(9, 0); d5.setFloat32(11, R);
+  d5.setUint16(15, 0x8000 | -E); d5.setUint16(17, 0); s5[19] = nbits;
+  const s6 = new Uint8Array([0, 0, 0, 6, 6, 255]);
+  const data = new Uint8Array(ni * nj * 2);
+  for (let i = 0; i < ni * nj; i++) { data[2 * i] = raw >> 8; data[2 * i + 1] = raw & 255; }
+  const s7 = new Uint8Array(5 + data.length); new DataView(s7.buffer).setUint32(0, s7.length); s7[4] = 7; s7.set(data, 5);
+  const body = [s3, s5, s6, s7], total = 16 + body.reduce((a, s) => a + s.length, 0) + 4;
+  const out = new Uint8Array(total); out.set([71, 82, 73, 66, 0, 0, 0, 2]); new DataView(out.buffer).setUint32(12, total);
+  let o = 16; for (const s of body) { out.set(s, o); o += s.length; } out.set([55, 55, 55, 55], o);
+  return out;
+}
+
+
+function fakeEcmwf() {
+  const fields = step => ({ '2t': 273.15 + 2 - step / 120, '2d': 273.15 + 1 - step / 120, tp: step * 0.0005, z: 1464 * 9.80665 });
+  const files = new Map();
+  for (const step of runSteps(0)) {
+    const msgs = Object.entries(fields(step)).filter(([p]) => p !== 'z' || step === 0).map(([p, v]) => [p, simpleGrib(v)]);
+    let offset = 0; const index = [], parts = [];
+    for (const [param, bytes] of msgs) { index.push({ param, _offset: offset, _length: bytes.length }); parts.push(bytes); offset += bytes.length; }
+    const grib = new Uint8Array(offset); let o = 0; for (const p of parts) { grib.set(p, o); o += p.length; }
+    const base = fileBase('https://data.ecmwf.int/forecasts', '20261208', 0, '0p1', step);
+    files.set(base + '.index', index.map(l => JSON.stringify(l)).join('\n'));
+    files.set(base + '.grib2', grib);
+  }
+  let gribRequests = 0;
+  const fetchImpl = async (url, options = {}) => {
+    url = String(url);
+    if (!url.startsWith('https://data.ecmwf.int/')) return new Response(null, { status: 503 });
+    if (!files.has(url)) return new Response(null, { status: 404 });
+    if (options.method === 'HEAD') return new Response(null, { status: 200 });
+    const body = files.get(url);
+    if (typeof body === 'string') return new Response(body);
+    gribRequests++;
+    const [, a, b] = options.headers.Range.match(/bytes=(\d+)-(\d+)/);
+    return new Response(body.slice(+a, +b + 1), { status: 206 });
+  };
+  return { fetchImpl, count: () => gribRequests };
+}
+
+test('one run gives every resort a compact hourly file, each field downloaded once', async () => {
+  const out = await mkdtemp(join(tmpdir(), 'fc-'));
+  const ecmwf = fakeEcmwf();
+  const points = { goryu: [36.663, 137.838], ng_nozawa: [36.922, 138.451], yongpyong: [37.646, 128.681] };
+  const now = Date.parse('2026-12-08T09:00:00Z');
+  assert.equal(await build({ points, out, fetchImpl: ecmwf.fetchImpl, now, runId: undefined, concurrency: 2 }), 'built');
+  const fields = runSteps(0).length * 3 + 1;
+  assert.equal(ecmwf.count(), fields, 'points share the downloads');
+  const g = JSON.parse(await readFile(join(out, 'ecmwf', 'goryu.json'), 'utf8'));
+  assert.equal(g.run, '2026-12-08T00:00:00.000Z');
+  assert.equal(g.start, '2026-12-08T10:00');
+  assert.equal(g.z, 1464);
+  assert.equal(g.t.length, 360);
+  assert.equal(g.p[0], 50, '0.5 mm per hour as 0.01 mm');
+  assert.equal(g.t[0], Math.round((2 - 1 / 120) * 10));
+  assert.ok(g.rh.every(v => v > 85 && v <= 100));
+  const index = JSON.parse(await readFile(join(out, 'index.json'), 'utf8'));
+  assert.equal(index.points, 3);
+  assert.equal(index.hours, 360);
+  assert.match(index.attribution, /CC BY 4\.0/);
+  // same run again -> nothing downloaded
+  const again = fakeEcmwf();
+  assert.equal(await build({ points, out, fetchImpl: again.fetchImpl, now, runId: undefined }), 'unchanged');
+  assert.equal(again.count(), 0);
+});
+
+test('every SNOW EYE point is listed with sane coordinates', async () => {
+  const { points } = JSON.parse(await readFile(new URL('../data/forecast_points.json', import.meta.url), 'utf8'));
+  const ids = Object.keys(points);
+  assert.ok(ids.length >= 300);
+  for (const id of ['goryu', 'ng_nozawa', 'hirafu', 'yongpyong', 'gh_takasu']) assert.ok(points[id], id);
+  for (const [lat, lon] of Object.values(points)) assert.ok(lat > 30 && lat < 46 && lon > 125 && lon < 146);
+});
