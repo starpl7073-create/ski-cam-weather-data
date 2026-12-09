@@ -362,14 +362,18 @@ GETO_URL = "https://www.getokogen.com/"
 
 
 def parse_geto(html):
-    field = {k: clean(v) for k, v in re.findall(r'(?s)id="weather_(\d\d)">(.*?)</div>', html)}
+    field = {}
+    for k, v in re.findall(r'(?s)id="weather_(\d\d)">(.*?)</div>', html):
+        field.setdefault(k, clean(v))  # ids repeat further down the page (new snow, snow quality): keep the first
     if not field:
         raise RuntimeError("weather report box not found")
     t, top, base = num(field.get("03")), num(field.get("05")), num(field.get("06"))
     if t is None and base is None and top is None:
         return {}
     w = field.get("02") if field.get("02") not in ("", "-") else None
+    new = re.search(r"24時間/\s*(-?\d+(?:\.\d+)?)", clean(html))  # "24時間/ 12" in the new-snow box ("-" before opening)
     return {"geto": {"weather": weather_ko(w), "weather_raw": w, "temperature_c": t,
+                     "snowfall_24h_cm": float(new.group(1)) if new else None,
                      "snow_depth_cm": base, "top_snow_depth_cm": top,
                      "wind": field.get("04") if field.get("04") not in ("", "-") else None,
                      "source_name": "게토고원 공식", "source_url": GETO_URL}}
