@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T19:46:07.924Z",
+ "updated": "2026-12-09T20:16:23.879Z",
  "observedDays": 6,
  "from": "2026-12-03",
  "to": "2026-12-09",
@@ -1196,19 +1196,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 1,
+   "unknownHeightReadings": 2,
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.3
+     "meanDiff": 0.1
     },
     {
      "level": "mid",
-     "meanDiff": 3
+     "meanDiff": 2.9
     },
     {
      "level": "top",
-     "meanDiff": 6
+     "meanDiff": 4.9
     }
    ]
   },
@@ -1290,25 +1290,25 @@
   "ng_madarao": {
    "pfactor": 1,
    "tbias": 0,
-   "snowyPairs": 0,
+   "snowyPairs": 1,
    "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
+   "forecastCm": 4,
+   "rawRatio": 0,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 1,
+   "unknownHeightReadings": 2,
    "thermometerFits": [
     {
-     "level": "base",
-     "meanDiff": -0.2
+     "level": "mid",
+     "meanDiff": 0.5
     },
     {
-     "level": "mid",
-     "meanDiff": 1.1
+     "level": "base",
+     "meanDiff": -0.6
     },
     {
      "level": "top",
-     "meanDiff": 2.2
+     "meanDiff": 1.6
     }
    ]
   },
@@ -1738,7 +1738,7 @@
    },
    {
     "at": "2026-12-10 08:00",
-    "obs": 17.5,
+    "obs": 18.5,
     "fc": 25.5,
     "kind": "kma_depth"
    }
@@ -1752,7 +1752,7 @@
    },
    {
     "at": "2026-12-10 08:00",
-    "obs": 5.1,
+    "obs": 5.9,
     "fc": 9.1,
     "kind": "kma_depth"
    }
@@ -1780,7 +1780,7 @@
    },
    {
     "at": "2026-12-10 08:00",
-    "obs": 5.1,
+    "obs": 5.9,
     "fc": 22.8,
     "kind": "kma_depth"
    }
@@ -1808,7 +1808,7 @@
    },
    {
     "at": "2026-12-10 08:00",
-    "obs": 17.5,
+    "obs": 18.5,
     "fc": 20.8,
     "kind": "kma_depth"
    }
@@ -1843,11 +1843,11 @@
   },
   "central": {
    "factor": 1,
-   "raw": 1,
-   "pairs": 0,
-   "resorts": 0,
+   "raw": 0,
+   "pairs": 1,
+   "resorts": 1,
    "observedCm": 0,
-   "forecastCm": 0
+   "forecastCm": 4
   },
   "hokuriku_gifu": {
    "factor": 1,
@@ -1867,10 +1867,10 @@
   },
   "korea": {
    "factor": 1,
-   "raw": 0.6,
+   "raw": 0.64,
    "pairs": 7,
    "resorts": 4,
-   "observedCm": 63,
+   "observedCm": 67,
    "forecastCm": 104
   }
  },

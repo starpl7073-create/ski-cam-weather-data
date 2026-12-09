@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T19:46:07.924Z",
+ "updated": "2026-12-09T20:16:23.879Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -27,11 +27,11 @@
   },
   "central": {
    "factor": 1,
-   "raw": 1,
-   "pairs": 0,
-   "resorts": 0,
+   "raw": 0,
+   "pairs": 1,
+   "resorts": 1,
    "observedCm": 0,
-   "forecastCm": 0
+   "forecastCm": 4
   },
   "hokuriku_gifu": {
    "factor": 1,
@@ -51,10 +51,10 @@
   },
   "korea": {
    "factor": 1,
-   "raw": 0.6,
+   "raw": 0.64,
    "pairs": 7,
    "resorts": 4,
-   "observedCm": 63,
+   "observedCm": 67,
    "forecastCm": 104
   }
  },
