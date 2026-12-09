@@ -6,6 +6,7 @@
 //     start  first hour, Japan local time (YYYY-MM-DDTHH:00); one value per hour after that
 //     past   how many of those hours come from earlier runs (up to 96 h before this run)
 //     pfactor  learned precipitation multiplier already applied to p (scores/calibration.json), if not 1
+//     tbias    learned temperature correction (°C) already added to t, if not 0
 //     z      model grid height (m): a slope at height h gets t + (z - h) * 0.0065
 //     t      2 m temperature at the grid height, 0.1 °C (integer)
 //     rh     2 m relative humidity, % (integer)
@@ -102,10 +103,16 @@ export async function build({ points, out = OUT, res = RES, force = FORCE, fetch
   for (let i = 0; i < ids.length; i++) {
     const point = series[i];
     let entry = { id: ids[i], run: runIso, z: Math.round(point.z), grid: point.grid, ...hourlyAtGrid(point, steps, runMs) };
-    // learned precipitation factor for the region (scores/calibration.json); the scoring undoes it
-    const factor = calibration?.regions?.[regionOf(points[ids[i]])]?.factor;
-    if (Number.isFinite(factor) && factor !== 1 && factor >= 0.5 && factor <= 2) {
+    // learned corrections (scores/calibration.json): the resort's own (from its reports) win over the region's.
+    // The scoring undoes them, so they never learn from themselves.
+    const own = calibration?.resorts?.[ids[i]];
+    const factor = Number.isFinite(own?.pfactor) ? own.pfactor : calibration?.regions?.[regionOf(points[ids[i]])]?.factor;
+    if (Number.isFinite(factor) && factor !== 1 && factor >= 0.5 && factor <= 2.5) {
       entry = { ...entry, pfactor: factor, p: entry.p.map(v => Math.round(v * factor)) };
+    }
+    const tbias = own?.tbias;
+    if (Number.isFinite(tbias) && tbias !== 0 && Math.abs(tbias) <= 3) {
+      entry = { ...entry, tbias, t: entry.t.map(v => v + Math.round(tbias * 10)) };
     }
     try { entry = keepPast(entry, JSON.parse(await readFile(join(OUT, 'ecmwf', ids[i] + '.json'), 'utf8'))); } catch {}
     checkPoint(entry);

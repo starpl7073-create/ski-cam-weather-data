@@ -54,7 +54,9 @@ jobs:
       - name: Score the SNOW EYE forecast against AMeDAS snowfall
         continue-on-error: true
         timeout-minutes: 5
-        run: node scripts/forecast/score.mjs observe
+        run: |
+          node scripts/forecast/score.mjs resorts || echo "::warning::resort reports not collected"
+          node scripts/forecast/score.mjs observe
       - name: Commit snapshots
         run: |
           git config user.name "github-actions[bot]"

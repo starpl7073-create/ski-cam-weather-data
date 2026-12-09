@@ -1,0 +1,1255 @@
+{
+"note": "top/mid/base heights (m) used by SNOW EYE's elevation grid (official where verified, else estimated from lifts).",
+"levels": {
+"hk_sapporo_moiwayama_ski_resort": [
+460,
+270,
+82
+],
+"hk_fus_snow_area": [
+536,
+390,
+253
+],
+"hk_ishikari_heigen_ski_area": [
+146,
+90,
+40
+],
+"hk_hokkaido_green_land_white_park": [
+155,
+100,
+41
+],
+"hk_iwamizawa_haginoyama_citizen_ski_area": [
+140,
+90,
+37
+],
+"hk_bibai_kokusetsu_ski_resort": [
+311,
+220,
+135
+],
+"hk_katsurazawa_ski_area": [
+311,
+210,
+103
+],
+"hk_mt_kamoi_kokusai_ski_resort": [
+463,
+330,
+196
+],
+"hk_kitanaganuma_ski_area": [
+192,
+140,
+89
+],
+"hk_snow_cruise_onze": [
+303,
+200,
+104
+],
+"hk_otaru_tenguyama_ski_resort": [
+535,
+370,
+204
+],
+"hk_hidaka_kokusai_ski_resort": [
+745,
+500,
+257
+],
+"hk_niki_chomin_ski_area": [
+184,
+110,
+37
+],
+"hk_karurus_onsen_sanlaiva_ski_area": [
+719,
+540,
+360
+],
+"hk_orofure_ski_area": [
+351,
+290,
+227
+],
+"hk_windsor_ski_village": [
+620,
+420,
+228
+],
+"hk_greenpia_onuma": [
+436,
+310,
+180
+],
+"hk_imakane_town_pirika_ski_area": [
+406,
+270,
+131
+],
+"hk_shibetsu_city_hinata_ski_area": [
+403,
+290,
+180
+],
+"hk_canmore_ski_village": [
+446,
+320,
+200
+],
+"hk_kokusetsu_miinamifurano_ski_area": [
+603,
+490,
+385
+],
+"hk_wassamu_higashiyama_ski_area": [
+345,
+250,
+155
+],
+"hk_mashike_choei_shokanbetsudake_ski_area": [
+316,
+220,
+125
+],
+"hk_obira_town_boyodai_ski_area": [
+147,
+90,
+26
+],
+"hk_haboro_chomin_ski_area": [
+185,
+110,
+34
+],
+"hk_nakatombetsu_kotobuki_ski_area": [
+168,
+100,
+30
+],
+"hk_esashi_town_mikasayama_ski_area": [
+152,
+90,
+34
+],
+"hk_toyotomi_onsen_ski_area": [
+146,
+90,
+38
+],
+"hk_northern_arc_resort": [
+301,
+200,
+89
+],
+"hk_kitami_wakamatsu_shimin_ski_area": [
+315,
+230,
+144
+],
+"hk_abashiri_lake_view_ski_area": [
+200,
+110,
+29
+],
+"hk_mombetsu_city_oyama_ski_area": [
+311,
+190,
+67
+],
+"hk_shari_town_unabetsu_ski_area": [
+207,
+130,
+48
+],
+"hk_engaru_rock_valley_ski_area": [
+410,
+280,
+150
+],
+"hk_nukabira_gensenkyo_ski_area": [
+860,
+710,
+569
+],
+"hk_shintokuyama_ski_area": [
+431,
+310,
+185
+],
+"hk_memuro_ski_resort": [
+315,
+240,
+167
+],
+"hk_hakugindai_ski_area": [
+225,
+160,
+94
+],
+"hk_kokusetsu_akan_kohan_ski_area_utara": [
+763,
+630,
+489
+],
+"hk_akan_royal_valley_ski_area": [
+135,
+80,
+35
+],
+"hk_shibetsu_choei_kanayama_ski_area": [
+345,
+260,
+172
+],
+"hakodate_nanae": [
+949,
+600,
+256
+],
+"santa_present": [
+329,
+240,
+161
+],
+"horotachi": [
+359,
+260,
+161
+],
+"kurodake": [
+1525,
+1100,
+665
+],
+"mount_racey": [
+700,
+500,
+296
+],
+"asarigawa": [
+629,
+390,
+153
+],
+"nakayama_toge": [
+936,
+880,
+815
+],
+"niseko_moiwa": [
+786,
+560,
+341
+],
+"iwanai": [
+368,
+290,
+214
+],
+"bankei": [
+433,
+310,
+194
+],
+"konjiam": [
+507,
+350,
+188
+],
+"jisan": [
+323,
+230,
+128
+],
+"elysian": [
+260,
+170,
+87
+],
+"vivaldi": [
+575,
+430,
+288
+],
+"phoenix": [
+1061,
+860,
+665
+],
+"yongpyong": [
+1440,
+1100,
+760
+],
+"alpensia": [
+974,
+880,
+779
+],
+"high1": [
+1376,
+1050,
+715
+],
+"welli": [
+891,
+740,
+579
+],
+"oak": [
+435,
+310,
+178
+],
+"o2": [
+1420,
+1130,
+843
+],
+"muju": [
+1514,
+1120,
+723
+],
+"hakuba": [
+1831,
+1300,
+760
+],
+"tsugaike": [
+1704,
+1250,
+800
+],
+"happo": [
+1831,
+1300,
+760
+],
+"cortina": [
+1402,
+1140,
+872
+],
+"goryu": [
+1676,
+1313,
+950
+],
+"niseko": [
+1181,
+720,
+260
+],
+"hirafu": [
+1181,
+720,
+260
+],
+"hanazono": [
+1181,
+720,
+260
+],
+"niseko_village": [
+1181,
+720,
+260
+],
+"annupuri": [
+1181,
+720,
+260
+],
+"rusutsu": [
+986,
+700,
+418
+],
+"kiroro": [
+1184,
+850,
+525
+],
+"furano": [
+1074,
+650,
+235
+],
+"tomamu": [
+1172,
+880,
+588
+],
+"teine": [
+996,
+670,
+342
+],
+"kokusai": [
+1094,
+860,
+626
+],
+"kamui": [
+730,
+440,
+144
+],
+"asahidake": [
+1588,
+1350,
+1104
+],
+"sahoro": [
+1047,
+730,
+406
+],
+"hakkoda": [
+1305,
+990,
+666
+],
+"aomori_spring": [
+924,
+660,
+404
+],
+"owani": [
+546,
+320,
+101
+],
+"appi": [
+1271,
+950,
+625
+],
+"shizukuishi": [
+1265,
+840,
+425
+],
+"geto": [
+1065,
+850,
+640
+],
+"amihari": [
+1329,
+990,
+659
+],
+"hachimantai": [
+976,
+770,
+560
+],
+"tazawako": [
+1174,
+880,
+581
+],
+"tengamori": [
+370,
+300,
+231
+],
+"jeunesse_kurikoma": [
+769,
+580,
+395
+],
+"moriyoshi": [
+1198,
+870,
+542
+],
+"eboshi": [
+1365,
+1020,
+683
+],
+"spring_valley": [
+951,
+820,
+687
+],
+"onikobe": [
+1037,
+700,
+362
+],
+"zao_onsen": [
+1667,
+1260,
+860
+],
+"tengendai": [
+1815,
+1370,
+930
+],
+"gassan": [
+1503,
+1370,
+1233
+],
+"grandeco": [
+1579,
+1300,
+1012
+],
+"nekoma": [
+1107,
+1010,
+906
+],
+"inawashiro": [
+1246,
+970,
+694
+],
+"minowa": [
+1471,
+1260,
+1046
+],
+"ni_gala": [
+879,
+610,
+350
+],
+"ni_akakura_kanko": [
+1496,
+1110,
+730
+],
+"ni_naeba": [
+1781,
+1300,
+811
+],
+"ni_arai": [
+1285,
+810,
+341
+],
+"ni_kagura": [
+1472,
+1140,
+811
+],
+"ni_akakura_onsen": [
+1145,
+920,
+690
+],
+"ni_suginohara": [
+1853,
+1300,
+738
+],
+"ni_joetsu_kokusai": [
+928,
+570,
+218
+],
+"ni_ikenotaira": [
+1405,
+1080,
+760
+],
+"ni_maiko": [
+903,
+580,
+261
+],
+"ni_yuzawa_kogen": [
+1144,
+750,
+364
+],
+"ni_yuzawa_nakazato": [
+698,
+580,
+464
+],
+"ni_ishiuchi": [
+909,
+580,
+261
+],
+"ni_kandatsu": [
+682,
+560,
+434
+],
+"ni_hakkaisan": [
+1158,
+760,
+357
+],
+"ni_iwappara": [
+982,
+690,
+397
+],
+"ni_naspa": [
+682,
+530,
+375
+],
+"ni_tainai": [
+377,
+260,
+151
+],
+"ni_muica": [
+745,
+540,
+343
+],
+"ni_yuzawa_park": [
+612,
+540,
+464
+],
+"ni_okutadami": [
+1238,
+990,
+744
+],
+"ni_suhara": [
+550,
+380,
+208
+],
+"ni_seki": [
+1241,
+970,
+690
+],
+"ni_runrun": [
+1496,
+1110,
+730
+],
+"ni_shiozawa": [
+394,
+340,
+276
+],
+"ni_koide": [
+245,
+190,
+132
+],
+"ni_matsunoyama": [
+691,
+540,
+393
+],
+"ni_hakkai_sanroku": [
+408,
+310,
+212
+],
+"ni_nagaoka": [
+321,
+220,
+109
+],
+"ni_matsudai": [
+382,
+290,
+202
+],
+"ni_snowwood": [
+698,
+580,
+468
+],
+"ni_koshi": [
+435,
+370,
+309
+],
+"ng_iwatake": [
+1276,
+1010,
+747
+],
+"ng_norikura": [
+1583,
+1200,
+807
+],
+"ng_sanosaka": [
+1159,
+980,
+794
+],
+"ng_kashimayari": [
+1332,
+1090,
+841
+],
+"ng_hakuba47": [
+1640,
+1200,
+767
+],
+"ng_nozawa": [
+1641,
+1100,
+565
+],
+"ng_madarao": [
+1336,
+1120,
+911
+],
+"ng_tangram": [
+1142,
+970,
+802
+],
+"ng_togari": [
+855,
+620,
+388
+],
+"ng_kijimadaira": [
+1259,
+870,
+475
+],
+"ng_ryuo": [
+1921,
+1360,
+798
+],
+"ng_xjam": [
+1179,
+940,
+701
+],
+"ng_yomase": [
+1179,
+940,
+692
+],
+"ng_iizuna": [
+1483,
+1200,
+922
+],
+"ng_togakushi": [
+1618,
+1420,
+1219
+],
+"ng_kurohime": [
+1180,
+980,
+784
+],
+"ng_sakae": [
+798,
+600,
+397
+],
+"ng_shiga_yakebitai": [
+1999,
+1780,
+1551
+],
+"ng_shiga_okushiga": [
+2003,
+1740,
+1473
+],
+"ng_shiga_ichinose": [
+2061,
+1840,
+1612
+],
+"ng_shiga_takamagahara": [
+1898,
+1680,
+1462
+],
+"ng_shiga_higashidate": [
+1564,
+1450,
+1335
+],
+"ng_shiga_nishidate": [
+1594,
+1460,
+1332
+],
+"ng_shiga_terakoya": [
+1974,
+1760,
+1550
+],
+"ng_shiga_yokoteyama": [
+2309,
+2200,
+2096
+],
+"ng_shiga_shibutoge": [
+2309,
+2230,
+2154
+],
+"ng_shiga_kumanoyu": [
+2101,
+1900,
+1704
+],
+"ng_shiga_sunvalley": [
+1575,
+1490,
+1407
+],
+"ng_shiga_maruiike": [
+1594,
+1460,
+1332
+],
+"ng_shiga_giant": [
+1594,
+1460,
+1332
+],
+"ng_shiga_bunadaira": [
+1594,
+1460,
+1332
+],
+"ng_shiga_kidoike": [
+1806,
+1750,
+1695
+],
+"ng_sugadaira": [
+1627,
+1440,
+1254
+],
+"ng_karuizawa": [
+1158,
+1050,
+944
+],
+"ng_asama2000": [
+2053,
+1970,
+1882
+],
+"ng_yunomaru": [
+1959,
+1840,
+1725
+],
+"ng_saku_parada": [
+1043,
+900,
+760
+],
+"ng_ontake2240": [
+2217,
+1950,
+1687
+],
+"ng_yabuhara": [
+1898,
+1560,
+1215
+],
+"ng_kaidakogen": [
+2125,
+1850,
+1580
+],
+"ng_mt_norikura": [
+1977,
+1730,
+1483
+],
+"ng_asahi_prime": [
+1118,
+1020,
+920
+],
+"ng_ina": [
+1090,
+990,
+888
+],
+"ng_heavens": [
+1592,
+1190,
+797
+],
+"ng_jiro": [
+1345,
+1250,
+1158
+],
+"ng_fujimi_panorama": [
+1781,
+1420,
+1049
+],
+"ng_fujimi_kogen": [
+1463,
+1370,
+1277
+],
+"ng_pilatus": [
+2228,
+1990,
+1750
+],
+"ng_shirakaba_2in1": [
+1821,
+1630,
+1432
+],
+"ng_shirakaba_royal": [
+1717,
+1570,
+1432
+],
+"ng_kurumayama": [
+1910,
+1740,
+1571
+],
+"ng_blanche": [
+1803,
+1590,
+1375
+],
+"ng_echo_valley": [
+1795,
+1630,
+1457
+],
+"gt_marunuma": [
+1995,
+1690,
+1387
+],
+"gt_kawaba": [
+1843,
+1570,
+1291
+],
+"gt_tambara": [
+1559,
+1400,
+1247
+],
+"gt_oze_iwakura": [
+1692,
+1370,
+1044
+],
+"gt_oze_tokura": [
+1381,
+1230,
+1076
+],
+"gt_katashina": [
+1692,
+1320,
+948
+],
+"gt_hotaka": [
+1458,
+1280,
+1096
+],
+"gt_minakami_kogen": [
+970,
+900,
+837
+],
+"gt_tanigawadake": [
+1482,
+1120,
+753
+],
+"gt_okutone": [
+717,
+640,
+554
+],
+"gt_norn": [
+1212,
+1020,
+824
+],
+"gt_white_valley": [
+1014,
+830,
+648
+],
+"gt_kusatsu": [
+1626,
+1440,
+1246
+],
+"gt_manza": [
+1984,
+1820,
+1660
+],
+"gt_palcall": [
+2088,
+1740,
+1389
+],
+"gt_karuizawa_snow": [
+1394,
+1330,
+1270
+],
+"gt_hunter": [
+1604,
+1370,
+1139
+],
+"gt_mtjeans": [
+1679,
+1460,
+1235
+],
+"gt_nikko_yumoto": [
+1681,
+1590,
+1507
+],
+"gh_takasu": [
+1515,
+1240,
+969
+],
+"gh_dynaland": [
+1415,
+1200,
+988
+],
+"gh_washigatake": [
+1346,
+1120,
+902
+],
+"gh_whitepia": [
+1393,
+1230,
+1068
+],
+"gh_hirugano": [
+1023,
+950,
+870
+],
+"gh_winghills": [
+1339,
+1110,
+875
+],
+"gh_snowwave": [
+1172,
+1090,
+1010
+],
+"gh_ski_jam": [
+1227,
+920,
+614
+],
+"gh_fukui_izumi": [
+889,
+750,
+605
+],
+"gh_kuzuryu": [
+666,
+540,
+422
+],
+"gh_haku": [
+1007,
+680,
+347
+],
+"gh_shishiku": [
+629,
+410,
+182
+],
+"gh_ushidake": [
+500,
+410,
+315
+],
+"gh_tateyama": [
+1068,
+780,
+490
+],
+"gh_raicho": [
+1068,
+780,
+490
+],
+"gh_gokurakuzaka": [
+1068,
+780,
+490
+],
+"gh_unazuki": [
+431,
+340,
+239
+],
+"gh_nanto": [
+924,
+780,
+643
+],
+"gh_hidasugikogen": [
+1257,
+1060,
+860
+],
+"gh_montdeus": [
+1165,
+1030,
+903
+],
+"gh_hirayu": [
+1775,
+1540,
+1313
+],
+"gh_ciao": [
+2189,
+2000,
+1820
+],
+"kc_biwako_valley": [
+1166,
+740,
+309
+],
+"kc_hyogomine": [
+1219,
+880,
+531
+],
+"kc_hachi": [
+1219,
+860,
+500
+],
+"kc_hyperbowl": [
+933,
+720,
+500
+],
+"kc_up_kannabe": [
+541,
+470,
+393
+],
+"kc_oku_kannabe": [
+541,
+470,
+393
+],
+"kc_manba": [
+694,
+520,
+340
+],
+"kc_banshu_tokura": [
+838,
+720,
+608
+],
+"kc_rokko": [
+873,
+650,
+431
+],
+"kc_kannabe": [
+464,
+370,
+285
+],
+"kc_daisen": [
+1096,
+890,
+681
+],
+"kc_okudaisen": [
+980,
+880,
+772
+],
+"kc_hanamiyama": [
+850,
+760,
+662
+],
+"kc_hyonosen_tottori": [
+1186,
+980,
+773
+],
+"kc_daisen_masu": [
+868,
+790,
+720
+],
+"kc_osorakan": [
+1282,
+1080,
+885
+],
+"kc_megahira": [
+1068,
+830,
+595
+],
+"kc_yawatakogen": [
+946,
+860,
+775
+],
+"kc_geihoku": [
+1122,
+920,
+712
+],
+"kc_saioto": [
+802,
+720,
+643
+]
+}
+}

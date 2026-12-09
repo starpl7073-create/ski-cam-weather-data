@@ -163,3 +163,50 @@ test('factory applies the learned factor to precipitation and records it', async
   assert.equal(y.pfactor, undefined);
   assert.equal(y.p[0], 50);
 });
+
+test('resort reports: morning snapshot, paired with the run before, factor and temperature bias learned', async () => {
+  const { collectReports, resortPairs, learnResorts, archiveRun } = await import('../scripts/forecast/score.mjs');
+  const now = Date.parse('2026-12-09T00:30:00Z'); // 09:30 JST
+  const weather = { resorts: {
+    kiroro: { status: 'ok', reported_at: '2026-12-09 08:00', snowfall_24h_cm: 16, temperature_c: -5, source_name: 'Kiroro' },
+    old: { status: 'ok', reported_at: '2026-12-03 09:16', snowfall_24h_cm: 0 },
+    nodate: { status: 'ok', reported_at: '2026-12-09', snowfall_24h_cm: 5 },
+    night: { status: 'ok', reported_at: '2026-12-09 02:00', snowfall_24h_cm: 5 } } };
+  const reports = collectReports(weather, now);
+  assert.deepEqual(Object.keys(reports), ['2026-12-09']);
+  assert.deepEqual(Object.keys(reports['2026-12-09']), ['kiroro']);
+  // forecast file at grid height 562 m, -10 C, 0.4 mm/h all the time; run 2026-12-07 12 UTC (21 JST)
+  const file = { z: 562, start: '2026-12-07T22:00', t: Array(200).fill(-100), rh: Array(200).fill(90), p: Array(200).fill(40) };
+  const run = archiveRun({ run: '2026-12-07T12:00:00.000Z' }, {}, {}, { kiroro: file });
+  assert.equal(run.resorts.kiroro.start, '2026-12-07T22:00');
+  assert.equal(run.resorts.kiroro.t.length, 72);
+  const levels = { kiroro: [1184, 850, 525] };
+  const pairs = resortPairs([run], reports, levels);
+  assert.equal(pairs.kiroro.snow.length, 1);
+  const fc = pairs.kiroro.snow[0].fc; // 24 h x 0.4 mm at about -11.9 C -> ratio 15 -> 14.4 cm
+  assert.ok(Math.abs(fc - 14.4) < 0.2, String(fc));
+  assert.equal(pairs.kiroro.temp[0].fc, Math.round((-10 + (562 - 525) * 0.0065) * 10) / 10);
+  const one = learnResorts(pairs);
+  assert.equal(one.kiroro.pfactor, 1, 'one report is not enough');
+  const many = learnResorts({ kiroro: { snow: Array(8).fill({ obs: 20, fc: 10 }), temp: Array(10).fill({ obs: -5, fc: -7 }) } });
+  assert.equal(many.kiroro.pfactor, 1.5, 'raw 2.0 shrunk halfway at 8 snowy reports');
+  assert.equal(many.kiroro.tbias, 1, '+2 C shrunk halfway at 10 readings');
+  assert.equal(learnResorts({ x: { snow: Array(100).fill({ obs: 50, fc: 5 }), temp: [] } }).x.pfactor, 2.5, 'capped');
+});
+
+test('factory applies a resort\'s own factor and temperature bias over the region; archive stays raw', async () => {
+  const out = await mkdtemp(join(tmpdir(), 'fc-'));
+  const ecmwf = fakeEcmwf();
+  const points = { kiroro: [43.069, 140.989] };
+  const calibration = { regions: { hokkaido: { factor: 1.1 } }, resorts: { kiroro: { pfactor: 1.6, tbias: -1.5 } } };
+  await build({ points, out, fetchImpl: ecmwf.fetchImpl, now: Date.parse('2026-12-08T09:00:00Z'), runId: undefined, calibration });
+  const k = JSON.parse(await readFile(join(out, 'ecmwf', 'kiroro.json'), 'utf8'));
+  assert.equal(k.pfactor, 1.6);
+  assert.equal(k.p[0], 80);
+  assert.equal(k.tbias, -1.5);
+  assert.equal(k.t[0], Math.round((2 - 1 / 120) * 10) - 15);
+  const { rawEntry } = await import('../scripts/forecast/score.mjs');
+  const raw = rawEntry(k);
+  assert.equal(raw.p[0], 50);
+  assert.equal(raw.t[0], Math.round((2 - 1 / 120) * 10));
+});

@@ -8,6 +8,11 @@
 //     Daily: yesterday's observed snowfall (AMeDAS 24 h snowfall at 00:00 JST) at the same stations ->
 //     scores/observed/<date>.json, then rebuilds scores/summary.json from everything archived.
 //
+//   node scripts/forecast/score.mjs resorts
+//     Every half hour: resorts' own morning reports (jp-resort-weather.json: 24 h new snow, temperature) ->
+//     scores/resort_observed/<date>.json. The summary then learns, per resort, how much more snow falls on
+//     the slope than the 9 km model says and how much warmer/colder it really is (scores/calibration.json).
+//
 // The station list comes from jma-snow.json (nearest snow station within 30 km of each resort).
 // Snow uses the SNOW EYE formula v4.1 (same as the site), without the freezing-level term (no field).
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
@@ -61,12 +66,28 @@ export function stationsFrom(jmaSnow) {
   return byStation;
 }
 
-export function archiveRun(index, files, stations) {
-  const out = { run: index.run, stations: {} };
+// The factory may have applied a learned factor/bias; scoring always uses the raw model.
+export function rawEntry(entry) {
+  if (!entry.pfactor && !entry.tbias) return entry;
+  return { ...entry, p: entry.pfactor ? entry.p.map(v => v / entry.pfactor) : entry.p,
+    t: entry.tbias ? entry.t.map(v => v - Math.round(entry.tbias * 10)) : entry.t };
+}
+export const RESORT_ARCHIVE_HOURS = 72;
+
+export function archiveRun(index, files, stations, resortFiles = {}) {
+  const out = { run: index.run, stations: {}, resorts: {} };
+  // resorts that publish their own reports: first 72 h of the run, raw, so any window/height can be scored later
+  for (const [id, entry0] of Object.entries(resortFiles)) {
+    const entry = rawEntry(entry0);
+    const offset = Math.max(0, (Date.parse(index.run) - Date.parse(entry.start + ':00Z')) / 3600000 + 9 + 1);
+    const a = Math.round(offset), b = a + RESORT_ARCHIVE_HOURS;
+    out.resorts[id] = { z: entry.z, start: new Date(Date.parse(entry.start + ':00Z') + a * 3600000).toISOString().slice(0, 13) + ':00',
+      t: entry.t.slice(a, b), rh: entry.rh.slice(a, b), p: entry.p.map(v => Math.round(v)).slice(a, b) };
+  }
   for (const [sid, st] of Object.entries(stations)) {
     const entry = files[st.resort];
     if (!entry) continue;
-    const raw = entry.pfactor ? { ...entry, p: entry.p.map(v => v / entry.pfactor) } : entry; // score the raw model
+    const raw = rawEntry(entry); // score the raw model
     out.stations[sid] = { resort: st.resort, alt: st.alt, km: st.km, name: st.name, days: dailyAt(raw, st.alt) };
   }
   return out;
@@ -102,6 +123,70 @@ export function learnFactors(pairs, points) {
       observedCm: Math.round(g.obs), forecastCm: Math.round(g.fc) };
   }
   return factors;
+}
+
+// Per-resort learning from the resorts' own reports. Snow: 24 h new snow at the report time vs the raw forecast
+// at mid height for the same 24 h, from the newest run that covers the whole window (issued 25 h or more before the report).
+// Temperature: reported temperature vs forecast at base height at that hour.
+export const RESORT_RULE = { snowyCm: 3, minSnowPairs: 3, snowShrink: 8, minFactor: 0.5, maxFactor: 2.5,
+  minTempPairs: 5, tempShrink: 10, maxBias: 3 };
+const at = stamp => Date.parse(stamp.replace(' ', 'T') + ':00Z'); // Japan local stamps compared as-is
+function forecastWindow(f, endMs, hours, height) {
+  const start = at(f.start);
+  let snow = 0, n = 0;
+  for (let i = 0; i < f.t.length; i++) {
+    const h = start + i * 3600000;
+    if (h <= endMs - hours * 3600000 || h > endMs) continue;
+    snow += snowCm(f.p[i] / 100, f.t[i] / 10 + (f.z - height) * LAPSE, f.rh[i]); n++;
+  }
+  return n === hours ? snow : null;
+}
+function forecastAt(f, ms, height) {
+  const i = Math.round((ms - at(f.start)) / 3600000);
+  return i >= 0 && i < f.t.length ? f.t[i] / 10 + (f.z - height) * LAPSE : null;
+}
+export function resortPairs(forecasts, resortObserved, levels) {
+  const runs = forecasts.filter(f => f.resorts).sort((a, b) => (a.run < b.run ? 1 : -1)); // newest first
+  const pairs = {};
+  for (const day of Object.values(resortObserved)) {
+    for (const [id, o] of Object.entries(day)) {
+      const lv = levels[id];
+      if (!lv || !o.at) continue;
+      const endMs = at(o.at);
+      const run = runs.find(f => f.resorts[id] && Date.parse(f.run) + 9 * 3600000 <= endMs - 25 * 3600000);
+      if (!run) continue;
+      const f = run.resorts[id], p = (pairs[id] ??= { snow: [], temp: [] });
+      if (Number.isFinite(o.snow24)) {
+        const fc = forecastWindow(f, endMs, 24, lv[1]);
+        if (fc !== null) p.snow.push({ at: o.at, obs: o.snow24, fc: Math.round(fc * 10) / 10 });
+      }
+      if (Number.isFinite(o.temp)) {
+        const fc = forecastAt(f, endMs, lv[2]);
+        if (fc !== null) p.temp.push({ at: o.at, obs: o.temp, fc: Math.round(fc * 10) / 10 });
+      }
+    }
+  }
+  return pairs;
+}
+export function learnResorts(pairs) {
+  const out = {};
+  for (const [id, { snow, temp }] of Object.entries(pairs)) {
+    const snowy = snow.filter(x => x.obs >= RESORT_RULE.snowyCm || x.fc >= RESORT_RULE.snowyCm);
+    const sumO = snowy.reduce((a, x) => a + x.obs, 0), sumF = snowy.reduce((a, x) => a + x.fc, 0);
+    const raw = sumF > 0.5 ? sumO / sumF : null;
+    let pfactor = 1;
+    if (raw !== null && snowy.length >= RESORT_RULE.minSnowPairs) {
+      const w = snowy.length / (snowy.length + RESORT_RULE.snowShrink);
+      pfactor = Math.min(RESORT_RULE.maxFactor, Math.max(RESORT_RULE.minFactor, 1 + (raw - 1) * w));
+    }
+    const diffs = temp.map(x => x.obs - x.fc), mean = diffs.length ? diffs.reduce((a, v) => a + v, 0) / diffs.length : 0;
+    const tbias = diffs.length >= RESORT_RULE.minTempPairs
+      ? Math.max(-RESORT_RULE.maxBias, Math.min(RESORT_RULE.maxBias, mean * diffs.length / (diffs.length + RESORT_RULE.tempShrink))) : 0;
+    out[id] = { pfactor: Math.round(pfactor * 100) / 100, tbias: Math.round(tbias * 10) / 10,
+      snowyPairs: snowy.length, observedCm: Math.round(sumO), forecastCm: Math.round(sumF), rawRatio: raw === null ? null : Math.round(raw * 100) / 100,
+      tempPairs: diffs.length, rawTempDiff: diffs.length ? Math.round(mean * 10) / 10 : null };
+  }
+  return out;
 }
 
 // ---- scoring ----
@@ -164,7 +249,11 @@ async function archive(out) {
     if (files[st.resort]) continue;
     try { files[st.resort] = await readJson(join(out, 'ecmwf', st.resort + '.json')); } catch {}
   }
-  const result = archiveRun(index, files, stations);
+  let reporting = [];
+  try { reporting = Object.keys((await readJson(join(ROOT, 'jp-resort-weather.json'))).resorts || {}); } catch {}
+  const resortFiles = {};
+  for (const id of reporting) { try { resortFiles[id] = await readJson(join(out, 'ecmwf', id + '.json')); } catch {} }
+  const result = archiveRun(index, files, stations, resortFiles);
   await mkdir(join(SCORES, 'forecast'), { recursive: true });
   const name = index.run.slice(0, 13).replace(/[-T:]/g, '');
   await writeFile(join(SCORES, 'forecast', name + '.json'), JSON.stringify(result));
@@ -210,16 +299,52 @@ async function observe({ now = Date.now(), days = Number(process.env.OBSERVE_DAY
   for (const f of (await readdir(join(SCORES, 'observed'))).sort()) { const o = await readJson(join(SCORES, 'observed', f)); observed[o.date] = o.stations; }
   const { points } = await readJson(join(ROOT, 'data', 'forecast_points.json'));
   const summary = summarize(forecasts, observed, points);
+  const resortObserved = {};
+  try {
+    for (const f of (await readdir(join(SCORES, 'resort_observed'))).sort()) resortObserved[f.slice(0, 10)] = (await readJson(join(SCORES, 'resort_observed', f))).resorts;
+  } catch {}
+  const { levels } = await readJson(join(ROOT, 'data', 'resort_levels.json'));
+  const rPairs = resortPairs(forecasts, resortObserved, levels);
+  summary.resorts = learnResorts(rPairs);
+  summary.resortRule = RESORT_RULE;
   await writeFile(join(SCORES, 'summary.json'), JSON.stringify(summary, null, 1));
   // what the factory applies on its next build
   await writeFile(join(SCORES, 'calibration.json'), JSON.stringify({ updated: summary.updated, rule: CALIBRATION,
-    note: 'Precipitation multiplier per region, learned from AMeDAS snowfall on snowy days (lead 1-3).', regions: summary.learnedFactors }, null, 1));
+    note: 'Precipitation multiplier per region (AMeDAS snowfall, snowy days, lead 1-3); per resort, precipitation multiplier and temperature bias from the resort\'s own reports (these win over the region).',
+    regions: summary.learnedFactors, resorts: Object.fromEntries(Object.entries(summary.resorts).filter(([, r]) => r.pfactor !== 1 || r.tbias !== 0)
+      .map(([id, r]) => [id, { pfactor: r.pfactor, tbias: r.tbias }])) }, null, 1));
   log(`summary from ${forecasts.length} runs, ${Object.keys(observed).length} observed days`);
+}
+
+// Morning reports: one per resort per day (the first report after 05:00 with a clock time), kept as given.
+export function collectReports(weather, now = Date.now()) {
+  const byDate = {};
+  for (const [id, r] of Object.entries(weather.resorts || {})) {
+    if (r.status !== 'ok' || typeof r.reported_at !== 'string' || !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(r.reported_at)) continue;
+    const ms = at(r.reported_at), hour = Number(r.reported_at.slice(11, 13));
+    if (now + 9 * 3600000 - ms > 20 * 3600000 || hour < 5) continue;
+    const snow24 = Number.isFinite(r.snowfall_24h_cm) ? r.snowfall_24h_cm : null, temp = Number.isFinite(r.temperature_c) ? r.temperature_c : null;
+    if (snow24 === null && temp === null) continue;
+    (byDate[r.reported_at.slice(0, 10)] ??= {})[id] = { at: r.reported_at, snow24, temp, source: r.source_name };
+  }
+  return byDate;
+}
+async function resorts({ now = Date.now() } = {}) {
+  const weather = await readJson(join(ROOT, 'jp-resort-weather.json'));
+  await mkdir(join(SCORES, 'resort_observed'), { recursive: true });
+  for (const [date, reports] of Object.entries(collectReports(weather, now))) {
+    const path = join(SCORES, 'resort_observed', date + '.json');
+    let day = { date, resorts: {} };
+    try { day = await readJson(path); } catch {}
+    let added = 0;
+    for (const [id, r] of Object.entries(reports)) if (!day.resorts[id]) { day.resorts[id] = r; added++; }
+    if (added) { await writeFile(path, JSON.stringify(day, null, 1)); log(`${date}: +${added} resort reports`); }
+  }
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const cmd = process.argv[2];
   const out = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : join(ROOT, 'out');
-  (cmd === 'archive' ? archive(resolve(out)) : cmd === 'observe' ? observe() : Promise.reject(new Error('archive | observe')))
+  (cmd === 'archive' ? archive(resolve(out)) : cmd === 'observe' ? observe() : cmd === 'resorts' ? resorts() : Promise.reject(new Error('archive | observe | resorts')))
     .catch(error => { process.stderr.write(String(error?.stack || error) + '\n'); process.exit(1); });
 }
