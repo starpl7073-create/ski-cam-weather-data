@@ -96,9 +96,14 @@ jobs:
         run: |
           wait=$(( 1800 - ($(date +%s) - RUN_STARTED) ))
           if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
-          curl -fsS -X POST \
-            -H "Authorization: Bearer ${GH_TOKEN}" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/jma-snow.yml/dispatches" \
-            -d "{\"ref\":\"${GITHUB_REF_NAME}\"}"
+          # retried: one GitHub API error (HTTP 500 on 2026-12-08) stopped the whole chain for hours
+          for i in 1 2 3 4 5 6; do
+            curl -fsS -X POST \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/jma-snow.yml/dispatches" \
+              -d "{\"ref\":\"${GITHUB_REF_NAME}\"}" && exit 0
+            sleep $((i * 20))
+          done
+          exit 1
 
