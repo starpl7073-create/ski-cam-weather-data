@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T22:17:38.981Z",
+ "updated": "2026-12-09T22:49:43.880Z",
  "observedDays": 6,
  "from": "2026-12-03",
  "to": "2026-12-09",
@@ -1581,19 +1581,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 1,
+   "unknownHeightReadings": 2,
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 5.9
+     "meanDiff": 2.7
     },
     {
      "level": "mid",
-     "meanDiff": 8.1
+     "meanDiff": 4.9
     },
     {
      "level": "top",
-     "meanDiff": 10.4
+     "meanDiff": 6.9
     }
    ]
   },
@@ -1641,19 +1641,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 1,
+   "unknownHeightReadings": 2,
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0.1
+     "meanDiff": 0.8
     },
     {
      "level": "mid",
-     "meanDiff": 2.3
+     "meanDiff": 2.2
     },
     {
      "level": "top",
-     "meanDiff": 4.7
+     "meanDiff": 3.5
     }
    ]
   },

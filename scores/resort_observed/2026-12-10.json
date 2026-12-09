@@ -89,6 +89,38 @@
    "snow24": null,
    "temp": 4,
    "source": "다이나랜드 공식"
+  },
+  "gt_minakami_hodaigi": {
+   "at": "2026-12-10 07:40",
+   "snow24": 0,
+   "temp": 5,
+   "source": "미나카미 호다이기 공식"
+  },
+  "hirafu": {
+   "at": "2026-12-10 07:30",
+   "snow24": 0,
+   "temp": null,
+   "source": "니세코 그랑 히라후 공식"
+  },
+  "ni_ishiuchi": {
+   "at": "2026-12-10 08:00",
+   "snow24": null,
+   "temp": 5,
+   "source": "이시우치 마루야마 스키장 공식",
+   "assumedTime": true
+  },
+  "niseko": {
+   "at": "2026-12-10 07:30",
+   "snow24": 0,
+   "temp": null,
+   "source": "니세코 그랑 히라후 공식"
+  },
+  "rusutsu": {
+   "at": "2026-12-10 08:00",
+   "snow24": 0,
+   "temp": -9,
+   "source": "루스츠 리조트 공식 (웨스트 산)",
+   "assumedTime": true
   }
  }
 }
