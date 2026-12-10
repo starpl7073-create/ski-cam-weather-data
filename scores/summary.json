@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T15:23:26.998Z",
+ "updated": "2026-12-10T15:52:18.813Z",
  "observedDays": 7,
  "from": "2026-12-03",
  "to": "2026-12-10",
@@ -1931,6 +1931,31 @@
     {
      "level": "base",
      "meanDiff": -3.8
+    }
+   ]
+  },
+  "inawashiro": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null,
+   "unknownHeightReadings": 1,
+   "thermometerFits": [
+    {
+     "level": "top",
+     "meanDiff": -1.3
+    },
+    {
+     "level": "mid",
+     "meanDiff": -1.5
+    },
+    {
+     "level": "base",
+     "meanDiff": -3
     }
    ]
   },

@@ -64,6 +64,13 @@
    "temp": 5,
    "source": "시가고원 공식",
    "assumedTime": true
+  },
+  "inawashiro": {
+   "at": "2026-12-11 08:00",
+   "snow24": null,
+   "temp": 2.1,
+   "source": "이나와시로 스키장 공식",
+   "assumedTime": true
   }
  }
 }
