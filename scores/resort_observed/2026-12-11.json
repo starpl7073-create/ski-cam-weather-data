@@ -48,44 +48,106 @@
   "ng_shiga_yakebitai": {
    "at": "2026-12-11 08:00",
    "snow24": null,
-   "temp": 1,
+   "temp": 3,
    "source": "시가고원 공식",
-   "assumedTime": true
+   "assumedTime": true,
+   "fetched": "2026-12-11T07:54:54+09:00"
   },
   "ng_shiga_yokoteyama": {
    "at": "2026-12-11 08:00",
    "snow24": null,
-   "temp": 5,
+   "temp": 8,
    "source": "시가고원 공식",
-   "assumedTime": true
+   "assumedTime": true,
+   "fetched": "2026-12-11T07:54:54+09:00"
   },
   "inawashiro": {
    "at": "2026-12-11 08:00",
    "snow24": null,
-   "temp": 3.1,
+   "temp": 3.4,
    "source": "이나와시로 스키장 공식",
    "assumedTime": true,
-   "fetched": "2026-12-11T07:24:11+09:00"
+   "fetched": "2026-12-11T07:54:54+09:00"
   },
   "appi": {
-   "at": "2026-12-11 07:24",
+   "at": "2026-12-11 07:51",
    "snow24": 0,
    "temp": -1,
    "source": "앗피고원 공식",
-   "fetched": "2026-12-11T07:24:11+09:00"
+   "fetched": "2026-12-11T07:54:54+09:00"
   },
   "ng_madarao": {
-   "at": "2026-12-11 07:10",
+   "at": "2026-12-11 07:40",
    "snow24": 0,
-   "temp": 5.2,
+   "temp": 5.6,
    "source": "마다라오 공식 (이이야마시 마다라오 관측소)",
-   "fetched": "2026-12-11T07:24:11+09:00"
+   "fetched": "2026-12-11T07:54:54+09:00"
   },
   "gh_dynaland": {
    "at": "2026-12-11 07:00",
    "snow24": null,
    "temp": 4,
    "source": "다이나랜드 공식"
+  },
+  "gt_minakami_hodaigi": {
+   "at": "2026-12-11 07:40",
+   "snow24": 0,
+   "temp": 5,
+   "source": "미나카미 호다이기 공식",
+   "fetched": "2026-12-11T07:54:54+09:00"
+  },
+  "gt_oze_iwakura": {
+   "at": "2026-12-11 07:49",
+   "snow24": null,
+   "temp": 3.8,
+   "tempTop": 3.2,
+   "tempLevel": "base",
+   "source": "오제 이와쿠라 공식",
+   "fetched": "2026-12-11T07:54:54+09:00"
+  },
+  "hirafu": {
+   "at": "2026-12-11 07:50",
+   "snow24": 0,
+   "temp": null,
+   "source": "니세코 그랑 히라후 공식",
+   "fetched": "2026-12-11T07:54:54+09:00"
+  },
+  "kc_grand_snow": {
+   "at": "2026-12-11 07:45",
+   "snow24": null,
+   "temp": 5,
+   "source": "그란스노 오쿠이부키 공식",
+   "fetched": "2026-12-11T07:54:54+09:00"
+  },
+  "ni_ishiuchi": {
+   "at": "2026-12-11 08:00",
+   "snow24": null,
+   "temp": 7,
+   "source": "이시우치 마루야마 스키장 공식",
+   "assumedTime": true,
+   "fetched": "2026-12-11T07:54:54+09:00"
+  },
+  "niseko": {
+   "at": "2026-12-11 07:50",
+   "snow24": 0,
+   "temp": null,
+   "source": "니세코 그랑 히라후 공식",
+   "fetched": "2026-12-11T07:54:54+09:00"
+  },
+  "rusutsu": {
+   "at": "2026-12-11 08:00",
+   "snow24": 0,
+   "temp": -3,
+   "source": "루스츠 리조트 공식 (웨스트 산)",
+   "assumedTime": true,
+   "fetched": "2026-12-11T07:54:54+09:00"
+  },
+  "zao_onsen": {
+   "at": "2026-12-11 07:29",
+   "snow24": null,
+   "temp": -2,
+   "source": "자오온천 스키장 공식",
+   "fetched": "2026-12-11T07:54:54+09:00"
   }
  }
 }
