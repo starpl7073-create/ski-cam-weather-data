@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T15:52:18.813Z",
+ "updated": "2026-12-10T16:23:11.702Z",
  "observedDays": 7,
  "from": "2026-12-03",
  "to": "2026-12-10",
@@ -2033,6 +2033,12 @@
     "obs": 25.1,
     "fc": 25.5,
     "kind": "kma_depth"
+   },
+   {
+    "at": "2026-12-11 08:00",
+    "obs": 4,
+    "fc": 16,
+    "kind": "kma_depth"
    }
   ],
   "high1": [
@@ -2047,6 +2053,12 @@
     "obs": 10.1,
     "fc": 9.1,
     "kind": "kma_depth"
+   },
+   {
+    "at": "2026-12-11 08:00",
+    "obs": 4.6,
+    "fc": 3.8,
+    "kind": "kma_depth"
    }
   ],
   "jisan": [
@@ -2058,6 +2070,12 @@
    },
    {
     "at": "2026-12-10 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth"
+   },
+   {
+    "at": "2026-12-11 08:00",
     "obs": 0,
     "fc": 0,
     "kind": "kma_depth"
@@ -2075,6 +2093,12 @@
     "obs": 10.1,
     "fc": 22.8,
     "kind": "kma_depth"
+   },
+   {
+    "at": "2026-12-11 08:00",
+    "obs": 4.6,
+    "fc": 6.7,
+    "kind": "kma_depth"
    }
   ],
   "oak": [
@@ -2086,6 +2110,12 @@
    },
    {
     "at": "2026-12-10 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth"
+   },
+   {
+    "at": "2026-12-11 08:00",
     "obs": 0,
     "fc": 0,
     "kind": "kma_depth"
@@ -2102,6 +2132,12 @@
     "at": "2026-12-10 08:00",
     "obs": 25.1,
     "fc": 20.8,
+    "kind": "kma_depth"
+   },
+   {
+    "at": "2026-12-11 08:00",
+    "obs": 4,
+    "fc": 14.2,
     "kind": "kma_depth"
    }
   ]
@@ -2159,11 +2195,11 @@
   },
   "korea": {
    "factor": 1,
-   "raw": 0.84,
-   "pairs": 7,
+   "raw": 0.73,
+   "pairs": 11,
    "resorts": 4,
-   "observedCm": 88,
-   "forecastCm": 104
+   "observedCm": 105,
+   "forecastCm": 145
   }
  },
  "amedasRatioDiagnostic": {
