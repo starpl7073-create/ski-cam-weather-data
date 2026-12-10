@@ -405,6 +405,15 @@ test('Korea: hourly KMA snow depth -> 24 h rises to 08:00 at the station height 
   put('2026-12-09', '13', 12);
   g['2026-12-09'].resorts.yongpyong.hours['14'][1] = 1.1;
   assert.equal(kmaObservations(g, '2026-12-10').yongpyong.wet, true, 'above 0.5 °C the depth settles');
+  // what fell, from the hourly precipitation: 20 h of 1 mm at -2 °C, 4 h of 1 mm at +3 °C (rain)
+  const g2 = { '2026-12-09': { resorts: {} }, '2026-12-10': { resorts: {} } };
+  const put2 = (date, hh, t) => addKmaHour(g2[date], { observed_at_kst: `${date}T${hh}:00:00+09:00`, resorts: { yongpyong: { status: 'ok', station_name: '대관령', station_id: '100', station_alt_m: 772, distance_km: 4.8, snow_depth_cm: 30, temperature_c: t, precip_1h_mm: 1, humidity_pct: 95 } } });
+  for (let h = 8; h <= 23; h++) put2('2026-12-09', String(h).padStart(2, '0'), h >= 20 ? 3 : -2);
+  for (let h = 0; h <= 8; h++) put2('2026-12-10', '0' + h, -2);
+  const k2 = kmaObservations(g2, '2026-12-10').yongpyong;
+  assert.equal(k2.precip24, 24);
+  assert.ok(k2.fell > 20 && k2.fell < 24, `snow from 20 mm at -2 °C plus rain, got ${k2.fell}`);
+  assert.equal(k2.snow24, 0, 'depth never rose');
   const learned = learnResorts({ yongpyong: { snow: Array(10).fill({ obs: 16.8, fc: 30, kind: 'kma_depth' }), temp: [] } });
   assert.equal(learned.yongpyong.pfactor, 1, 'depth increase does not set the factor');
 });

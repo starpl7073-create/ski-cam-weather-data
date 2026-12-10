@@ -148,16 +148,17 @@ export function slopeAt(f, i, height) {
   }
   return { t: tS, rh: rhS };
 }
-function forecastWindow(f, endMs, hours, height) {
+function forecastWindow(f, endMs, hours, height, withPrecip = false) {
   const start = at(f.start);
-  let snow = 0, n = 0;
+  let snow = 0, precip = 0, n = 0;
   for (let i = 0; i < f.t.length; i++) {
     const h = start + i * 3600000;
     if (h <= endMs - hours * 3600000 || h > endMs) continue;
     const s = slopeAt(f, i, height);
-    snow += snowCm(f.p[i] / 100, s.t, s.rh); n++;
+    snow += snowCm(f.p[i] / 100, s.t, s.rh); precip += f.p[i] / 100; n++;
   }
-  return n === hours ? snow : null;
+  if (n !== hours) return null;
+  return withPrecip ? { snow, precip } : snow;
 }
 function forecastAt(f, ms, height) {
   const i = Math.round((ms - at(f.start)) / 3600000);
@@ -178,9 +179,12 @@ export function resortPairs(forecasts, resortObserved, levels) {
       const at3 = { top: 0, mid: 1, base: 2 };
       const hOf = def => (Number.isFinite(o.height) ? o.height : lv[at3[o.level] ?? def]);
       if (Number.isFinite(o.snow24)) {
-        const fc = forecastWindow(f, endMs, Number.isFinite(o.hours) ? o.hours : 24, hOf(1));
-        if (fc !== null) p.snow.push({ at: o.at, obs: o.snow24, fc: Math.round(fc * 10) / 10, ...(o.level ? { level: o.level } : {}),
-          ...(o.manual ? { manual: true } : {}), ...(o.kind ? { kind: o.kind } : {}), ...(o.wet ? { wet: true } : {}) });
+        const w = forecastWindow(f, endMs, Number.isFinite(o.hours) ? o.hours : 24, hOf(1), true);
+        const r1 = v => Math.round(v * 10) / 10;
+        if (w !== null) p.snow.push({ at: o.at, obs: o.snow24, fc: r1(w.snow), ...(o.level ? { level: o.level } : {}),
+          ...(o.manual ? { manual: true } : {}), ...(o.kind ? { kind: o.kind } : {}), ...(o.wet ? { wet: true } : {}),
+          // how much fell: snow worked out from the measured precipitation, and the water amounts side by side
+          ...(Number.isFinite(o.fell) ? { fell: o.fell, precipObs: o.precip24, precipFc: r1(w.precip) } : {}) });
       }
       const r1 = v => (v === null ? null : Math.round(v * 10) / 10);
       if (Number.isFinite(o.temp)) {
@@ -439,7 +443,8 @@ export function addKmaHour(day, kma) {
     if (r.status !== 'ok' || !Number.isFinite(r.station_alt_m)) continue;
     const st = (day.resorts[id] ??= { station: r.station_name, station_id: r.station_id, alt: r.station_alt_m, km: r.distance_km, hours: {} });
     if (st.hours[hour]) continue;
-    st.hours[hour] = [Number.isFinite(r.snow_depth_cm) ? r.snow_depth_cm : null, Number.isFinite(r.temperature_c) ? r.temperature_c : null];
+    const v = x => (Number.isFinite(x) ? x : null);
+    st.hours[hour] = [v(r.snow_depth_cm), v(r.temperature_c), v(r.precip_1h_mm), v(r.humidity_pct)];
     added++;
   }
   return added;
@@ -471,8 +476,23 @@ export function kmaObservations(days, date) {
     const temps = [...['08', ...Array.from({ length: 15 }, (_, i) => String(i + 9).padStart(2, '0'))].map(h => days[prev]?.resorts?.[id]?.hours?.[h]?.[1]),
       ...Array.from({ length: 9 }, (_, i) => days[date]?.resorts?.[id]?.hours?.['0' + i]?.[1])].filter(Number.isFinite);
     const wet = temps.some(t => t > 0.5);
+    // what fell: the hourly precipitation (water) turned into snow with the measured temperature and humidity,
+    // by the same formula as the forecast. Heated gauges catch less in wind, so this is a lower bound too.
+    const hoursList = [...['09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23'].map(h => days[prev]?.resorts?.[id]?.hours?.[h]),
+      ...Array.from({ length: 9 }, (_, i) => days[date]?.resorts?.[id]?.hours?.['0' + i])];
+    const withRain = hoursList.filter(e => e && Number.isFinite(e[2]));
+    let precip24 = null, fell = null;
+    if (withRain.length >= 18) {
+      precip24 = 0; fell = 0;
+      for (const e of withRain) {
+        precip24 += e[2];
+        if (e[2] > 0 && Number.isFinite(e[1])) fell += snowCm(e[2], e[1], Number.isFinite(e[3]) ? e[3] : 95);
+      }
+      precip24 = Math.round(precip24 * 10) / 10; fell = Math.round(fell * 10) / 10;
+    }
     out[id] = { at: date + ' 08:00', hours: 24, height: st.alt, kind: 'kma_depth', source: 'KMA ' + st.station,
-      snow24: known.length >= 18 ? Math.round(rise * 10) / 10 : null, temp: Number.isFinite(temp8) ? temp8 : null, ...(wet ? { wet: true } : {}) };
+      snow24: known.length >= 18 ? Math.round(rise * 10) / 10 : null, temp: Number.isFinite(temp8) ? temp8 : null, ...(wet ? { wet: true } : {}),
+      ...(fell !== null ? { fell, precip24 } : {}) };
   }
   return out;
 }

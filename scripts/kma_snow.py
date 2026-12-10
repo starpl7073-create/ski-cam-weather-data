@@ -27,7 +27,8 @@ MAX_KM = float(os.environ.get("KMA_MAX_KM", "40"))
 KST = timezone(timedelta(hours=9))
 ATTRIBUTION = "출처: 기상청 API허브 (종관기상관측 ASOS)"
 # kma_sfctm2.php column positions (whitespace separated)
-COL = {"tm": 0, "stn": 1, "ta": 11, "sd_hr3": 19, "sd_day": 20, "sd_tot": 21}
+# (TM STN WD WS GST_WD GST_WS GST_TM PA PS PT PR TA TD HM PV RN RN_DAY RN_JUN RN_INT SD_HR3 SD_DAY SD_TOT WC WP WW ...)
+COL = {"tm": 0, "stn": 1, "ws": 3, "ta": 11, "hm": 13, "rn": 15, "rn_day": 16, "sd_hr3": 19, "sd_day": 20, "sd_tot": 21, "ww": 24}
 
 
 def fetch(endpoint, params, key, retries=3):
@@ -56,6 +57,14 @@ def number(token):
     except (TypeError, ValueError):
         return None
     return None if value <= -9 else value
+
+
+def precip(token):
+    try:
+        value = float(token)
+    except (TypeError, ValueError):
+        return None
+    return 0.0 if value < 0 else value
 
 
 def km(lat1, lon1, lat2, lon2):
@@ -98,6 +107,13 @@ def main():
             "snowfall_day_cm": number(parts[COL["sd_day"]]),
             "snowfall_3h_cm": number(parts[COL["sd_hr3"]]),
             "temperature_c": number(parts[COL["ta"]]),
+            "humidity_pct": number(parts[COL["hm"]]),
+            "wind_ms": number(parts[COL["ws"]]),
+            # how much fell, as water: the depth alone hides wet snow that settles as it falls.
+            # KMA writes -9 for an hour without precipitation.
+            "precip_1h_mm": precip(parts[COL["rn"]]),
+            "precip_day_mm": precip(parts[COL["rn_day"]]),
+            "weather_code": parts[COL["ww"]] if len(parts) > COL["ww"] else None,
         }
     if len(observations) < 30 or not observed:
         raise RuntimeError(f"only {len(observations)} ASOS snow stations found; refusing to publish")
