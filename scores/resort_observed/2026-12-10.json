@@ -175,6 +175,14 @@
    "tempTop": 4,
    "tempLevel": "base",
    "source": "메이호 스키장 공식"
+  },
+  "kamui": {
+   "at": "2026-12-10 16:43",
+   "snow24": 0,
+   "temp": -7,
+   "tempTop": -10,
+   "tempLevel": "base",
+   "source": "카무이 스키링크스 공식"
   }
  }
 }

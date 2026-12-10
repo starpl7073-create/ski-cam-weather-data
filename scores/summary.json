@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T07:19:45.252Z",
+ "updated": "2026-12-10T07:49:55.602Z",
  "observedDays": 6,
  "from": "2026-12-03",
  "to": "2026-12-09",
@@ -1664,8 +1664,8 @@
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 2,
-   "rawTempDiff": 1.8
+   "tempPairs": 4,
+   "rawTempDiff": 1.2
   },
   "gt_kawaba": {
    "pfactor": 1,
