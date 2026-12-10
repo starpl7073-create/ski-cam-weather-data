@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { addEntry, emptyLedger, fold, totals, firstHour, oursBetween, publicSeason, FRESH_HOURS, PAST_RANK } from '../scripts/forecast/season.mjs';
+
+const H = 3600000;
+// a flat entry: 2 m air at z=1000, 1 mm/h; t in 0.1 °C
+const entry = (startIso, n, t, past = 0) => ({ start: startIso.slice(0, 16), z: 1000, past,
+  t: Array(n).fill(t), rh: Array(n).fill(95), p: Array(n).fill(100) });
+
+test('season ledger: fresh hours win, past hours only fill gaps, folding keeps the total', () => {
+  const now = Date.parse('2026-12-11T00:00:00Z');
+  const L = emptyLedger(now);
+  assert.equal(L.season, '2026-27');
+  assert.equal(L.start, '2026-08-31T15:00:00.000Z');
+  // run 12-10 00z: 30 h, hours 1..30 after the run, -5 °C -> snow
+  const run1 = Date.parse('2026-12-10T00:00:00Z');
+  const n1 = addEntry(L, 'x', entry('2026-12-10T01:00', 30, -50), [1500, 1000, 500], run1);
+  assert.equal(n1, FRESH_HOURS, 'only the first 12 h of a run count');
+  // run 12-10 12z joined with 6 past hours (from the older run) at +5 °C (rain), then its own hours at -5 °C
+  const run2 = Date.parse('2026-12-10T12:00:00Z');
+  const e2 = entry('2026-12-10T07:00', 30, -50, 6);
+  for (let i = 0; i < 6; i++) e2.t[i] = 50;
+  addEntry(L, 'x', e2, [1500, 1000, 500], run2);
+  const h = L.resorts.x.hours;
+  assert.ok(h['2026-12-10T07'][1] > 1, 'a fresh (lead 7) hour is not replaced by a past hour');
+  assert.equal(h['2026-12-10T07'][3], 7);
+  assert.equal(h['2026-12-10T13'][3], 1, 'the new run takes its own first hours');
+  assert.equal(Object.keys(h).length, 24);
+  const before = totals(L).x.ours;
+  fold(L, Date.parse('2026-12-20T00:00:00Z'));
+  assert.equal(Object.keys(L.resorts.x.hours).length, 0);
+  assert.deepEqual(totals(L).x.ours, before);
+  assert.equal(new Date(firstHour(L)).toISOString(), '2026-12-09T15:00:00.000Z', 'folded: the start of that JST day');
+  assert.ok(publicSeason(L).resorts.x.ours[0] > 0);
+  // a past hour fills a gap nobody covered
+  const L2 = emptyLedger(now);
+  addEntry(L2, 'y', entry('2026-12-10T07:00', 30, -50, 6), [1000, 1000, 1000], run2);
+  assert.equal(L2.resorts.y.hours['2026-12-10T07'][3], PAST_RANK);
+  assert.deepEqual(oursBetween(L2, 'y', Date.parse('2026-12-10T06:00:00Z'), Date.parse('2026-12-10T08:00:00Z')).length, 3);
+});

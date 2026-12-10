@@ -39,7 +39,7 @@ jobs:
         with:
           node-version: "22"
       - name: Test the factory
-        run: node --test tests/forecast.test.mjs
+        run: node --test tests/forecast.test.mjs tests/season.test.mjs
       - name: Load the published forecast
         run: |
           git clone --quiet --depth 1 --branch forecast \
@@ -65,6 +65,14 @@ jobs:
         run: |
           result=$(node scripts/forecast/build.mjs --out out ${{ (inputs.force || inputs.seed_from != '') && '--force' || '' }})
           echo "result=$result" >> "$GITHUB_OUTPUT"
+      - name: Season snowfall (what fell, our own forecast)
+        if: steps.build.outputs.result == 'built'
+        run: node scripts/forecast/season.mjs update --out out
+      - name: Season snowfall side by side with Open-Meteo
+        if: steps.build.outputs.result == 'built'
+        continue-on-error: true
+        timeout-minutes: 15
+        run: node scripts/forecast/season.mjs compare --out out
       - name: Publish to the forecast branch
         if: steps.build.outputs.result == 'built'
         env:
@@ -89,7 +97,7 @@ jobs:
           node scripts/forecast/score.mjs archive --out out
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add scores/forecast
+          git add scores/forecast scores/season.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Archive SNOW EYE forecast for scoring"
           for i in 1 2 3; do
