@@ -7,6 +7,8 @@ const H = 3600000;
 const entry = (startIso, n, t, past = 0) => ({ start: startIso.slice(0, 16), z: 1000, past,
   t: Array(n).fill(t), rh: Array(n).fill(95), p: Array(n).fill(100) });
 
+function L2b() { const L = emptyLedger(Date.parse('2026-12-11T00:00:00Z')); addEntry(L, 'z', entry('2026-12-10T01:00', 30, -50), [1000, 1000, 1000], Date.parse('2026-12-10T00:00:00Z')); return L; }
+
 test('season ledger: fresh hours win, past hours only fill gaps, folding keeps the total', () => {
   const now = Date.parse('2026-12-11T00:00:00Z');
   const L = emptyLedger(now);
@@ -30,6 +32,10 @@ test('season ledger: fresh hours win, past hours only fill gaps, folding keeps t
   fold(L, Date.parse('2026-12-20T00:00:00Z'));
   assert.equal(Object.keys(L.resorts.x.hours).length, 0);
   assert.deepEqual(totals(L).x.ours, before);
+  const pub = publicSeason(L2b(), Date.parse('2026-12-10T05:30:00Z'));
+  assert.equal(pub.through, '2026-12-10T05:00:00.000Z');
+  assert.equal(pub.resorts.z.next.length, 7, 'hours 06..12 still ahead');
+  assert.equal(pub.nextFrom, '2026-12-10T06:00:00.000Z');
   assert.equal(new Date(firstHour(L)).toISOString(), '2026-12-09T15:00:00.000Z', 'folded: the start of that JST day');
   assert.ok(publicSeason(L).resorts.x.ours[0] > 0);
   // a past hour fills a gap nobody covered

@@ -89,17 +89,20 @@ export function fold(ledger, nowMs) {
   }
 }
 
-// Season totals per resort: ours (top/mid/base) since our first hour, plus Open-Meteo `before`.
-export function totals(ledger) {
+// Season totals per resort: ours (top/mid/base) for the hours up to `nowMs`, the later hours (at most 12, still a
+// forecast when published) one by one in `next`, so a reader adds them as the clock passes; plus Open-Meteo `before`.
+export function totals(ledger, nowMs = Infinity) {
   const out = {};
   for (const [id, r] of Object.entries(ledger.resorts)) {
-    const sum = [0, 0, 0];
+    const sum = [0, 0, 0], next = [];
     for (const v of Object.values(r.days)) for (let k = 0; k < 3; k++) sum[k] += v[k];
-    for (const v of Object.values(r.hours)) for (let k = 0; k < 3; k++) sum[k] += v[k];
-    const keys = [...Object.keys(r.hours).map(k => k + ':00Z')].sort();
+    for (const [key, v] of Object.entries(r.hours)) {
+      const ms = hourOf(key + ':00');
+      if (ms <= nowMs) for (let k = 0; k < 3; k++) sum[k] += v[k];
+      else next.push([ms, v.slice(0, 3)]);
+    }
     const before = ledger.before?.cm?.[id];
-    out[id] = { ours: sum.map(r1), ...(Number.isFinite(before) ? { before: r1(before) } : {}) };
-    if (keys.length) out[id].lastHour = keys[keys.length - 1];
+    out[id] = { ours: sum.map(r1), next: next.sort((a, b) => a[0] - b[0]), ...(Number.isFinite(before) ? { before: r1(before) } : {}) };
   }
   return out;
 }
@@ -114,19 +117,29 @@ export function firstHour(ledger) {
 }
 
 // The file the site reads: season totals and the comparison with Open-Meteo.
+//   resorts[id].ours    cm that fell from oursFrom to `through`, [top, mid, base]
+//   resorts[id].next    the hours after `through` (from `nextFrom`, one per hour), [top, mid, base] each
+//   resorts[id].before  Open-Meteo, season start to oursFrom (when it could be fetched)
 export function publicSeason(ledger, nowMs = Date.now()) {
-  const t = totals(ledger);
+  const through = Math.floor(nowMs / hourMs) * hourMs;
+  const t = totals(ledger, through);
   const ours0 = firstHour(ledger);
+  const nextFrom = Math.min(...Object.values(t).map(v => v.next[0]?.[0] ?? Infinity));
   return {
     season: ledger.season, start: ledger.start, updated: new Date(nowMs).toISOString(), run: ledger.run,
-    oursFrom: ours0 === null ? null : new Date(ours0).toISOString(),
+    oursFrom: ours0 === null ? null : new Date(ours0).toISOString(), through: new Date(through).toISOString(),
+    nextFrom: Number.isFinite(nextFrom) ? new Date(nextFrom).toISOString() : null,
     before: ledger.before ? { source: ledger.before.source, from: ledger.before.from, to: ledger.before.to } : null,
     heights: ledger.heights,
-    note: 'cm of snow that fell (not depth). total = before (Open-Meteo, until oursFrom) + ours (SNOW EYE, top/mid/base).',
-    resorts: Object.fromEntries(Object.entries(t).map(([id, v]) => [id, {
-      ours: v.ours, ...(v.before !== undefined ? { before: v.before } : {}),
-      ...(ledger.compare?.om?.[id] !== undefined ? { omSameHours: ledger.compare.om[id] } : {})
-    }])),
+    note: 'cm of snow that fell (not depth): Open-Meteo `before` (season start to oursFrom) + SNOW EYE `ours` (to through) + `next` hours as they pass. [top, mid, base].',
+    resorts: Object.fromEntries(Object.entries(t).map(([id, v]) => {
+      const gap = v.next.length && Number.isFinite(nextFrom) ? (v.next[0][0] - nextFrom) / hourMs : 0;
+      return [id, {
+        ours: v.ours, ...(v.before !== undefined ? { before: v.before } : {}),
+        ...(v.next.length ? { next: [...Array(gap).fill([0, 0, 0]), ...v.next.map(x => x[1])] } : {}),
+        ...(ledger.compare?.om?.[id] !== undefined ? { omSameHours: ledger.compare.om[id] } : {})
+      }];
+    })),
     compare: ledger.compare ? { from: ledger.compare.from, to: ledger.compare.to, byRegion: ledger.compare.byRegion } : null
   };
 }
@@ -135,7 +148,7 @@ export function publicSeason(ledger, nowMs = Date.now()) {
 const OM_URL = 'https://historical-forecast-api.open-meteo.com/v1/forecast';
 const jstStamp = ms => new Date(ms + 9 * hourMs).toISOString().slice(0, 13) + ':00';
 
-export async function omTotals(points, ids, fromMs, toMs, { fetchImpl = fetch, batch = 50, log = () => {} } = {}) {
+export async function omTotals(points, ids, fromMs, toMs, { fetchImpl = fetch, batch = 10, log = () => {} } = {}) {
   // hours ending after fromMs up to toMs (JST stamps, Asia/Tokyo like the site)
   const out = {};
   for (let k = 0; k < ids.length; k += batch) {
@@ -148,9 +161,10 @@ export async function omTotals(points, ids, fromMs, toMs, { fetchImpl = fetch, b
     let json = null;
     for (let attempt = 0; attempt < 3 && !json; attempt++) {
       const res = await fetchImpl(url, { signal: AbortSignal.timeout(60000) }).catch(e => ({ ok: false, status: String(e) }));
-      if (res.ok) json = await res.json(); else { log(`Open-Meteo ${res.status}, retry`); await new Promise(r => setTimeout(r, 20000 * (attempt + 1))); }
+      if (res.ok) json = await res.json(); else { log(`Open-Meteo ${res.status}, retry`); await new Promise(r => setTimeout(r, 60000 * (attempt + 1))); }
     }
-    if (!json) throw new Error('Open-Meteo did not answer');
+    if (!json) throw new Error('Open-Meteo did not answer (shared GitHub address, often rate-limited; the site compares in the browser instead)');
+    await new Promise(r => setTimeout(r, 3000));
     const rows = Array.isArray(json) ? json : [json];
     rows.forEach((row, i) => {
       const s = row.hourly?.snowfall;
