@@ -180,7 +180,7 @@ export function resortPairs(forecasts, resortObserved, levels) {
       if (Number.isFinite(o.snow24)) {
         const fc = forecastWindow(f, endMs, Number.isFinite(o.hours) ? o.hours : 24, hOf(1));
         if (fc !== null) p.snow.push({ at: o.at, obs: o.snow24, fc: Math.round(fc * 10) / 10, ...(o.level ? { level: o.level } : {}),
-          ...(o.manual ? { manual: true } : {}), ...(o.kind ? { kind: o.kind } : {}) });
+          ...(o.manual ? { manual: true } : {}), ...(o.kind ? { kind: o.kind } : {}), ...(o.wet ? { wet: true } : {}) });
       }
       const r1 = v => (v === null ? null : Math.round(v * 10) / 10);
       if (Number.isFinite(o.temp)) {
@@ -415,8 +415,8 @@ export function collectReports(weather, now = Date.now()) {
     if (/예보|외부|forecast/i.test(r.source_name || '')) continue;
     const ms = at(stamp), hour = Number(stamp.slice(11, 13));
     if (now + 9 * 3600000 - ms > 20 * 3600000 || hour < 5) continue;
-    let snow24 = Number.isFinite(r.snowfall_24h_cm) ? r.snowfall_24h_cm : null;
-    const temp = Number.isFinite(r.temperature_c) ? r.temperature_c : null;
+    let snow24 = Number.isFinite(r.snowfall_24h_cm) && r.snowfall_24h_cm >= 0 && r.snowfall_24h_cm <= 200 ? r.snowfall_24h_cm : null;
+    const temp = Number.isFinite(r.temperature_c) && Math.abs(r.temperature_c) <= 40 ? r.temperature_c : null;
     // more new snow than snow on the ground is a wrong reading (e.g. 27 cm new on a 0 cm base)
     const depth = Math.max(...[r.snow_depth_cm, r.top_snow_depth_cm].filter(Number.isFinite));
     if (snow24 !== null && Number.isFinite(depth) && snow24 > depth + 5) snow24 = null;
@@ -425,7 +425,8 @@ export function collectReports(weather, now = Date.now()) {
     // otherwise unknown (a summit, mid-mountain or valley reading all look the same)
     const tempTop = Number.isFinite(r.top_temperature_c) ? r.top_temperature_c : null;
     (byDate[stamp.slice(0, 10)] ??= {})[id] = { at: stamp, snow24, temp, ...(tempTop !== null ? { tempTop, tempLevel: 'base' } : {}),
-      source: r.source_name, ...(stamp !== r.reported_at ? { assumedTime: true } : {}) };
+      source: r.source_name, ...(stamp !== r.reported_at ? { assumedTime: true } : {}),
+      ...(typeof r.fetched_at_jst === 'string' ? { fetched: r.fetched_at_jst } : {}) };
   }
   return byDate;
 }
@@ -465,8 +466,13 @@ export function kmaObservations(days, date) {
     if (known.length < 18 && !Number.isFinite(temp8)) continue; // ~3/4 of the hours
     let rise = 0, last = null;
     for (const v of series) { if (!Number.isFinite(v)) continue; if (last !== null && v > last) rise += v - last; last = v; }
+    // above 0.5 °C wet snow settles as it falls (Daegwallyeong, Dec 10 afternoon: 37.5 -> 33 cm at +1 °C):
+    // the depth rise then says little about how much fell
+    const temps = [...['08', ...Array.from({ length: 15 }, (_, i) => String(i + 9).padStart(2, '0'))].map(h => days[prev]?.resorts?.[id]?.hours?.[h]?.[1]),
+      ...Array.from({ length: 9 }, (_, i) => days[date]?.resorts?.[id]?.hours?.['0' + i]?.[1])].filter(Number.isFinite);
+    const wet = temps.some(t => t > 0.5);
     out[id] = { at: date + ' 08:00', hours: 24, height: st.alt, kind: 'kma_depth', source: 'KMA ' + st.station,
-      snow24: known.length >= 18 ? Math.round(rise * 10) / 10 : null, temp: Number.isFinite(temp8) ? temp8 : null };
+      snow24: known.length >= 18 ? Math.round(rise * 10) / 10 : null, temp: Number.isFinite(temp8) ? temp8 : null, ...(wet ? { wet: true } : {}) };
   }
   return out;
 }
@@ -490,8 +496,15 @@ async function resorts({ now = Date.now() } = {}) {
     let day = { date, resorts: {} };
     try { day = await readJson(path); } catch {}
     let added = 0;
-    for (const [id, r] of Object.entries(reports)) if (!day.resorts[id]) { day.resorts[id] = r; added++; }
-    if (added) { await writeFile(path, JSON.stringify(day, null, 1)); log(`${date}: +${added} resort reports`); }
+    // the newest collection of the day wins: some pages show the new date before the new numbers
+    // (Kiroro at 06:55 on Dec 11: dated Dec 11, still Dec 10's 16 cm; at 07:24 the real 5 cm)
+    for (const [id, r] of Object.entries(reports)) {
+      const old = day.resorts[id];
+      if (old && !(r.fetched && (!old.fetched || r.fetched > old.fetched))) continue;
+      if (old && JSON.stringify({ ...old, fetched: 0 }) === JSON.stringify({ ...r, fetched: 0 })) continue;
+      day.resorts[id] = r; added++;
+    }
+    if (added) { await writeFile(path, JSON.stringify(day, null, 1)); log(`${date}: ${added} resort reports added or updated`); }
   }
 }
 

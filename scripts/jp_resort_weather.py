@@ -162,6 +162,13 @@ def parse_shiga(html):
     return out
 
 
+def temp_c(value):
+    value = unicodedata.normalize("NFKC", value or "").replace("−", "-")
+    m = re.search(r"(-?\d+(?:\.\d+)?)\s*(?:℃|°C)", value)
+    t = float(m.group(1)) if m else None
+    return t if t is not None and -40 <= t <= 40 else None
+
+
 def num(value):
     value = unicodedata.normalize("NFKC", value or "").replace("−", "-").replace("ー", "")
     m = re.search(r"-?\d+(?:\.\d+)?", value)
@@ -676,7 +683,8 @@ def parse_tambara(html):
         raise RuntimeError("temperature not found")
     w = rows.get("天候") or None
     return {"gt_tambara": {"weather": weather_ko(w) if w else None, "weather_raw": w,
-                           "temperature_c": num(rows.get("気温")),
+                           # only a number written before ℃ (an empty reading once picked up a phone number, 8451)
+                           "temperature_c": temp_c(rows.get("気温")),
                            "snow_depth_cm": num(rows.get("積雪")),
                            "reported_at": "-".join(date.groups()) if date else None,
                            "source_name": "탄바라 스키파크 공식", "source_url": TAMBARA_URL}}
@@ -751,7 +759,8 @@ def parse_tangram(html):
     stamp = re.search(r"(\d{4})\.(\d{2})\.(\d{2})\s+(\d{1,2}:\d{2})", b)
     w = clean(weather.group(1)) if weather else None
     return {"ng_tangram": {"weather": weather_ko(w) if w else None, "weather_raw": w,
-                           "temperature_c": num(rows.get("気温")), "snow_depth_cm": num(rows.get("積雪")),
+                           # only a number written before ℃ (an empty reading once picked up a phone number, 8451)
+                           "temperature_c": temp_c(rows.get("気温")), "snow_depth_cm": num(rows.get("積雪")),
                            "reported_at": f"{stamp.group(1)}-{stamp.group(2)}-{stamp.group(3)} {int(stamp.group(4).split(':')[0]):02d}:{stamp.group(4).split(':')[1]}" if stamp else None,
                            "source_name": "탄그램 스키서커스 공식", "source_url": TANGRAM_URL}}
 

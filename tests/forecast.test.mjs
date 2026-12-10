@@ -401,6 +401,10 @@ test('Korea: hourly KMA snow depth -> 24 h rises to 08:00 at the station height 
   for (let h = 10; h <= 23; h++) put('2026-12-09', String(h), 11.6 + (h - 10));
   for (let h = 0; h <= 8; h++) put('2026-12-10', '0' + h, 25 + h);
   assert.equal(kmaObservations(g, '2026-12-10').yongpyong.snow24, 24.4);
+  assert.equal(kmaObservations(g, '2026-12-10').yongpyong.wet, undefined, 'cold day');
+  put('2026-12-09', '13', 12);
+  g['2026-12-09'].resorts.yongpyong.hours['14'][1] = 1.1;
+  assert.equal(kmaObservations(g, '2026-12-10').yongpyong.wet, true, 'above 0.5 °C the depth settles');
   const learned = learnResorts({ yongpyong: { snow: Array(10).fill({ obs: 16.8, fc: 30, kind: 'kma_depth' }), temp: [] } });
   assert.equal(learned.yongpyong.pfactor, 1, 'depth increase does not set the factor');
 });

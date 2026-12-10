@@ -8,20 +8,14 @@
    "source": "가타시나 고원 공식",
    "assumedTime": true
   },
-  "gt_tambara": {
-   "at": "2026-12-11 08:00",
-   "snow24": null,
-   "temp": 8451,
-   "source": "탄바라 스키파크 공식",
-   "assumedTime": true
-  },
   "kiroro": {
    "at": "2026-12-11 08:00",
-   "snow24": 16,
-   "temp": -9,
-   "tempTop": -12,
+   "snow24": 5,
+   "temp": -5,
+   "tempTop": -10,
    "tempLevel": "base",
-   "source": "키로로 공식"
+   "source": "키로로 공식",
+   "fetched": "2026-12-11T07:24:11+09:00"
   },
   "ng_shiga_ichinose": {
    "at": "2026-12-11 08:00",
@@ -68,21 +62,24 @@
   "inawashiro": {
    "at": "2026-12-11 08:00",
    "snow24": null,
-   "temp": 2.1,
+   "temp": 3.1,
    "source": "이나와시로 스키장 공식",
-   "assumedTime": true
+   "assumedTime": true,
+   "fetched": "2026-12-11T07:24:11+09:00"
   },
   "appi": {
-   "at": "2026-12-11 05:23",
+   "at": "2026-12-11 07:24",
    "snow24": 0,
    "temp": -1,
-   "source": "앗피고원 공식"
+   "source": "앗피고원 공식",
+   "fetched": "2026-12-11T07:24:11+09:00"
   },
   "ng_madarao": {
-   "at": "2026-12-11 05:10",
+   "at": "2026-12-11 07:10",
    "snow24": 0,
-   "temp": 3.8,
-   "source": "마다라오 공식 (이이야마시 마다라오 관측소)"
+   "temp": 5.2,
+   "source": "마다라오 공식 (이이야마시 마다라오 관측소)",
+   "fetched": "2026-12-11T07:24:11+09:00"
   },
   "gh_dynaland": {
    "at": "2026-12-11 07:00",
