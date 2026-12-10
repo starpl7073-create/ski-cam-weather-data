@@ -167,6 +167,14 @@
    "snow24": null,
    "temp": -3,
    "source": "자오온천 스키장 공식"
+  },
+  "gh_meihou": {
+   "at": "2026-12-10 09:55",
+   "snow24": null,
+   "temp": 5.8,
+   "tempTop": 4,
+   "tempLevel": "base",
+   "source": "메이호 스키장 공식"
   }
  }
 }
