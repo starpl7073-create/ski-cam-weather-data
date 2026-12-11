@@ -435,9 +435,10 @@ test('AMeDAS daily weather and the snow-or-rain check', async () => {
   const w = dailyWeather(maps, ['42121', '00000']);
   assert.deepEqual(w['42121'], { precip: 24, tMean: 2.3, tWet: 1.5, rh: 98 });
   assert.equal(w['00000'], undefined);
-  const forecasts = [{ run: '2026-12-09T12:00:00.000Z', stations: { '42121': { name: 'Kusatsu', days: { '2026-12-10': [7.4, 14.8, 1] } } } }];
+  const forecasts = [{ run: '2026-12-09T12:00:00.000Z', stations: { '42121': { name: 'Kusatsu', days: { '2026-12-10': [7.4, 14.8, 0, 1, 0.9] } } } }];
   const pc = phaseCheck(forecasts, { '2026-12-10': { '42121': 0 } }, { '2026-12-10': w });
   assert.equal(pc.wetDays, 1);
   assert.equal(pc.byWetTemp['1..2'].cmPerMm, 0);
   assert.equal(pc.rows[0].tempErr, -1.3, 'forecast 1.0 °C, observed mean 2.3 °C');
+  assert.equal(pc.rows[0].wetTempErr, -0.6, 'forecast 0.9 °C while wet, observed 1.5 °C');
 });

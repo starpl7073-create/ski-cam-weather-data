@@ -49,7 +49,8 @@ export function snowAtHour(entry, i, levels) {
 
 // Adds one built entry (one resort) to the ledger. `runMs`: the run time.
 export function addEntry(ledger, id, entry, levels, runMs) {
-  const startMs = hourOf(ledger.start), first = hourOf(entry.start);
+  // the factory's entries count hours in Japan time (`start` is a JST stamp); the ledger keys are UTC
+  const startMs = hourOf(ledger.start), first = hourOf(entry.start) - 9 * hourMs;
   const r = (ledger.resorts[id] ??= { days: {}, hours: {} });
   const past = Number.isFinite(entry.past) ? entry.past : 0;
   let added = 0;

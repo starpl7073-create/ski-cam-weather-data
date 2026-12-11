@@ -46,11 +46,13 @@ export function dailyAt(entry, height) {
     // the value at hh:00 is the hour before it, so 00:00 belongs to the previous day
     const date = new Date(start + (i - 1) * 3600000).toISOString().slice(0, 10);
     const t = tv / 10 + (entry.z - height) * LAPSE, p = entry.p[i] / 100;
-    const d = (days[date] ??= { snow: 0, precip: 0, hours: 0, tmin: Infinity });
-    d.snow += snowCm(p, t, entry.rh[i]); d.precip += p; d.hours++; d.tmin = Math.min(d.tmin, t);
+    const d = (days[date] ??= { snow: 0, precip: 0, hours: 0, tmin: Infinity, tsum: 0, pt: 0 });
+    d.snow += snowCm(p, t, entry.rh[i]); d.precip += p; d.hours++; d.tmin = Math.min(d.tmin, t); d.tsum += t; d.pt += p * t;
   });
+  // [snow cm, precipitation mm, min temp, mean temp, temp while it rained or snowed (null if dry)]
+  const r1 = v => Math.round(v * 10) / 10;
   return Object.fromEntries(Object.entries(days).filter(([, d]) => d.hours === 24)
-    .map(([date, d]) => [date, [Math.round(d.snow * 10) / 10, Math.round(d.precip * 10) / 10, Math.round(d.tmin * 10) / 10]]));
+    .map(([date, d]) => [date, [r1(d.snow), r1(d.precip), r1(d.tmin), r1(d.tsum / 24), d.precip > 0 ? r1(d.pt / d.precip) : null]]));
 }
 
 // One resort per station: the closest one.
@@ -369,7 +371,9 @@ export function phaseCheck(forecasts, observed, weather) {
       const run = [...forecasts].reverse().find(f => Date.parse(f.run) <= dayStart && f.stations[sid]?.days?.[date]);
       const fc = run?.stations[sid].days[date];
       rows.push({ date, sid, name: run?.stations[sid].name, precip: x.precip, tWet: x.tWet, rh: x.rh, obsSnow: obs, cmPerMm: Math.round(obs / x.precip * 100) / 100,
-        ...(fc ? { fcSnow: fc[0], fcPrecip: fc[1], fcTemp: fc[2], tempErr: Math.round((fc[2] - x.tMean) * 10) / 10 } : {}) });
+        // older archives hold only the daily minimum: no temperature error from those
+        ...(fc ? { fcSnow: fc[0], fcPrecip: fc[1], ...(Number.isFinite(fc[3]) ? { fcTemp: fc[3], tempErr: Math.round((fc[3] - x.tMean) * 10) / 10 } : {}),
+          ...(Number.isFinite(fc[4]) ? { fcTWet: fc[4], wetTempErr: Math.round((fc[4] - x.tWet) * 10) / 10 } : {}) } : {}) });
     }
   }
   const bins = {};
@@ -381,8 +385,10 @@ export function phaseCheck(forecasts, observed, weather) {
   for (const x of Object.values(bins)) { x.cmPerMm = Math.round(x.obsSnow / x.precip * 100) / 100; x.precip = Math.round(x.precip); x.fcSnow = Math.round(x.fcSnow); }
   const withT = rows.filter(r => Number.isFinite(r.tempErr));
   const tempErrWet = withT.length ? Math.round(withT.reduce((a, r) => a + r.tempErr, 0) / withT.length * 10) / 10 : null;
-  return { rule: 'station-days with >= 5 mm; cmPerMm = AMeDAS snow24 / precipitation; tempErr = forecast daily temp - observed mean (lead 1)',
-    byWetTemp: bins, wetDays: rows.length, meanTempErrOnWetDays: tempErrWet, rows: rows.slice(-60) };
+  const withW = rows.filter(r => Number.isFinite(r.wetTempErr));
+  const wetTempErr = withW.length ? Math.round(withW.reduce((a, r) => a + r.wetTempErr, 0) / withW.length * 10) / 10 : null;
+  return { rule: 'station-days with >= 5 mm; cmPerMm = AMeDAS snow24 / precipitation; tempErr = forecast mean temp - observed mean, wetTempErr = forecast temp while wet - observed (lead 1; runs archived from Dec 11)',
+    byWetTemp: bins, wetDays: rows.length, meanTempErrOnWetDays: tempErrWet, meanTempErrWhileWet: wetTempErr, rows: rows.slice(-60) };
 }
 
 async function fetchJma(path) {

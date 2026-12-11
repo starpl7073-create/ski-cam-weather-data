@@ -4,7 +4,8 @@ import { addEntry, emptyLedger, fold, totals, firstHour, oursBetween, publicSeas
 
 const H = 3600000;
 // a flat entry: 2 m air at z=1000, 1 mm/h; t in 0.1 °C
-const entry = (startIso, n, t, past = 0) => ({ start: startIso.slice(0, 16), z: 1000, past,
+// `start` is a JST stamp, like the factory's entries
+const entry = (startIso, n, t, past = 0) => ({ start: new Date(Date.parse(startIso.slice(0, 16) + ':00Z') + 9 * 3600000).toISOString().slice(0, 16), z: 1000, past,
   t: Array(n).fill(t), rh: Array(n).fill(95), p: Array(n).fill(100) });
 
 function L2b() { const L = emptyLedger(Date.parse('2026-12-11T00:00:00Z')); addEntry(L, 'z', entry('2026-12-10T01:00', 30, -50), [1000, 1000, 1000], Date.parse('2026-12-10T00:00:00Z')); return L; }
