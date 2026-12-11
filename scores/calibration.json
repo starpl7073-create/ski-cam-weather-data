@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T02:25:32.481Z",
+ "updated": "2026-12-11T02:55:46.324Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -65,7 +65,7 @@
   },
   "kamui": {
    "pfactor": 1,
-   "tbias": 0.3
+   "tbias": 0.1
   }
  }
 }
