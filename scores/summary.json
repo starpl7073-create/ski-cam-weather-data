@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T14:31:18.025Z",
+ "updated": "2026-12-11T15:02:18.168Z",
  "observedDays": 7,
  "from": "2026-12-03",
  "to": "2026-12-10",
@@ -1480,14 +1480,14 @@
    ]
   },
   "kiroro": {
-   "pfactor": 1.24,
-   "tbias": 0,
-   "snowyPairs": 3,
-   "observedCm": 37,
-   "forecastCm": 20,
-   "rawRatio": 1.88,
-   "tempPairs": 4,
-   "rawTempDiff": 0.6,
+   "pfactor": 1.26,
+   "tbias": 0.3,
+   "snowyPairs": 4,
+   "observedCm": 42,
+   "forecastCm": 24,
+   "rawRatio": 1.79,
+   "tempPairs": 6,
+   "rawTempDiff": 0.7,
    "unknownHeightReadings": 1,
    "thermometerFits": [
     {
@@ -1516,16 +1516,16 @@
    "unknownHeightReadings": 3,
    "thermometerFits": [
     {
-     "level": "base",
-     "meanDiff": -0.5
+     "level": "mid",
+     "meanDiff": 0.6
     },
     {
-     "level": "mid",
-     "meanDiff": 0.7
+     "level": "base",
+     "meanDiff": -0.6
     },
     {
      "level": "top",
-     "meanDiff": 1.9
+     "meanDiff": 1.7
     }
    ]
   },
@@ -1588,19 +1588,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 3,
+   "unknownHeightReadings": 4,
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.2
-    },
-    {
-     "level": "top",
-     "meanDiff": 2.2
+     "meanDiff": 0.3
     },
     {
      "level": "base",
-     "meanDiff": -2.3
+     "meanDiff": -2.1
+    },
+    {
+     "level": "top",
+     "meanDiff": 2.5
     }
    ]
   },
@@ -1648,19 +1648,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 3,
+   "unknownHeightReadings": 4,
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 2.5
+     "meanDiff": 3
     },
     {
      "level": "mid",
-     "meanDiff": 3.4
+     "meanDiff": 4
     },
     {
      "level": "top",
-     "meanDiff": 3.9
+     "meanDiff": 4.6
     }
    ]
   },
@@ -1673,19 +1673,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 3,
+   "unknownHeightReadings": 4,
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.1
+     "meanDiff": 0
     },
     {
      "level": "mid",
-     "meanDiff": 0.5
+     "meanDiff": 0.6
     },
     {
      "level": "top",
-     "meanDiff": 1.1
+     "meanDiff": 1.3
     }
    ]
   },
@@ -1698,19 +1698,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 3,
+   "unknownHeightReadings": 4,
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 4.6
+     "meanDiff": 5
     },
     {
      "level": "mid",
-     "meanDiff": 4.8
+     "meanDiff": 5.3
     },
     {
      "level": "top",
-     "meanDiff": 5.1
+     "meanDiff": 5.5
     }
    ]
   },
@@ -1723,19 +1723,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 3,
+   "unknownHeightReadings": 4,
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0.2
+     "meanDiff": 0.6
     },
     {
      "level": "mid",
-     "meanDiff": 1.5
+     "meanDiff": 1.9
     },
     {
      "level": "top",
-     "meanDiff": 2.1
+     "meanDiff": 2.6
     }
    ]
   },
@@ -1748,19 +1748,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 3,
+   "unknownHeightReadings": 4,
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0.2
+     "meanDiff": 0.7
     },
     {
      "level": "mid",
-     "meanDiff": 1.2
+     "meanDiff": 1.8
     },
     {
      "level": "top",
-     "meanDiff": 1.7
+     "meanDiff": 2.4
     }
    ]
   },
@@ -1773,19 +1773,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 3,
+   "unknownHeightReadings": 4,
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 6.4
+     "meanDiff": 7.3
     },
     {
      "level": "mid",
-     "meanDiff": 6.7
+     "meanDiff": 7.6
     },
     {
      "level": "top",
-     "meanDiff": 7.1
+     "meanDiff": 8
     }
    ]
   },
@@ -2196,11 +2196,11 @@
  "regionsFromResorts": {
   "hokkaido": {
    "factor": 1,
-   "raw": 1.88,
-   "pairs": 3,
+   "raw": 1.79,
+   "pairs": 4,
    "resorts": 1,
-   "observedCm": 37,
-   "forecastCm": 20
+   "observedCm": 42,
+   "forecastCm": 24
   },
   "tohoku": {
    "factor": 1,
