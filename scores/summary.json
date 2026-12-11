@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T05:26:28.783Z",
+ "updated": "2026-12-11T05:57:30.934Z",
  "observedDays": 7,
  "from": "2026-12-03",
  "to": "2026-12-10",
@@ -1425,7 +1425,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 4.4
+     "meanDiff": 4.5
     }
    ]
   },
@@ -1462,7 +1462,7 @@
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 4,
-   "rawTempDiff": 1.2,
+   "rawTempDiff": 0.6,
    "unknownHeightReadings": 1,
    "thermometerFits": [
     {
@@ -1521,11 +1521,11 @@
     },
     {
      "level": "base",
-     "meanDiff": -1.1
+     "meanDiff": -1
     },
     {
      "level": "top",
-     "meanDiff": 1.3
+     "meanDiff": 1.4
     }
    ]
   },
@@ -1592,15 +1592,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.3
+     "meanDiff": -0.6
     },
     {
      "level": "mid",
-     "meanDiff": 2.2
+     "meanDiff": 1.8
     },
     {
      "level": "top",
-     "meanDiff": 4.2
+     "meanDiff": 3.8
     }
    ]
   },
@@ -1876,7 +1876,7 @@
   },
   "kamui": {
    "pfactor": 1,
-   "tbias": 0,
+   "tbias": 0.1,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
@@ -1947,15 +1947,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0.2
+     "meanDiff": 0.3
     },
     {
      "level": "mid",
-     "meanDiff": 1.7
+     "meanDiff": 1.8
     },
     {
      "level": "top",
-     "meanDiff": 1.9
+     "meanDiff": 2
     }
    ]
   },
