@@ -4,10 +4,10 @@
   "gt_katashina": {
    "at": "2026-12-12 08:00",
    "snow24": null,
-   "temp": 2,
+   "temp": 0,
    "source": "가타시나 고원 공식",
    "assumedTime": true,
-   "fetched": "2026-12-12T04:00:58+09:00"
+   "fetched": "2026-12-12T04:32:17+09:00"
   },
   "kiroro": {
    "at": "2026-12-12 08:00",
@@ -69,10 +69,10 @@
   "inawashiro": {
    "at": "2026-12-12 08:00",
    "snow24": null,
-   "temp": 3.9,
+   "temp": 3.8,
    "source": "이나와시로 스키장 공식",
    "assumedTime": true,
-   "fetched": "2026-12-12T02:30:36+09:00"
+   "fetched": "2026-12-12T04:32:17+09:00"
   }
  }
 }
