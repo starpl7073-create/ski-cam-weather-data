@@ -17,14 +17,14 @@ export function parseWatch(html) {
   return { live, status, embed };
 }
 
+// YouTube asks the GitHub servers to sign in on watch pages, so: oEmbed (the video exists, is public and may be
+// embedded) and the live thumbnail (hqdefault_live.jpg is there while a stream is live).
 async function check(id, fetchImpl) {
-  try {
-    const res = await fetchImpl(`https://www.youtube.com/watch?v=${id}&hl=en`, {
-      headers: { 'user-agent': UA, 'accept-language': 'en', cookie: 'CONSENT=YES+1' }, signal: AbortSignal.timeout(20000) });
-    if (!res.ok) return { id, ok: false, why: 'HTTP ' + res.status };
-    const w = parseWatch(await res.text());
-    return { id, ok: w.status === 'OK' && w.embed && w.live, ...w };
-  } catch (error) { return { id, ok: false, why: String(error.message || error) }; }
+  const get = url => fetchImpl(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(20000) }).catch(e => ({ ok: false, status: String(e.message || e) }));
+  const o = await get(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent('https://www.youtube.com/watch?v=' + id)}`);
+  if (!o.ok) return { id, ok: false, status: 'oembed ' + o.status };
+  const t = await get(`https://i.ytimg.com/vi/${id}/hqdefault_live.jpg`);
+  return { id, ok: t.ok === true, status: 'OK', live: t.ok === true, embed: true };
 }
 
 export async function run({ fetchImpl = fetch, now = Date.now() } = {}) {
