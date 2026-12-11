@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T16:02:14.478Z",
+ "updated": "2026-12-11T16:30:25.409Z",
  "observedDays": 8,
  "from": "2026-12-03",
  "to": "2026-12-11",
@@ -1712,15 +1712,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.1
+     "meanDiff": -0.2
     },
     {
      "level": "top",
-     "meanDiff": 2.2
+     "meanDiff": 2
     },
     {
      "level": "base",
-     "meanDiff": -2.3
+     "meanDiff": -2.6
     }
    ]
   },
@@ -1996,13 +1996,13 @@
   },
   "kamui": {
    "pfactor": 1,
-   "tbias": -0.4,
+   "tbias": -0.2,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 6,
-   "rawTempDiff": -1.1
+   "rawTempDiff": -0.4
   },
   "gt_kawaba": {
    "pfactor": 1,
@@ -2186,6 +2186,13 @@
     "fc": 16,
     "kind": "kma_depth",
     "wet": true
+   },
+   {
+    "at": "2026-12-12 08:00",
+    "obs": 0,
+    "fc": 0.2,
+    "kind": "kma_depth",
+    "wet": true
    }
   ],
   "high1": [
@@ -2209,6 +2216,13 @@
     "fc": 3.8,
     "kind": "kma_depth",
     "wet": true
+   },
+   {
+    "at": "2026-12-12 08:00",
+    "obs": 0.5,
+    "fc": 0.3,
+    "kind": "kma_depth",
+    "wet": true
    }
   ],
   "jisan": [
@@ -2228,6 +2242,13 @@
    },
    {
     "at": "2026-12-11 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth",
+    "wet": true
+   },
+   {
+    "at": "2026-12-12 08:00",
     "obs": 0,
     "fc": 0,
     "kind": "kma_depth",
@@ -2255,6 +2276,13 @@
     "fc": 6.7,
     "kind": "kma_depth",
     "wet": true
+   },
+   {
+    "at": "2026-12-12 08:00",
+    "obs": 0.5,
+    "fc": 0,
+    "kind": "kma_depth",
+    "wet": true
    }
   ],
   "oak": [
@@ -2278,6 +2306,13 @@
     "fc": 0,
     "kind": "kma_depth",
     "wet": true
+   },
+   {
+    "at": "2026-12-12 08:00",
+    "obs": 0,
+    "fc": 0.1,
+    "kind": "kma_depth",
+    "wet": true
    }
   ],
   "yongpyong": [
@@ -2298,6 +2333,13 @@
     "at": "2026-12-11 08:00",
     "obs": 4,
     "fc": 14.2,
+    "kind": "kma_depth",
+    "wet": true
+   },
+   {
+    "at": "2026-12-12 08:00",
+    "obs": 0,
+    "fc": 0,
     "kind": "kma_depth",
     "wet": true
    }
