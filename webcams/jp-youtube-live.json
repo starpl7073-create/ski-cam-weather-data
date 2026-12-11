@@ -1,320 +1,372 @@
 {
- "updated": "2026-12-11T07:51:52.563Z",
- "source": "YouTube live streams of the resorts (checked: live and embeddable)",
+ "updated": "2026-12-11T07:53:21.465Z",
+ "source": "YouTube live streams of the resorts (checked: embeddable; live state unknown)",
+ "liveChecked": false,
  "resorts": {
   "kokusai": [
    {
     "youtube": "XubwukNz4c0",
     "ko": "정상",
-    "en": "Summit"
+    "en": "Summit",
+    "live": null
    },
    {
     "youtube": "CwctgpN64hc",
     "ko": "베이스",
-    "en": "Base"
+    "en": "Base",
+    "live": null
    },
    {
     "youtube": "4SIMlMa3Cvo",
     "ko": "강설 카메라",
-    "en": "Snowfall camera"
+    "en": "Snowfall camera",
+    "live": null
    }
   ],
   "teine": [
    {
     "youtube": "E1HhzY5UYAc",
     "ko": "하이랜드 정상",
-    "en": "Highland summit"
+    "en": "Highland summit",
+    "live": null
    }
   ],
   "kiroro": [
    {
     "youtube": "q96NwhD6Lrw",
     "ko": "베이스",
-    "en": "Base area"
+    "en": "Base area",
+    "live": null
    },
    {
     "youtube": "qtU23CdE7mU",
     "ko": "아사리다케 정상",
-    "en": "Asaridake summit"
+    "en": "Asaridake summit",
+    "live": null
    },
    {
     "youtube": "RVblxnP4Ry8",
     "ko": "나가미네",
-    "en": "Nagamine"
+    "en": "Nagamine",
+    "live": null
    },
    {
     "youtube": "Y3bXHw8TA2o",
     "ko": "24시간 강설",
-    "en": "24 h snowfall"
+    "en": "24 h snowfall",
+    "live": null
    }
   ],
   "hirafu": [
    {
     "youtube": "taDZzy8yMTw",
     "ko": "마운틴 센터",
-    "en": "Mountain Center"
+    "en": "Mountain Center",
+    "live": null
    },
    {
     "youtube": "LQ_Cv4aFuq8",
     "ko": "에이스 곤돌라",
-    "en": "Ace Gondola"
+    "en": "Ace Gondola",
+    "live": null
    },
    {
     "youtube": "rohRIUyUQHU",
     "ko": "에이스힐 (안누푸리 방향)",
-    "en": "Ace Hill"
+    "en": "Ace Hill",
+    "live": null
    }
   ],
   "niseko_moiwa": [
    {
     "youtube": "SxplboqEXb4",
     "ko": "카메라 1",
-    "en": "Camera 1"
+    "en": "Camera 1",
+    "live": null
    },
    {
     "youtube": "nZ0cCQpWPqk",
     "ko": "카메라 2",
-    "en": "Camera 2"
+    "en": "Camera 2",
+    "live": null
    }
   ],
   "niseko_village": [
    {
     "youtube": "w1BuUCVYdsQ",
     "ko": "곤돌라 베이스",
-    "en": "Gondola base"
+    "en": "Gondola base",
+    "live": null
    },
    {
     "youtube": "WMAL8MGGnRg",
     "ko": "어퍼 빌리지 곤돌라",
-    "en": "Upper Village gondola"
+    "en": "Upper Village gondola",
+    "live": null
    }
   ],
   "annupuri": [
    {
     "youtube": "z4xJYd7931A",
     "ko": "안누푸리",
-    "en": "Annupuri"
+    "en": "Annupuri",
+    "live": null
    }
   ],
   "hanazono": [
    {
     "youtube": "1ksmiy6EsDo",
     "ko": "하나조노",
-    "en": "Hanazono"
+    "en": "Hanazono",
+    "live": null
    }
   ],
   "appi": [
    {
     "youtube": "WKSaS88KhWo",
     "ko": "리조트 센터",
-    "en": "Resort center"
+    "en": "Resort center",
+    "live": null
    },
    {
     "youtube": "G5w7mPr5ATg",
     "ko": "곤돌라 정상역",
-    "en": "Gondola summit"
+    "en": "Gondola summit",
+    "live": null
    }
   ],
   "geto": [
    {
     "youtube": "rxjCkkyyUjs",
     "ko": "게토고원",
-    "en": "Geto Kogen"
+    "en": "Geto Kogen",
+    "live": null
    }
   ],
   "hachimantai": [
    {
     "youtube": "JZkUIyrQFbI",
     "ko": "파노라마",
-    "en": "Panorama"
+    "en": "Panorama",
+    "live": null
    },
    {
     "youtube": "3FaGQLrDQRA",
     "ko": "시모쿠라",
-    "en": "Shimokura"
+    "en": "Shimokura",
+    "live": null
    }
   ],
   "gt_marunuma": [
    {
     "youtube": "cqvEOhOzN2o",
     "ko": "마루누마",
-    "en": "Marunuma"
+    "en": "Marunuma",
+    "live": null
    }
   ],
   "gt_minakami_hodaigi": [
    {
     "youtube": "FNrVE0yzEpA",
     "ko": "호다이기",
-    "en": "Hodaigi"
+    "en": "Hodaigi",
+    "live": null
    }
   ],
   "gt_hunter": [
    {
     "youtube": "IKh47o_FlwU",
     "ko": "정상",
-    "en": "Summit"
+    "en": "Summit",
+    "live": null
    },
    {
     "youtube": "P3pUDINyISk",
     "ko": "산기슭",
-    "en": "Base"
+    "en": "Base",
+    "live": null
    },
    {
     "youtube": "G-mnIGA9-EQ",
     "ko": "키즈 파크",
-    "en": "Kids park"
+    "en": "Kids park",
+    "live": null
    }
   ],
   "gt_kusatsu": [
    {
     "youtube": "hN8mxz3-1pg",
     "ko": "쿠사츠",
-    "en": "Kusatsu"
+    "en": "Kusatsu",
+    "live": null
    }
   ],
   "ng_ryuo": [
    {
     "youtube": "prhO6TI0MIc",
     "ko": "류오",
-    "en": "Ryuoo"
+    "en": "Ryuoo",
+    "live": null
    }
   ],
   "ng_shiga_kumanoyu": [
    {
     "youtube": "n4G4iQTme1g",
     "ko": "쿠마노유",
-    "en": "Kumanoyu"
+    "en": "Kumanoyu",
+    "live": null
    }
   ],
   "ng_karuizawa": [
    {
     "youtube": "fqgXBt2ZzpE",
     "ko": "스키 센터 앞",
-    "en": "Ski center"
+    "en": "Ski center",
+    "live": null
    }
   ],
   "ng_iwatake": [
    {
     "youtube": "ocZ1JFpZuaE",
     "ko": "이와타케",
-    "en": "Iwatake"
+    "en": "Iwatake",
+    "live": null
    }
   ],
   "goryu": [
    {
     "youtube": "SOUN3HgDiSU",
     "ko": "제2주차장",
-    "en": "Parking 2"
+    "en": "Parking 2",
+    "live": null
    },
    {
     "youtube": "A9Ppm0hZ9js",
     "ko": "에스칼 플라자",
-    "en": "Escal Plaza"
+    "en": "Escal Plaza",
+    "live": null
    },
    {
     "youtube": "Bvd_ywu_GXo",
     "ko": "곤돌라 토미역",
-    "en": "Gondola Tomi station"
+    "en": "Gondola Tomi station",
+    "live": null
    }
   ],
   "happo": [
    {
     "youtube": "9ej1bDX8Kd8",
     "ko": "카메라 1",
-    "en": "Camera 1"
+    "en": "Camera 1",
+    "live": null
    },
    {
     "youtube": "hMY3VnL4Pyk",
     "ko": "카메라 2",
-    "en": "Camera 2"
+    "en": "Camera 2",
+    "live": null
    }
   ],
   "ng_hakuba47": [
    {
     "youtube": "Qhwsztk9vVM",
     "ko": "하쿠바47",
-    "en": "Hakuba47"
+    "en": "Hakuba47",
+    "live": null
    }
   ],
   "ni_arai": [
    {
     "youtube": "kQskivhwAwE",
     "ko": "롯폰기역 부근",
-    "en": "Roppongi station"
+    "en": "Roppongi station",
+    "live": null
    }
   ],
   "ni_charmant": [
    {
     "youtube": "DqfAm-bWy7g",
     "ko": "센터 하우스",
-    "en": "Center house"
+    "en": "Center house",
+    "live": null
    }
   ],
   "ni_hakkaisan": [
    {
     "youtube": "WMU0BXqXjuE",
     "ko": "로프웨이 정상역",
-    "en": "Ropeway summit"
+    "en": "Ropeway summit",
+    "live": null
    },
    {
     "youtube": "EvwdZ9YK7ZU",
     "ko": "로프웨이 베이스",
-    "en": "Ropeway base"
+    "en": "Ropeway base",
+    "live": null
    }
   ],
   "gh_takasu": [
    {
     "youtube": "Vf2IRm5JEWg",
     "ko": "다카스",
-    "en": "Takasu"
+    "en": "Takasu",
+    "live": null
    }
   ],
   "gh_dynaland": [
    {
     "youtube": "QWE3L8TqpqA",
     "ko": "산기슭",
-    "en": "Base"
+    "en": "Base",
+    "live": null
    },
    {
     "youtube": "ikfqLX7pPUc",
     "ko": "다운힐 코스",
-    "en": "Downhill course"
+    "en": "Downhill course",
+    "live": null
    }
   ],
   "gh_ski_jam": [
    {
     "youtube": "WLXLQ-TdVMc",
     "ko": "버라이어티 정상",
-    "en": "Variety summit"
+    "en": "Variety summit",
+    "live": null
    },
    {
     "youtube": "xYGewTT0x8c",
     "ko": "프론트 슬로프",
-    "en": "Front slope"
+    "en": "Front slope",
+    "live": null
    },
    {
     "youtube": "7OIrfZo8kRA",
     "ko": "판타지 정상",
-    "en": "Fantasy summit"
+    "en": "Fantasy summit",
+    "live": null
    }
   ],
   "gh_hida_nagareha": [
    {
     "youtube": "AZR-mM4E-rk",
     "ko": "제1 슬로프",
-    "en": "Slope 1"
+    "en": "Slope 1",
+    "live": null
    },
    {
     "youtube": "JCuAgB9BHSw",
     "ko": "정상 슬로프",
-    "en": "Summit slope"
+    "en": "Summit slope",
+    "live": null
    }
   ],
   "gh_washigatake": [
    {
     "youtube": "FHA6fb8yGoI",
     "ko": "와시가타케",
-    "en": "Washigatake"
+    "en": "Washigatake",
+    "live": null
    }
   ]
  }
