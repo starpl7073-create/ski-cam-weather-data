@@ -4,10 +4,10 @@
   "gt_katashina": {
    "at": "2026-12-12 08:00",
    "snow24": null,
-   "temp": 1,
+   "temp": 2,
    "source": "가타시나 고원 공식",
    "assumedTime": true,
-   "fetched": "2026-12-12T02:30:36+09:00"
+   "fetched": "2026-12-12T03:01:53+09:00"
   },
   "kiroro": {
    "at": "2026-12-12 08:00",
