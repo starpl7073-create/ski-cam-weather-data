@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T03:25:56.686Z",
+ "updated": "2026-12-11T03:56:56.207Z",
  "observedDays": 7,
  "from": "2026-12-03",
  "to": "2026-12-10",
@@ -1425,7 +1425,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 3.8
+     "meanDiff": 3.9
     }
    ]
   },
@@ -1516,16 +1516,16 @@
    "unknownHeightReadings": 3,
    "thermometerFits": [
     {
-     "level": "mid",
-     "meanDiff": 0.6
+     "level": "base",
+     "meanDiff": -0.5
     },
     {
-     "level": "base",
-     "meanDiff": -0.7
+     "level": "mid",
+     "meanDiff": 0.8
     },
     {
      "level": "top",
-     "meanDiff": 1.7
+     "meanDiff": 1.9
     }
    ]
   },
@@ -1592,15 +1592,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.6
+     "meanDiff": -0.3
     },
     {
      "level": "mid",
-     "meanDiff": 1.8
+     "meanDiff": 2.2
     },
     {
      "level": "top",
-     "meanDiff": 3.8
+     "meanDiff": 4.2
     }
    ]
   },
@@ -1882,7 +1882,7 @@
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 6,
-   "rawTempDiff": -0.1
+   "rawTempDiff": 0
   },
   "gt_kawaba": {
    "pfactor": 1,
@@ -1947,15 +1947,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.1
+     "meanDiff": 0.6
     },
     {
      "level": "mid",
-     "meanDiff": 1.4
+     "meanDiff": 2.1
     },
     {
      "level": "top",
-     "meanDiff": 1.6
+     "meanDiff": 2.3
     }
    ]
   },
