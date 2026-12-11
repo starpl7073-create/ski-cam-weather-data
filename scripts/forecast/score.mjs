@@ -496,9 +496,17 @@ export function collectReports(weather, now = Date.now()) {
   for (const [id, r] of Object.entries(weather.resorts || {})) {
     if (r.status !== 'ok' || typeof r.reported_at !== 'string') continue;
     // date-only reports are the morning report of that day: taken as 08:00
-    const stamp = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(r.reported_at) ? r.reported_at
+    let stamp = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(r.reported_at) ? r.reported_at
       : /^\d{4}-\d{2}-\d{2}$/.test(r.reported_at) ? r.reported_at + ' 08:00' : null;
     if (!stamp) continue;
+    // a time later than the collection itself is a slip on the page (Dynaland, Dec 12: 'PM7:00' read at 08:32):
+    // the reading is the one shown when we looked, so take the collection time
+    const fetchedStamp = typeof r.fetched_at_jst === 'string' ? r.fetched_at_jst.slice(0, 16).replace('T', ' ') : null;
+    let slipped = false;
+    if (fetchedStamp && at(stamp) - at(fetchedStamp) > 3600000) {
+      if (stamp.slice(0, 10) !== fetchedStamp.slice(0, 10)) continue;
+      stamp = fetchedStamp; slipped = true;
+    }
     // measurements only: skip sources that post a forecast or someone else's value (e.g. '게시 예보값', '외부 값')
     if (/예보|외부|forecast/i.test(r.source_name || '')) continue;
     const ms = at(stamp), hour = Number(stamp.slice(11, 13));
@@ -513,7 +521,7 @@ export function collectReports(weather, now = Date.now()) {
     // otherwise unknown (a summit, mid-mountain or valley reading all look the same)
     const tempTop = Number.isFinite(r.top_temperature_c) ? r.top_temperature_c : null;
     (byDate[stamp.slice(0, 10)] ??= {})[id] = { at: stamp, snow24, temp, ...(tempTop !== null ? { tempTop, tempLevel: 'base' } : {}),
-      source: r.source_name, ...(stamp !== r.reported_at ? { assumedTime: true } : {}),
+      source: r.source_name, ...(stamp !== r.reported_at || slipped ? { assumedTime: true } : {}),
       ...(typeof r.fetched_at_jst === 'string' ? { fetched: r.fetched_at_jst } : {}) };
   }
   return byDate;

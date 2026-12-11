@@ -455,3 +455,11 @@ test('YouTube watch page: live, playable and embeddable', async () => {
   assert.deepEqual(parseWatch('{"playabilityStatus":{"status":"OK","playableInEmbed":false}}'), { live: false, status: 'OK', embed: false });
   assert.equal(parseWatch('{"playabilityStatus":{"status":"ERROR"}}').status, 'ERROR');
 });
+
+test('resort report stamped later than it was collected takes the collection time', async () => {
+  const { collectReports } = await import('../scripts/forecast/score.mjs');
+  const now = Date.parse('2026-12-11T23:40:00Z');
+  const got = collectReports({ resorts: { gh_dynaland: { status: 'ok', reported_at: '2026-12-12 19:00', fetched_at_jst: '2026-12-12T08:32:55+09:00', temperature_c: 5, snow_depth_cm: 60, source_name: '다이나랜드 공식' } } }, now);
+  assert.equal(got['2026-12-12'].gh_dynaland.at, '2026-12-12 08:32');
+  assert.equal(got['2026-12-12'].gh_dynaland.assumedTime, true);
+});
