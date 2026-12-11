@@ -10,7 +10,8 @@
 // used to show): `before` holds that sum, from September 1 to the first hour of our own ledger.
 // `compare` keeps Open-Meteo's sum for the same hours we cover, so the two can be read side by side.
 //
-//   node scripts/forecast/season.mjs update --out out     after a build: add the new run, write out/season.json
+//   node scripts/forecast/season.mjs update --out out     after a build: add the new run, write out/season.json and
+//                                                          out/snow-daily.json (snow per day from today, for the ranking)
 //   node scripts/forecast/season.mjs compare [--out out]   fetch Open-Meteo for our hours (and `before` if missing)
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -70,6 +71,31 @@ export function addEntry(ledger, id, entry, levels, runMs) {
     added++;
   }
   return added;
+}
+
+
+// Snow that falls each day (Japan time) from today on, at [top, mid, base], for the site's forecast ranking:
+// the hours of today that have passed come from the joined past (fresh hours of earlier runs), the rest from
+// this run (ECMWF, then the GFS tail). Days the forecast does not cover whole are left out (today excepted).
+export function dailySnow(entry, levels, nowMs) {
+  const first = hourOf(entry.start) - 9 * hourMs;
+  const today = jstDay(nowMs + hourMs);
+  const days = new Map();
+  for (let i = 0; i < entry.p.length; i++) {
+    const ms = first + i * hourMs, day = jstDay(ms);
+    if (day < today) continue;
+    const cm = snowAtHour(entry, i, levels);
+    const d = days.get(day) ?? { cm: [0, 0, 0], hours: 0 };
+    if (cm) { for (let k = 0; k < 3; k++) d.cm[k] += cm[k]; d.hours++; }
+    days.set(day, d);
+  }
+  const list = [...days.entries()].sort(([a], [b]) => (a < b ? -1 : 1));
+  const out = [];
+  for (const [day, d] of list) {
+    if (day !== today && d.hours < 24) break;
+    out.push(d.cm.map(r1));
+  }
+  return { start: today, days: out };
 }
 
 // Folds hours older than RECENT_DAYS (whole JST days only) into daily totals.
@@ -231,6 +257,16 @@ async function update(out) {
   await mkdir(dirname(LEDGER), { recursive: true });
   await writeFile(LEDGER, JSON.stringify(ledger));
   await writeFile(join(out, 'season.json'), JSON.stringify(publicSeason(ledger, now)));
+  // the forecast ranking (next days), same heights and formula
+  const daily = { run: index.run, updated: new Date(now).toISOString(), start: null, heights: ledger.heights,
+    note: 'cm of snow that falls each day (Japan time) from `start`, [top, mid, base] per day', resorts: {} };
+  for (const id of Object.keys(points)) {
+    const entry = await readJson(join(out, 'ecmwf', id + '.json'), null); if (!entry) continue;
+    const d = dailySnow(entry, levels[id] || [entry.z, entry.z, entry.z], now);
+    daily.start ??= d.start;
+    if (d.start === daily.start && d.days.length) daily.resorts[id] = d.days;
+  }
+  await writeFile(join(out, 'snow-daily.json'), JSON.stringify(daily));
   process.stdout.write(`season: ${resorts} resorts, ${added} hours added (run ${index.run})\n`);
 }
 

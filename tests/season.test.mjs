@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addEntry, emptyLedger, fold, totals, firstHour, oursBetween, publicSeason, FRESH_HOURS, PAST_RANK } from '../scripts/forecast/season.mjs';
+import { dailySnow, addEntry, emptyLedger, fold, totals, firstHour, oursBetween, publicSeason, FRESH_HOURS, PAST_RANK } from '../scripts/forecast/season.mjs';
 
 const H = 3600000;
 // a flat entry: 2 m air at z=1000, 1 mm/h; t in 0.1 °C
@@ -44,4 +44,13 @@ test('season ledger: fresh hours win, past hours only fill gaps, folding keeps t
   addEntry(L2, 'y', entry('2026-12-10T07:00', 30, -50, 6), [1000, 1000, 1000], run2);
   assert.equal(L2.resorts.y.hours['2026-12-10T07'][3], PAST_RANK);
   assert.deepEqual(oursBetween(L2, 'y', Date.parse('2026-12-10T06:00:00Z'), Date.parse('2026-12-10T08:00:00Z')).length, 3);
+});
+
+test('daily snow from today: past hours of today count, a partly covered day at the end is left out', () => {
+  // JST: 2026-12-11 00:00 .. 2026-12-13 05:00 (54 h), now 12-11 10:30 JST
+  const e = entry('2026-12-10T15:00', 54, -50, 10);
+  const d = dailySnow(e, [1000, 1000, 1000], Date.parse('2026-12-11T01:30:00Z'));
+  assert.equal(d.start, '2026-12-11');
+  assert.equal(d.days.length, 2, '12-11 and 12-12 whole; 12-13 has 5 h');
+  assert.ok(Math.abs(d.days[0][0] - d.days[1][0]) < 0.01);
 });
