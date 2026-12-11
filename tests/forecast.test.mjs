@@ -427,3 +427,17 @@ test('temperature bias only from readings at a known height; unknown ones say wh
   assert.equal(r.thermometerFits[0].level, 'top');
   assert.equal(r.thermometerFits[0].meanDiff, -1.6);
 });
+
+test('AMeDAS daily weather and the snow-or-rain check', async () => {
+  const { dailyWeather, phaseCheck } = await import('../scripts/forecast/score.mjs');
+  // 24 hours: 12 wet hours of 2 mm at 1.5 °C, 12 dry at 3 °C
+  const maps = Array.from({ length: 24 }, (_, i) => ({ '42121': { precipitation1h: [i < 12 ? 2 : 0, 0], temp: [i < 12 ? 1.5 : 3, 0], humidity: [98, 0] } }));
+  const w = dailyWeather(maps, ['42121', '00000']);
+  assert.deepEqual(w['42121'], { precip: 24, tMean: 2.3, tWet: 1.5, rh: 98 });
+  assert.equal(w['00000'], undefined);
+  const forecasts = [{ run: '2026-12-09T12:00:00.000Z', stations: { '42121': { name: 'Kusatsu', days: { '2026-12-10': [7.4, 14.8, 1] } } } }];
+  const pc = phaseCheck(forecasts, { '2026-12-10': { '42121': 0 } }, { '2026-12-10': w });
+  assert.equal(pc.wetDays, 1);
+  assert.equal(pc.byWetTemp['1..2'].cmPerMm, 0);
+  assert.equal(pc.rows[0].tempErr, -1.3, 'forecast 1.0 °C, observed mean 2.3 °C');
+});

@@ -330,6 +330,61 @@ async function archive(out) {
   log(`archived ${Object.keys(result.stations).length} stations for run ${index.run}`);
 }
 
+
+// What the air did at each station on day D (JST): the 24 hourly AMeDAS maps (D 01:00 .. D+1 00:00).
+//   precip   mm in the day
+//   tWet     temperature while it rained or snowed (precipitation-weighted), the one that decides snow or rain
+//   tMean    mean temperature, rh: mean humidity
+// Kusatsu, Dec 10: 26.5 mm at 1.6 °C, 98 % and no snow on the ground: our forecast (1.0 °C) called 7 cm.
+export function dailyWeather(maps, sids) {
+  const out = {};
+  for (const sid of sids) {
+    let p = 0, pt = 0, t = 0, n = 0, rh = 0, nr = 0, hours = 0;
+    for (const m of maps) {
+      const r = m?.[sid]; if (!r) continue;
+      const ok = v => Array.isArray(v) && Number.isFinite(v[0]) && [0, 1, undefined].includes(v[1]);
+      const pv = ok(r.precipitation1h) ? r.precipitation1h[0] : null, tv = ok(r.temp) ? r.temp[0] : null, hv = ok(r.humidity) ? r.humidity[0] : null;
+      if (pv !== null) { hours++; p += pv; if (pv > 0 && tv !== null) pt += pv * tv; }
+      if (tv !== null) { t += tv; n++; }
+      if (hv !== null) { rh += hv; nr++; }
+    }
+    if (hours < 20 || n < 20) continue;
+    const r1 = v => Math.round(v * 10) / 10;
+    out[sid] = { precip: r1(p), tMean: r1(t / n), ...(p > 0 ? { tWet: r1(pt / p) } : {}), ...(nr >= 20 ? { rh: Math.round(rh / nr) } : {}) };
+  }
+  return out;
+}
+
+// Snow or rain: for station-days with at least 5 mm of precipitation, the snow that settled per mm, by the
+// temperature while it fell, next to our forecast's own temperature for that day (lead 1 run).
+export function phaseCheck(forecasts, observed, weather) {
+  const rows = [];
+  for (const [date, w] of Object.entries(weather)) {
+    for (const [sid, x] of Object.entries(w)) {
+      if (!(x.precip >= 5) || !Number.isFinite(x.tWet)) continue;
+      const obs = observed[date]?.[sid];
+      if (!Number.isFinite(obs)) continue;
+      // newest run that started before the day
+      const dayStart = Date.parse(date + 'T00:00:00Z') - 9 * 3600000;
+      const run = [...forecasts].reverse().find(f => Date.parse(f.run) <= dayStart && f.stations[sid]?.days?.[date]);
+      const fc = run?.stations[sid].days[date];
+      rows.push({ date, sid, name: run?.stations[sid].name, precip: x.precip, tWet: x.tWet, rh: x.rh, obsSnow: obs, cmPerMm: Math.round(obs / x.precip * 100) / 100,
+        ...(fc ? { fcSnow: fc[0], fcPrecip: fc[1], fcTemp: fc[2], tempErr: Math.round((fc[2] - x.tMean) * 10) / 10 } : {}) });
+    }
+  }
+  const bins = {};
+  for (const r of rows) {
+    const b = r.tWet < -2 ? '<-2' : r.tWet < 0 ? '-2..0' : r.tWet < 1 ? '0..1' : r.tWet < 2 ? '1..2' : r.tWet < 3 ? '2..3' : '>=3';
+    const x = (bins[b] ??= { days: 0, precip: 0, obsSnow: 0, fcSnow: 0 });
+    x.days++; x.precip += r.precip; x.obsSnow += r.obsSnow; x.fcSnow += r.fcSnow ?? 0;
+  }
+  for (const x of Object.values(bins)) { x.cmPerMm = Math.round(x.obsSnow / x.precip * 100) / 100; x.precip = Math.round(x.precip); x.fcSnow = Math.round(x.fcSnow); }
+  const withT = rows.filter(r => Number.isFinite(r.tempErr));
+  const tempErrWet = withT.length ? Math.round(withT.reduce((a, r) => a + r.tempErr, 0) / withT.length * 10) / 10 : null;
+  return { rule: 'station-days with >= 5 mm; cmPerMm = AMeDAS snow24 / precipitation; tempErr = forecast daily temp - observed mean (lead 1)',
+    byWetTemp: bins, wetDays: rows.length, meanTempErrOnWetDays: tempErrWet, rows: rows.slice(-60) };
+}
+
 async function fetchJma(path) {
   for (let i = 0; i < 3; i++) {
     try {
@@ -362,6 +417,24 @@ async function observe({ now = Date.now(), days = Number(process.env.OBSERVE_DAY
     if (Object.keys(obs).length < 20) { log(`only ${Object.keys(obs).length} stations for ${date}, skipped`); continue; }
     await writeFile(join(SCORES, 'observed', date + '.json'), JSON.stringify({ date, source: 'JMA AMeDAS snow24h at 00:00 JST next day', stations: obs }));
     log(`observed ${date}: ${Object.keys(obs).length} stations`);
+  }
+  // the air at each station (precipitation, temperature while it fell): 24 hourly maps per day, once per day
+  await mkdir(join(SCORES, 'weather'), { recursive: true });
+  const haveWeather = new Set((await readdir(join(SCORES, 'weather'))).map(f => f.slice(0, 10)));
+  for (let back = 1; back <= days; back++) {
+    const date = new Date(Date.parse(today + 'T00:00:00Z') - back * 86400000).toISOString().slice(0, 10);
+    if (haveWeather.has(date)) continue;
+    const maps = [];
+    for (let h = 1; h <= 24; h++) {
+      const ms = Date.parse(date + 'T00:00:00Z') + h * 3600000;
+      const stamp = new Date(ms).toISOString().slice(0, 13).replace(/[-T]/g, '');
+      maps.push(await fetchJma(`data/map/${stamp}0000.json`));
+    }
+    if (maps.filter(Boolean).length < 20) { log(`weather ${date}: only ${maps.filter(Boolean).length} hourly maps, skipped`); continue; }
+    const w = dailyWeather(maps, Object.keys(stations));
+    if (Object.keys(w).length < 20) { log(`weather ${date}: only ${Object.keys(w).length} stations, skipped`); continue; }
+    await writeFile(join(SCORES, 'weather', date + '.json'), JSON.stringify({ date, source: 'JMA AMeDAS hourly maps (precipitation1h, temp, humidity)', stations: w }));
+    log(`weather ${date}: ${Object.keys(w).length} stations`);
   }
   const forecasts = [];
   try { for (const f of (await readdir(join(SCORES, 'forecast'))).sort()) forecasts.push(await readJson(join(SCORES, 'forecast', f))); } catch {}
@@ -396,6 +469,11 @@ async function observe({ now = Date.now(), days = Number(process.env.OBSERVE_DAY
   summary.resortRule = RESORT_RULE;
   summary.regionsFromResorts = learnRegionsFromResorts(rPairs, points);
   summary.amedasRatioDiagnostic = summary.learnedFactors; // not applied
+  try {
+    const weather = {};
+    for (const f of (await readdir(join(SCORES, 'weather'))).sort()) { const w = await readJson(join(SCORES, 'weather', f)); weather[w.date] = w.stations; }
+    summary.phaseCheck = phaseCheck(forecasts, observed, weather); // for reading: snow or rain, and our temperature error on wet days
+  } catch (error) { log('phase check skipped: ' + error.message); }
   delete summary.learnedFactors;
   await writeFile(join(SCORES, 'summary.json'), JSON.stringify(summary, null, 1));
   // what the factory applies on its next build
