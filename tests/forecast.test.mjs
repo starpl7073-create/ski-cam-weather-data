@@ -442,3 +442,10 @@ test('AMeDAS daily weather and the snow-or-rain check', async () => {
   assert.equal(pc.rows[0].tempErr, -1.3, 'forecast 1.0 °C, observed mean 2.3 °C');
   assert.equal(pc.rows[0].wetTempErr, -0.6, 'forecast 0.9 °C while wet, observed 1.5 °C');
 });
+
+test('YouTube watch page: live, playable and embeddable', async () => {
+  const { parseWatch } = await import('../scripts/webcams/check_youtube.mjs');
+  assert.deepEqual(parseWatch('{"playabilityStatus":{"status":"OK","playableInEmbed":true},"isLiveNow":true}'), { live: true, status: 'OK', embed: true });
+  assert.deepEqual(parseWatch('{"playabilityStatus":{"status":"OK","playableInEmbed":false}}'), { live: false, status: 'OK', embed: false });
+  assert.equal(parseWatch('{"playabilityStatus":{"status":"ERROR"}}').status, 'ERROR');
+});

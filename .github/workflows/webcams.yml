@@ -1,0 +1,32 @@
+name: Japanese webcams (YouTube live check)
+
+on:
+  schedule:
+    - cron: "37 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: webcams
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Keep the YouTube webcams that are live and embeddable
+        run: node scripts/webcams/check_youtube.mjs
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add webcams
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Japanese webcams: live YouTube check"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
