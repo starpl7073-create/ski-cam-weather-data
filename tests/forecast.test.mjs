@@ -304,6 +304,12 @@ test('decodes GRIB2 complex packing with 2nd-order spatial differencing (GFS)', 
   const got = valuesAt(bytes, pts).map(p => Math.round(p.value * 10) / 10);
   const want = pts.map(([lat, lon]) => values[Math.round((90 - lat) / 10) * ni + Math.round(lon / 10) % ni]);
   assert.deepEqual(got, want);
+  // between nodes: bilinear (here halfway in both directions = mean of the four), and wrapping at 360°
+  const mid = valuesAt(bytes, [[35, 125], [35, 355]]).map(p => Math.round(p.value * 100) / 100);
+  const at = (lat, lon) => values[((90 - lat) / 10) * ni + ((lon / 10) % ni)];
+  assert.equal(mid[0], Math.round((at(40, 120) + at(40, 130) + at(30, 120) + at(30, 130)) / 4 * 100) / 100);
+  assert.equal(mid[1], Math.round((at(40, 350) + at(40, 0) + at(30, 350) + at(30, 0)) / 4 * 100) / 100);
+  assert.deepEqual(valuesAt(bytes, [[35, 125]], { method: 'nearest' }).map(p => p.value), [at(30, 130)]);
 });
 
 test('GFS fills the hours after the ECMWF run (day 16), moved to the ECMWF grid height', async () => {

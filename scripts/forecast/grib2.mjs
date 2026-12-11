@@ -52,7 +52,8 @@ export function parseMessage(bytes) {
 
 export function gridIndex(g, lat, lon) {
   const j = Math.round((g.la1 - lat) / g.dj);
-  const i = Math.round((((lon - g.lo1) % 360) + 360) % 360 / g.di);
+  let i = Math.round((((lon - g.lo1) % 360) + 360) % 360 / g.di);
+  if (i === g.ni && Math.abs(g.ni * g.di - 360) < 1e-6) i = 0; // global grid: just short of 360° is 0°
   if (j < 0 || j >= g.nj || i < 0 || i >= g.ni) throw new Error('Point outside the grid');
   return { index: j * g.ni + i, lat: g.la1 - j * g.dj, lon: ((g.lo1 + i * g.di + 540) % 360) - 180 };
 }
@@ -186,13 +187,35 @@ export function decodeComplex(g) {
   return out;
 }
 
-// Values (physical units) at the given [lat, lon] points, nearest grid point.
-export function valuesAt(message, points) {
+// The four grid points around [lat, lon] with bilinear weights (a point on a grid node gets that node alone).
+export function cornersOf(g, lat, lon) {
+  const y = (g.la1 - lat) / g.dj, x = ((((lon - g.lo1) % 360) + 360) % 360) / g.di;
+  const j0 = Math.floor(y + 1e-9), i0 = Math.floor(x + 1e-9);
+  const fy = Math.max(0, y - j0), fx = Math.max(0, x - i0);
+  const global = Math.abs(g.ni * g.di - 360) < 1e-6;
+  const out = [];
+  for (const [dj, di, w] of [[0, 0, (1 - fy) * (1 - fx)], [0, 1, (1 - fy) * fx], [1, 0, fy * (1 - fx)], [1, 1, fy * fx]]) {
+    if (w < 1e-9) continue;
+    const j = j0 + dj; let i = i0 + di;
+    if (global) i = ((i % g.ni) + g.ni) % g.ni;
+    if (j < 0 || j >= g.nj || i < 0 || i >= g.ni) throw new Error('Point outside the grid');
+    out.push({ index: j * g.ni + i, w });
+  }
+  return out;
+}
+
+// Values (physical units) at the given [lat, lon] points, interpolated from the four grid points around
+// each one (bilinear). With the nearest point only, two resorts 1.5 km apart could fall in different 0.1°
+// cells and get forecasts 40 % apart (Alpensia and Yongpyong, Dec 14). `lat`/`lon` stay the nearest node.
+export function valuesAt(message, points, { method = 'bilinear' } = {}) {
   const g = typeof message.npts === 'number' ? message : parseMessage(message);
-  const located = points.map(([lat, lon]) => gridIndex(g, lat, lon));
-  if (g.nbits === 0) return located.map(p => ({ ...p, value: g.R / 10 ** g.D }));
-  const count = Math.max(...located.map(p => p.index)) + 1;
+  const located = points.map(([lat, lon]) => ({ ...gridIndex(g, lat, lon),
+    corners: method === 'nearest' ? null : cornersOf(g, lat, lon) }));
+  if (g.nbits === 0) return located.map(({ corners, ...p }) => ({ ...p, value: g.R / 10 ** g.D }));
+  const count = Math.max(...located.map(p => Math.max(p.index, ...(p.corners || []).map(c => c.index)))) + 1;
   const raw = g.packing === 42 ? decodeAec(g.data, g.nbits, g.J, g.rsi, g.flags, count)
     : g.packing === 2 || g.packing === 3 ? decodeComplex(g) : decodeSimple(g.data, g.nbits, count);
-  return located.map(p => ({ ...p, value: (g.R + raw[p.index] * 2 ** g.E) / 10 ** g.D }));
+  const phys = k => (g.R + raw[k] * 2 ** g.E) / 10 ** g.D;
+  return located.map(({ corners, ...p }) => ({ ...p,
+    value: corners ? corners.reduce((a, c) => a + c.w * phys(c.index), 0) : phys(p.index) }));
 }
