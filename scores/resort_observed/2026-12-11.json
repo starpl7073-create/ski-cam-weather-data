@@ -103,11 +103,11 @@
   "gt_oze_iwakura": {
    "at": "2026-12-11 07:49",
    "snow24": null,
-   "temp": 3.4,
-   "tempTop": 0.5,
+   "temp": 3.3,
+   "tempTop": 0.4,
    "tempLevel": "base",
    "source": "오제 이와쿠라 공식",
-   "fetched": "2026-12-12T00:01:08+09:00"
+   "fetched": "2026-12-12T00:29:57+09:00"
   },
   "hirafu": {
    "at": "2026-12-11 07:50",
@@ -170,11 +170,11 @@
   "kamui": {
    "at": "2026-12-11 17:23",
    "snow24": 0,
-   "temp": -9,
-   "tempTop": -11,
+   "temp": -11,
+   "tempTop": -13,
    "tempLevel": "base",
    "source": "카무이 스키링크스 공식",
-   "fetched": "2026-12-11T23:30:15+09:00"
+   "fetched": "2026-12-12T00:29:57+09:00"
   },
   "gh_meihou": {
    "at": "2026-12-11 13:13",
