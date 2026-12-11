@@ -30,7 +30,7 @@ export function fileBase(mirror, date, hour, resolution, step, kind = 'sfc') {
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 // GET with retries across mirrors. ECMWF and the S3 mirror both answer 429/503 when pushed.
-async function fetchWithRetry(urls, options, check, { fetchImpl = fetch, attempts = 6 } = {}) {
+async function fetchWithRetry(urls, options, check, { fetchImpl = fetch, attempts = Number(process.env.ECMWF_ATTEMPTS) || 6 } = {}) {
   let lastError;
   for (let attempt = 0; attempt < attempts; attempt++) {
     const url = urls[attempt % urls.length];

@@ -27,6 +27,8 @@ let ms = Date.UTC(+from.slice(0, 4), +from.slice(4, 6) - 1, +from.slice(6, 8), +
 const latest = await latestRun({ now });
 const lastMs = Date.UTC(+latest.date.slice(0, 4), +latest.date.slice(4, 6) - 1, +latest.date.slice(6, 8), latest.hour);
 process.env.ECMWF_MAX_STEP = '12';
+process.env.FORECAST_MIN_HOURS = '12';
+process.env.ECMWF_ATTEMPTS ??= '12'; // the S3 mirror answers 503 (slow down) to bursts on old runs
 for (; ms <= lastMs; ms += 12 * 3600000) {
   const runId = new Date(ms).toISOString().slice(0, 13).replace(/[-T]/g, '');
   const out = await mkdtemp(join(tmpdir(), 'season-'));
@@ -40,6 +42,7 @@ for (; ms <= lastMs; ms += 12 * 3600000) {
     process.stdout.write(`run ${runId}: ${added} hours\n`);
   } catch (error) { process.stdout.write(`run ${runId}: skipped (${error.message})\n`); }
   finally { await rm(out, { recursive: true, force: true }); }
+  await new Promise(r => setTimeout(r, 15000));
 }
 fold(ledger, now);
 ledger.run = new Date(lastMs).toISOString();

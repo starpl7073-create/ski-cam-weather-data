@@ -134,7 +134,9 @@ export function keepPast(entry, previous) {
 
 export function checkPoint(entry) {
   const n = entry.t.length;
-  if (n < 72 || entry.rh.length !== n || entry.p.length !== n) throw new Error(`${entry.id}: bad length ${n}`);
+  // a full build has >= 72 h; the season backfill builds only the first 12 h of old runs
+  const min = Number(process.env.FORECAST_MIN_HOURS) || 72;
+  if (n < min || entry.rh.length !== n || entry.p.length !== n) throw new Error(`${entry.id}: bad length ${n}`);
   if (!Number.isFinite(entry.z) || entry.z < -50 || entry.z > 4000) throw new Error(`${entry.id}: bad z ${entry.z}`);
   if (entry.t.some(v => !Number.isInteger(v) || v < -600 || v > 450)) throw new Error(`${entry.id}: bad t`);
   if (entry.rh.some(v => !Number.isInteger(v) || v < 0 || v > 100)) throw new Error(`${entry.id}: bad rh`);

@@ -22,7 +22,7 @@ jobs:
       - name: Rebuild the season ledger from archived runs
         env:
           FROM: ${{ inputs.from }}
-          ECMWF_CONCURRENCY: "8"
+          ECMWF_CONCURRENCY: "3"
         run: node scripts/forecast/season_backfill.mjs
       - name: Commit
         run: |
