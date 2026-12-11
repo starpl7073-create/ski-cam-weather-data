@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T17:00:00.841Z",
+ "updated": "2026-12-11T17:30:52.923Z",
  "observedDays": 8,
  "from": "2026-12-03",
  "to": "2026-12-11",
@@ -1712,15 +1712,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.1
+     "meanDiff": -0.2
     },
     {
      "level": "top",
-     "meanDiff": 2.2
+     "meanDiff": 2
     },
     {
      "level": "base",
-     "meanDiff": -2.3
+     "meanDiff": -2.6
     }
    ]
   },
@@ -1996,13 +1996,13 @@
   },
   "kamui": {
    "pfactor": 1,
-   "tbias": -0.2,
+   "tbias": -0.1,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 6,
-   "rawTempDiff": -0.4
+   "rawTempDiff": -0.2
   },
   "gt_kawaba": {
    "pfactor": 1,
@@ -2067,15 +2067,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0
+     "meanDiff": -0.2
     },
     {
      "level": "mid",
-     "meanDiff": 1.6
+     "meanDiff": 1.5
     },
     {
      "level": "top",
-     "meanDiff": 2.3
+     "meanDiff": 2.2
     }
    ]
   },
@@ -2192,7 +2192,10 @@
     "obs": 0,
     "fc": 0.2,
     "kind": "kma_depth",
-    "wet": true
+    "wet": true,
+    "fell": 0,
+    "precipObs": 0,
+    "precipFc": 0.1
    }
   ],
   "high1": [
@@ -2222,7 +2225,10 @@
     "obs": 0.5,
     "fc": 0.3,
     "kind": "kma_depth",
-    "wet": true
+    "wet": true,
+    "fell": 0,
+    "precipObs": 0,
+    "precipFc": 0.3
    }
   ],
   "jisan": [
@@ -2252,7 +2258,10 @@
     "obs": 0,
     "fc": 0,
     "kind": "kma_depth",
-    "wet": true
+    "wet": true,
+    "fell": 0,
+    "precipObs": 0,
+    "precipFc": 0
    }
   ],
   "o2": [
@@ -2282,7 +2291,10 @@
     "obs": 0.5,
     "fc": 0,
     "kind": "kma_depth",
-    "wet": true
+    "wet": true,
+    "fell": 0,
+    "precipObs": 0,
+    "precipFc": 0
    }
   ],
   "oak": [
@@ -2312,7 +2324,10 @@
     "obs": 0,
     "fc": 0.1,
     "kind": "kma_depth",
-    "wet": true
+    "wet": true,
+    "fell": 0,
+    "precipObs": 0,
+    "precipFc": 0.1
    }
   ],
   "yongpyong": [
@@ -2341,7 +2356,10 @@
     "obs": 0,
     "fc": 0,
     "kind": "kma_depth",
-    "wet": true
+    "wet": true,
+    "fell": 0,
+    "precipObs": 0,
+    "precipFc": 0
    }
   ]
  },
