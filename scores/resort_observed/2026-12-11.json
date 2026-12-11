@@ -103,11 +103,11 @@
   "gt_oze_iwakura": {
    "at": "2026-12-11 07:49",
    "snow24": null,
-   "temp": 3,
-   "tempTop": 0.3,
+   "temp": 3.1,
+   "tempTop": 0.4,
    "tempLevel": "base",
    "source": "오제 이와쿠라 공식",
-   "fetched": "2026-12-12T01:30:13+09:00"
+   "fetched": "2026-12-12T01:59:48+09:00"
   },
   "hirafu": {
    "at": "2026-12-11 07:50",
