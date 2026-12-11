@@ -29,16 +29,21 @@ async function check(id, fetchImpl) {
 
 export async function run({ fetchImpl = fetch, now = Date.now() } = {}) {
   const { resorts } = JSON.parse(await readFile(join(ROOT, 'data', 'jp_youtube_webcams.json'), 'utf8'));
+  // control: an ordinary (never live) video must not pass the live test, or the test says nothing
+  const control = await check('dQw4w9WgXcQ', fetchImpl);
+  process.stdout.write(`control (not live): ${JSON.stringify(control)}\n`);
+  const liveTestWorks = control.status === 'OK' && !control.live;
   const out = {}, report = [];
   for (const [rid, cams] of Object.entries(resorts)) {
     for (const [vid, ko, en] of cams) {
       const r = await check(vid, fetchImpl);
       report.push({ resort: rid, ...r });
-      if (r.ok) (out[rid] ??= []).push({ youtube: vid, ko, en });
+      // without a working live test, a camera that exists and may be embedded is kept, marked live: null
+      if (r.ok || (!liveTestWorks && r.status === 'OK')) (out[rid] ??= []).push({ youtube: vid, ko, en, live: liveTestWorks ? true : null });
       await new Promise(res => setTimeout(res, 400));
     }
   }
-  const file = { updated: new Date(now).toISOString(), source: 'YouTube live streams of the resorts (checked: live and embeddable)', resorts: out };
+  const file = { updated: new Date(now).toISOString(), source: 'YouTube live streams of the resorts (checked: embeddable' + (liveTestWorks ? ', live)' : '; live state unknown)'), liveChecked: liveTestWorks, resorts: out };
   await mkdir(join(ROOT, 'webcams'), { recursive: true });
   // a run where YouTube answered nothing at all keeps the last good file
   if (!report.some(r => r.status)) { process.stdout.write('YouTube gave no answers; keeping the previous file\n'); return report; }
