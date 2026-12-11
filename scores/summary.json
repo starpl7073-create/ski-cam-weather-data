@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T20:32:52.808Z",
+ "updated": "2026-12-11T21:01:18.215Z",
  "observedDays": 8,
  "from": "2026-12-03",
  "to": "2026-12-11",
@@ -1529,8 +1529,8 @@
    "tbias": 0,
    "snowyPairs": 2,
    "observedCm": 20,
-   "forecastCm": 20,
-   "rawRatio": 1.02,
+   "forecastCm": 19,
+   "rawRatio": 1.08,
    "tempPairs": 0,
    "rawTempDiff": null,
    "unknownHeightReadings": 4,
@@ -1637,15 +1637,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.2
+     "meanDiff": -0.3
     },
     {
      "level": "mid",
-     "meanDiff": 0.9
+     "meanDiff": 0.8
     },
     {
      "level": "top",
-     "meanDiff": 2.1
+     "meanDiff": 2
     }
    ]
   },
@@ -2384,11 +2384,11 @@
   },
   "tohoku": {
    "factor": 1,
-   "raw": 1.02,
+   "raw": 1.08,
    "pairs": 2,
    "resorts": 1,
    "observedCm": 20,
-   "forecastCm": 20
+   "forecastCm": 19
   },
   "central": {
    "factor": 1,
