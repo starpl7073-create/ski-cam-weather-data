@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T17:38:51.311Z",
+ "updated": "2026-12-12T18:10:13.591Z",
  "observedDays": 9,
  "from": "2026-12-03",
  "to": "2026-12-12",
@@ -1613,7 +1613,7 @@
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 6,
-   "rawTempDiff": -1.9,
+   "rawTempDiff": -1.8,
    "unknownHeightReadings": 1,
    "thermometerFits": [
     {

@@ -134,11 +134,11 @@
   "gt_oze_iwakura": {
    "at": "2026-12-12 08:24",
    "snow24": null,
-   "temp": -0.5,
-   "tempTop": -2.5,
+   "temp": -0.6,
+   "tempTop": -2.1,
    "tempLevel": "base",
    "source": "오제 이와쿠라 공식",
-   "fetched": "2026-12-13T02:38:36+09:00"
+   "fetched": "2026-12-13T03:09:57+09:00"
   },
   "kamui": {
    "at": "2026-12-12 08:10",
