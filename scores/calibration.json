@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T07:34:35.432Z",
+ "updated": "2026-12-12T08:04:44.992Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -61,7 +61,7 @@
  "resorts": {
   "gt_oze_iwakura": {
    "pfactor": 1,
-   "tbias": -0.3
+   "tbias": -0.4
   },
   "kiroro": {
    "pfactor": 1.23,
@@ -69,7 +69,7 @@
   },
   "kamui": {
    "pfactor": 1,
-   "tbias": 0.2
+   "tbias": 0.1
   }
  }
 }
