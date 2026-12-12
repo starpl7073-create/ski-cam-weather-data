@@ -463,3 +463,12 @@ test('resort report stamped later than it was collected takes the collection tim
   assert.equal(got['2026-12-12'].gh_dynaland.at, '2026-12-12 08:32');
   assert.equal(got['2026-12-12'].gh_dynaland.assumedTime, true);
 });
+
+test('resort factor: misses above freezing are rain against snow and do not set the factor', async () => {
+  const { learnResorts } = await import('../scripts/forecast/score.mjs');
+  const snow = [{ obs: 0, fc: 5, temp: 2.8 }, { obs: 0, fc: 4, temp: 0.5 }, { obs: 0, fc: 4, temp: 3.9 }];
+  const r = learnResorts({ ng_madarao: { snow, temp: [] } }).ng_madarao;
+  assert.equal(r.pfactor, 1);
+  assert.equal(r.snowyPairs, 0);
+  assert.equal(r.aboveFreezingDays, 3);
+});

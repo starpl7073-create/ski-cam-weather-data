@@ -185,6 +185,7 @@ export function resortPairs(forecasts, resortObserved, levels) {
         const r1 = v => Math.round(v * 10) / 10;
         if (w !== null) p.snow.push({ at: o.at, obs: o.snow24, fc: r1(w.snow), ...(o.level ? { level: o.level } : {}),
           ...(o.manual ? { manual: true } : {}), ...(o.kind ? { kind: o.kind } : {}), ...(o.wet ? { wet: true } : {}),
+          ...(Number.isFinite(o.temp) ? { temp: o.temp } : {}),
           // how much fell: snow worked out from the measured precipitation, and the water amounts side by side
           ...(Number.isFinite(o.fell) ? { fell: o.fell, precipObs: o.precip24, precipFc: r1(w.precip) } : {}) });
       }
@@ -232,7 +233,11 @@ export function learnResorts(pairs) {
   const out = {};
   for (const [id, { snow, temp }] of Object.entries(pairs)) {
     // snow-depth increase (Korean stations) reads low in settling snow: scored, but it does not set the factor
-    const snowy = snow.filter(x => x.kind !== 'kma_depth' && (x.obs >= RESORT_RULE.snowyCm || x.fc >= RESORT_RULE.snowyCm));
+    // above freezing at the report, a miss is rain against snow, not too much or too little precipitation
+    // (Madarao, Dec 10-13: 0 cm at +0.1..+3.9 °C against 13 cm forecast): those days do not set the factor
+    const candidates = snow.filter(x => x.kind !== 'kma_depth' && (x.obs >= RESORT_RULE.snowyCm || x.fc >= RESORT_RULE.snowyCm));
+    const snowy = candidates.filter(x => !(Number.isFinite(x.temp) && x.temp > 0));
+    const phaseDays = candidates.length - snowy.length;
     const sumO = snowy.reduce((a, x) => a + x.obs, 0), sumF = snowy.reduce((a, x) => a + x.fc, 0);
     const raw = sumF > 0.5 ? sumO / sumF : null;
     let pfactor = 1;
@@ -253,7 +258,7 @@ export function learnResorts(pairs) {
     const tbias = diffs.length >= RESORT_RULE.minTempPairs
       ? Math.max(-RESORT_RULE.maxBias, Math.min(RESORT_RULE.maxBias, mean * diffs.length / (diffs.length + RESORT_RULE.tempShrink))) : 0;
     out[id] = { pfactor: Math.round(pfactor * 100) / 100, tbias: Math.round(tbias * 10) / 10,
-      snowyPairs: snowy.length, observedCm: Math.round(sumO), forecastCm: Math.round(sumF), rawRatio: raw === null ? null : Math.round(raw * 100) / 100,
+      snowyPairs: snowy.length, ...(phaseDays ? { aboveFreezingDays: phaseDays } : {}), observedCm: Math.round(sumO), forecastCm: Math.round(sumF), rawRatio: raw === null ? null : Math.round(raw * 100) / 100,
       tempPairs: diffs.length, rawTempDiff: diffs.length ? Math.round(mean * 10) / 10 : null,
       ...(fit ? { unknownHeightReadings: unknown.length, thermometerFits: fit } : {}) };
   }
