@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T12:36:00.278Z",
+ "updated": "2026-12-12T13:06:48.425Z",
  "observedDays": 8,
  "from": "2026-12-03",
  "to": "2026-12-11",
@@ -1537,15 +1537,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0.2
+     "meanDiff": -0.2
     },
     {
      "level": "mid",
-     "meanDiff": 2.2
+     "meanDiff": 1.9
     },
     {
      "level": "top",
-     "meanDiff": 4
+     "meanDiff": 3.7
     }
    ]
   },
@@ -1637,7 +1637,7 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.3
+     "meanDiff": 0.2
     },
     {
      "level": "base",
@@ -1645,7 +1645,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 1.5
+     "meanDiff": 1.4
     }
    ]
   },
@@ -1711,16 +1711,16 @@
    "unknownHeightReadings": 4,
    "thermometerFits": [
     {
-     "level": "top",
-     "meanDiff": 1
+     "level": "mid",
+     "meanDiff": -0.9
     },
     {
-     "level": "mid",
-     "meanDiff": -1.1
+     "level": "top",
+     "meanDiff": 1.2
     },
     {
      "level": "base",
-     "meanDiff": -3.6
+     "meanDiff": -3.3
     }
    ]
   },
@@ -1996,13 +1996,13 @@
   },
   "kamui": {
    "pfactor": 1,
-   "tbias": -0.1,
+   "tbias": -0.3,
    "snowyPairs": 2,
    "observedCm": 20,
    "forecastCm": 1,
    "rawRatio": 33.33,
    "tempPairs": 8,
-   "rawTempDiff": -0.1
+   "rawTempDiff": -0.6
   },
   "gt_kawaba": {
    "pfactor": 1,
