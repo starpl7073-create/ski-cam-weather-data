@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T18:10:13.591Z",
+ "updated": "2026-12-12T18:38:27.483Z",
  "observedDays": 9,
  "from": "2026-12-03",
  "to": "2026-12-12",
@@ -1613,7 +1613,7 @@
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 6,
-   "rawTempDiff": -1.8,
+   "rawTempDiff": -1.9,
    "unknownHeightReadings": 1,
    "thermometerFits": [
     {
@@ -2233,7 +2233,10 @@
     "obs": 0.1,
     "fc": 0,
     "kind": "kma_depth",
-    "wet": true
+    "wet": true,
+    "fell": 0,
+    "precipObs": 0,
+    "precipFc": 0
    }
   ],
   "high1": [
@@ -2273,7 +2276,10 @@
     "obs": 0.7,
     "fc": 0,
     "kind": "kma_depth",
-    "wet": true
+    "wet": true,
+    "fell": 0,
+    "precipObs": 0,
+    "precipFc": 0
    }
   ],
   "jisan": [
@@ -2313,7 +2319,10 @@
     "obs": 0,
     "fc": 0,
     "kind": "kma_depth",
-    "wet": true
+    "wet": true,
+    "fell": 0,
+    "precipObs": 0,
+    "precipFc": 0
    }
   ],
   "o2": [
@@ -2353,7 +2362,10 @@
     "obs": 0.7,
     "fc": 0.1,
     "kind": "kma_depth",
-    "wet": true
+    "wet": true,
+    "fell": 0,
+    "precipObs": 0,
+    "precipFc": 0.1
    }
   ],
   "oak": [
@@ -2393,7 +2405,10 @@
     "obs": 0,
     "fc": 0,
     "kind": "kma_depth",
-    "wet": true
+    "wet": true,
+    "fell": 0,
+    "precipObs": 0,
+    "precipFc": 0
    }
   ],
   "yongpyong": [
@@ -2432,7 +2447,10 @@
     "obs": 0.1,
     "fc": 0,
     "kind": "kma_depth",
-    "wet": true
+    "wet": true,
+    "fell": 0,
+    "precipObs": 0,
+    "precipFc": 0
    }
   ]
  },
