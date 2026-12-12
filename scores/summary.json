@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T20:40:41.021Z",
+ "updated": "2026-12-12T21:09:39.938Z",
  "observedDays": 9,
  "from": "2026-12-03",
  "to": "2026-12-12",
@@ -1636,7 +1636,7 @@
    "snowyPairs": 5,
    "observedCm": 43,
    "forecastCm": 25,
-   "rawRatio": 1.7,
+   "rawRatio": 1.71,
    "tempPairs": 8,
    "rawTempDiff": 0.7,
    "unknownHeightReadings": 1,
@@ -1743,15 +1743,15 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": 0.6
+     "meanDiff": 0.4
     },
     {
      "level": "mid",
-     "meanDiff": -0.8
+     "meanDiff": -1
     },
     {
      "level": "base",
-     "meanDiff": -3.2
+     "meanDiff": -3.4
     }
    ]
   },
@@ -2467,11 +2467,11 @@
  "regionsFromResorts": {
   "hokkaido": {
    "factor": 1.59,
-   "raw": 2.56,
+   "raw": 2.57,
    "pairs": 9,
    "resorts": 4,
    "observedCm": 73,
-   "forecastCm": 29
+   "forecastCm": 28
   },
   "tohoku": {
    "factor": 1,

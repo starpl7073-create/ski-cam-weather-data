@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T20:40:41.021Z",
+ "updated": "2026-12-12T21:09:39.938Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -11,11 +11,11 @@
  "regions": {
   "hokkaido": {
    "factor": 1.59,
-   "raw": 2.56,
+   "raw": 2.57,
    "pairs": 9,
    "resorts": 4,
    "observedCm": 73,
-   "forecastCm": 29
+   "forecastCm": 28
   },
   "tohoku": {
    "factor": 1,
