@@ -472,3 +472,12 @@ test('resort factor: misses above freezing are rain against snow and do not set 
   assert.equal(r.snowyPairs, 0);
   assert.equal(r.aboveFreezingDays, 3);
 });
+
+test('snow or rain line: all snow at wet bulb -0.5 °C, all rain at +1.0 °C', async () => {
+  const { snowCm, SNOW_WB, RAIN_WB } = await import('../scripts/forecast/score.mjs');
+  assert.deepEqual([SNOW_WB, RAIN_WB], [-0.5, 1.0]);
+  assert.equal(snowCm(10, 1.5, 97), 0, 'rain at +1.5 °C');
+  assert.ok(Math.abs(snowCm(10, -1, 97) - 10.5) < 0.01, 'snow at -1 °C, ratio 10.5');
+  const half = snowCm(10, 0.5, 97);
+  assert.ok(half > 4 && half < 7, `mixed at +0.5 °C, got ${half}`);
+});

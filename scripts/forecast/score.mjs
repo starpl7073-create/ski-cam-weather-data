@@ -32,8 +32,13 @@ export function wetBulb(t, rh) {
     + 0.00391838 * Math.pow(rh, 1.5) * Math.atan(0.023101 * rh) - 4.686035;
 }
 const linear = (x, a, b) => (x <= a ? 1 : x >= b ? 0 : 1 - (x - a) / (b - a));
+// Snow or rain by the wet-bulb temperature: all snow at or below SNOW_WB, all rain at or above RAIN_WB.
+// Was 0.5 / 2.0 °C; AMeDAS station-days (Dec 4-12, >= 5 mm) settled 0.36 cm/mm at 0..1 °C and 0.07 at 1..2 °C
+// while the old line gave 1.0 and 0.58 (Kusatsu, Oku-Nikko, Nasu, Madarao: rain called snow). Below 0 °C unchanged.
+// The site's server and page use the same two numbers (SNOW EYE bundle 21).
+export const SNOW_WB = -0.5, RAIN_WB = 1.0;
 export function snowCm(precip, t, rh) {
-  const fraction = linear(wetBulb(t, rh), 0.5, 2.0);
+  const fraction = linear(wetBulb(t, rh), SNOW_WB, RAIN_WB);
   const ratio = t >= 0 ? 10 : t <= -10 ? 15 : 10 - t * 0.5;
   return precip * fraction * ratio / 10;
 }
