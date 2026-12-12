@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T01:03:42.139Z",
+ "updated": "2026-12-12T01:35:03.541Z",
  "observedDays": 8,
  "from": "2026-12-03",
  "to": "2026-12-11",
@@ -1537,7 +1537,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.2
+     "meanDiff": -0.3
     },
     {
      "level": "mid",
@@ -1562,27 +1562,27 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 1
+     "meanDiff": 0.9
     },
     {
      "level": "mid",
-     "meanDiff": 2
+     "meanDiff": 1.9
     },
     {
      "level": "top",
-     "meanDiff": 2.2
+     "meanDiff": 2.1
     }
    ]
   },
   "gt_oze_iwakura": {
    "pfactor": 1,
-   "tbias": -0.1,
+   "tbias": 0,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 6,
-   "rawTempDiff": -0.2,
+   "rawTempDiff": 0,
    "unknownHeightReadings": 1,
    "thermometerFits": [
     {
@@ -1637,15 +1637,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.5
+     "meanDiff": 0.2
     },
     {
      "level": "mid",
-     "meanDiff": 0.8
+     "meanDiff": 1.4
     },
     {
      "level": "top",
-     "meanDiff": 2
+     "meanDiff": 2.5
     }
    ]
   },
@@ -1683,19 +1683,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 3,
+   "unknownHeightReadings": 4,
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": -0.3
-    },
-    {
-     "level": "top",
-     "meanDiff": 1.4
+     "meanDiff": 0.7
     },
     {
      "level": "base",
-     "meanDiff": -2.6
+     "meanDiff": -1.5
+    },
+    {
+     "level": "top",
+     "meanDiff": 2.5
     }
    ]
   },
@@ -1712,15 +1712,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.8
+     "meanDiff": 1.1
     },
     {
      "level": "base",
-     "meanDiff": -1.6
+     "meanDiff": -1.3
     },
     {
      "level": "top",
-     "meanDiff": 3
+     "meanDiff": 3.2
     }
    ]
   },
@@ -2002,7 +2002,7 @@
    "forecastCm": 1,
    "rawRatio": 33.33,
    "tempPairs": 8,
-   "rawTempDiff": 0.5
+   "rawTempDiff": 0.4
   },
   "gt_kawaba": {
    "pfactor": 1,
@@ -2075,7 +2075,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 2.5
+     "meanDiff": 2.4
     }
    ]
   },
