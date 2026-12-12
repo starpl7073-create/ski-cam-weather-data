@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T02:35:48.490Z",
+ "updated": "2026-12-12T03:04:13.874Z",
  "observedDays": 8,
  "from": "2026-12-03",
  "to": "2026-12-11",
@@ -1582,7 +1582,7 @@
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 6,
-   "rawTempDiff": 0.5,
+   "rawTempDiff": 0.6,
    "unknownHeightReadings": 1,
    "thermometerFits": [
     {
@@ -1641,11 +1641,11 @@
     },
     {
      "level": "mid",
-     "meanDiff": 1.4
+     "meanDiff": 1.5
     },
     {
      "level": "top",
-     "meanDiff": 2.6
+     "meanDiff": 2.7
     }
    ]
   },
@@ -2002,7 +2002,7 @@
    "forecastCm": 1,
    "rawRatio": 33.33,
    "tempPairs": 8,
-   "rawTempDiff": 0.6
+   "rawTempDiff": 0.7
   },
   "gt_kawaba": {
    "pfactor": 1,
