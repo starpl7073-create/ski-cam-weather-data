@@ -134,20 +134,20 @@
   "gt_oze_iwakura": {
    "at": "2026-12-12 08:24",
    "snow24": null,
-   "temp": -0.3,
+   "temp": -0.2,
    "tempTop": -2.6,
    "tempLevel": "base",
    "source": "오제 이와쿠라 공식",
-   "fetched": "2026-12-12T23:36:26+09:00"
+   "fetched": "2026-12-13T00:08:50+09:00"
   },
   "kamui": {
    "at": "2026-12-12 08:10",
    "snow24": 10,
-   "temp": -8,
+   "temp": -9,
    "tempTop": -10,
    "tempLevel": "base",
    "source": "카무이 스키링크스 공식",
-   "fetched": "2026-12-12T23:07:27+09:00"
+   "fetched": "2026-12-13T00:08:50+09:00"
   },
   "ni_ishiuchi": {
    "at": "2026-12-12 08:00",
