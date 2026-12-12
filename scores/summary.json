@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T18:38:27.483Z",
+ "updated": "2026-12-12T19:09:08.210Z",
  "observedDays": 9,
  "from": "2026-12-03",
  "to": "2026-12-12",
@@ -2027,13 +2027,13 @@
   },
   "kamui": {
    "pfactor": 1,
-   "tbias": -0.3,
+   "tbias": -0.4,
    "snowyPairs": 2,
    "observedCm": 20,
    "forecastCm": 1,
    "rawRatio": 33.33,
    "tempPairs": 8,
-   "rawTempDiff": -0.8
+   "rawTempDiff": -1
   },
   "gt_kawaba": {
    "pfactor": 1,
