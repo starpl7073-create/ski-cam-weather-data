@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T07:04:29.069Z",
+ "updated": "2026-12-12T07:34:35.432Z",
  "observedDays": 8,
  "from": "2026-12-03",
  "to": "2026-12-11",
@@ -1537,15 +1537,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0.2
+     "meanDiff": 0.4
     },
     {
      "level": "mid",
-     "meanDiff": 2.3
+     "meanDiff": 2.4
     },
     {
      "level": "top",
-     "meanDiff": 4.2
+     "meanDiff": 4.3
     }
    ]
   },
@@ -1562,27 +1562,27 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 1.1
-    },
-    {
-     "level": "mid",
-     "meanDiff": 2
+     "meanDiff": 1.4
     },
     {
      "level": "top",
-     "meanDiff": 2.2
+     "meanDiff": 2.3
+    },
+    {
+     "level": "mid",
+     "meanDiff": 2.3
     }
    ]
   },
   "gt_oze_iwakura": {
    "pfactor": 1,
-   "tbias": -0.2,
+   "tbias": -0.3,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 6,
-   "rawTempDiff": -0.5,
+   "rawTempDiff": -0.7,
    "unknownHeightReadings": 1,
    "thermometerFits": [
     {
@@ -1629,7 +1629,7 @@
    "tbias": 0,
    "snowyPairs": 2,
    "observedCm": 0,
-   "forecastCm": 7,
+   "forecastCm": 8,
    "rawRatio": 0,
    "tempPairs": 0,
    "rawTempDiff": null,
@@ -1712,15 +1712,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 1.1
+     "meanDiff": 0.8
     },
     {
      "level": "base",
-     "meanDiff": -1.3
+     "meanDiff": -1.6
     },
     {
      "level": "top",
-     "meanDiff": 3.2
+     "meanDiff": 3
     }
    ]
   },
@@ -2067,15 +2067,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.4
+     "meanDiff": -0.7
     },
     {
      "level": "mid",
-     "meanDiff": 1.3
+     "meanDiff": 0.9
     },
     {
      "level": "top",
-     "meanDiff": 2
+     "meanDiff": 1.7
     }
    ]
   },
@@ -2396,7 +2396,7 @@
    "pairs": 2,
    "resorts": 1,
    "observedCm": 0,
-   "forecastCm": 7
+   "forecastCm": 8
   },
   "hokuriku_gifu": {
    "factor": 1,
