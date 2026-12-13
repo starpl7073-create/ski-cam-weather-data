@@ -1,0 +1,37 @@
+name: JMA MSM (second model, scored only)
+
+on:
+  schedule:
+    - cron: "17 1,4,7,10,13,16,19,22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: msm
+  cancel-in-progress: false
+
+jobs:
+  msm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Test
+        run: node --test tests/msm.test.mjs
+      - name: Collect the newest MSM (Japan and Korea, 5 km) at the scored points
+        run: node scripts/forecast/msm.mjs collect
+      - name: Score MSM against the same observations as ECMWF
+        run: node scripts/forecast/msm.mjs compare
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add scores/forecast_msm scores/msm_summary.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "MSM: archive and score"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
