@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T23:18:29.198Z",
+ "updated": "2026-12-13T23:47:21.949Z",
  "observedDays": 10,
  "from": "2026-12-03",
  "to": "2026-12-13",
@@ -1734,7 +1734,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.3
+     "meanDiff": -0.4
     },
     {
      "level": "mid",
@@ -1742,7 +1742,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 4.3
+     "meanDiff": 4.4
     }
    ]
   },
@@ -1864,7 +1864,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.4
+     "meanDiff": -0.5
     },
     {
      "level": "mid",
@@ -2175,7 +2175,7 @@
     },
     {
      "level": "mid",
-     "meanDiff": 1.9
+     "meanDiff": 1.8
     },
     {
      "level": "top",
@@ -2327,19 +2327,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 4,
+   "unknownHeightReadings": 5,
    "thermometerFits": [
     {
+     "level": "base",
+     "meanDiff": -0.7
+    },
+    {
      "level": "mid",
-     "meanDiff": 0.2
+     "meanDiff": 0.9
     },
     {
      "level": "top",
-     "meanDiff": 1.3
-    },
-    {
-     "level": "base",
-     "meanDiff": -1.5
+     "meanDiff": 1.8
     }
    ]
   },
@@ -2407,6 +2407,21 @@
      "meanDiff": -1.4
     }
    ]
+  },
+  "asahidake": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 1,
+   "rawTempDiff": 2.7,
+   "depthRise": {
+    "days": 1,
+    "observedCm": 0,
+    "forecastCm": 12
+   }
   },
   "alpensia": {
    "pfactor": 1,
@@ -3897,8 +3912,8 @@
  },
  "audit": {
   "rule": "misses: obs or forecast >= 5 cm and one at least 3x the other",
-  "resortsWithoutData": 202,
-  "resortsWithData": 48,
+  "resortsWithoutData": 201,
+  "resortsWithData": 49,
   "flagged": [
    {
     "id": "ng_shiga_takamagahara",
@@ -3910,6 +3925,15 @@
    }
   ],
   "misses": [
+   {
+    "id": "asahidake",
+    "at": "2026-12-14 08:00",
+    "obs": 0,
+    "fc": 11.5,
+    "fcTop": 11.5,
+    "fcBase": 11.5,
+    "kind": "depth_rise"
+   },
    {
     "id": "ng_shiga_yokoteyama",
     "at": "2026-12-14 08:00",
