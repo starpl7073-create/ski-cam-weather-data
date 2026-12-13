@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T13:45:51.456Z",
+ "updated": "2026-12-13T14:14:00.506Z",
  "observedDays": 9,
  "from": "2026-12-03",
  "to": "2026-12-12",
@@ -3975,6 +3975,21 @@
      "fc": -4.3
     }
    ]
+  }
+ },
+ "walkForward": {
+  "rule": "per-resort precipitation factor learned only from earlier days, applied to the next; snowy = any of the three >= 3 cm",
+  "days": 6,
+  "reportDays": 42,
+  "snowyDays": 20,
+  "observed": 215,
+  "raw": {
+   "total": 101.9,
+   "mae": 6.96
+  },
+  "learned": {
+   "total": 109.7,
+   "mae": 7.06
   }
  }
 }
