@@ -1,0 +1,763 @@
+{
+ "updated": "2026-12-13T14:39:06.236Z",
+ "rules": {
+  "regionShrink": 15,
+  "regionMin": 0.6,
+  "regionMax": 2.2,
+  "wetShrink": 10,
+  "wetMax": 1.5,
+  "coldT": -4,
+  "coldShrink": 15,
+  "coldMax": 2.2
+ },
+ "note": "Lead 24 h forecasts vs JMA daily snowfall (clean values only). learned = factors from earlier days of the same season only. snowy = obs or raw >= 3 cm. bigDaysCaught: obs >= 10 cm and forecast >= 5 cm.",
+ "seasons": {
+  "2024-25": {
+   "ecmwf_ifs025": {
+    "raw": {
+     "stationDays": 10324,
+     "snowyDays": 4145,
+     "observed": 43652,
+     "forecast": 30236,
+     "mae": 6.44,
+     "bigDays": 1631,
+     "bigDaysCaught": 1227
+    },
+    "learned": {
+     "stationDays": 10324,
+     "snowyDays": 4145,
+     "observed": 43652,
+     "forecast": 45535,
+     "mae": 6.83,
+     "bigDays": 1631,
+     "bigDaysCaught": 1400
+    },
+    "byRegion": {
+     "hokkaido": {
+      "raw": {
+       "stationDays": 2464,
+       "snowyDays": 1112,
+       "observed": 8531,
+       "forecast": 5527,
+       "mae": 5.03,
+       "bigDays": 303,
+       "bigDaysCaught": 171
+      },
+      "learned": {
+       "stationDays": 2464,
+       "snowyDays": 1112,
+       "observed": 8531,
+       "forecast": 8736,
+       "mae": 5.36,
+       "bigDays": 303,
+       "bigDaysCaught": 234
+      }
+     },
+     "tohoku": {
+      "raw": {
+       "stationDays": 1793,
+       "snowyDays": 801,
+       "observed": 8073,
+       "forecast": 5299,
+       "mae": 6.29,
+       "bigDays": 320,
+       "bigDaysCaught": 244
+      },
+      "learned": {
+       "stationDays": 1793,
+       "snowyDays": 801,
+       "observed": 8073,
+       "forecast": 8405,
+       "mae": 6.71,
+       "bigDays": 320,
+       "bigDaysCaught": 274
+      }
+     },
+     "central": {
+      "raw": {
+       "stationDays": 2693,
+       "snowyDays": 1298,
+       "observed": 16030,
+       "forecast": 13139,
+       "mae": 7.39,
+       "bigDays": 593,
+       "bigDaysCaught": 507
+      },
+      "learned": {
+       "stationDays": 2693,
+       "snowyDays": 1298,
+       "observed": 16030,
+       "forecast": 16470,
+       "mae": 7.8,
+       "bigDays": 593,
+       "bigDaysCaught": 534
+      }
+     },
+     "hokuriku_gifu": {
+      "raw": {
+       "stationDays": 2046,
+       "snowyDays": 610,
+       "observed": 7493,
+       "forecast": 4467,
+       "mae": 6.86,
+       "bigDays": 279,
+       "bigDaysCaught": 218
+      },
+      "learned": {
+       "stationDays": 2046,
+       "snowyDays": 610,
+       "observed": 7493,
+       "forecast": 8855,
+       "mae": 7.65,
+       "bigDays": 279,
+       "bigDaysCaught": 252
+      }
+     },
+     "west": {
+      "raw": {
+       "stationDays": 1328,
+       "snowyDays": 324,
+       "observed": 3525,
+       "forecast": 1803,
+       "mae": 7.03,
+       "bigDays": 136,
+       "bigDaysCaught": 87
+      },
+      "learned": {
+       "stationDays": 1328,
+       "snowyDays": 324,
+       "observed": 3525,
+       "forecast": 3069,
+       "mae": 6.78,
+       "bigDays": 136,
+       "bigDaysCaught": 106
+      }
+     }
+    },
+    "hokkaidoWestCold": {
+     "raw": {
+      "stationDays": 526,
+      "snowyDays": 298,
+      "observed": 2686,
+      "forecast": 1110,
+      "mae": 6.33,
+      "bigDays": 99,
+      "bigDaysCaught": 43
+     },
+     "learned": {
+      "stationDays": 526,
+      "snowyDays": 298,
+      "observed": 2686,
+      "forecast": 2358,
+      "mae": 5.99,
+      "bigDays": 99,
+      "bigDaysCaught": 71
+     }
+    },
+    "finalFactors": {
+     "wetCooling": 0.21
+    }
+   },
+   "jma_msm": {
+    "raw": {
+     "stationDays": 10324,
+     "snowyDays": 4081,
+     "observed": 43629,
+     "forecast": 38845,
+     "mae": 6.23,
+     "bigDays": 1631,
+     "bigDaysCaught": 1342
+    },
+    "learned": {
+     "stationDays": 10324,
+     "snowyDays": 4081,
+     "observed": 43629,
+     "forecast": 56920,
+     "mae": 7.83,
+     "bigDays": 1631,
+     "bigDaysCaught": 1476
+    },
+    "byRegion": {
+     "hokkaido": {
+      "raw": {
+       "stationDays": 2464,
+       "snowyDays": 1160,
+       "observed": 8575,
+       "forecast": 7287,
+       "mae": 4.99,
+       "bigDays": 303,
+       "bigDaysCaught": 222
+      },
+      "learned": {
+       "stationDays": 2464,
+       "snowyDays": 1160,
+       "observed": 8575,
+       "forecast": 8886,
+       "mae": 5.38,
+       "bigDays": 303,
+       "bigDaysCaught": 241
+      }
+     },
+     "tohoku": {
+      "raw": {
+       "stationDays": 1793,
+       "snowyDays": 775,
+       "observed": 8061,
+       "forecast": 7153,
+       "mae": 5.8,
+       "bigDays": 320,
+       "bigDaysCaught": 269
+      },
+      "learned": {
+       "stationDays": 1793,
+       "snowyDays": 775,
+       "observed": 8061,
+       "forecast": 9791,
+       "mae": 6.85,
+       "bigDays": 320,
+       "bigDaysCaught": 296
+      }
+     },
+     "central": {
+      "raw": {
+       "stationDays": 2693,
+       "snowyDays": 1223,
+       "observed": 15989,
+       "forecast": 14739,
+       "mae": 7.19,
+       "bigDays": 593,
+       "bigDaysCaught": 522
+      },
+      "learned": {
+       "stationDays": 2693,
+       "snowyDays": 1223,
+       "observed": 15989,
+       "forecast": 22167,
+       "mae": 9.22,
+       "bigDays": 593,
+       "bigDaysCaught": 569
+      }
+     },
+     "hokuriku_gifu": {
+      "raw": {
+       "stationDays": 2046,
+       "snowyDays": 601,
+       "observed": 7479,
+       "forecast": 6491,
+       "mae": 6.72,
+       "bigDays": 279,
+       "bigDaysCaught": 227
+      },
+      "learned": {
+       "stationDays": 2046,
+       "snowyDays": 601,
+       "observed": 7479,
+       "forecast": 12058,
+       "mae": 10.72,
+       "bigDays": 279,
+       "bigDaysCaught": 263
+      }
+     },
+     "west": {
+      "raw": {
+       "stationDays": 1328,
+       "snowyDays": 322,
+       "observed": 3525,
+       "forecast": 3176,
+       "mae": 7.21,
+       "bigDays": 136,
+       "bigDaysCaught": 102
+      },
+      "learned": {
+       "stationDays": 1328,
+       "snowyDays": 322,
+       "observed": 3525,
+       "forecast": 4018,
+       "mae": 8.28,
+       "bigDays": 136,
+       "bigDaysCaught": 107
+      }
+     }
+    },
+    "hokkaidoWestCold": {
+     "raw": {
+      "stationDays": 456,
+      "snowyDays": 283,
+      "observed": 2474,
+      "forecast": 1781,
+      "mae": 6.27,
+      "bigDays": 92,
+      "bigDaysCaught": 57
+     },
+     "learned": {
+      "stationDays": 456,
+      "snowyDays": 283,
+      "observed": 2474,
+      "forecast": 2449,
+      "mae": 7.03,
+      "bigDays": 92,
+      "bigDaysCaught": 65
+     }
+    },
+    "finalFactors": {
+     "wetCooling": 0.85
+    }
+   },
+   "blendLearned": {
+    "stationDays": 10324,
+    "snowyDays": 4145,
+    "observed": 43652,
+    "forecast": 50604,
+    "mae": 6.17,
+    "bigDays": 1631,
+    "bigDaysCaught": 1513
+   }
+  },
+  "2025-26": {
+   "ecmwf_ifs": {
+    "raw": {
+     "stationDays": 9367,
+     "snowyDays": 3003,
+     "observed": 31271,
+     "forecast": 22641,
+     "mae": 6.28,
+     "bigDays": 1144,
+     "bigDaysCaught": 886
+    },
+    "learned": {
+     "stationDays": 9367,
+     "snowyDays": 3003,
+     "observed": 31271,
+     "forecast": 31910,
+     "mae": 6.48,
+     "bigDays": 1144,
+     "bigDaysCaught": 995
+    },
+    "byRegion": {
+     "hokkaido": {
+      "raw": {
+       "stationDays": 2213,
+       "snowyDays": 904,
+       "observed": 7015,
+       "forecast": 5280,
+       "mae": 4.8,
+       "bigDays": 249,
+       "bigDaysCaught": 174
+      },
+      "learned": {
+       "stationDays": 2213,
+       "snowyDays": 904,
+       "observed": 7015,
+       "forecast": 7372,
+       "mae": 5.26,
+       "bigDays": 249,
+       "bigDaysCaught": 201
+      }
+     },
+     "tohoku": {
+      "raw": {
+       "stationDays": 1614,
+       "snowyDays": 613,
+       "observed": 6284,
+       "forecast": 4035,
+       "mae": 6.26,
+       "bigDays": 245,
+       "bigDaysCaught": 181
+      },
+      "learned": {
+       "stationDays": 1614,
+       "snowyDays": 613,
+       "observed": 6284,
+       "forecast": 6313,
+       "mae": 6.47,
+       "bigDays": 245,
+       "bigDaysCaught": 211
+      }
+     },
+     "central": {
+      "raw": {
+       "stationDays": 2335,
+       "snowyDays": 819,
+       "observed": 10160,
+       "forecast": 8737,
+       "mae": 7.07,
+       "bigDays": 358,
+       "bigDaysCaught": 312
+      },
+      "learned": {
+       "stationDays": 2335,
+       "snowyDays": 819,
+       "observed": 10160,
+       "forecast": 10391,
+       "mae": 7.3,
+       "bigDays": 358,
+       "bigDaysCaught": 322
+      }
+     },
+     "hokuriku_gifu": {
+      "raw": {
+       "stationDays": 1943,
+       "snowyDays": 433,
+       "observed": 4736,
+       "forecast": 3160,
+       "mae": 6.87,
+       "bigDays": 180,
+       "bigDaysCaught": 136
+      },
+      "learned": {
+       "stationDays": 1943,
+       "snowyDays": 433,
+       "observed": 4736,
+       "forecast": 4806,
+       "mae": 7.25,
+       "bigDays": 180,
+       "bigDaysCaught": 158
+      }
+     },
+     "west": {
+      "raw": {
+       "stationDays": 1262,
+       "snowyDays": 234,
+       "observed": 3076,
+       "forecast": 1428,
+       "mae": 8.16,
+       "bigDays": 112,
+       "bigDaysCaught": 83
+      },
+      "learned": {
+       "stationDays": 1262,
+       "snowyDays": 234,
+       "observed": 3076,
+       "forecast": 3028,
+       "mae": 6.86,
+       "bigDays": 112,
+       "bigDaysCaught": 103
+      }
+     }
+    },
+    "hokkaidoWestCold": {
+     "raw": {
+      "stationDays": 448,
+      "snowyDays": 262,
+      "observed": 2399,
+      "forecast": 1279,
+      "mae": 5.79,
+      "bigDays": 91,
+      "bigDaysCaught": 56
+     },
+     "learned": {
+      "stationDays": 448,
+      "snowyDays": 262,
+      "observed": 2399,
+      "forecast": 2358,
+      "mae": 6.44,
+      "bigDays": 91,
+      "bigDaysCaught": 69
+     }
+    },
+    "finalFactors": {
+     "wetCooling": 0.15
+    }
+   },
+   "ecmwf_ifs025": {
+    "raw": {
+     "stationDays": 9848,
+     "snowyDays": 2996,
+     "observed": 31281,
+     "forecast": 21951,
+     "mae": 6.28,
+     "bigDays": 1144,
+     "bigDaysCaught": 871
+    },
+    "learned": {
+     "stationDays": 9848,
+     "snowyDays": 2996,
+     "observed": 31281,
+     "forecast": 31729,
+     "mae": 6.51,
+     "bigDays": 1144,
+     "bigDaysCaught": 987
+    },
+    "byRegion": {
+     "hokkaido": {
+      "raw": {
+       "stationDays": 2326,
+       "snowyDays": 904,
+       "observed": 7024,
+       "forecast": 5201,
+       "mae": 4.65,
+       "bigDays": 249,
+       "bigDaysCaught": 174
+      },
+      "learned": {
+       "stationDays": 2326,
+       "snowyDays": 904,
+       "observed": 7024,
+       "forecast": 7407,
+       "mae": 5.06,
+       "bigDays": 249,
+       "bigDaysCaught": 205
+      }
+     },
+     "tohoku": {
+      "raw": {
+       "stationDays": 1696,
+       "snowyDays": 625,
+       "observed": 6299,
+       "forecast": 4305,
+       "mae": 6.31,
+       "bigDays": 245,
+       "bigDaysCaught": 182
+      },
+      "learned": {
+       "stationDays": 1696,
+       "snowyDays": 625,
+       "observed": 6299,
+       "forecast": 6362,
+       "mae": 6.57,
+       "bigDays": 245,
+       "bigDaysCaught": 215
+      }
+     },
+     "central": {
+      "raw": {
+       "stationDays": 2455,
+       "snowyDays": 811,
+       "observed": 10151,
+       "forecast": 8002,
+       "mae": 7.48,
+       "bigDays": 358,
+       "bigDaysCaught": 295
+      },
+      "learned": {
+       "stationDays": 2455,
+       "snowyDays": 811,
+       "observed": 10151,
+       "forecast": 10415,
+       "mae": 7.85,
+       "bigDays": 358,
+       "bigDaysCaught": 309
+      }
+     },
+     "hokuriku_gifu": {
+      "raw": {
+       "stationDays": 2045,
+       "snowyDays": 421,
+       "observed": 4727,
+       "forecast": 2845,
+       "mae": 6.5,
+       "bigDays": 180,
+       "bigDaysCaught": 139
+      },
+      "learned": {
+       "stationDays": 2045,
+       "snowyDays": 421,
+       "observed": 4727,
+       "forecast": 4509,
+       "mae": 6.15,
+       "bigDays": 180,
+       "bigDaysCaught": 166
+      }
+     },
+     "west": {
+      "raw": {
+       "stationDays": 1326,
+       "snowyDays": 235,
+       "observed": 3080,
+       "forecast": 1599,
+       "mae": 7.92,
+       "bigDays": 112,
+       "bigDaysCaught": 81
+      },
+      "learned": {
+       "stationDays": 1326,
+       "snowyDays": 235,
+       "observed": 3080,
+       "forecast": 3035,
+       "mae": 7.97,
+       "bigDays": 112,
+       "bigDaysCaught": 92
+      }
+     }
+    },
+    "hokkaidoWestCold": {
+     "raw": {
+      "stationDays": 451,
+      "snowyDays": 260,
+      "observed": 2365,
+      "forecast": 1200,
+      "mae": 5.85,
+      "bigDays": 90,
+      "bigDaysCaught": 47
+     },
+     "learned": {
+      "stationDays": 451,
+      "snowyDays": 260,
+      "observed": 2365,
+      "forecast": 2385,
+      "mae": 6.23,
+      "bigDays": 90,
+      "bigDaysCaught": 67
+     }
+    },
+    "finalFactors": {
+     "wetCooling": 0.21
+    }
+   },
+   "jma_msm": {
+    "raw": {
+     "stationDays": 9848,
+     "snowyDays": 2896,
+     "observed": 31190,
+     "forecast": 27302,
+     "mae": 5.97,
+     "bigDays": 1144,
+     "bigDaysCaught": 949
+    },
+    "learned": {
+     "stationDays": 9848,
+     "snowyDays": 2896,
+     "observed": 31190,
+     "forecast": 35198,
+     "mae": 6.64,
+     "bigDays": 1144,
+     "bigDaysCaught": 1028
+    },
+    "byRegion": {
+     "hokkaido": {
+      "raw": {
+       "stationDays": 2326,
+       "snowyDays": 906,
+       "observed": 6992,
+       "forecast": 6017,
+       "mae": 4.9,
+       "bigDays": 249,
+       "bigDaysCaught": 184
+      },
+      "learned": {
+       "stationDays": 2326,
+       "snowyDays": 906,
+       "observed": 6992,
+       "forecast": 8222,
+       "mae": 5.8,
+       "bigDays": 249,
+       "bigDaysCaught": 208
+      }
+     },
+     "tohoku": {
+      "raw": {
+       "stationDays": 1696,
+       "snowyDays": 589,
+       "observed": 6266,
+       "forecast": 5835,
+       "mae": 5.82,
+       "bigDays": 245,
+       "bigDaysCaught": 207
+      },
+      "learned": {
+       "stationDays": 1696,
+       "snowyDays": 589,
+       "observed": 6266,
+       "forecast": 6667,
+       "mae": 6.05,
+       "bigDays": 245,
+       "bigDaysCaught": 220
+      }
+     },
+     "central": {
+      "raw": {
+       "stationDays": 2455,
+       "snowyDays": 754,
+       "observed": 10127,
+       "forecast": 9003,
+       "mae": 7.27,
+       "bigDays": 358,
+       "bigDaysCaught": 317
+      },
+      "learned": {
+       "stationDays": 2455,
+       "snowyDays": 754,
+       "observed": 10127,
+       "forecast": 11482,
+       "mae": 7.68,
+       "bigDays": 358,
+       "bigDaysCaught": 336
+      }
+     },
+     "hokuriku_gifu": {
+      "raw": {
+       "stationDays": 2045,
+       "snowyDays": 420,
+       "observed": 4732,
+       "forecast": 3886,
+       "mae": 5.81,
+       "bigDays": 180,
+       "bigDaysCaught": 152
+      },
+      "learned": {
+       "stationDays": 2045,
+       "snowyDays": 420,
+       "observed": 4732,
+       "forecast": 5469,
+       "mae": 6.76,
+       "bigDays": 180,
+       "bigDaysCaught": 168
+      }
+     },
+     "west": {
+      "raw": {
+       "stationDays": 1326,
+       "snowyDays": 227,
+       "observed": 3073,
+       "forecast": 2561,
+       "mae": 6.64,
+       "bigDays": 112,
+       "bigDaysCaught": 89
+      },
+      "learned": {
+       "stationDays": 1326,
+       "snowyDays": 227,
+       "observed": 3073,
+       "forecast": 3357,
+       "mae": 7.86,
+       "bigDays": 112,
+       "bigDaysCaught": 96
+      }
+     }
+    },
+    "hokkaidoWestCold": {
+     "raw": {
+      "stationDays": 430,
+      "snowyDays": 270,
+      "observed": 2288,
+      "forecast": 1987,
+      "mae": 5.63,
+      "bigDays": 88,
+      "bigDaysCaught": 66
+     },
+     "learned": {
+      "stationDays": 430,
+      "snowyDays": 270,
+      "observed": 2288,
+      "forecast": 2539,
+      "mae": 6.38,
+      "bigDays": 88,
+      "bigDaysCaught": 75
+     }
+    },
+    "finalFactors": {
+     "wetCooling": 0.72
+    }
+   },
+   "blendLearned": {
+    "stationDays": 9367,
+    "snowyDays": 3003,
+    "observed": 31271,
+    "forecast": 33229,
+    "mae": 5.5,
+    "bigDays": 1144,
+    "bigDaysCaught": 1067
+   }
+  }
+ }
+}
