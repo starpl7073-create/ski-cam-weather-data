@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T07:12:01.718Z",
+ "updated": "2026-12-13T07:43:32.387Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -58,6 +58,12 @@
    "forecastCm": 94
   }
  },
+ "regimes": {
+  "hokkaidoWestCold": {
+   "factor": 1.5,
+   "source": "seed (Dec 6-12 cold days, AMeDAS 218 vs 141 cm)"
+  }
+ },
  "resorts": {
   "gt_oze_iwakura": {
    "pfactor": 1,
@@ -70,12 +76,6 @@
   "kamui": {
    "pfactor": 1,
    "tbias": -0.4
-  }
- },
- "regimes": {
-  "hokkaidoWestCold": {
-   "factor": 1.5,
-   "source": "seed (Dec 6-12 cold days, AMeDAS 218 vs 141 cm)"
   }
  }
 }
