@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T22:17:36.637Z",
+ "updated": "2026-12-13T22:46:33.491Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -15,12 +15,12 @@
  },
  "regions": {
   "hokkaido": {
-   "factor": 1.68,
-   "raw": 2.14,
-   "pairs": 22,
+   "factor": 1.72,
+   "raw": 2.19,
+   "pairs": 23,
    "resorts": 6,
-   "observedCm": 216,
-   "forecastCm": 101
+   "observedCm": 223,
+   "forecastCm": 102
   },
   "tohoku": {
    "factor": 1,
@@ -70,6 +70,10 @@
   }
  },
  "resorts": {
+  "rusutsu": {
+   "pfactor": 0.99,
+   "tbias": 0
+  },
   "hakkoda": {
    "pfactor": 1,
    "tbias": 1.2

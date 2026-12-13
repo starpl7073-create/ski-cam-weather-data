@@ -2,13 +2,13 @@
  "date": "2026-12-14",
  "resorts": {
   "appi": {
-   "at": "2026-12-14 07:11",
-   "snow24": 0,
+   "at": "2026-12-14 07:46",
+   "snow24": 2,
    "temp": -2,
    "depth": 20,
    "depthAt": "base",
    "source": "앗피고원 공식",
-   "fetched": "2026-12-14T07:17:21+09:00"
+   "fetched": "2026-12-14T07:46:17+09:00"
   },
   "cortina": {
    "at": "2026-12-14 07:09",
@@ -17,7 +17,8 @@
    "depth": 0,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-14T07:17:21+09:00"
+   "fetched": "2026-12-14T07:46:17+09:00",
+   "tempFetched": "2026-12-14T07:17:21+09:00"
   },
   "gt_katashina": {
    "at": "2026-12-14 08:00",
@@ -30,14 +31,14 @@
    "fetched": "2026-12-14T07:17:21+09:00"
   },
   "hakkoda": {
-   "at": "2026-12-14 07:17",
+   "at": "2026-12-14 07:46",
    "snow24": null,
    "temp": 1,
    "tempTop": -7,
    "tempLevel": "base",
    "source": "핫코다 로프웨이 공식 (산정역)",
    "assumedTime": true,
-   "fetched": "2026-12-14T07:17:21+09:00"
+   "fetched": "2026-12-14T07:46:17+09:00"
   },
   "inawashiro": {
    "at": "2026-12-14 08:00",
@@ -59,14 +60,14 @@
    "fetched": "2026-12-14T07:17:21+09:00"
   },
   "kokusai": {
-   "at": "2026-12-14 07:17",
+   "at": "2026-12-14 07:46",
    "snow24": 5,
    "temp": -11,
    "depth": 170,
    "depthAt": "top",
    "source": "삿포로 국제 스키장 공식 (신설=전날 밤부터)",
    "assumedTime": true,
-   "fetched": "2026-12-14T07:17:21+09:00"
+   "fetched": "2026-12-14T07:46:17+09:00"
   },
   "ng_jiigatake": {
    "at": "2026-12-14 07:08",
@@ -75,16 +76,17 @@
    "depth": 0,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-14T07:17:21+09:00"
+   "fetched": "2026-12-14T07:46:17+09:00",
+   "tempFetched": "2026-12-14T07:17:21+09:00"
   },
   "ng_madarao": {
-   "at": "2026-12-14 07:00",
+   "at": "2026-12-14 07:30",
    "snow24": 0,
-   "temp": 1,
+   "temp": 0.9,
    "depth": 0,
    "depthAt": "base",
    "source": "마다라오 공식 (이이야마시 마다라오 관측소)",
-   "fetched": "2026-12-14T07:17:21+09:00"
+   "fetched": "2026-12-14T07:46:17+09:00"
   },
   "ng_norikura": {
    "at": "2026-12-14 07:08",
@@ -93,7 +95,8 @@
    "depth": 0,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-14T07:17:21+09:00"
+   "fetched": "2026-12-14T07:46:17+09:00",
+   "tempFetched": "2026-12-14T07:17:21+09:00"
   },
   "ng_sanosaka": {
    "at": "2026-12-14 07:08",
@@ -102,7 +105,8 @@
    "depth": 0,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-14T07:17:21+09:00"
+   "fetched": "2026-12-14T07:46:17+09:00",
+   "tempFetched": "2026-12-14T07:17:21+09:00"
   },
   "ng_shiga_ichinose": {
    "at": "2026-12-14 08:00",
@@ -137,12 +141,12 @@
   "ng_shiga_takamagahara": {
    "at": "2026-12-14 08:00",
    "snow24": null,
-   "temp": -1,
+   "temp": 2,
    "depth": 30,
    "depthAt": "base",
    "source": "시가고원 공식",
    "assumedTime": true,
-   "fetched": "2026-12-14T07:17:21+09:00"
+   "fetched": "2026-12-14T07:46:17+09:00"
   },
   "ng_shiga_yakebitai": {
    "at": "2026-12-14 08:00",
@@ -157,22 +161,22 @@
   "ng_shiga_yokoteyama": {
    "at": "2026-12-14 08:00",
    "snow24": null,
-   "temp": 2,
+   "temp": 5,
    "depth": 15,
    "depthAt": "base",
    "source": "시가고원 공식",
    "assumedTime": true,
-   "fetched": "2026-12-14T07:17:21+09:00"
+   "fetched": "2026-12-14T07:46:17+09:00"
   },
   "ng_sugadaira": {
-   "at": "2026-12-14 07:17",
+   "at": "2026-12-14 07:46",
    "snow24": null,
-   "temp": -1,
+   "temp": 3,
    "depth": 30,
    "depthAt": "base",
    "source": "스가다이라 고원 공식",
    "assumedTime": true,
-   "fetched": "2026-12-14T07:17:21+09:00"
+   "fetched": "2026-12-14T07:46:17+09:00"
   },
   "tsugaike": {
    "at": "2026-12-14 07:08",
@@ -181,7 +185,8 @@
    "depth": 78,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-14T07:17:21+09:00"
+   "fetched": "2026-12-14T07:46:17+09:00",
+   "tempFetched": "2026-12-14T07:17:21+09:00"
   },
   "gh_dynaland": {
    "at": "2026-12-14 07:00",
@@ -190,7 +195,8 @@
    "depth": 60,
    "depthAt": "base",
    "source": "다이나랜드 공식",
-   "fetched": "2026-12-14T07:17:21+09:00"
+   "fetched": "2026-12-14T07:46:17+09:00",
+   "tempFetched": "2026-12-14T07:17:21+09:00"
   },
   "goryu": {
    "at": "2026-12-14 07:13",
@@ -200,18 +206,46 @@
    "depthAt": "base",
    "height": 1515,
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-14T07:17:21+09:00"
+   "fetched": "2026-12-14T07:46:17+09:00",
+   "tempFetched": "2026-12-14T07:17:21+09:00"
   },
   "kamui": {
    "at": "2026-12-14 07:16",
-   "snow24": 1,
+   "snow24": 5,
    "temp": -6,
-   "depth": 50,
+   "depth": 56,
    "depthAt": "base",
+   "source": "카무이 스키링크스 공식",
+   "fetched": "2026-12-14T07:46:17+09:00",
    "tempTop": -8,
    "tempLevel": "base",
-   "source": "카무이 스키링크스 공식",
-   "fetched": "2026-12-14T07:17:21+09:00"
+   "tempFetched": "2026-12-14T07:17:21+09:00"
+  },
+  "ni_ishiuchi": {
+   "at": "2026-12-14 08:00",
+   "snow24": null,
+   "temp": 5,
+   "source": "이시우치 마루야마 스키장 공식",
+   "assumedTime": true,
+   "fetched": "2026-12-14T07:46:17+09:00"
+  },
+  "ni_yuzawa_kogen": {
+   "at": "2026-12-14 08:00",
+   "snow24": null,
+   "temp": 3,
+   "source": "유자와 고원 스키장 공식",
+   "assumedTime": true,
+   "fetched": "2026-12-14T07:46:17+09:00"
+  },
+  "rusutsu": {
+   "at": "2026-12-14 08:00",
+   "snow24": 3,
+   "temp": -6,
+   "depth": 25,
+   "depthAt": "base",
+   "source": "루스츠 리조트 공식 (웨스트 산)",
+   "assumedTime": true,
+   "fetched": "2026-12-14T07:46:17+09:00"
   }
  }
 }

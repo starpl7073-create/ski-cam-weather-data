@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T22:17:36.637Z",
+ "updated": "2026-12-13T22:46:33.491Z",
  "observedDays": 10,
  "from": "2026-12-03",
  "to": "2026-12-13",
@@ -1747,27 +1747,27 @@
    ]
   },
   "rusutsu": {
-   "pfactor": 1,
+   "pfactor": 0.99,
    "tbias": 0,
-   "snowyPairs": 2,
-   "observedCm": 8,
-   "forecastCm": 10,
-   "rawRatio": 0.77,
+   "snowyPairs": 3,
+   "observedCm": 11,
+   "forecastCm": 11,
+   "rawRatio": 0.96,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 5,
+   "unknownHeightReadings": 6,
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 1.3
+     "meanDiff": 1.1
     },
     {
      "level": "mid",
-     "meanDiff": 2.4
+     "meanDiff": 2.3
     },
     {
      "level": "top",
-     "meanDiff": 3.7
+     "meanDiff": 3.8
     }
    ]
   },
@@ -1864,7 +1864,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.6
+     "meanDiff": -0.5
     },
     {
      "level": "mid",
@@ -1984,15 +1984,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0
+     "meanDiff": 0.5
     },
     {
      "level": "mid",
-     "meanDiff": 1.2
+     "meanDiff": 1.7
     },
     {
      "level": "top",
-     "meanDiff": 1.7
+     "meanDiff": 2.2
     }
    ],
    "depthFrozen": 6
@@ -2036,15 +2036,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 5.6
+     "meanDiff": 6.1
     },
     {
      "level": "mid",
-     "meanDiff": 5.9
+     "meanDiff": 6.4
     },
     {
      "level": "top",
-     "meanDiff": 6.3
+     "meanDiff": 6.8
     }
    ],
    "depthRise": {
@@ -2096,15 +2096,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": -0.1
-    },
-    {
-     "level": "top",
-     "meanDiff": 0.8
+     "meanDiff": 0.5
     },
     {
      "level": "base",
-     "meanDiff": -1.4
+     "meanDiff": -0.8
+    },
+    {
+     "level": "top",
+     "meanDiff": 1.4
     }
    ],
    "depthRise": {
@@ -2171,7 +2171,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.1
+     "meanDiff": -0.2
     },
     {
      "level": "mid",
@@ -2179,7 +2179,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 3.7
+     "meanDiff": 3.8
     }
    ]
   },
@@ -2222,19 +2222,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 5,
+   "unknownHeightReadings": 6,
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0
+     "meanDiff": -0.1
     },
     {
      "level": "mid",
-     "meanDiff": 2
+     "meanDiff": 1.9
     },
     {
      "level": "top",
-     "meanDiff": 4
+     "meanDiff": 3.8
     }
    ]
   },
@@ -2247,19 +2247,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 3,
+   "unknownHeightReadings": 4,
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0.9
+     "meanDiff": 0
     },
     {
      "level": "mid",
-     "meanDiff": 3.4
+     "meanDiff": 2.5
     },
     {
      "level": "top",
-     "meanDiff": 5.8
+     "meanDiff": 4.7
     }
    ]
   },
@@ -2312,9 +2312,9 @@
    "pfactor": 1,
    "tbias": -0.1,
    "snowyPairs": 2,
-   "observedCm": 11,
+   "observedCm": 15,
    "forecastCm": 7,
-   "rawRatio": 1.51,
+   "rawRatio": 2.05,
    "tempPairs": 10,
    "rawTempDiff": -0.2
   },
@@ -2517,7 +2517,7 @@
    },
    {
     "at": "2026-12-14 08:00",
-    "obs": 9.4,
+    "obs": 11.3,
     "fc": 9.3,
     "kind": "kma_depth",
     "wet": true,
@@ -2574,7 +2574,7 @@
    },
    {
     "at": "2026-12-14 08:00",
-    "obs": 1.1,
+    "obs": 1.8,
     "fc": 0.4,
     "kind": "kma_depth",
     "wet": true,
@@ -2688,7 +2688,7 @@
    },
    {
     "at": "2026-12-14 08:00",
-    "obs": 1.1,
+    "obs": 1.8,
     "fc": 0.4,
     "kind": "kma_depth",
     "wet": true,
@@ -2801,7 +2801,7 @@
    },
    {
     "at": "2026-12-14 08:00",
-    "obs": 9.4,
+    "obs": 11.3,
     "fc": 9.2,
     "kind": "kma_depth",
     "wet": true,
@@ -2823,12 +2823,12 @@
  },
  "regionsFromResorts": {
   "hokkaido": {
-   "factor": 1.68,
-   "raw": 2.14,
-   "pairs": 22,
+   "factor": 1.72,
+   "raw": 2.19,
+   "pairs": 23,
    "resorts": 6,
-   "observedCm": 216,
-   "forecastCm": 101
+   "observedCm": 223,
+   "forecastCm": 102
   },
   "tohoku": {
    "factor": 1,
@@ -3912,7 +3912,7 @@
     "fcTop": 12.9,
     "fcBase": 12.6,
     "kind": "depth_rise",
-    "temp": 2
+    "temp": 5
    },
    {
     "id": "ng_shiga_shibutoge",
@@ -3943,13 +3943,6 @@
     "fcBase": 11.5,
     "kind": "depth_rise",
     "temp": 2
-   },
-   {
-    "id": "kamui",
-    "at": "2026-12-14 07:16",
-    "obs": 1,
-    "fc": 6.8,
-    "temp": -6
    },
    {
     "id": "kokusai",
@@ -4243,16 +4236,16 @@
  "walkForward": {
   "rule": "per-resort precipitation factor learned only from earlier days, applied to the next; snowy = any of the three >= 3 cm",
   "days": 7,
-  "reportDays": 47,
-  "snowyDays": 23,
-  "observed": 226,
+  "reportDays": 48,
+  "snowyDays": 24,
+  "observed": 233,
   "raw": {
-   "total": 112.4,
-   "mae": 6.57
+   "total": 113.4,
+   "mae": 6.22
   },
   "learned": {
-   "total": 122.1,
-   "mae": 6.59
+   "total": 123.1,
+   "mae": 6.23
   }
  }
 }
