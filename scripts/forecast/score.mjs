@@ -247,6 +247,23 @@ export function learnRegionsFromResorts(pairs, points) {
   return out;
 }
 
+// Daily self-check, so wrong data and big misses are listed every run instead of waiting to be noticed:
+// resorts with nothing to learn from, stuck/frozen readings, and the days where we were off by 3x or more
+export function auditResorts(pairs, learned, levels) {
+  const noData = Object.keys(levels).filter(id => !/^(alpensia|high1|jisan|o2|oak|yongpyong|muju|phoenix|vivaldi|welli|elysian|konjiam|bears|eden|wellihilli)/.test(id)
+    && !(pairs[id]?.snow?.length || pairs[id]?.temp?.length));
+  const flagged = Object.entries(learned).filter(([, r]) => r.stuckThermometer || r.depthFrozen)
+    .map(([id, r]) => ({ id, ...(r.stuckThermometer ? { stuckThermometer: true } : {}), ...(r.depthFrozen ? { depthFrozen: true } : {}) }));
+  const misses = [];
+  for (const [id, p] of Object.entries(pairs)) for (const x of p.snow) {
+    if (x.kind === 'depth_rise' && learned[id]?.depthFrozen) continue;
+    if (Math.max(x.obs, x.fc) >= 5 && (x.obs >= 3 * Math.max(x.fc, 0.5) || x.fc >= 3 * Math.max(x.obs, 0.5)))
+      misses.push({ id, at: x.at, obs: x.obs, fc: x.fc, ...(x.kind ? { kind: x.kind } : {}), ...(Number.isFinite(x.temp) ? { temp: x.temp } : {}) });
+  }
+  misses.sort((a, b) => (a.at < b.at ? 1 : -1));
+  return { rule: 'misses: obs or forecast >= 5 cm and one at least 3x the other', resortsWithoutData: noData.length,
+    resortsWithData: Object.keys(levels).length - noData.length, flagged, misses: misses.slice(0, 40) };
+}
 const isDepthKind = kind => kind === 'kma_depth' || kind === 'depth_rise';
 // a thermometer that shows the same number day after day while the forecast swings is a placeholder
 // (Shiga Shibutoge, Dec 10-13: 4, 4, 4, 4 °C, closed with no snow): its readings are left out
@@ -278,7 +295,10 @@ export function learnResorts(pairs) {
     const unknown = stuck ? [] : temp.filter(x => !x.level && Number.isFinite(x.fcTop));
     // a depth that never moves (Shiga, Dec 9-13: 20, 30, 30 cm every day, areas not open yet) is not being measured
     const rises0 = snow.filter(x => x.kind === 'depth_rise');
-    const depthFrozen = rises0.length >= 3 && new Set(rises0.map(x => x.depth)).size === 1;
+    // (an unchanged depth through dry days, or 0 cm at a resort without snow, is real: only a positive depth that
+    // stays put through days we forecast 5 cm or more counts)
+    const depthFrozen = rises0.length >= 3 && new Set(rises0.map(x => x.depth)).size === 1 && rises0[0].depth > 0
+      && rises0.reduce((a, x) => a + x.fc, 0) >= 5;
     const rises = depthFrozen ? [] : rises0;
     const fit = unknown.length ? ['top', 'mid', 'base'].map(lvl => {
       const key = { top: 'fcTop', mid: 'fcMid', base: 'fc' }[lvl];
@@ -555,6 +575,7 @@ async function observe({ now = Date.now(), days = Number(process.env.OBSERVE_DAY
     summary.phaseCheck = phaseCheck(forecasts, observed, weather); // for reading: snow or rain, and our temperature error on wet days
   } catch (error) { log('phase check skipped: ' + error.message); }
   summary.regime = learnRegime(forecasts, observed, points);
+  summary.audit = auditResorts(rPairs, summary.resorts, levels);
   delete summary.learnedFactors;
   await writeFile(join(SCORES, 'summary.json'), JSON.stringify(summary, null, 1));
   // what the factory applies on its next build

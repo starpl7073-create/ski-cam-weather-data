@@ -507,6 +507,7 @@ test('stuck thermometer and frozen depth are left out', async () => {
   assert.equal(stuckThermometer(flat), true);
   assert.equal(stuckThermometer(flat.map((x, i) => ({ ...x, obs: x.fc + 0.5 }))), false);
   const snow = [0, 0, 0].map((obs, i) => ({ at: `2026-12-1${i} 08:00`, obs, fc: 5, kind: 'depth_rise', depth: 30 }));
+  assert.equal(learnResorts({ b: { snow: snow.map(x => ({ ...x, depth: 0 })), temp: [] } }).b.depthFrozen, undefined);
   const out = learnResorts({ a: { snow, temp: [] } }).a;
   assert.equal(out.depthFrozen, 3);
   assert.equal(out.depthRise, undefined);
