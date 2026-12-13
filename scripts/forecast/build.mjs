@@ -24,7 +24,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collectPoints, latestRun, PRESSURE_LEVELS } from './ecmwf-factory.mjs';
-import { regionOf } from './score.mjs';
+import { regionOf, REGIME, inRegimeBox, regimeHours } from './score.mjs';
 import { gfsHourly, latestGfsRun } from './gfs.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -99,7 +99,7 @@ export const PAST_HOURS = 96;
 // Only kept when the grid point is the same.
 // Every hourly array of a file, by name ('t', 'rh', 'p', 'w', 'g', 'pl.t.2', ...), so past/tail hours stay aligned.
 export function seriesNames(entry) {
-  const names = ['t', 'rh', 'p', 'w', 'g'].filter(k => Array.isArray(entry[k]));
+  const names = ['t', 'rh', 'p', 'w', 'g', 'preg'].filter(k => Array.isArray(entry[k]));
   if (entry.pl) for (const k of ['gh', 't', 'r', 'ws']) entry.pl.levels.forEach((_, li) => names.push(`pl.${k}.${li}`));
   return names;
 }
@@ -110,7 +110,7 @@ export function getSeries(entry, name) {
 }
 export function mapSeries(entry, fn) {
   const out = { ...entry };
-  for (const k of ['t', 'rh', 'p', 'w', 'g']) if (Array.isArray(entry[k])) out[k] = fn(entry[k], k);
+  for (const k of ['t', 'rh', 'p', 'w', 'g', 'preg']) if (Array.isArray(entry[k])) out[k] = fn(entry[k], k);
   if (entry.pl) {
     out.pl = { ...entry.pl };
     for (const k of ['gh', 't', 'r', 'ws']) out.pl[k] = entry.pl[k].map((arr, li) => fn(arr, `pl.${k}.${li}`));
@@ -181,6 +181,16 @@ export async function build({ points, out = OUT, res = RES, force = FORCE, fetch
     const point = series[i];
     let entry = { id: ids[i], run: runIso, z: Math.round(point.z), grid: point.grid, ...hourlyAtGrid(point, steps, runMs) };
     if (tail?.[i]) entry = appendTail(entry, tail[i], gfsRun);
+    // Hokkaido's Sea of Japan side in a cold outbreak (850 hPa <= -12 °C): the learned band multiplier on those
+    // hours; `preg` marks them so the scoring can undo it (rawEntry)
+    const rf = calibration?.regimes?.[REGIME.name]?.factor;
+    if (inRegimeBox(points[ids[i]]) && Number.isFinite(rf) && rf > 1 && rf <= REGIME.max) {
+      const cold = regimeHours(entry);
+      if (cold) {
+        const preg = entry.p.map((_, k) => (cold[k] ? 1 : 0));
+        if (preg.some(Boolean)) entry = { ...entry, regime: { name: REGIME.name, factor: rf }, preg, p: entry.p.map((v, k) => (preg[k] && Number.isFinite(v) ? Math.round(v * rf) : v)) };
+      }
+    }
     // learned corrections (scores/calibration.json): the resort's own (from its reports) win over the region's.
     // The scoring undoes them, so they never learn from themselves.
     const own = calibration?.resorts?.[ids[i]];

@@ -46,18 +46,20 @@ export function snowCm(precip, t, rh) {
 // Daily totals (Japan date) at a given height from one forecast file.
 export function dailyAt(entry, height) {
   const start = Date.parse(entry.start + ':00Z');
+  const cold = regimeHours(entry);
   const days = {};
   entry.t.forEach((tv, i) => {
     // the value at hh:00 is the hour before it, so 00:00 belongs to the previous day
     const date = new Date(start + (i - 1) * 3600000).toISOString().slice(0, 10);
     const t = tv / 10 + (entry.z - height) * LAPSE, p = entry.p[i] / 100;
-    const d = (days[date] ??= { snow: 0, precip: 0, hours: 0, tmin: Infinity, tsum: 0, pt: 0 });
+    const d = (days[date] ??= { snow: 0, precip: 0, hours: 0, tmin: Infinity, tsum: 0, pt: 0, cold: 0 });
     d.snow += snowCm(p, t, entry.rh[i]); d.precip += p; d.hours++; d.tmin = Math.min(d.tmin, t); d.tsum += t; d.pt += p * t;
+    if (cold?.[i]) d.cold++;
   });
-  // [snow cm, precipitation mm, min temp, mean temp, temp while it rained or snowed (null if dry)]
+  // [snow cm, precipitation mm, min temp, mean temp, temp while it rained or snowed (null if dry), cold-outbreak hours]
   const r1 = v => Math.round(v * 10) / 10;
   return Object.fromEntries(Object.entries(days).filter(([, d]) => d.hours === 24)
-    .map(([date, d]) => [date, [r1(d.snow), r1(d.precip), r1(d.tmin), r1(d.tsum / 24), d.precip > 0 ? r1(d.pt / d.precip) : null]]));
+    .map(([date, d]) => [date, [r1(d.snow), r1(d.precip), r1(d.tmin), r1(d.tsum / 24), d.precip > 0 ? r1(d.pt / d.precip) : null, d.cold]]));
 }
 
 // One resort per station: the closest one.
@@ -75,8 +77,10 @@ export function stationsFrom(jmaSnow) {
 
 // The factory may have applied a learned factor/bias; scoring always uses the raw model.
 export function rawEntry(entry) {
-  if (!entry.pfactor && !entry.tbias) return entry;
-  return { ...entry, p: entry.pfactor ? entry.p.map(v => v / entry.pfactor) : entry.p,
+  if (!entry.pfactor && !entry.tbias && !entry.regime) return entry;
+  const rf = entry.regime?.factor, rh = entry.preg;
+  const p0 = rf && Array.isArray(rh) ? entry.p.map((v, i) => (rh[i] ? v / rf : v)) : entry.p;
+  return { ...entry, p: entry.pfactor ? p0.map(v => v / entry.pfactor) : p0,
     t: entry.tbias ? entry.t.map(v => v - Math.round(entry.tbias * 10)) : entry.t };
 }
 export const RESORT_ARCHIVE_HOURS = 72;
@@ -268,6 +272,41 @@ export function learnResorts(pairs) {
       ...(fit ? { unknownHeightReadings: unknown.length, thermometerFits: fit } : {}) };
   }
   return out;
+}
+
+
+// ---- regime: Hokkaido's Sea of Japan side in a cold outbreak ----
+// Cold north-westerlies over the sea build narrow snow bands (Otaru, Sapporo, Niseko, Kiroro) that the 9 km model
+// gives a third to a half of: Dec 9 117 vs 72 cm, Dec 12 95 vs 43 cm (AMeDAS), Hirafu 10 vs 3, Kiroro 15 vs 2.
+// Hours whose 850 hPa temperature is at or below -12 °C at a point of this box get the learned multiplier.
+export const REGIME = { name: 'hokkaidoWestCold', t850: -12, box: { latMin: 42.3, lonMax: 142.3, latMinAll: 41.4 },
+  seed: 1.5, min: 1, max: 2.2, minDays: 10, shrink: 40 };
+export const inRegimeBox = ([lat, lon]) => lat >= REGIME.box.latMin && lon <= REGIME.box.lonMax;
+// cold flag per hour from the 850 hPa temperature of an entry (0.1 °C units)
+export function regimeHours(entry) {
+  const li = entry.pl?.levels?.indexOf(850) ?? -1;
+  if (li < 0) return null;
+  return entry.pl.t[li].map(v => (Number.isFinite(v) && v <= REGIME.t850 * 10 ? 1 : 0));
+}
+// station-days of the box: AMeDAS snow against the raw forecast on days with >= 6 cold hours (day[5])
+export function learnRegime(forecasts, observed, points) {
+  let obs = 0, fc = 0, n = 0;
+  for (const [date, o] of Object.entries(observed)) {
+    const dayStart = Date.parse(date + 'T00:00:00Z') - 9 * 3600000;
+    const run = [...forecasts].reverse().find(f => Date.parse(f.run) <= dayStart);
+    if (!run) continue;
+    for (const [sid, st] of Object.entries(run.stations)) {
+      const d = st.days?.[date], v = o?.[sid];
+      if (!d || !Number.isFinite(v) || !(d[5] >= 6) || !points?.[st.resort] || !inRegimeBox(points[st.resort])) continue;
+      obs += v; fc += d[0]; n++;
+    }
+  }
+  const raw = fc > 1 ? obs / fc : null;
+  const learned = raw !== null && n >= REGIME.minDays
+    ? Math.min(REGIME.max, Math.max(REGIME.min, 1 + (raw - 1) * n / (n + REGIME.shrink))) : null;
+  return { name: REGIME.name, rule: `850 hPa <= ${REGIME.t850} °C, lat >= ${REGIME.box.latMin}, lon <= ${REGIME.box.lonMax}`,
+    stationDays: n, observedCm: Math.round(obs), forecastCm: Math.round(fc), rawRatio: raw === null ? null : Math.round(raw * 100) / 100,
+    factor: Math.round((learned ?? REGIME.seed) * 100) / 100, source: learned === null ? 'seed (Dec 6-12 cold days, AMeDAS 218 vs 141 cm)' : 'learned' };
 }
 
 // ---- scoring ----
@@ -490,12 +529,13 @@ async function observe({ now = Date.now(), days = Number(process.env.OBSERVE_DAY
     for (const f of (await readdir(join(SCORES, 'weather'))).sort()) { const w = await readJson(join(SCORES, 'weather', f)); weather[w.date] = w.stations; }
     summary.phaseCheck = phaseCheck(forecasts, observed, weather); // for reading: snow or rain, and our temperature error on wet days
   } catch (error) { log('phase check skipped: ' + error.message); }
+  summary.regime = learnRegime(forecasts, observed, points);
   delete summary.learnedFactors;
   await writeFile(join(SCORES, 'summary.json'), JSON.stringify(summary, null, 1));
   // what the factory applies on its next build
   await writeFile(join(SCORES, 'calibration.json'), JSON.stringify({ updated: summary.updated, rule: CALIBRATION,
     note: 'Per resort: precipitation multiplier and temperature bias from the resort\'s own reports. Per region (resorts without reports): multiplier from the reporting resorts of the region. AMeDAS is scored but not applied.',
-    regions: summary.regionsFromResorts, resorts: Object.fromEntries(Object.entries(summary.resorts).filter(([, r]) => r.pfactor !== 1 || r.tbias !== 0)
+    regions: summary.regionsFromResorts, regimes: { [summary.regime.name]: { factor: summary.regime.factor, source: summary.regime.source } }, resorts: Object.fromEntries(Object.entries(summary.resorts).filter(([, r]) => r.pfactor !== 1 || r.tbias !== 0)
       .map(([id, r]) => [id, { pfactor: r.pfactor, tbias: r.tbias }])) }, null, 1));
   log(`summary from ${forecasts.length} runs, ${Object.keys(observed).length} observed days`);
 }

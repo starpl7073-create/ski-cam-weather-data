@@ -481,3 +481,21 @@ test('snow or rain line: all snow at wet bulb -0.5 °C, all rain at +1.0 °C', a
   const half = snowCm(10, 0.5, 97);
   assert.ok(half > 4 && half < 7, `mixed at +0.5 °C, got ${half}`);
 });
+
+test('Hokkaido west cold outbreak: multiplier on cold hours, undone for scoring, learned from AMeDAS', async () => {
+  const { regimeHours, rawEntry, learnRegime, inRegimeBox, REGIME } = await import('../scripts/forecast/score.mjs');
+  assert.equal(inRegimeBox([43.0, 140.8]), true, 'Niseko');
+  assert.equal(inRegimeBox([43.0, 144.4]), false, 'Kushiro side');
+  const e = { p: [100, 100, 100], t: [-50, -50, -50], pl: { levels: [1000, 925, 850, 700], t: [[0, 0, 0], [0, 0, 0], [-150, -100, -130], [0, 0, 0]] } };
+  assert.deepEqual(regimeHours(e), [1, 0, 1]);
+  const pub = { ...e, regime: { name: REGIME.name, factor: 1.5 }, preg: [1, 0, 1], p: [150, 100, 150] };
+  assert.deepEqual(rawEntry(pub).p, [100, 100, 100]);
+  // too few cold station-days: the seed
+  assert.equal(learnRegime([], {}, {}).factor, REGIME.seed);
+  // 20 cold station-days, observed twice the forecast: 1 + 1 * 20/60
+  const points = { kiroro: [43.08, 140.98] };
+  const stations = Object.fromEntries(Array.from({ length: 20 }, (_, k) => ['s' + k, { resort: 'kiroro', days: { '2026-12-12': [5, 4, -9, -6, -6, 12] } }]));
+  const observed = { '2026-12-12': Object.fromEntries(Object.keys(stations).map(k => [k, 10])) };
+  const r = learnRegime([{ run: '2026-12-11T12:00:00.000Z', stations }], observed, points);
+  assert.equal(r.stationDays, 20); assert.equal(r.factor, 1.33); assert.equal(r.source, 'learned');
+});
