@@ -7,7 +7,7 @@
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { archiveRun, stationsFrom, resortPairs, learnResorts, summarize, phaseCheck, kmaObservations, regionOf } from './score.mjs';
+import { archiveRun, stationsFrom, resortPairs, learnResorts, summarize, phaseCheck, kmaObservations, regionOf, walkForward } from './score.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SCORES = join(ROOT, 'scores');
@@ -224,6 +224,7 @@ async function compare() {
   const out = { updated: new Date().toISOString(), model: 'JMA MSM 5 km via Open-Meteo (jma_msm)', runs: msm.length,
     note: 'Scored only: nothing here changes the published forecast.',
     headToHead: headToHead(pE, pM),
+    walkForward: { ecmwf: walkForward(pE), msm: walkForward(pM) },
     amedas: { headToHead: stationHeadToHead(ecmwf, msm, observed), byLead: amedas.byLead, snowyDaysLead1to3: amedas.snowyDaysLead1to3,
       learnedFactors: amedas.learnedFactors },
     resorts: learnResorts(pM) };

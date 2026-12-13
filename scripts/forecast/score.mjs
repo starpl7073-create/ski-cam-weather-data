@@ -306,6 +306,25 @@ export function wetCoolingFrom(phase) {
   const value = Math.max(0, Math.min(WET_RULE.max, mean * rows.length / (rows.length + WET_RULE.shrink)));
   return { value: Math.round(value * 100) / 100, stationDays: rows.length, meanErr: Math.round(mean * 100) / 100 };
 }
+// Honest test of the learning: each report day is forecast with factors learned only from the days before it
+// (as it would have been live), and scored raw vs learned. If 'learned' does not beat 'raw', the factors are noise.
+export function walkForward(pairs) {
+  const all = [];
+  for (const [id, p] of Object.entries(pairs)) for (const x of p.snow) if (!isDepthKind(x.kind)) all.push({ id, ...x });
+  const days = [...new Set(all.map(x => x.at.slice(0, 10)))].sort(), rows = [];
+  for (const d of days) {
+    const past = {};
+    for (const [id, p] of Object.entries(pairs)) past[id] = { snow: p.snow.filter(x => x.at.slice(0, 10) < d), temp: p.temp.filter(x => x.at.slice(0, 10) < d) };
+    const L = learnResorts(past);
+    for (const x of all.filter(x => x.at.slice(0, 10) === d)) rows.push({ obs: x.obs, raw: x.fc, learned: x.fc * (L[x.id]?.pfactor ?? 1) });
+  }
+  const snowy = rows.filter(r => Math.max(r.obs, r.raw, r.learned) >= 3);
+  const mae = (l, k) => (l.length ? Math.round(l.reduce((a, r) => a + Math.abs(r[k] - r.obs), 0) / l.length * 100) / 100 : null);
+  const sum = (l, k) => Math.round(l.reduce((a, r) => a + r[k], 0) * 10) / 10;
+  return { rule: 'per-resort precipitation factor learned only from earlier days, applied to the next; snowy = any of the three >= 3 cm',
+    days: days.length, reportDays: rows.length, snowyDays: snowy.length, observed: sum(snowy, 'obs'),
+    raw: { total: sum(snowy, 'raw'), mae: mae(snowy, 'raw') }, learned: { total: sum(snowy, 'learned'), mae: mae(snowy, 'learned') } };
+}
 const isDepthKind = kind => kind === 'kma_depth' || kind === 'depth_rise';
 // a thermometer that shows the same number day after day while the forecast swings is a placeholder
 // (Shiga Shibutoge, Dec 10-13: 4, 4, 4, 4 °C, closed with no snow): its readings are left out
@@ -618,6 +637,7 @@ async function observe({ now = Date.now(), days = Number(process.env.OBSERVE_DAY
   } catch (error) { log('phase check skipped: ' + error.message); }
   summary.regime = learnRegime(forecasts, observed, points);
   summary.audit = auditResorts(rPairs, summary.resorts, levels);
+  summary.walkForward = walkForward(rPairs);
   try { summary.audit.mountainTemp = mountainTemp(forecasts, weather); } catch (error) { log('mountain check skipped: ' + error.message); }
   delete summary.learnedFactors;
   await writeFile(join(SCORES, 'summary.json'), JSON.stringify(summary, null, 1));
