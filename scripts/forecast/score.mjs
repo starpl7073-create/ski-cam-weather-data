@@ -610,18 +610,40 @@ async function observe({ now = Date.now(), days = Number(process.env.OBSERVE_DAY
 }
 
 // Morning reports: one per resort per day (the first report after 05:00 with a clock time), kept as given.
+// One report per resort per day. The newest collection wins (some pages show the new date before the new numbers:
+// Kiroro at 06:55 on Dec 11 dated Dec 11, still Dec 10's 16 cm; at 07:24 the real 5 cm), but only within the morning
+// (Hirafu, Dec 13: 07:43 showed 10 cm, 17:12 showed 0 for '24H'), and a later look without a fresh temperature
+// keeps the temperature read close to the report time. Returns the new entry, or null when nothing changes.
+export function mergeReport(old, r) {
+  if (old && !(r.fetched && (!old.fetched || r.fetched > old.fetched))) return null;
+  if (old && isMorning(old.at) && !isMorning(r.at)) return null;
+  let next = r;
+  // the temperature is the one read closest to the report time (a live thermometer keeps moving)
+  const tAt = e => at((e.tempFetched || e.fetched || e.at).slice(0, 16).replace('T', ' '));
+  const hasT = e => Number.isFinite(e.temp) || Number.isFinite(e.tempTop);
+  if (old && old.at === r.at && hasT(old) && (!hasT(r) || Math.abs(tAt(old) - at(r.at)) <= Math.abs(tAt(r) - at(r.at)))) {
+    const { tempLate, tempTop, tempLevel, ...rest } = r;
+    next = { ...rest, temp: old.temp ?? null, ...(Number.isFinite(old.tempTop) ? { tempTop: old.tempTop } : {}),
+      ...(old.tempLevel ? { tempLevel: old.tempLevel } : {}), tempFetched: old.tempFetched || old.fetched };
+  }
+  if (old && JSON.stringify({ ...old, fetched: 0 }) === JSON.stringify({ ...next, fetched: 0 })) return null;
+  return next;
+}
 const isMorning = stamp => { const h = Number(String(stamp).slice(11, 13)); return h >= 5 && h < 12; };
 export function collectReports(weather, now = Date.now()) {
   const byDate = {};
   for (const [id, r] of Object.entries(weather.resorts || {})) {
-    if (r.status !== 'ok' || typeof r.reported_at !== 'string') continue;
+    if (r.status !== 'ok') continue;
+    const fetchedStamp = typeof r.fetched_at_jst === 'string' ? r.fetched_at_jst.slice(0, 16).replace('T', ' ') : null;
+    // a page with no time on it (Sapporo Kokusai, Hakkoda, Sugadaira) shows what it shows when we look
+    const reported = typeof r.reported_at === 'string' ? r.reported_at : fetchedStamp;
+    if (!reported) continue;
     // date-only reports are the morning report of that day: taken as 08:00
-    let stamp = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(r.reported_at) ? r.reported_at
-      : /^\d{4}-\d{2}-\d{2}$/.test(r.reported_at) ? r.reported_at + ' 08:00' : null;
+    let stamp = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(reported) ? reported
+      : /^\d{4}-\d{2}-\d{2}$/.test(reported) ? reported + ' 08:00' : null;
     if (!stamp) continue;
     // a time later than the collection itself is a slip on the page (Dynaland, Dec 12: 'PM7:00' read at 08:32):
     // the reading is the one shown when we looked, so take the collection time
-    const fetchedStamp = typeof r.fetched_at_jst === 'string' ? r.fetched_at_jst.slice(0, 16).replace('T', ' ') : null;
     let slipped = false;
     if (fetchedStamp && at(stamp) - at(fetchedStamp) > 3600000) {
       if (stamp.slice(0, 10) !== fetchedStamp.slice(0, 10)) continue;
@@ -632,19 +654,23 @@ export function collectReports(weather, now = Date.now()) {
     const ms = at(stamp), hour = Number(stamp.slice(11, 13));
     if (now + 9 * 3600000 - ms > 20 * 3600000 || hour < 5) continue;
     let snow24 = Number.isFinite(r.snowfall_24h_cm) && r.snowfall_24h_cm >= 0 && r.snowfall_24h_cm <= 200 ? r.snowfall_24h_cm : null;
-    const temp = Number.isFinite(r.temperature_c) && Math.abs(r.temperature_c) <= 40 ? r.temperature_c : null;
+    // thermometers on many pages are live while the report time stays put (Kamui, Dec 12: '08:10' all day, -5 at
+    // 08:32, -8 at 20:07): a temperature read more than 3 h after the report time is not the report's
+    const fresh = !fetchedStamp || at(fetchedStamp) - ms <= 3 * 3600000;
+    const temp = fresh && Number.isFinite(r.temperature_c) && Math.abs(r.temperature_c) <= 40 ? r.temperature_c : null;
     // more new snow than snow on the ground is a wrong reading (e.g. 27 cm new on a 0 cm base)
     const depth = Math.max(...[r.snow_depth_cm, r.top_snow_depth_cm].filter(Number.isFinite));
     if (snow24 !== null && Number.isFinite(depth) && snow24 > depth + 5) snow24 = null;
     // where the thermometer is: a page that also gives a summit temperature shows the base in `temperature_c`;
     // otherwise unknown (a summit, mid-mountain or valley reading all look the same). A summit-only page
     // (Asahidake's Sugatami station) gives just the top.
-    const tempTop = Number.isFinite(r.top_temperature_c) && Math.abs(r.top_temperature_c) <= 40 ? r.top_temperature_c : null;
+    const tempTop = fresh && Number.isFinite(r.top_temperature_c) && Math.abs(r.top_temperature_c) <= 40 ? r.top_temperature_c : null;
     const depthOk = v => Number.isFinite(v) && v >= 0 && v <= 1000;
     const depthNow = depthOk(r.snow_depth_cm) ? r.snow_depth_cm : depthOk(r.top_snow_depth_cm) ? r.top_snow_depth_cm : null;
     if (snow24 === null && temp === null && tempTop === null && depthNow === null) continue;
     (byDate[stamp.slice(0, 10)] ??= {})[id] = { at: stamp, snow24, temp, ...(depthNow !== null ? { depth: depthNow, depthAt: depthOk(r.snow_depth_cm) ? 'base' : 'top' } : {}), ...(Number.isFinite(r.measure_height_m) ? { height: r.measure_height_m } : {}), ...(tempTop !== null ? { tempTop, ...(temp !== null ? { tempLevel: 'base' } : {}) } : {}),
       source: r.source_name, ...(stamp !== r.reported_at || slipped ? { assumedTime: true } : {}),
+      ...(!fresh && (Number.isFinite(r.temperature_c) || Number.isFinite(r.top_temperature_c)) ? { tempLate: true } : {}),
       ...(typeof r.fetched_at_jst === 'string' ? { fetched: r.fetched_at_jst } : {}) };
   }
   return byDate;
@@ -734,13 +760,8 @@ async function resorts({ now = Date.now() } = {}) {
     // the newest collection of the day wins: some pages show the new date before the new numbers
     // (Kiroro at 06:55 on Dec 11: dated Dec 11, still Dec 10's 16 cm; at 07:24 the real 5 cm)
     for (const [id, r] of Object.entries(reports)) {
-      const old = day.resorts[id];
-      if (old && !(r.fetched && (!old.fetched || r.fetched > old.fetched))) continue;
-      // ...but only within the morning: an afternoon page counts from another hour (Hirafu, Dec 13: 07:43 showed
-      // 10 cm, 17:12 showed 0 for '24H') and the forecast is scored against the morning report
-      if (old && isMorning(old.at) && !isMorning(r.at)) continue;
-      if (old && JSON.stringify({ ...old, fetched: 0 }) === JSON.stringify({ ...r, fetched: 0 })) continue;
-      day.resorts[id] = r; added++;
+      const next = mergeReport(day.resorts[id], r);
+      if (next) { day.resorts[id] = next; added++; }
     }
     if (added) { await writeFile(path, JSON.stringify(day, null, 1)); log(`${date}: ${added} resort reports added or updated`); }
   }
