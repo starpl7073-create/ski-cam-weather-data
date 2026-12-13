@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T09:13:28.803Z",
+ "updated": "2026-12-13T09:42:49.893Z",
  "observedDays": 9,
  "from": "2026-12-03",
  "to": "2026-12-12",
@@ -1555,6 +1555,111 @@
   }
  ],
  "resorts": {
+  "cortina": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null,
+   "depthRise": {
+    "days": 5,
+    "observedCm": 0,
+    "forecastCm": 1
+   }
+  },
+  "goryu": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null,
+   "depthRise": {
+    "days": 5,
+    "observedCm": 0,
+    "forecastCm": 1
+   }
+  },
+  "happo": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null,
+   "depthRise": {
+    "days": 1,
+    "observedCm": 0,
+    "forecastCm": 0
+   }
+  },
+  "ng_hakuba47": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null,
+   "depthRise": {
+    "days": 5,
+    "observedCm": 0,
+    "forecastCm": 4
+   }
+  },
+  "ng_norikura": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null,
+   "depthRise": {
+    "days": 5,
+    "observedCm": 0,
+    "forecastCm": 1
+   }
+  },
+  "ng_sanosaka": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null,
+   "depthRise": {
+    "days": 5,
+    "observedCm": 0,
+    "forecastCm": 0
+   }
+  },
+  "tsugaike": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null,
+   "depthRise": {
+    "days": 5,
+    "observedCm": 15,
+    "forecastCm": 2
+   }
+  },
   "appi": {
    "pfactor": 1,
    "tbias": 0,
@@ -1565,92 +1670,7 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 5,
-   "thermometerFits": [
-    {
-     "level": "base",
-     "meanDiff": -0.1
-    },
-    {
-     "level": "mid",
-     "meanDiff": 2.5
-    },
-    {
-     "level": "top",
-     "meanDiff": 4.7
-    }
-   ]
-  },
-  "gh_dynaland": {
-   "pfactor": 1,
-   "tbias": 0,
-   "snowyPairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null,
-   "unknownHeightReadings": 5,
-   "thermometerFits": [
-    {
-     "level": "base",
-     "meanDiff": 0.1
-    },
-    {
-     "level": "mid",
-     "meanDiff": 1.2
-    },
-    {
-     "level": "top",
-     "meanDiff": 1.9
-    }
-   ],
-   "depthRise": {
-    "days": 4,
-    "observedCm": 0,
-    "forecastCm": 0
-   }
-  },
-  "gt_oze_iwakura": {
-   "pfactor": 1,
-   "tbias": -0.4,
-   "snowyPairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
-   "tempPairs": 8,
-   "rawTempDiff": -0.9,
-   "unknownHeightReadings": 1,
-   "thermometerFits": [
-    {
-     "level": "base",
-     "meanDiff": -0.3
-    },
-    {
-     "level": "mid",
-     "meanDiff": 2
-    },
-    {
-     "level": "top",
-     "meanDiff": 3.9
-    }
-   ],
-   "depthRise": {
-    "days": 4,
-    "observedCm": 0,
-    "forecastCm": 2
-   }
-  },
-  "kiroro": {
-   "pfactor": 1.45,
-   "tbias": 0.3,
-   "snowyPairs": 5,
-   "observedCm": 55,
-   "forecastCm": 25,
-   "rawRatio": 2.17,
-   "tempPairs": 8,
-   "rawTempDiff": 0.7,
-   "unknownHeightReadings": 1,
+   "unknownHeightReadings": 6,
    "thermometerFits": [
     {
      "level": "base",
@@ -1658,36 +1678,36 @@
     },
     {
      "level": "mid",
-     "meanDiff": 2.1
+     "meanDiff": 2.3
     },
     {
      "level": "top",
-     "meanDiff": 4.7
+     "meanDiff": 4.5
     }
    ]
   },
-  "ng_madarao": {
+  "rusutsu": {
    "pfactor": 1,
    "tbias": 0,
-   "snowyPairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
+   "snowyPairs": 2,
+   "observedCm": 8,
+   "forecastCm": 10,
+   "rawRatio": 0.77,
    "tempPairs": 0,
    "rawTempDiff": null,
    "unknownHeightReadings": 5,
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.5
+     "meanDiff": 1.3
     },
     {
      "level": "mid",
-     "meanDiff": 1
+     "meanDiff": 2.4
     },
     {
      "level": "top",
-     "meanDiff": 2.2
+     "meanDiff": 3.7
     }
    ]
   },
@@ -1704,11 +1724,11 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.5
+     "meanDiff": 0.1
     },
     {
      "level": "base",
-     "meanDiff": -1.1
+     "meanDiff": -1.7
     },
     {
      "level": "top",
@@ -1716,12 +1736,12 @@
     }
    ],
    "depthRise": {
-    "days": 4,
+    "days": 5,
     "observedCm": 10,
-    "forecastCm": 6
+    "forecastCm": 7
    }
   },
-  "zao_onsen": {
+  "gh_dynaland": {
    "pfactor": 1,
    "tbias": 0,
    "snowyPairs": 0,
@@ -1730,70 +1750,15 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 5,
-   "thermometerFits": [
-    {
-     "level": "mid",
-     "meanDiff": -0.5
-    },
-    {
-     "level": "top",
-     "meanDiff": 1
-    },
-    {
-     "level": "base",
-     "meanDiff": -1.8
-    }
-   ]
-  },
-  "gt_katashina": {
-   "pfactor": 1,
-   "tbias": 0,
-   "snowyPairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null,
-   "unknownHeightReadings": 5,
-   "thermometerFits": [
-    {
-     "level": "mid",
-     "meanDiff": -0.9
-    },
-    {
-     "level": "top",
-     "meanDiff": 1.1
-    },
-    {
-     "level": "base",
-     "meanDiff": -3.4
-    }
-   ],
-   "depthRise": {
-    "days": 4,
-    "observedCm": 0,
-    "forecastCm": 1
-   }
-  },
-  "gt_tambara": {
-   "pfactor": 1,
-   "tbias": 0,
-   "snowyPairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null,
-   "unknownHeightReadings": 2,
+   "unknownHeightReadings": 4,
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.2
+     "meanDiff": -0.3
     },
     {
      "level": "mid",
-     "meanDiff": 0.8
+     "meanDiff": 0.9
     },
     {
      "level": "top",
@@ -1801,20 +1766,60 @@
     }
    ],
    "depthRise": {
-    "days": 1,
+    "days": 5,
     "observedCm": 0,
-    "forecastCm": 3
+    "forecastCm": 0
    }
   },
-  "hirafu": {
+  "hakkoda": {
+   "pfactor": 1,
+   "tbias": 1,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 12,
+   "rawTempDiff": 1.8
+  },
+  "kiroro": {
+   "pfactor": 1.34,
+   "tbias": 0.3,
+   "snowyPairs": 6,
+   "observedCm": 62,
+   "forecastCm": 35,
+   "rawRatio": 1.79,
+   "tempPairs": 10,
+   "rawTempDiff": 0.7
+  },
+  "ng_madarao": {
    "pfactor": 1,
    "tbias": 0,
-   "snowyPairs": 2,
-   "observedCm": 15,
-   "forecastCm": 4,
-   "rawRatio": 3.57,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
    "tempPairs": 0,
-   "rawTempDiff": null
+   "rawTempDiff": null,
+   "unknownHeightReadings": 6,
+   "thermometerFits": [
+    {
+     "level": "base",
+     "meanDiff": -0.4
+    },
+    {
+     "level": "mid",
+     "meanDiff": 1.1
+    },
+    {
+     "level": "top",
+     "meanDiff": 2.3
+    }
+   ],
+   "depthRise": {
+    "days": 1,
+    "observedCm": 0,
+    "forecastCm": 0
+   }
   },
   "ng_shiga_ichinose": {
    "pfactor": 1,
@@ -1829,21 +1834,21 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 2.6
+     "meanDiff": 2.8
     },
     {
      "level": "mid",
-     "meanDiff": 3.5
+     "meanDiff": 3.7
     },
     {
      "level": "top",
-     "meanDiff": 4.1
+     "meanDiff": 4.3
     }
    ],
    "depthRise": {
-    "days": 4,
+    "days": 5,
     "observedCm": 0,
-    "forecastCm": 13
+    "forecastCm": 14
    }
   },
   "ng_shiga_kumanoyu": {
@@ -1855,9 +1860,23 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "stuckThermometer": 5,
+   "unknownHeightReadings": 5,
+   "thermometerFits": [
+    {
+     "level": "mid",
+     "meanDiff": 0
+    },
+    {
+     "level": "top",
+     "meanDiff": 0.5
+    },
+    {
+     "level": "base",
+     "meanDiff": -0.6
+    }
+   ],
    "depthRise": {
-    "days": 4,
+    "days": 5,
     "observedCm": 0,
     "forecastCm": 12
    }
@@ -1887,7 +1906,7 @@
     }
    ],
    "depthRise": {
-    "days": 4,
+    "days": 5,
     "observedCm": 0,
     "forecastCm": 16
    }
@@ -1905,18 +1924,18 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.1
+     "meanDiff": 0.3
     },
     {
      "level": "mid",
-     "meanDiff": 1.1
+     "meanDiff": 1.5
     },
     {
      "level": "top",
-     "meanDiff": 1.8
+     "meanDiff": 2.2
     }
    ],
-   "depthFrozen": 4
+   "depthFrozen": 5
   },
   "ng_shiga_yakebitai": {
    "pfactor": 1,
@@ -1931,18 +1950,18 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0.1
-    },
-    {
-     "level": "mid",
      "meanDiff": 1.1
     },
     {
+     "level": "mid",
+     "meanDiff": 2.1
+    },
+    {
      "level": "top",
-     "meanDiff": 1.7
+     "meanDiff": 2.7
     }
    ],
-   "depthFrozen": 4
+   "depthFrozen": 5
   },
   "ng_shiga_yokoteyama": {
    "pfactor": 1,
@@ -1957,21 +1976,181 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 6.5
+     "meanDiff": 6.1
     },
     {
      "level": "mid",
-     "meanDiff": 6.9
+     "meanDiff": 6.5
     },
     {
      "level": "top",
-     "meanDiff": 7.3
+     "meanDiff": 6.9
     }
    ],
    "depthRise": {
-    "days": 4,
+    "days": 5,
     "observedCm": 0,
-    "forecastCm": 15
+    "forecastCm": 16
+   }
+  },
+  "gt_tambara": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null,
+   "unknownHeightReadings": 2,
+   "thermometerFits": [
+    {
+     "level": "base",
+     "meanDiff": 1.8
+    },
+    {
+     "level": "mid",
+     "meanDiff": 2.9
+    },
+    {
+     "level": "top",
+     "meanDiff": 3.7
+    }
+   ],
+   "depthRise": {
+    "days": 2,
+    "observedCm": 0,
+    "forecastCm": 3
+   }
+  },
+  "ng_sugadaira": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null,
+   "unknownHeightReadings": 6,
+   "thermometerFits": [
+    {
+     "level": "mid",
+     "meanDiff": 0.1
+    },
+    {
+     "level": "top",
+     "meanDiff": 1.2
+    },
+    {
+     "level": "base",
+     "meanDiff": -1.2
+    }
+   ],
+   "depthRise": {
+    "days": 5,
+    "observedCm": 0,
+    "forecastCm": 1
+   }
+  },
+  "gt_katashina": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null,
+   "unknownHeightReadings": 5,
+   "thermometerFits": [
+    {
+     "level": "top",
+     "meanDiff": 0.7
+    },
+    {
+     "level": "mid",
+     "meanDiff": -1.3
+    },
+    {
+     "level": "base",
+     "meanDiff": -3.8
+    }
+   ],
+   "depthRise": {
+    "days": 5,
+    "observedCm": 0,
+    "forecastCm": 1
+   }
+  },
+  "gt_oze_iwakura": {
+   "pfactor": 1,
+   "tbias": -0.1,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 10,
+   "rawTempDiff": -0.1,
+   "depthRise": {
+    "days": 5,
+    "observedCm": 0,
+    "forecastCm": 2
+   }
+  },
+  "kokusai": {
+   "pfactor": 1.69,
+   "tbias": 0,
+   "snowyPairs": 6,
+   "observedCm": 95,
+   "forecastCm": 36,
+   "rawRatio": 2.62,
+   "tempPairs": 0,
+   "rawTempDiff": null,
+   "unknownHeightReadings": 6,
+   "thermometerFits": [
+    {
+     "level": "base",
+     "meanDiff": 0.1
+    },
+    {
+     "level": "mid",
+     "meanDiff": 2.2
+    },
+    {
+     "level": "top",
+     "meanDiff": 4.2
+    }
+   ]
+  },
+  "ng_ryuo": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null,
+   "unknownHeightReadings": 1,
+   "thermometerFits": [
+    {
+     "level": "mid",
+     "meanDiff": 0.3
+    },
+    {
+     "level": "top",
+     "meanDiff": 2.3
+    },
+    {
+     "level": "base",
+     "meanDiff": -3.8
+    }
+   ],
+   "depthRise": {
+    "days": 1,
+    "observedCm": 20,
+    "forecastCm": 2
    }
   },
   "ni_ishiuchi": {
@@ -2008,21 +2187,56 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 5,
+   "unknownHeightReadings": 3,
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.4
+     "meanDiff": 0.9
     },
     {
      "level": "mid",
-     "meanDiff": 2.1
+     "meanDiff": 3.4
     },
     {
      "level": "top",
-     "meanDiff": 4.6
+     "meanDiff": 5.8
     }
    ]
+  },
+  "zao_onsen": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null,
+   "unknownHeightReadings": 5,
+   "thermometerFits": [
+    {
+     "level": "mid",
+     "meanDiff": -0.5
+    },
+    {
+     "level": "top",
+     "meanDiff": 1
+    },
+    {
+     "level": "base",
+     "meanDiff": -1.8
+    }
+   ]
+  },
+  "hirafu": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 2,
+   "observedCm": 15,
+   "forecastCm": 4,
+   "rawRatio": 3.57,
+   "tempPairs": 0,
+   "rawTempDiff": null
   },
   "niseko": {
    "pfactor": 1,
@@ -2034,31 +2248,6 @@
    "tempPairs": 0,
    "rawTempDiff": null
   },
-  "rusutsu": {
-   "pfactor": 1,
-   "tbias": 0,
-   "snowyPairs": 1,
-   "observedCm": 5,
-   "forecastCm": 1,
-   "rawRatio": 4.55,
-   "tempPairs": 0,
-   "rawTempDiff": null,
-   "unknownHeightReadings": 5,
-   "thermometerFits": [
-    {
-     "level": "base",
-     "meanDiff": 1.3
-    },
-    {
-     "level": "mid",
-     "meanDiff": 2.4
-    },
-    {
-     "level": "top",
-     "meanDiff": 3.7
-    }
-   ]
-  },
   "kamui": {
    "pfactor": 1,
    "tbias": -0.5,
@@ -2067,52 +2256,7 @@
    "forecastCm": 1,
    "rawRatio": null,
    "tempPairs": 8,
-   "rawTempDiff": -1.2
-  },
-  "ng_hakuba47": {
-   "pfactor": 1,
-   "tbias": 0,
-   "snowyPairs": 1,
-   "observedCm": 0,
-   "forecastCm": 4,
-   "rawRatio": 0,
-   "tempPairs": 1,
-   "rawTempDiff": 2.1,
-   "depthRise": {
-    "days": 3,
-    "observedCm": 0,
-    "forecastCm": 0
-   }
-  },
-  "ng_ryuo": {
-   "pfactor": 1,
-   "tbias": 0,
-   "snowyPairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null,
-   "unknownHeightReadings": 1,
-   "thermometerFits": [
-    {
-     "level": "mid",
-     "meanDiff": 0.3
-    },
-    {
-     "level": "top",
-     "meanDiff": 2.3
-    },
-    {
-     "level": "base",
-     "meanDiff": -3.8
-    }
-   ],
-   "depthRise": {
-    "days": 1,
-    "observedCm": 20,
-    "forecastCm": 2
-   }
+   "rawTempDiff": -1.1
   },
   "gt_kawaba": {
    "pfactor": 1,
@@ -2135,84 +2279,9 @@
     },
     {
      "level": "base",
-     "meanDiff": -1.6
+     "meanDiff": -1.5
     }
    ]
-  },
-  "cortina": {
-   "pfactor": 1,
-   "tbias": 0,
-   "snowyPairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null,
-   "depthRise": {
-    "days": 3,
-    "observedCm": 0,
-    "forecastCm": 2
-   }
-  },
-  "ng_norikura": {
-   "pfactor": 1,
-   "tbias": 0,
-   "snowyPairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null,
-   "depthRise": {
-    "days": 3,
-    "observedCm": 0,
-    "forecastCm": 3
-   }
-  },
-  "ng_sanosaka": {
-   "pfactor": 1,
-   "tbias": 0,
-   "snowyPairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null,
-   "depthRise": {
-    "days": 3,
-    "observedCm": 0,
-    "forecastCm": 0
-   }
-  },
-  "tsugaike": {
-   "pfactor": 1,
-   "tbias": 0,
-   "snowyPairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null,
-   "depthRise": {
-    "days": 3,
-    "observedCm": 15,
-    "forecastCm": 3
-   }
-  },
-  "goryu": {
-   "pfactor": 1,
-   "tbias": 0,
-   "snowyPairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null,
-   "depthRise": {
-    "days": 3,
-    "observedCm": 0,
-    "forecastCm": 2
-   }
   },
   "ng_fujimi_panorama": {
    "pfactor": 1,
@@ -2278,21 +2347,6 @@
      "meanDiff": -1.4
     }
    ]
-  },
-  "happo": {
-   "pfactor": 1,
-   "tbias": 0,
-   "snowyPairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
-   "tempPairs": 0,
-   "rawTempDiff": null,
-   "depthRise": {
-    "days": 1,
-    "observedCm": 0,
-    "forecastCm": 0
-   }
   },
   "alpensia": {
    "pfactor": 1,
@@ -2649,12 +2703,12 @@
  },
  "regionsFromResorts": {
   "hokkaido": {
-   "factor": 1.78,
-   "raw": 2.83,
-   "pairs": 11,
-   "resorts": 5,
-   "observedCm": 100,
-   "forecastCm": 35
+   "factor": 1.71,
+   "raw": 2.27,
+   "pairs": 19,
+   "resorts": 6,
+   "observedCm": 205,
+   "forecastCm": 90
   },
   "tohoku": {
    "factor": 1,
@@ -2666,11 +2720,11 @@
   },
   "central": {
    "factor": 1,
-   "raw": 0,
-   "pairs": 1,
-   "resorts": 1,
+   "raw": 1,
+   "pairs": 0,
+   "resorts": 0,
    "observedCm": 0,
-   "forecastCm": 4
+   "forecastCm": 0
   },
   "hokuriku_gifu": {
    "factor": 1,
@@ -3677,13 +3731,9 @@
  },
  "audit": {
   "rule": "misses: obs or forecast >= 5 cm and one at least 3x the other",
-  "resortsWithoutData": 205,
-  "resortsWithData": 45,
+  "resortsWithoutData": 202,
+  "resortsWithData": 48,
   "flagged": [
-   {
-    "id": "ng_shiga_kumanoyu",
-    "stuckThermometer": true
-   },
    {
     "id": "ng_shiga_takamagahara",
     "depthFrozen": true
@@ -3695,11 +3745,11 @@
   ],
   "misses": [
    {
-    "id": "rusutsu",
-    "at": "2026-12-13 08:00",
-    "obs": 5,
-    "fc": 1.1,
-    "temp": -4
+    "id": "kokusai",
+    "at": "2026-12-13 11:41",
+    "obs": 15,
+    "fc": 3.7,
+    "temp": -7.7
    },
    {
     "id": "kiroro",
@@ -3709,6 +3759,13 @@
     "temp": -6
    },
    {
+    "id": "rusutsu",
+    "at": "2026-12-13 08:00",
+    "obs": 5,
+    "fc": 1.1,
+    "temp": -4
+   },
+   {
     "id": "niseko",
     "at": "2026-12-13 07:43",
     "obs": 10,
@@ -3719,13 +3776,22 @@
     "at": "2026-12-13 07:43",
     "obs": 10,
     "fc": 2.9
+   },
+   {
+    "id": "tsugaike",
+    "at": "2026-12-12 11:08",
+    "obs": 15,
+    "fc": 0,
+    "fcTop": 1.3,
+    "fcBase": 0,
+    "kind": "depth_rise"
    },
    {
     "id": "kamui",
     "at": "2026-12-12 08:10",
     "obs": 10,
     "fc": 0.5,
-    "temp": -11
+    "temp": -5
    },
    {
     "id": "niseko",
@@ -3738,6 +3804,13 @@
     "at": "2026-12-12 07:24",
     "obs": 5,
     "fc": 1.3
+   },
+   {
+    "id": "kokusai",
+    "at": "2026-12-11 11:55",
+    "obs": 10,
+    "fc": 0.8,
+    "temp": -0.8
    },
    {
     "id": "tomamu",
@@ -3797,6 +3870,13 @@
     "temp": -5
    },
    {
+    "id": "kokusai",
+    "at": "2026-12-10 11:48",
+    "obs": 40,
+    "fc": 5.9,
+    "temp": -9
+   },
+   {
     "id": "ng_ryuo",
     "at": "2026-12-10 08:00",
     "obs": 20,
@@ -3825,6 +3905,12 @@
     "fcBase": 5.2,
     "kind": "depth_rise",
     "temp": 4
+   },
+   {
+    "id": "rusutsu",
+    "at": "2026-12-08 08:00",
+    "obs": 3,
+    "fc": 9.3
    }
   ],
   "mountainTemp": {
