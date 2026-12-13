@@ -513,3 +513,11 @@ test('stuck thermometer and frozen depth are left out', async () => {
   assert.equal(out.depthRise, undefined);
   assert.equal(out.pfactor, 1);
 });
+
+test('rawEntry undoes a temperature correction on the pressure levels too', async () => {
+  const { rawEntry } = await import('../scripts/forecast/score.mjs');
+  const pub = { t: [-50, -40], p: [10, 10], rh: [90, 90], tbias: 0.5, pl: { levels: [850], gh: [[1500, 1500]], t: [[-95, null]], r: [[90, 90]] } };
+  const raw = rawEntry(pub);
+  assert.deepEqual(raw.t, [-55, -45]);
+  assert.deepEqual(raw.pl.t, [[-100, null]]);
+});

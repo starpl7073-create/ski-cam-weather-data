@@ -205,7 +205,11 @@ export async function build({ points, out = OUT, res = RES, force = FORCE, fetch
     }
     const tbias = own?.tbias;
     if (Number.isFinite(tbias) && tbias !== 0 && Math.abs(tbias) <= 3) {
-      entry = { ...entry, tbias, t: entry.t.map(v => v + Math.round(tbias * 10)) };
+      // the slope temperature above the model ground comes from the pressure levels, so they move too
+      // (before Dec 13 only `t` moved, and a correction learned from a summit thermometer never reached the summit)
+      const dt = Math.round(tbias * 10);
+      entry = { ...entry, tbias, t: entry.t.map(v => (Number.isFinite(v) ? v + dt : v)),
+        ...(entry.pl ? { pl: { ...entry.pl, t: entry.pl.t.map(row => row.map(v => (Number.isFinite(v) ? v + dt : v))) } } : {}) };
     }
     try { entry = keepPast(entry, JSON.parse(await readFile(join(OUT, 'ecmwf', ids[i] + '.json'), 'utf8'))); } catch {}
     checkPoint(entry);

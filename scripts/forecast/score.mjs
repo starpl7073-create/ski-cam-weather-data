@@ -80,8 +80,10 @@ export function rawEntry(entry) {
   if (!entry.pfactor && !entry.tbias && !entry.regime) return entry;
   const rf = entry.regime?.factor, rh = entry.preg;
   const p0 = rf && Array.isArray(rh) ? entry.p.map((v, i) => (rh[i] ? v / rf : v)) : entry.p;
+  const dt = entry.tbias ? Math.round(entry.tbias * 10) : 0;
   return { ...entry, p: entry.pfactor ? p0.map(v => v / entry.pfactor) : p0,
-    t: entry.tbias ? entry.t.map(v => v - Math.round(entry.tbias * 10)) : entry.t };
+    t: dt ? entry.t.map(v => (Number.isFinite(v) ? v - dt : v)) : entry.t,
+    ...(dt && entry.pl ? { pl: { ...entry.pl, t: entry.pl.t.map(row => row.map(v => (Number.isFinite(v) ? v - dt : v))) } } : {}) };
 }
 export const RESORT_ARCHIVE_HOURS = 72;
 
