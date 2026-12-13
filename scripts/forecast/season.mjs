@@ -278,11 +278,16 @@ async function compare(out) {
   const first = firstHour(ledger);
   const ids = Object.keys(ledger.resorts).filter(id => points[id]);
   const log = m => process.stdout.write(m + '\n');
-  if (!ledger.before && first !== null) {
+  // `before` must end where our ledger begins: the ledger was rebuilt back to Dec 6 00:00 JST after `before` had been
+  // fetched to Dec 6 21:00, so those 21 hours were counted twice. Fetched again whenever the two do not meet.
+  if (first !== null && (!ledger.before || Date.parse(ledger.before.to) !== first)) {
     const start = Date.parse(ledger.start);
     log(`Open-Meteo before: ${new Date(start).toISOString()} -> ${new Date(first).toISOString()}`);
-    ledger.before = { source: 'Open-Meteo historical forecast (snowfall)', from: new Date(start).toISOString(), to: new Date(first).toISOString(),
-      cm: await omTotals(points, ids, start, first, { log }) };
+    try {
+      ledger.before = { source: 'Open-Meteo historical forecast (snowfall)', from: new Date(start).toISOString(), to: new Date(first).toISOString(),
+        cm: await omTotals(points, ids, start, first, { log }) };
+      await writeFile(LEDGER, JSON.stringify(ledger));
+    } catch (error) { log('before not refetched: ' + error.message); }
   }
   // the same hours on both sides: from our first hour to the last whole hour we hold everywhere (~ now)
   const to = Math.min(...ids.map(id => Math.max(...Object.keys(ledger.resorts[id].hours).map(k => hourOf(k + ':00')), first)));
