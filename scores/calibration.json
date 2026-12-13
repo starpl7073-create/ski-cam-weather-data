@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T20:45:20.458Z",
+ "updated": "2026-12-13T21:17:40.158Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -16,7 +16,7 @@
  "regions": {
   "hokkaido": {
    "factor": 1.87,
-   "raw": 2.49,
+   "raw": 2.5,
    "pairs": 21,
    "resorts": 6,
    "observedCm": 235,
@@ -75,7 +75,7 @@
    "tbias": 1.1
   },
   "kiroro": {
-   "pfactor": 1.51,
+   "pfactor": 1.52,
    "tbias": 0.5
   },
   "gt_oze_iwakura": {
