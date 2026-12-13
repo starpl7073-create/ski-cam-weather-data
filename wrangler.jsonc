@@ -1,0 +1,14 @@
+{
+  // SNOW EYE site on the owner's Cloudflare account. Deployed by .github/workflows/deploy-site.yml.
+  "name": "snow-eye",
+  "main": "dist/server/index.js",
+  "account_id": "a17ebb26063a790ee96a359b9e8278ff",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "assets": { "directory": "dist/client", "binding": "ASSETS" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "snow-eye", "database_id": "DATABASE_ID", "migrations_dir": "migrations" }
+  ],
+  "triggers": { "crons": ["17 * * * *"] },
+  "observability": { "enabled": true }
+}

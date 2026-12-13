@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SNOW EYE · Webcam</title>
+<style>
+.registry-view[data-unavailable] #cameraOptions{justify-content:center;width:100%}
+*{box-sizing:border-box}
+body{display:grid;min-height:100vh;min-height:100dvh;margin:0;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#071e32;color:#e8f6ff;font:1rem system-ui,sans-serif;color-scheme:dark}
+main{width:100%;max-width:960px;margin-inline:auto;display:grid;grid-template-rows:minmax(max-content,.8fr) auto minmax(max-content,1fr)}
+.playback-status{align-self:start}
+.playback-status p:empty{margin:0}
+header{align-self:end;display:flex;align-items:center;gap:4px;margin-block-end:4px}
+h1{line-height:1.35;font-size:clamp(1.05rem,2.5vw,1.2rem);margin:0;overflow-wrap:anywhere}
+#closeCamera{flex:0 0 44px;height:44px;display:grid;place-items:center;color:inherit;text-decoration:none;border-radius:8px}
+#closeCamera span{position:relative;width:26px;height:26px;border:1px solid #37586f;border-radius:8px;background:#112e44}
+#closeCamera span::before,#closeCamera span::after{content:"";position:absolute;inset:0;margin:auto;width:14px;height:2px;border-radius:2px;background:currentColor;transform:rotate(45deg)}
+#closeCamera span::after{transform:rotate(-45deg)}
+#closeCamera:is(:hover,:active) span{background:#1c405a}
+#closeCamera:focus-visible{outline:2px solid #8cdaff;outline-offset:1px}
+video:not([hidden]),iframe:not([hidden]),#snapshot:not([hidden]){display:block;background:#000;width:100%;max-height:78vh;aspect-ratio:16/9;border:0}
+#snapshot{object-fit:contain}
+main.furano-view{max-width:min(960px,max(280px,calc((100dvh - 154px)*4/3)))}
+.furano-view iframe:not([hidden]){height:calc(min(100vw - 24px,960px,max(280px,(100dvh - 154px)*4/3))*.75 + 112px);max-height:none;aspect-ratio:auto}
+main[data-unavailable] .playback-status{grid-row:2;display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;gap:12px;aspect-ratio:16/9;background:#0d2c47;border-radius:12px;text-align:center}
+main[data-unavailable] .playback-status p{width:100%;margin:0 0 4px}
+#fallback:not([hidden]){display:inline-flex;align-items:center;min-height:44px}
+button{background:#173e5d;color:inherit;border:1px solid #467693;border-radius:8px;padding:8px 14px;min-height:44px;font:inherit}
+#cameraOptions:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px}
+#cameraOptions select{max-width:100%;min-height:44px;padding:4px 12px;background:#112e44;color:inherit;border:1px solid #37586f;border-radius:8px;font:inherit}
+#cameraOptions a{display:inline-flex;align-items:center;min-height:44px;color:#a4ddff}
+body.camera-panel{display:block;padding:0;min-height:0;background:#000}
+.camera-panel main{display:block;position:relative;max-width:none}
+.camera-panel header,.camera-panel #cameraOptions:not([hidden]){display:none}
+.camera-panel video:not([hidden]){max-height:none}
+.camera-panel .playback-status{position:absolute;inset:auto 0 0;padding:8px;background:#071e32e8}
+.camera-panel .playback-status:has(p:empty):has(button[hidden]):has(a[hidden]){display:none}
+.camera-panel .playback-status p{margin:0 0 4px}
+.camera-panel main[data-unavailable] .playback-status{position:static;aspect-ratio:auto}
+</style>
+<script src="/domestic-cameras.js?v=10"></script>
+<script src="/yongpyong-cameras.js"></script>
+<script src="/webcam-gallery.js?v=4"></script>
+<script src="/camera-resorts.js"></script>
+</head>
+<body>
+<main><header><a id="closeCamera" href="/#yongpyong-webcams" aria-label="닫기"><span aria-hidden="true"></span></a><h1 id="title">SNOW EYE · Webcam</h1></header><video muted playsinline controls></video><img id="snapshot" hidden alt=""><iframe referrerpolicy="strict-origin-when-cross-origin" title="Webcam" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen hidden></iframe><div class="playback-status"><p id="status" role="status"></p><button type="button" hidden></button> <a id="fallback" hidden rel="noopener noreferrer" target="_blank" style="color:#a4ddff"></a><div id="cameraOptions" hidden><select aria-label="카메라 선택"></select><a rel="noopener noreferrer" target="_blank"></a></div></div></main>
+<script>
+const params = new URLSearchParams(location.hash.slice(1));
+const id = params.get('resort') || 'yongpyong';
+if (params.get('panel')==='1') document.body.setAttribute('class','camera-panel');
+const english = params.get('lang') === 'en';
+const lang = english ? 'en' : 'ko';
+const gallery = typeof cameraResorts !== 'undefined' && Object.hasOwn(cameraResorts,id) && resortCameraGallery[id];
+const resort = gallery ? {
+  ...cameraResorts[id],
+  type:'gallery',
+  cameras:gallery.map(([ko,en,kind,url],index)=>[String(index+1),ko,en,url,kind])
+} : id === 'yongpyong'
+  ? { ko:'모나 용평', en:'Mona Yongpyong', type:'hls', cameras:yongpyongCameras.map(({channel,ko,en})=>[channel,ko,en,'https://live.yongpyong.co.kr/cam'+channel+'/index.m3u8']) }
+  : Object.hasOwn(domesticCameras,id) ? domesticCameras[id] : null;
+const camera = resort?.cameras.find(([channel])=>channel===params.get('cam'));
+const kind = camera?.[4] || resort?.type;
+const embedded = kind==='frame' || kind==='embed';
+const snapshot = document.getElementById('snapshot');
+let refreshTimer;
+document.documentElement.lang = lang;
+const closeCamera = document.getElementById('closeCamera');
+closeCamera.href = !resort ? '/' : resort.cameras.length===1 ? '/#resort-card-'+id : '/#'+id+'-webcams';
+closeCamera.setAttribute('aria-label', english ? 'Close' : '닫기');
+closeCamera.onclick = event => {
+  event.preventDefault();
+  if (active) stop('');
+  if (params.get('from') === 'list' && history.length === 1) {
+    window.close();
+    // Some mobile browsers keep the player tab open.
+    setTimeout(() => location.replace(closeCamera.href), 200);
+  } else {
+    location.replace(closeCamera.href);
+  }
+};
+const video = document.querySelector('video');
+const status = document.getElementById('status');
+const replay = document.querySelector('button');
+const frame = document.querySelector('iframe');
+const fallback = document.getElementById('fallback');
+const layout = document.querySelector('main');
+if (id==='furano') layout.setAttribute('class','furano-view');
+const unavailable = english ? 'The webcam is unavailable.' : '지금은 영상을 불러올 수 없어요.';
+replay.textContent = english ? 'Watch again' : '다시 보기';
+fallback.textContent = english ? 'Open resort webcam' : '리조트 웹캠 열기';
+if (resort?.official) {
+  const channel=camera?.[0];
+  fallback.href=resort.official;
+  if (channel && id==='muju') fallback.href='http://www.mdysresort.com/guide/webcam_popup_jh.asp?cam_num='+channel;
+  if (channel && id==='o2') fallback.href='http://118.46.149.144:8080/streaming/streamhls.jsp?ch='+channel;
+}
+let player, timer, active = false, viewing = false, sequence = 0;
+const duration = 15;
+function stop(message) {
+  sequence++;
+  active = false;
+  viewing = false;
+  clearTimeout(timer);
+  if (player) player.destroy();
+  player = null;
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+  clearInterval(refreshTimer);
+  snapshot.onload=snapshot.onerror=null;
+  snapshot.hidden=frame.hidden=true;
+  snapshot.removeAttribute('src');
+  frame.removeAttribute('src');
+  layout.toggleAttribute('data-unavailable', message===unavailable);
+  if (message===unavailable) video.hidden=true;
+  status.textContent = message;
+  replay.hidden = false;
+  fallback.hidden = !(resort?.official && message===unavailable);
+}
+const options = document.getElementById('cameraOptions');
+const cameraSelect = options.querySelector('select');
+let registryCameras = [];
+async function registrySource() {
+  if (!registryCameras.length) {
+    const response = await fetch(resort.registry, {signal:AbortSignal.timeout(12000)});
+    if (!response.ok) throw Error('Camera list unavailable');
+    const data = await response.json();
+    registryCameras = data.webcams.filter(item => {
+      try {
+        const url = new URL(item.url);
+        return item.type === 'stream' && url.protocol === 'https:' &&
+          /^webcam[0-9]+\.elysian\.co\.kr$/.test(url.hostname);
+      } catch { return false; }
+    });
+    if (!registryCameras.length) throw Error('Empty camera list');
+    cameraSelect.replaceChildren(...registryCameras.map(item => new Option(item.label_i18n?.[lang] || item.label)));
+    const first = registryCameras.findIndex(item => item.label_i18n?.ko === camera[1]);
+    cameraSelect.selectedIndex = Math.max(0, first);
+    cameraSelect.disabled = false;
+  }
+  const selected = registryCameras[cameraSelect.selectedIndex];
+  document.title = document.getElementById('title').textContent =
+    resort[lang]+' · '+(selected.label_i18n?.[lang] || selected.label);
+  return selected.url;
+}
+if (resort?.type === 'registry') {
+  layout.classList.add('registry-view');
+  options.hidden = false;
+  cameraSelect.disabled = true;
+  cameraSelect.add(new Option(camera?.[english?2:1] || resort[lang]));
+  cameraSelect.setAttribute('aria-label', english ? 'Choose camera' : '카메라 선택');
+  const allCameras = options.querySelector('a');
+  allCameras.href = resort.official;
+  allCameras.textContent = english ? 'All resort cameras' : '공식 전체 카메라';
+  cameraSelect.onchange = () => { stop(''); play(); };
+}
+async function sourceUrl() {
+  if (resort.type === 'registry') return registrySource();
+  const [channel,ko,,source] = camera;
+  if (resort.type==='stream') {
+    const response = await fetch('/korea-webcam-streams.json?v=3');
+    if (!response.ok) throw Error();
+    return (await response.json()).sources[id][Number(channel)-1];
+  }
+  if (resort.type==='relay') {
+    const file=id==='o2' ? 'cam'+channel+'.m3u8' : 'playlist.m3u8';
+    const url='/api/webcam-media/'+id+'/'+channel+'/'+file;
+    const response=await fetch(url, {signal:AbortSignal.timeout(10000)});
+    if (!response.ok || !(await response.text()).startsWith('#EXTM3U')) throw Error();
+    return url;
+  }
+  return source;
+}
+async function play() {
+  if (!camera || active) return;
+  active = true;
+  const request = ++sequence;
+  layout.removeAttribute('data-unavailable');
+  video.hidden = embedded || kind==='image';
+  replay.hidden = true;
+  fallback.hidden = resort.type!=='relay';
+  if (kind==='image') {
+    snapshot.hidden=false;
+    snapshot.alt=camera[english?2:1];
+    snapshot.onerror=()=>{if(request===sequence) stop(unavailable)};
+    status.textContent=english?'Webcam image · refreshes every minute':'웹캠 사진 · 1분마다 갱신';
+    fallback.hidden=!resort.official;
+    snapshot.src=camera[3];
+    refreshTimer=setInterval(()=>{
+      if(document.hidden) return;
+      const url=new URL(camera[3]);
+      url.searchParams.set('t', Math.floor(Date.now()/60000));
+      snapshot.src=url.href;
+    },60000);
+    return;
+  }
+  if (embedded) {
+    video.hidden=true;
+    frame.hidden=false;
+    frame.title=camera[english?2:1];
+    const url=new URL(camera[3]);
+    if (url.hostname==='www.youtube.com') {
+      for(const key of ['autoplay','mute','playsinline']) url.searchParams.set(key,'1');
+    }
+    frame.src=url.href;
+    status.textContent='';
+    fallback.hidden=false;
+    return;
+  }
+  status.textContent = english ? 'Connecting…' : '연결 중…';
+  timer = setTimeout(() => stop(unavailable), 25000);
+  try {
+    const url = await sourceUrl();
+    if (request!==sequence) return;
+    if (!url) throw Error();
+    if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src=url;
+    } else if (window.Hls?.isSupported()) {
+      player=new Hls();
+      player.on(Hls.Events.ERROR, (_,data)=>{if (request===sequence && data.fatal) stop(unavailable);});
+      player.loadSource(url);
+      player.attachMedia(video);
+    } else throw Error();
+  } catch {
+    if (request===sequence) stop(unavailable);
+  }
+}
+video.oncanplay = () => {
+  if (active && video.paused) video.play().catch(() => { if (active) status.textContent = english ? 'Tap play to watch.' : '재생 버튼을 눌러주세요.'; });
+};
+video.onplaying = () => {
+  if (!active || viewing) return;
+  viewing = true;
+  fallback.hidden = true;
+  status.textContent = '';
+  clearTimeout(timer);
+  timer = setTimeout(() => stop(english ? 'Viewing ended.' : '재생이 끝났어요.'), duration*1000);
+};
+video.onerror = () => { if (active) stop(unavailable); };
+replay.onclick = () => {
+  if (!embedded && kind!=='image' && !video.canPlayType('application/vnd.apple.mpegurl') && !window.Hls) location.reload();
+  else play();
+};
+addEventListener('pagehide', () => { if (active) stop(''); });
+if (resort?.type === 'external') {
+  if (resort.statusOnly || (!camera && resort.cameras.length > 1)) {
+    location.replace('/#'+id+'-webcams');
+  } else {
+    location.replace(camera?.[3] || resort.cameras[0][3] || resort.official);
+  }
+} else if (camera) {
+  document.title = document.getElementById('title').textContent =
+    resort[lang]+' · '+camera[english?2:1];
+  if (embedded || kind==='image' || video.canPlayType('application/vnd.apple.mpegurl')) play();
+  else {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js';
+    script.onload = play;
+    script.onerror = () => stop(unavailable);
+    document.head.append(script);
+  }
+} else {
+  if (english) document.title = document.getElementById('title').textContent = 'SNOW EYE · Webcam';
+  video.hidden = true;
+  status.textContent = english ? 'Unknown webcam.' : '등록되지 않은 지점이에요.';
+}
+</script>
+</body>
+</html>
