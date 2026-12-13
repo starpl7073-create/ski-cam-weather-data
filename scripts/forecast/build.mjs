@@ -93,13 +93,14 @@ export function appendTail(entry, g, gfsRun) {
 const hourOf = stamp => Date.parse(stamp + ':00Z');
 const stampOf = ms => new Date(ms).toISOString().slice(0, 13) + ':00';
 export const PAST_HOURS = 96;
+export const WET_P = 10; // 0.1 mm in the hour (p is in 0.01 mm)
 
 // The past days: hours of earlier runs before the new run's first hour (the first 12 h of each run, the
 // most accurate part) are kept in front, up to PAST_HOURS, so the page can show the last 3 days.
 // Only kept when the grid point is the same.
 // Every hourly array of a file, by name ('t', 'rh', 'p', 'w', 'g', 'pl.t.2', ...), so past/tail hours stay aligned.
 export function seriesNames(entry) {
-  const names = ['t', 'rh', 'p', 'w', 'g', 'preg'].filter(k => Array.isArray(entry[k]));
+  const names = ['t', 'rh', 'p', 'w', 'g', 'preg', 'pwet'].filter(k => Array.isArray(entry[k]));
   if (entry.pl) for (const k of ['gh', 't', 'r', 'ws']) entry.pl.levels.forEach((_, li) => names.push(`pl.${k}.${li}`));
   return names;
 }
@@ -110,7 +111,7 @@ export function getSeries(entry, name) {
 }
 export function mapSeries(entry, fn) {
   const out = { ...entry };
-  for (const k of ['t', 'rh', 'p', 'w', 'g', 'preg']) if (Array.isArray(entry[k])) out[k] = fn(entry[k], k);
+  for (const k of ['t', 'rh', 'p', 'w', 'g', 'preg', 'pwet']) if (Array.isArray(entry[k])) out[k] = fn(entry[k], k);
   if (entry.pl) {
     out.pl = { ...entry.pl };
     for (const k of ['gh', 't', 'r', 'ws']) out.pl[k] = entry.pl[k].map((arr, li) => fn(arr, `pl.${k}.${li}`));
@@ -210,6 +211,16 @@ export async function build({ points, out = OUT, res = RES, force = FORCE, fetch
       const dt = Math.round(tbias * 10);
       entry = { ...entry, tbias, t: entry.t.map(v => (Number.isFinite(v) ? v + dt : v)),
         ...(entry.pl ? { pl: { ...entry.pl, t: entry.pl.t.map(row => row.map(v => (Number.isFinite(v) ? v + dt : v))) } } : {}) };
+    }
+    // While it rains or snows the model's air is too warm: melting and evaporation cool it towards 0 °C, which the
+    // 9 km model only half does (AMeDAS while wet: forecast +0.6 °C; High1/O2 +0.6..0.7; Yongpyong Dec 13 18:00
+    // snowing at 0 °C, forecast +0.4..0.7 and half rain). The learned amount comes off the precipitating hours.
+    const wc = calibration?.wetCooling?.value;
+    if (Number.isFinite(wc) && wc > 0 && wc <= 1.5) {
+      const dt = Math.round(wc * 10), pwet = entry.p.map(v => (Number.isFinite(v) && v >= WET_P ? 1 : 0));
+      if (pwet.some(Boolean)) entry = { ...entry, wetCool: Math.round(wc * 100) / 100, pwet,
+        t: entry.t.map((v, k) => (pwet[k] && Number.isFinite(v) ? v - dt : v)),
+        ...(entry.pl ? { pl: { ...entry.pl, t: entry.pl.t.map(row => row.map((v, k) => (pwet[k] && Number.isFinite(v) ? v - dt : v))) } } : {}) };
     }
     try { entry = keepPast(entry, JSON.parse(await readFile(join(OUT, 'ecmwf', ids[i] + '.json'), 'utf8'))); } catch {}
     checkPoint(entry);

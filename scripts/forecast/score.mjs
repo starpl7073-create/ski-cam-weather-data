@@ -76,7 +76,14 @@ export function stationsFrom(jmaSnow) {
 }
 
 // The factory may have applied a learned factor/bias; scoring always uses the raw model.
-export function rawEntry(entry) {
+export function rawEntry(entry0) {
+  // wet cooling first (it was applied last), on the hours it marked
+  let entry = entry0;
+  if (entry.wetCool && Array.isArray(entry.pwet)) {
+    const dt = Math.round(entry.wetCool * 10), w = entry.pwet;
+    entry = { ...entry, t: entry.t.map((v, k) => (w[k] && Number.isFinite(v) ? v + dt : v)),
+      ...(entry.pl ? { pl: { ...entry.pl, t: entry.pl.t.map(row => row.map((v, k) => (w[k] && Number.isFinite(v) ? v + dt : v))) } } : {}) };
+  }
   if (!entry.pfactor && !entry.tbias && !entry.regime) return entry;
   const rf = entry.regime?.factor, rh = entry.preg;
   const p0 = rf && Array.isArray(rh) ? entry.p.map((v, i) => (rh[i] ? v / rf : v)) : entry.p;
@@ -287,6 +294,16 @@ export function mountainTemp(forecasts, weather, minAlt = 800) {
   return { rule: `stations >= ${minAlt} m, forecast mean - observed mean, lead 1`, stationDays: rows.length,
     meanErr: err.length ? Math.round(err.reduce((a, v) => a + v, 0) / err.length * 10) / 10 : null,
     rows: rows.sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 30).map(r => ({ date: r.date, name: r.name, alt: r.alt, obs: r.obs, fc: r.fc })) };
+}
+// how much to take off the temperature in precipitating hours: the forecast-minus-observed temperature while it
+// rained or snowed (AMeDAS, lead 1), shrunk towards 0 by the number of station-days, 0..1.5 °C
+export const WET_RULE = { shrink: 10, max: 1.5 };
+export function wetCoolingFrom(phase) {
+  const rows = (phase?.rows || []).filter(r => Number.isFinite(r.wetTempErr));
+  if (!rows.length) return { value: 0, stationDays: 0 };
+  const mean = rows.reduce((a, r) => a + r.wetTempErr, 0) / rows.length;
+  const value = Math.max(0, Math.min(WET_RULE.max, mean * rows.length / (rows.length + WET_RULE.shrink)));
+  return { value: Math.round(value * 100) / 100, stationDays: rows.length, meanErr: Math.round(mean * 100) / 100 };
 }
 const isDepthKind = kind => kind === 'kma_depth' || kind === 'depth_rise';
 // a thermometer that shows the same number day after day while the forecast swings is a placeholder
@@ -606,7 +623,7 @@ async function observe({ now = Date.now(), days = Number(process.env.OBSERVE_DAY
   // what the factory applies on its next build
   await writeFile(join(SCORES, 'calibration.json'), JSON.stringify({ updated: summary.updated, rule: CALIBRATION,
     note: 'Per resort: precipitation multiplier and temperature bias from the resort\'s own reports. Per region (resorts without reports): multiplier from the reporting resorts of the region. AMeDAS is scored but not applied.',
-    regions: summary.regionsFromResorts, regimes: { [summary.regime.name]: { factor: summary.regime.factor, source: summary.regime.source } }, resorts: Object.fromEntries(Object.entries(summary.resorts).filter(([, r]) => r.pfactor !== 1 || r.tbias !== 0)
+    wetCooling: wetCoolingFrom(summary.phaseCheck), regions: summary.regionsFromResorts, regimes: { [summary.regime.name]: { factor: summary.regime.factor, source: summary.regime.source } }, resorts: Object.fromEntries(Object.entries(summary.resorts).filter(([, r]) => r.pfactor !== 1 || r.tbias !== 0)
       .map(([id, r]) => [id, { pfactor: r.pfactor, tbias: r.tbias }])) }, null, 1));
   log(`summary from ${forecasts.length} runs, ${Object.keys(observed).length} observed days`);
 }

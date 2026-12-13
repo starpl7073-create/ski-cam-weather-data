@@ -77,5 +77,10 @@
    "pfactor": 1,
    "tbias": -0.5
   }
+ },
+ "wetCooling": {
+  "value": 0.44,
+  "stationDays": 39,
+  "meanErr": 0.56
  }
 }

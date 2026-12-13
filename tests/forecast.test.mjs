@@ -521,3 +521,13 @@ test('rawEntry undoes a temperature correction on the pressure levels too', asyn
   assert.deepEqual(raw.t, [-55, -45]);
   assert.deepEqual(raw.pl.t, [[-100, null]]);
 });
+
+test('wet cooling comes off precipitating hours and rawEntry puts it back', async () => {
+  const { rawEntry, wetCoolingFrom } = await import('../scripts/forecast/score.mjs');
+  const pub = { t: [-6, 4], p: [20, 0], rh: [95, 80], wetCool: 0.5, pwet: [1, 0], pl: { levels: [850], gh: [[1500, 1500]], t: [[-35, -30]], r: [[90, 90]] } };
+  const raw = rawEntry(pub);
+  assert.deepEqual(raw.t, [-1, 4]);
+  assert.deepEqual(raw.pl.t, [[-30, -30]]);
+  assert.equal(wetCoolingFrom({ rows: Array(10).fill({ wetTempErr: 1 }) }).value, 0.5);
+  assert.equal(wetCoolingFrom({ rows: [{ wetTempErr: -2 }] }).value, 0);
+});
