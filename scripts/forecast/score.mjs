@@ -741,13 +741,15 @@ export function kmaObservations(days, date) {
 async function resorts({ now = Date.now() } = {}) {
   try {
     const kma = await readJson(join(ROOT, 'kma-snow.json'));
-    const date = kma.observed_at_kst?.slice(0, 10);
-    if (date) {
+    // the newest hour and the earlier hours fetched again (a dropped run no longer leaves a hole)
+    for (const hour of [kma, ...(kma.recent_hours || [])]) {
+      const date = hour.observed_at_kst?.slice(0, 10);
+      if (!date) continue;
       await mkdir(join(SCORES, 'kr_observed'), { recursive: true });
       const path = join(SCORES, 'kr_observed', date + '.json');
-      let day = { date, note: 'KMA ASOS hourly snow depth (cm) and temperature (C) near Korean resorts: hours[HH] = [depth, temp]', resorts: {} };
+      let day = { date, note: 'KMA ASOS hourly snow depth (cm) and temperature (C) near Korean resorts: hours[HH] = [depth, temp, precip 1h, humidity]', resorts: {} };
       try { day = await readJson(path); } catch {}
-      if (addKmaHour(day, kma)) await writeFile(path, JSON.stringify(day));
+      if (addKmaHour(day, hour)) await writeFile(path, JSON.stringify(day));
     }
   } catch (error) { log('KMA hours not kept: ' + error.message); }
   const weather = await readJson(join(ROOT, 'jp-resort-weather.json'));

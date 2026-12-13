@@ -25,6 +25,7 @@ RESORTS = os.path.join(ROOT, "data", "resorts_kr.json")
 OUTPUT = os.environ.get("KMA_OUTPUT", os.path.join(ROOT, "kma-snow.json"))
 MAX_KM = float(os.environ.get("KMA_MAX_KM", "40"))
 KST = timezone(timedelta(hours=9))
+RECENT_HOURS = int(os.environ.get("KMA_RECENT_HOURS", "3"))
 ATTRIBUTION = "출처: 기상청 API허브 (종관기상관측 ASOS)"
 # kma_sfctm2.php column positions (whitespace separated)
 # (TM STN WD WS GST_WD GST_WS GST_TM PA PS PT PR TA TD HM PV RN RN_DAY RN_JUN RN_INT SD_HR3 SD_DAY SD_TOT WC WP WW ...)
@@ -96,8 +97,47 @@ def main():
         except ValueError:
             continue
 
+    observed, observations = read_hour(fetch("kma_sfctm2.php", {"stn": "0", "help": "0"}, key), stations)
+    if len(observations) < 30 or not observed:
+        raise RuntimeError(f"only {len(observations)} ASOS snow stations found; refusing to publish")
+    observed_at = datetime.strptime(observed, "%Y%m%d%H%M").replace(tzinfo=KST)
+    out = match(resorts, stations, observations)
+
+    # The workflow runs every 30 min but GitHub delays or drops runs (Dec 12: 03, 05, 07, 11 missing), and a lost
+    # hour loses its precipitation. The previous hours are fetched again so the hourly record has no holes.
+    recent = []
+    for back in range(1, RECENT_HOURS + 1):
+        tm = (observed_at - timedelta(hours=back)).strftime("%Y%m%d%H%M")
+        try:
+            obs_tm, obs = read_hour(fetch("kma_sfctm2.php", {"tm": tm, "stn": "0", "help": "0"}, key), stations)
+        except Exception as error:  # noqa: BLE001
+            print(f"hour {tm} not refetched: {error}")
+            continue
+        if obs_tm == tm and len(obs) >= 30:
+            recent.append({"observed_at_kst": datetime.strptime(obs_tm, "%Y%m%d%H%M").replace(tzinfo=KST).isoformat(),
+                           "resorts": match(resorts, stations, obs)})
+
+    payload = {
+        "source": "KMA ASOS hourly snow depth (기상청 종관기상관측 적설)",
+        "attribution": ATTRIBUTION,
+        "note": "인근 기상청 관측소의 자연 적설이며, 인공설 슬로프 상황과 다릅니다. 값이 없으면 적설 없음 또는 미관측입니다.",
+        "observed_at_kst": observed_at.isoformat(),
+        "generated_at_kst": datetime.now(KST).isoformat(timespec="seconds"),
+        "max_station_km": MAX_KM,
+        "resorts": out,
+        "recent_hours": recent,
+    }
+    tmp = OUTPUT + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    os.replace(tmp, OUTPUT)
+    matched = sum(1 for v in out.values() if v["status"] == "ok")
+    print(f"observed {observed_at.isoformat()} · {len(observations)} stations · {matched}/{len(out)} resorts matched · {len(recent)} earlier hours refetched")
+
+
+def read_hour(text, stations):
     observations, observed = {}, None
-    for line in data_lines(fetch("kma_sfctm2.php", {"stn": "0", "help": "0"}, key)):
+    for line in data_lines(text):
         parts = line.split()
         if len(parts) <= COL["sd_tot"] or parts[COL["stn"]] not in stations:
             continue
@@ -115,10 +155,10 @@ def main():
             "precip_day_mm": precip(parts[COL["rn_day"]]),
             "weather_code": parts[COL["ww"]] if len(parts) > COL["ww"] else None,
         }
-    if len(observations) < 30 or not observed:
-        raise RuntimeError(f"only {len(observations)} ASOS snow stations found; refusing to publish")
-    observed_at = datetime.strptime(observed, "%Y%m%d%H%M").replace(tzinfo=KST)
+    return observed, observations
 
+
+def match(resorts, stations, observations):
     out = {}
     for rid, resort in sorted(resorts.items()):
         sid = min(observations, key=lambda s: km(resort["lat"], resort["lon"], stations[s]["lat"], stations[s]["lon"]))
@@ -135,22 +175,7 @@ def main():
             "distance_km": round(distance, 1),
             **observations[sid],
         }
-
-    payload = {
-        "source": "KMA ASOS hourly snow depth (기상청 종관기상관측 적설)",
-        "attribution": ATTRIBUTION,
-        "note": "인근 기상청 관측소의 자연 적설이며, 인공설 슬로프 상황과 다릅니다. 값이 없으면 적설 없음 또는 미관측입니다.",
-        "observed_at_kst": observed_at.isoformat(),
-        "generated_at_kst": datetime.now(KST).isoformat(timespec="seconds"),
-        "max_station_km": MAX_KM,
-        "resorts": out,
-    }
-    tmp = OUTPUT + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as fh:
-        json.dump(payload, fh, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
-    os.replace(tmp, OUTPUT)
-    matched = sum(1 for v in out.values() if v["status"] == "ok")
-    print(f"observed {observed_at.isoformat()} · {len(observations)} stations · {matched}/{len(out)} resorts matched")
+    return out
 
 
 if __name__ == "__main__":
