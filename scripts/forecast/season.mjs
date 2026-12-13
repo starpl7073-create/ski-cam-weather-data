@@ -16,7 +16,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { slopeAt, snowCm } from './score.mjs';
+import { slopeAt, snowCm, snowFraction } from './score.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const LEDGER = join(ROOT, 'scores', 'season.json');
@@ -96,6 +96,23 @@ export function dailySnow(entry, levels, nowMs) {
     out.push(d.cm.map(r1));
   }
   return { start: today, days: out };
+}
+
+export const NOW_HOURS = 36;
+// hours ending from + 1 h onwards: base temperature, middle-height snow share, precipitation
+export function nowSeries(entry, levels, from) {
+  const first = hourOf(entry.start) - 9 * hourMs;
+  const i0 = Math.round((from + hourMs - first) / hourMs);
+  if (i0 < 0 || i0 >= entry.t.length) return null;
+  const t = [], s = [], p = [];
+  for (let i = i0; i < Math.min(entry.t.length, i0 + NOW_HOURS); i++) {
+    const base = slopeAt(entry, i, levels[2]), mid = slopeAt(entry, i, levels[1]);
+    const pr = Number.isFinite(entry.p[i]) ? entry.p[i] : null;
+    t.push(Number.isFinite(base.t) ? Math.round(base.t * 10) : null);
+    p.push(pr);
+    s.push(pr > 0 && Number.isFinite(mid.t) ? Math.round(snowFraction(mid.t, mid.rh) * 100) : null);
+  }
+  return { start: new Date(first + i0 * hourMs + 9 * hourMs).toISOString().slice(0, 13) + ':00', series: { t, s, p } };
 }
 
 // Folds hours older than RECENT_DAYS (whole JST days only) into daily totals.
@@ -267,6 +284,19 @@ async function update(out) {
     if (d.start === daily.start && d.days.length) daily.resorts[id] = d.days;
   }
   await writeFile(join(out, 'snow-daily.json'), JSON.stringify(daily));
+  // the site's cards: weather right now from our own forecast, hour by hour for the next day and a half
+  const nowFile = { run: index.run, updated: new Date(now).toISOString(), start: null, hours: NOW_HOURS,
+    note: 'hourly from `start` (JST, hour ending): t = temperature at the base height (0.1 °C), s = snow share at the middle height (0-100) when it rains or snows, p = precipitation (0.01 mm)',
+    resorts: {} };
+  const from = Math.floor(now / hourMs) * hourMs; // the hour now ends at from + 1 h
+  for (const id of Object.keys(points)) {
+    const entry = await readJson(join(out, 'ecmwf', id + '.json'), null); if (!entry) continue;
+    const r = nowSeries(entry, levels[id] || [entry.z, entry.z, entry.z], from);
+    if (!r) continue;
+    nowFile.start ??= r.start;
+    if (r.start === nowFile.start) nowFile.resorts[id] = r.series;
+  }
+  await writeFile(join(out, 'now.json'), JSON.stringify(nowFile));
   process.stdout.write(`season: ${resorts} resorts, ${added} hours added (run ${index.run})\n`);
 }
 

@@ -37,8 +37,9 @@ const linear = (x, a, b) => (x <= a ? 1 : x >= b ? 0 : 1 - (x - a) / (b - a));
 // while the old line gave 1.0 and 0.58 (Kusatsu, Oku-Nikko, Nasu, Madarao: rain called snow). Below 0 °C unchanged.
 // The site's server and page use the same two numbers (SNOW EYE bundle 21).
 export const SNOW_WB = -0.5, RAIN_WB = 1.0;
+export const snowFraction = (t, rh) => linear(wetBulb(t, rh), SNOW_WB, RAIN_WB);
 export function snowCm(precip, t, rh) {
-  const fraction = linear(wetBulb(t, rh), SNOW_WB, RAIN_WB);
+  const fraction = snowFraction(t, rh);
   const ratio = t >= 0 ? 10 : t <= -10 ? 15 : 10 - t * 0.5;
   return precip * fraction * ratio / 10;
 }

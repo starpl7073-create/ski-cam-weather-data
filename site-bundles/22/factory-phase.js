@@ -1,45 +1,46 @@
-/* SNOW EYE 22: the card's "now" weather follows the SNOW EYE factory for snow or rain.
-   Open-Meteo's current weather code said drizzle at Yongpyong (1 °C, Dec 13 18:45) while it was snowing; the
-   factory (slope heights, wet cooling learned from observations) had snow. When Open-Meteo reports precipitation,
-   the factory's hour at the middle slope height decides: snow share >= 0.5 -> snow, <= 0.2 -> rain. */
+/* SNOW EYE 22: the cards' "now" weather comes from the SNOW EYE factory (now.json), not Open-Meteo's current values.
+   Yongpyong, Dec 13 18:45: Open-Meteo said 1 °C and drizzle while it snowed at -0.2 °C (KMA Daegwallyeong) / -0.1 °C
+   (resort); the factory had 0.0 °C and snow. Temperature: the factory's base height. Snow or rain, when Open-Meteo
+   reports precipitation: the factory's snow share at the middle height (>= 50 % snow, <= 20 % rain). */
 (function () {
+  const URL = 'https://raw.githubusercontent.com/starpl7073-create/ski-cam-weather-data/forecast/now.json';
   const PRECIP = c => (c >= 51 && c <= 67) || (c >= 71 && c <= 77) || (c >= 80 && c <= 86);
   const SNOW = c => (c >= 71 && c <= 77) || c === 85 || c === 86;
-  const phase = new Map(); // id -> {at, share, precip}
-  const pending = new Set();
-  const nowStamp = () => { const d = new Date(Math.ceil(Date.now() / 3600000) * 3600000 + 9 * 3600000); return d.toISOString().slice(0, 13) + ':00'; };
-  async function load(id) {
-    if (pending.has(id) || typeof elevGridFetchServer !== 'function' || typeof elevGridConfig !== 'function' || !elevGridConfig(id)) return;
-    const old = phase.get(id); if (old && Date.now() - old.at < 30 * 60000) return;
-    pending.add(id);
-    try {
-      const g = await elevGridFetchServer(id); if (g.source !== 'ecmwf') return;
-      const levels = elevGridConfig(id).levels, k = Math.min(1, levels.length - 1), row = g.rows[k];
-      const i = row.time.indexOf(nowStamp()); if (i < 0) return;
-      const p = row.precipitation[i];
-      const s = elevSelfSplit(p, row.temperature_2m[i], row.relative_humidity_2m?.[i], row.freezing_level_height?.[i], levels[k].m);
-      const share = s && p > 0 ? Math.max(0, Math.min(1, (p - s.rain) / p)) : null;
-      phase.set(id, { at: Date.now(), share, precip: p });
-    } catch (e) { console.warn('[SNOW EYE] factory phase unavailable for', id, e); }
-    finally { pending.delete(id); }
-    if (typeof drawWeather === 'function') original(id);
-  }
+  let data = null, loadedAt = 0, loading = null;
   const original = window.drawWeather;
   if (typeof original !== 'function') return;
+  function load() {
+    if (loading || (data && Date.now() - loadedAt < 30 * 60000)) return loading;
+    loading = fetch(URL, { cache: 'no-cache', signal: AbortSignal.timeout(15000) })
+      .then(r => (r.ok ? r.json() : null))
+      .then(j => { if (j?.resorts && j.start) { data = j; loadedAt = Date.now(); } })
+      .catch(e => console.warn('[SNOW EYE] now.json unavailable', e))
+      .finally(() => { loading = null; if (data && typeof weatherCache !== 'undefined') for (const id of Object.keys(data.resorts)) if (weatherCache.has(id)) original(id); });
+    return loading;
+  }
+  function hourOf(id) {
+    const r = data?.resorts?.[id]; if (!r) return null;
+    const start = Date.parse(data.start + ':00+09:00');
+    const i = Math.ceil((Date.now() - start) / 3600000); // hour ending at start + i h holds now
+    if (i < 0 || i >= r.t.length || Date.now() - loadedAt > 3 * 3600000) return null;
+    return { t: r.t[i], s: r.s[i], p: r.p[i] };
+  }
   window.drawWeather = function (id, ...rest) {
-    const item = typeof weatherCache !== 'undefined' ? weatherCache.get(id) : null, w = item?.data;
-    if (w && Number.isFinite(w.weather_code) && PRECIP(w.weather_code)) {
-      const f = phase.get(id);
-      if (!f) load(id);
-      else if (Number.isFinite(f.share)) {
-        if (w._omCode === undefined) w._omCode = w.weather_code;
-        const p = Number.isFinite(f.precip) ? f.precip : 0;
-        if (f.share >= 0.5 && !SNOW(w._omCode)) w.weather_code = p >= 2 ? 75 : p >= 0.5 ? 73 : 71;
-        else if (f.share <= 0.2 && SNOW(w._omCode)) w.weather_code = p >= 2 ? 65 : p >= 0.5 ? 63 : 61;
-        else w.weather_code = w._omCode;
-        if (w.weather_code !== w._omCode) w._weather_source = 'SNOW EYE 공장 (눈/비)';
+    const w = typeof weatherCache !== 'undefined' ? weatherCache.get(id)?.data : null;
+    if (!data) load();
+    const h = w ? hourOf(id) : null;
+    if (w && h) {
+      if (w._omTemp === undefined) { w._omTemp = w.temperature_2m; w._omCode = w.weather_code; }
+      if (Number.isFinite(h.t)) w.temperature_2m = h.t / 10;
+      w.weather_code = w._omCode;
+      const mm = Number.isFinite(h.p) ? h.p / 100 : 0;
+      if (Number.isFinite(w._omCode) && PRECIP(w._omCode) && Number.isFinite(h.s)) {
+        if (h.s >= 50 && !SNOW(w._omCode)) w.weather_code = mm >= 2 ? 75 : mm >= 0.5 ? 73 : 71;
+        else if (h.s <= 20 && SNOW(w._omCode)) w.weather_code = mm >= 2 ? 65 : mm >= 0.5 ? 63 : 61;
       }
+      w._weather_source = 'SNOW EYE';
     }
     return original.call(this, id, ...rest);
   };
+  load();
 })();
