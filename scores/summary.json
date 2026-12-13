@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T04:41:45.557Z",
+ "updated": "2026-12-13T05:11:47.685Z",
  "observedDays": 9,
  "from": "2026-12-03",
  "to": "2026-12-12",
@@ -1607,13 +1607,13 @@
   },
   "gt_oze_iwakura": {
    "pfactor": 1,
-   "tbias": -0.3,
+   "tbias": -0.2,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 8,
-   "rawTempDiff": -0.6,
+   "rawTempDiff": -0.5,
    "unknownHeightReadings": 1,
    "thermometerFits": [
     {
@@ -1673,7 +1673,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -0.7
+     "meanDiff": -0.8
     },
     {
      "level": "top",
