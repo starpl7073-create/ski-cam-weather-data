@@ -93,6 +93,32 @@ HAKUBA_IDS = {
 }
 
 
+# Heights of the measuring points named on the detail pages, where known (the others stay unknown and are
+# only compared, not learned from): Hakuba47 names its own (Top 1450), Goryu's Alps-daira is 1515 m.
+HAKUBA_POINT_HEIGHT = {"Top(1450)": 1450, "アルプス平": 1515}
+
+
+def hakuba_detail(url):
+    """Each resort's detail page has the measurements the list page leaves out: temperature and today's snowfall."""
+    try:
+        html = fetch(url, attempts=2)
+    except OSError:
+        return {}
+    row = re.search(r'(?s)today.s snowfall.*?</tr>\s*<tr>(.*?)</tr>', html)
+    if not row:
+        return {}
+    cells = [clean(c) for c in re.findall(r'(?s)<t[hd][^>]*>(.*?)</t[hd]>', row.group(1))]
+    if len(cells) < 5:
+        return {}
+    point, _, temp, _, today = cells[:5]
+    num_or_none = lambda v, lo, hi: float(v) if re.fullmatch(r"-?\d+(\.\d+)?", v) and lo <= float(v) <= hi else None
+    out = {"temperature_c": num_or_none(temp, -40, 40), "snowfall_24h_cm": num_or_none(today, 0, 200),
+           "measure_point": point or None}
+    if point in HAKUBA_POINT_HEIGHT:
+        out["measure_height_m"] = HAKUBA_POINT_HEIGHT[point]
+    return {k: v for k, v in out.items() if v is not None}
+
+
 def parse_hakuba(html):
     out = {}
     for block in re.findall(r'(?s)<div class="report-item">(.*?)<!-- //report-item -->', html):
@@ -108,7 +134,9 @@ def parse_hakuba(html):
         stamp = re.search(r"(\d{4})/(\d{2})/(\d{2})\s+(\d{2}:\d{2})", grab(r'class="date">(.*?)</span>'))
         if not weather and not depth:
             continue  # resort has not posted a report
+        detail = re.search(r'href="(https://www\.hakubavalley\.com/en/weather_en/detail_[a-z0-9_]+/)"', block)
         out[HAKUBA_IDS[key]] = {
+            **(hakuba_detail(detail.group(1)) if detail else {}),
             "weather": weather_ko(weather),
             "weather_raw": weather or None,
             "snow_depth_cm": float(depth) if re.fullmatch(r"\d+(\.\d+)?", depth) else None,

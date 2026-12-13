@@ -572,7 +572,7 @@ export function collectReports(weather, now = Date.now()) {
     // (Asahidake's Sugatami station) gives just the top.
     const tempTop = Number.isFinite(r.top_temperature_c) && Math.abs(r.top_temperature_c) <= 40 ? r.top_temperature_c : null;
     if (snow24 === null && temp === null && tempTop === null) continue;
-    (byDate[stamp.slice(0, 10)] ??= {})[id] = { at: stamp, snow24, temp, ...(tempTop !== null ? { tempTop, ...(temp !== null ? { tempLevel: 'base' } : {}) } : {}),
+    (byDate[stamp.slice(0, 10)] ??= {})[id] = { at: stamp, snow24, temp, ...(Number.isFinite(r.measure_height_m) ? { height: r.measure_height_m } : {}), ...(tempTop !== null ? { tempTop, ...(temp !== null ? { tempLevel: 'base' } : {}) } : {}),
       source: r.source_name, ...(stamp !== r.reported_at || slipped ? { assumedTime: true } : {}),
       ...(typeof r.fetched_at_jst === 'string' ? { fetched: r.fetched_at_jst } : {}) };
   }
