@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T05:42:53.489Z",
+ "updated": "2026-12-13T06:12:59.636Z",
  "observedDays": 9,
  "from": "2026-12-03",
  "to": "2026-12-12",
@@ -1669,15 +1669,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.5
+     "meanDiff": 0.6
     },
     {
      "level": "base",
-     "meanDiff": -0.7
+     "meanDiff": -0.6
     },
     {
      "level": "top",
-     "meanDiff": 1.8
+     "meanDiff": 1.9
     }
    ]
   },
