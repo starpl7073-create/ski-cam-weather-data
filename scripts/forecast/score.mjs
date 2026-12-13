@@ -566,11 +566,12 @@ export function collectReports(weather, now = Date.now()) {
     // more new snow than snow on the ground is a wrong reading (e.g. 27 cm new on a 0 cm base)
     const depth = Math.max(...[r.snow_depth_cm, r.top_snow_depth_cm].filter(Number.isFinite));
     if (snow24 !== null && Number.isFinite(depth) && snow24 > depth + 5) snow24 = null;
-    if (snow24 === null && temp === null) continue;
     // where the thermometer is: a page that also gives a summit temperature shows the base in `temperature_c`;
-    // otherwise unknown (a summit, mid-mountain or valley reading all look the same)
-    const tempTop = Number.isFinite(r.top_temperature_c) ? r.top_temperature_c : null;
-    (byDate[stamp.slice(0, 10)] ??= {})[id] = { at: stamp, snow24, temp, ...(tempTop !== null ? { tempTop, tempLevel: 'base' } : {}),
+    // otherwise unknown (a summit, mid-mountain or valley reading all look the same). A summit-only page
+    // (Asahidake's Sugatami station) gives just the top.
+    const tempTop = Number.isFinite(r.top_temperature_c) && Math.abs(r.top_temperature_c) <= 40 ? r.top_temperature_c : null;
+    if (snow24 === null && temp === null && tempTop === null) continue;
+    (byDate[stamp.slice(0, 10)] ??= {})[id] = { at: stamp, snow24, temp, ...(tempTop !== null ? { tempTop, ...(temp !== null ? { tempLevel: 'base' } : {}) } : {}),
       source: r.source_name, ...(stamp !== r.reported_at || slipped ? { assumedTime: true } : {}),
       ...(typeof r.fetched_at_jst === 'string' ? { fetched: r.fetched_at_jst } : {}) };
   }

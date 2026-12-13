@@ -909,6 +909,34 @@ def parse_katashina(html):
                              "source_name": "가타시나 고원 공식", "source_url": KATASHINA_URL}}
 
 
+# --- Asahidake: 姿見駅 (1600 m) weather box on the ropeway page ------------------------------------
+ASAHIDAKE_URL = "https://asahidake.hokkaido.jp/ja/"
+
+
+def parse_asahidake(html):
+    box = re.search(r'(?s)現在の旭岳(.*?)</table>', html)
+    if not box:
+        raise RuntimeError("weather box not found")
+    b = box.group(1)
+    stamp = re.search(r'(\d{4})/(\d{1,2})/(\d{1,2})\s+(\d{1,2}):(\d{2})\s*(am|pm)', b, re.I)
+    cell = lambda label: re.search(r'(?s)<th[^>]*>' + label + r'</th>\s*<td>(.*?)</td>', b)
+    temp, wind, depth, weather = cell('気温'), cell('風速'), cell('積雪'), cell('天候')
+    t = temp_c(temp.group(1)) if temp else None
+    reported = None
+    if stamp:
+        y, mo, d, h, mi, ap = stamp.groups()
+        h = int(h) % 12 + (12 if ap.lower() == 'pm' else 0)
+        reported = f"{y}-{int(mo):02d}-{int(d):02d} {h:02d}:{mi}"
+    w = clean(weather.group(1)) if weather else None
+    # the reading is at the summit station (1600 m): kept as the top temperature, so it is scored at that height
+    return {"asahidake": {"weather": weather_ko(w) if w else None, "weather_raw": w or None,
+                          "temperature_c": None, "top_temperature_c": t,
+                          "wind_ms": num(wind.group(1)) if wind else None,
+                          "top_snow_depth_cm": num(depth.group(1)) if depth else None,
+                          "reported_at": reported, "source_name": "아사히다케 로프웨이 공식 (스가타미역 1600m)",
+                          "source_url": ASAHIDAKE_URL}}
+
+
 SOURCES = [
     ("hakuba", HAKUBA_URL, parse_hakuba),
     ("shiga", SHIGA_URL, parse_shiga),
@@ -917,6 +945,7 @@ SOURCES = [
     ("tomamu", TOMAMU_URL, parse_tomamu),
     ("nozawa", NOZAWA_URL, parse_nozawa),
     ("hirafu", HIRAFU_URL, parse_hirafu),
+    ("asahidake", ASAHIDAKE_URL, parse_asahidake),
     ("ryuo", RYUO_URL, parse_ryuo),
     ("zao", ZAO_URL, parse_zao),
     ("appi", APPI_URL, parse_appi),
