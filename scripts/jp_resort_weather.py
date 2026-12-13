@@ -8,6 +8,7 @@ its own; a resort that fails keeps its last entry, marked stale.
 """
 import json
 import os
+import html as html_lib
 import re
 import sys
 import time
@@ -191,14 +192,15 @@ def parse_shiga(html):
 
 
 def temp_c(value):
-    value = unicodedata.normalize("NFKC", value or "").replace("−", "-")
+    # pages write the degree sign as an entity too (Asahidake: '-13&#8451;')
+    value = unicodedata.normalize("NFKC", html_lib.unescape(value or "")).replace("−", "-")
     m = re.search(r"(-?\d+(?:\.\d+)?)\s*(?:℃|°C)", value)
     t = float(m.group(1)) if m else None
     return t if t is not None and -40 <= t <= 40 else None
 
 
 def num(value):
-    value = unicodedata.normalize("NFKC", value or "").replace("−", "-").replace("ー", "")
+    value = unicodedata.normalize("NFKC", html_lib.unescape(value or "")).replace("−", "-").replace("ー", "")
     m = re.search(r"-?\d+(?:\.\d+)?", value)
     return float(m.group(0)) if m else None
 
