@@ -26,6 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { collectPoints, latestRun, PRESSURE_LEVELS } from './ecmwf-factory.mjs';
 import { regionOf, REGIME, inRegimeBox, regimeHours } from './score.mjs';
 import { gfsHourly, latestGfsRun } from './gfs.mjs';
+import { fetchMsm } from './msm.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const arg = (name, fallback) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : fallback);
@@ -73,6 +74,41 @@ export function hourlyAtGrid(point, steps, runMs) {
 const hourMs = 3600000;
 export const TAIL_HOURS = 36;
 
+// The first days are half ECMWF (with every learned correction) and half JMA MSM (raw): replaying our factory on two
+// past seasons (7,215 snowy station-days, each day knowing only the days before) gave mean error 5.29/5.05 cm for the
+// blend vs 6.15/5.84 for ECMWF alone, the same share of 10 cm days caught (91-92 %), and half the false alarms.
+// Blending the hourly inputs (precipitation, temperature moved to the ECMWF grid height, humidity, pressure levels)
+// scored as well as blending the snow. MSM's weight ramps from 0.5 to 0 over its last 12 hours so day 4 has no step.
+// The MSM part is kept in `msm` so the scoring can take it back out (raw ECMWF = 2 x blend - MSM).
+export const MSM_WEIGHT = 0.5, MSM_RAMP = 12;
+export function blendMsm(entry, m) {
+  const e0 = Date.parse(entry.start + ':00Z'), m0 = Date.parse(m.start + ':00Z');
+  const n = entry.t.length, w = Array(n).fill(0), mi = Array(n).fill(-1);
+  let last = -1;
+  for (let k = 0; k < n; k++) {
+    const j = Math.round((e0 + k * hourMs - m0) / hourMs);
+    if (j >= 0 && j < m.t.length && [m.t[j], m.p[j], m.rh[j]].every(Number.isFinite)) { mi[k] = j; last = k; }
+  }
+  if (last < 0) return entry;
+  // rounded as stored, so taking the blend back out uses exactly the weight that went in
+  for (let k = 0; k <= last; k++) if (mi[k] >= 0) w[k] = Math.round(MSM_WEIGHT * Math.min(1, (last - k + 1) / MSM_RAMP) * 1000) / 1000;
+  const dz = (m.z - entry.z) * 0.065; // MSM 2 m temperature moved to the ECMWF grid height (0.1 °C)
+  const mix = (a, b, k) => (w[k] > 0 && Number.isFinite(a) && Number.isFinite(b) ? Math.round(a * (1 - w[k]) + b * w[k]) : a);
+  const mt = mi.map(j => (j >= 0 ? Math.round(m.t[j] + dz) : null)), mp = mi.map(j => (j >= 0 ? m.p[j] : null)), mrh = mi.map(j => (j >= 0 ? m.rh[j] : null));
+  const out = { ...entry, t: entry.t.map((v, k) => mix(v, mt[k], k)), p: entry.p.map((v, k) => mix(v, mp[k], k)),
+    rh: entry.rh.map((v, k) => mix(v, mrh[k], k)) };
+  let mpl = null;
+  if (entry.pl && m.pl) {
+    const li = entry.pl.levels.map(L => m.pl.levels.indexOf(L));
+    const pick = (key, l) => mi.map(j => (j >= 0 && li[l] >= 0 ? m.pl[key][li[l]][j] : null));
+    mpl = { t: entry.pl.levels.map((_, l) => pick('t', l)), gh: entry.pl.levels.map((_, l) => pick('gh', l)), r: entry.pl.levels.map((_, l) => pick('r', l)) };
+    out.pl = { ...entry.pl, ...Object.fromEntries(['t', 'gh', 'r'].map(key => [key, entry.pl[key].map((row, l) => row.map((v, k) => mix(v, mpl[key][l][k], k)))])) };
+  }
+  out.msm = { weight: w, t: mt, p: mp, rh: mrh, ...(mpl ? { pl: mpl } : {}) };
+  out.blend = { model: 'JMA MSM 5 km (Open-Meteo jma_msm)', hours: w.filter(x => x > 0).length };
+  return out;
+}
+
 // GFS hours moved from the GFS grid height to the ECMWF grid height of the file; only hours right after the
 // last ECMWF hour, without gaps.
 export function appendTail(entry, g, gfsRun) {
@@ -102,9 +138,17 @@ export const WET_P = 10; // 0.1 mm in the hour (p is in 0.01 mm)
 export function seriesNames(entry) {
   const names = ['t', 'rh', 'p', 'w', 'g', 'preg', 'pwet'].filter(k => Array.isArray(entry[k]));
   if (entry.pl) for (const k of ['gh', 't', 'r', 'ws']) entry.pl.levels.forEach((_, li) => names.push(`pl.${k}.${li}`));
+  if (entry.msm) {
+    for (const k of ['weight', 't', 'p', 'rh']) names.push(`msm.${k}`);
+    if (entry.msm.pl) for (const k of ['t', 'gh', 'r']) entry.msm.pl[k].forEach((_, li) => names.push(`msm.pl.${k}.${li}`));
+  }
   return names;
 }
 export function getSeries(entry, name) {
+  if (name.startsWith('msm.')) {
+    const parts = name.split('.');
+    return parts[1] === 'pl' ? entry.msm?.pl?.[parts[2]]?.[Number(parts[3])] : entry.msm?.[parts[1]];
+  }
   if (!name.startsWith('pl.')) return entry[name];
   const [, k, li] = name.split('.');
   return entry.pl?.[k]?.[Number(li)];
@@ -115,6 +159,11 @@ export function mapSeries(entry, fn) {
   if (entry.pl) {
     out.pl = { ...entry.pl };
     for (const k of ['gh', 't', 'r', 'ws']) out.pl[k] = entry.pl[k].map((arr, li) => fn(arr, `pl.${k}.${li}`));
+  }
+  if (entry.msm) {
+    out.msm = { ...entry.msm };
+    for (const k of ['weight', 't', 'p', 'rh']) if (Array.isArray(entry.msm[k])) out.msm[k] = fn(entry.msm[k], `msm.${k}`);
+    if (entry.msm.pl) out.msm.pl = Object.fromEntries(['t', 'gh', 'r'].map(k => [k, entry.msm.pl[k].map((arr, li) => fn(arr, `msm.pl.${k}.${li}`))]));
   }
   return out;
 }
@@ -148,7 +197,7 @@ export function checkPoint(entry) {
 
 export async function build({ points, out = OUT, res = RES, force = FORCE, fetchImpl = fetch, now = Date.now(),
   runId = process.env.ECMWF_RUN, concurrency = Number(process.env.ECMWF_CONCURRENCY || 4), calibration = null, gfs = process.env.GFS_TAIL !== 'off',
-  gfsFetch = fetchImpl } = {}) {
+  gfsFetch = fetchImpl, useMsm = process.env.MSM_BLEND !== 'off', msmFetch = fetch } = {}) {
   const OUT = out, RES = res, FORCE = force;
   const ids = Object.keys(points);
   const run = runId
@@ -176,6 +225,13 @@ export async function build({ points, out = OUT, res = RES, force = FORCE, fetch
       gfsRun = await latestGfsRun({ fetchImpl: gfsFetch, now });
       tail = await gfsHourly(ids.map(id => points[id]), lastMs, lastMs + TAIL_HOURS * 3600000, { run: gfsRun, fetchImpl: gfsFetch, log });
     } catch (error) { log('GFS tail skipped: ' + (error?.message || error)); tail = null; }
+  }
+  // JMA MSM (5 km, ~4 days) for the blend of the first days; a failed fetch leaves the forecast ECMWF-only
+  let msm = {};
+  if (useMsm) {
+    try { msm = await fetchMsm(Object.fromEntries(ids.map(id => [id, points[id]])), { fetchImpl: msmFetch }); }
+    catch (error) { log('MSM blend skipped: ' + (error?.message || error)); msm = {}; }
+    log(`MSM for the blend: ${Object.keys(msm).length}/${ids.length} points`);
   }
   await mkdir(join(OUT, 'ecmwf'), { recursive: true });
   for (let i = 0; i < ids.length; i++) {
@@ -222,6 +278,7 @@ export async function build({ points, out = OUT, res = RES, force = FORCE, fetch
         t: entry.t.map((v, k) => (pwet[k] && Number.isFinite(v) ? v - dt : v)),
         ...(entry.pl ? { pl: { ...entry.pl, t: entry.pl.t.map(row => row.map((v, k) => (pwet[k] && Number.isFinite(v) ? v - dt : v))) } } : {}) };
     }
+    if (msm[ids[i]]) entry = blendMsm(entry, msm[ids[i]]);
     try { entry = keepPast(entry, JSON.parse(await readFile(join(OUT, 'ecmwf', ids[i] + '.json'), 'utf8'))); } catch {}
     checkPoint(entry);
     await writeFile(join(OUT, 'ecmwf', ids[i] + '.json'), JSON.stringify(entry));

@@ -531,3 +531,20 @@ test('wet cooling comes off precipitating hours and rawEntry puts it back', asyn
   assert.equal(wetCoolingFrom({ rows: Array(10).fill({ wetTempErr: 1 }) }).value, 0.5);
   assert.equal(wetCoolingFrom({ rows: [{ wetTempErr: -2 }] }).value, 0);
 });
+
+test('MSM blend: half and half on MSM hours, ramp at its end, and rawEntry takes it back out', async () => {
+  const { blendMsm, keepPast } = await import('../scripts/forecast/build.mjs');
+  const { rawEntry } = await import('../scripts/forecast/score.mjs');
+  const n = 40, e = { id: 'x', z: 500, start: '2026-12-14T10:00', t: Array(n).fill(-40), rh: Array(n).fill(90), p: Array(n).fill(100),
+    pl: { levels: [850], gh: [Array(n).fill(1500)], t: [Array(n).fill(-100)], r: [Array(n).fill(80)], ws: [Array(n).fill(50)] } };
+  const m = { z: 500, start: '2026-12-14T08:00', t: Array(30).fill(-20), rh: Array(30).fill(100), p: Array(30).fill(300),
+    pl: { levels: [1000, 925, 850, 700], gh: [[], [], Array(30).fill(1520), []], t: [[], [], Array(30).fill(-60), []], r: [[], [], Array(30).fill(100), []] } };
+  const b = blendMsm(e, m);
+  assert.equal(b.p[0], 200); assert.equal(b.t[0], -30); assert.equal(b.pl.t[0][0], -80);
+  assert.equal(b.msm.weight[27], 0.042); assert.equal(b.msm.weight[28], 0); // MSM ends at hour 27 of the entry
+  const raw = rawEntry(b);
+  assert.deepEqual(raw.p.slice(0, 3), [100, 100, 100]); assert.equal(raw.t[0], -40); assert.equal(raw.pl.t[0][0], -100);
+  const joined = keepPast(b, { ...e, start: '2026-12-14T00:00', t: Array(n).fill(-40) });
+  assert.equal(joined.msm.weight.length, joined.t.length);
+  assert.equal(rawEntry(joined).p[joined.past], 100);
+});

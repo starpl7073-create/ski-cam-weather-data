@@ -78,8 +78,17 @@ export function stationsFrom(jmaSnow) {
 
 // The factory may have applied a learned factor/bias; scoring always uses the raw model.
 export function rawEntry(entry0) {
-  // wet cooling first (it was applied last), on the hours it marked
+  // the MSM blend first (applied last): ECMWF = (blend - w x MSM) / (1 - w) on the blended hours
   let entry = entry0;
+  if (entry.msm?.weight) {
+    const w = entry.msm.weight;
+    const un = (v, m, k) => (w[k] > 0 && Number.isFinite(v) && Number.isFinite(m) ? Math.round((v - w[k] * m) / (1 - w[k])) : v);
+    entry = { ...entry, t: entry.t.map((v, k) => un(v, entry.msm.t[k], k)), p: entry.p.map((v, k) => Math.max(0, un(v, entry.msm.p[k], k))),
+      rh: entry.rh.map((v, k) => un(v, entry.msm.rh[k], k)),
+      ...(entry.pl && entry.msm.pl ? { pl: { ...entry.pl, ...Object.fromEntries(['t', 'gh', 'r'].map(key =>
+        [key, entry.pl[key].map((row, l) => row.map((v, k) => un(v, entry.msm.pl[key][l][k], k)))])) } } : {}) };
+  }
+  // wet cooling next, on the hours it marked
   if (entry.wetCool && Array.isArray(entry.pwet)) {
     const dt = Math.round(entry.wetCool * 10), w = entry.pwet;
     entry = { ...entry, t: entry.t.map((v, k) => (w[k] && Number.isFinite(v) ? v + dt : v)),
