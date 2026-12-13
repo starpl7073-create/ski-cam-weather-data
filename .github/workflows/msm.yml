@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "17 1,4,7,10,13,16,19,22 * * *"
   workflow_dispatch:
+    inputs:
+      backfill_days:
+        description: "Also score past days from MSM's previous runs (0 = no)"
+        default: "0"
 
 permissions:
   contents: write
@@ -25,6 +29,11 @@ jobs:
         run: node --test tests/msm.test.mjs
       - name: Collect the newest MSM (Japan and Korea, 5 km) at the scored points
         run: node scripts/forecast/msm.mjs collect
+      - name: Past days from MSM's previous runs (lead 1)
+        if: ${{ github.event.inputs.backfill_days != '' && github.event.inputs.backfill_days != '0' }}
+        env:
+          MSM_BACKFILL_DAYS: ${{ github.event.inputs.backfill_days }}
+        run: node scripts/forecast/msm.mjs backfill
       - name: Score MSM against the same observations as ECMWF
         run: node scripts/forecast/msm.mjs compare
       - name: Commit

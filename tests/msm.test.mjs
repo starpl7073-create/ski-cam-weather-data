@@ -21,3 +21,15 @@ test('head to head counts the closer model', () => {
     [{ run: '2026-12-12T03:00:00Z', stations: { s1: { days: { '2026-12-13': [6] } } } }], { '2026-12-13': { s1: 5 } });
   assert.equal(s.msmCloser, 1);
 });
+
+test('previous-day series becomes one run per day, issued before the day before', async () => {
+  const { previousRuns } = await import('../scripts/forecast/msm.mjs');
+  const time = [], n = 72;
+  for (let i = 0; i < n; i++) time.push(new Date(Date.parse('2026-12-10T00:00:00Z') + i * 3600000).toISOString().slice(0, 13) + ':00');
+  const series = { a: { z: 300, time, t: Array(n).fill(-20), rh: Array(n).fill(90), p: Array(n).fill(50) } };
+  const runs = previousRuns(series, { s1: { resort: 'a', alt: 300, km: 1, name: 'S' } }, ['a']);
+  assert.equal(runs.length, 1);
+  assert.equal(runs[0].run, '2026-12-09T14:00:00.000Z'); // Dec 9 23:00 JST
+  assert.ok(runs[0].stations.s1.days['2026-12-11']);
+  assert.equal(runs[0].resorts.a.t.length, 49);
+});
