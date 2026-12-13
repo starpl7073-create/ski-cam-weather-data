@@ -1,0 +1,695 @@
+{
+ "updated": "2026-12-13T14:00:07.636Z",
+ "model": "JMA MSM 5 km via Open-Meteo (jma_msm)",
+ "runs": 1,
+ "note": "Scored only: nothing here changes the published forecast.",
+ "headToHead": {
+  "rule": "raw models, lead 1, same resort and report window; closer = at least 0.5 cm nearer the observation",
+  "reports": {
+   "days": 0,
+   "observed": 0,
+   "ecmwf": 0,
+   "msm": 0,
+   "maeEcmwf": null,
+   "maeMsm": null,
+   "msmCloser": 0,
+   "ecmwfCloser": 0
+  },
+  "snowyReports": {
+   "days": 0,
+   "observed": 0,
+   "ecmwf": 0,
+   "msm": 0,
+   "maeEcmwf": null,
+   "maeMsm": null,
+   "msmCloser": 0,
+   "ecmwfCloser": 0
+  },
+  "depthRises": {
+   "days": 0,
+   "observed": 0,
+   "ecmwf": 0,
+   "msm": 0,
+   "maeEcmwf": null,
+   "maeMsm": null,
+   "msmCloser": 0,
+   "ecmwfCloser": 0
+  },
+  "rows": []
+ },
+ "amedas": {
+  "headToHead": {
+   "stationDays": 0,
+   "snowyStationDays": 0,
+   "observed": 0,
+   "ecmwf": 0,
+   "msm": 0,
+   "maeEcmwf": null,
+   "maeMsm": null,
+   "msmCloser": 0,
+   "ecmwfCloser": 0
+  },
+  "byLead": {
+   "1": null,
+   "2": null,
+   "3": null,
+   "4-5": null,
+   "6-7": null,
+   "8+": null
+  },
+  "snowyDaysLead1to3": null,
+  "learnedFactors": {
+   "hokkaido": {
+    "factor": 1,
+    "raw": 1,
+    "pairs": 0,
+    "observedCm": 0,
+    "forecastCm": 0
+   },
+   "tohoku": {
+    "factor": 1,
+    "raw": 1,
+    "pairs": 0,
+    "observedCm": 0,
+    "forecastCm": 0
+   },
+   "central": {
+    "factor": 1,
+    "raw": 1,
+    "pairs": 0,
+    "observedCm": 0,
+    "forecastCm": 0
+   },
+   "hokuriku_gifu": {
+    "factor": 1,
+    "raw": 1,
+    "pairs": 0,
+    "observedCm": 0,
+    "forecastCm": 0
+   },
+   "west": {
+    "factor": 1,
+    "raw": 1,
+    "pairs": 0,
+    "observedCm": 0,
+    "forecastCm": 0
+   },
+   "korea": {
+    "factor": 1,
+    "raw": 1,
+    "pairs": 0,
+    "observedCm": 0,
+    "forecastCm": 0
+   }
+  }
+ },
+ "resorts": {},
+ "phaseCheck": {
+  "rule": "station-days with >= 5 mm; cmPerMm = AMeDAS snow24 / precipitation; tempErr = forecast mean temp - observed mean, wetTempErr = forecast temp while wet - observed (lead 1; runs archived from Dec 11)",
+  "byWetTemp": {
+   "-2..0": {
+    "days": 12,
+    "precip": 99,
+    "obsSnow": 110,
+    "fcSnow": 0,
+    "cmPerMm": 1.12
+   },
+   "<-2": {
+    "days": 16,
+    "precip": 109,
+    "obsSnow": 162,
+    "fcSnow": 0,
+    "cmPerMm": 1.49
+   },
+   "0..1": {
+    "days": 13,
+    "precip": 133,
+    "obsSnow": 48,
+    "fcSnow": 0,
+    "cmPerMm": 0.36
+   },
+   ">=3": {
+    "days": 244,
+    "precip": 4490,
+    "obsSnow": 0,
+    "fcSnow": 0,
+    "cmPerMm": 0
+   },
+   "1..2": {
+    "days": 8,
+    "precip": 123,
+    "obsSnow": 9,
+    "fcSnow": 0,
+    "cmPerMm": 0.07
+   },
+   "2..3": {
+    "days": 5,
+    "precip": 81,
+    "obsSnow": 2,
+    "fcSnow": 0,
+    "cmPerMm": 0.02
+   }
+  },
+  "wetDays": 298,
+  "meanTempErrOnWetDays": null,
+  "meanTempErrWhileWet": null,
+  "rows": [
+   {
+    "date": "2026-12-10",
+    "sid": "54501",
+    "precip": 12.5,
+    "tWet": 7.1,
+    "rh": 95,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "54566",
+    "precip": 8.5,
+    "tWet": 6.4,
+    "rh": 96,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "54616",
+    "precip": 7.5,
+    "tWet": 7,
+    "rh": 92,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "54661",
+    "precip": 8,
+    "tWet": 6.5,
+    "rh": 88,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "54676",
+    "precip": 9,
+    "tWet": 6.1,
+    "rh": 91,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "54721",
+    "precip": 16.5,
+    "tWet": 7.3,
+    "rh": 87,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "54816",
+    "precip": 6,
+    "tWet": 5.8,
+    "rh": 88,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "54836",
+    "precip": 10.5,
+    "tWet": 5.1,
+    "rh": 98,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "54841",
+    "precip": 6,
+    "tWet": 6.1,
+    "rh": 89,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "55022",
+    "precip": 10,
+    "tWet": 8.4,
+    "rh": 78,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "55091",
+    "precip": 13,
+    "tWet": 9.7,
+    "rh": 82,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "55141",
+    "precip": 15,
+    "tWet": 8.6,
+    "rh": 89,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "55151",
+    "precip": 11.5,
+    "tWet": 8.9,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "56146",
+    "precip": 17.5,
+    "tWet": 9,
+    "rh": 97,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "56286",
+    "precip": 17,
+    "tWet": 9,
+    "rh": 89,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "57121",
+    "precip": 11,
+    "tWet": 9.4,
+    "rh": 94,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "57206",
+    "precip": 11.5,
+    "tWet": 9.3,
+    "rh": 94,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "60051",
+    "precip": 5.5,
+    "tWet": 10.8,
+    "rh": 88,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "60102",
+    "precip": 5,
+    "tWet": 11,
+    "rh": 89,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "60216",
+    "precip": 11.5,
+    "tWet": 11.2,
+    "rh": 92,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-10",
+    "sid": "63071",
+    "precip": 9.5,
+    "tWet": 8.4,
+    "rh": 100,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "14163",
+    "precip": 5.5,
+    "tWet": -0.2,
+    "rh": 76,
+    "obsSnow": 6,
+    "cmPerMm": 1.09
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "16091",
+    "precip": 7,
+    "tWet": 0.5,
+    "rh": 85,
+    "obsSnow": 5,
+    "cmPerMm": 0.71
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "33226",
+    "precip": 7.5,
+    "tWet": 0.3,
+    "rh": 98,
+    "obsSnow": 7,
+    "cmPerMm": 0.93
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "33421",
+    "precip": 6,
+    "tWet": 0.7,
+    "rh": 95,
+    "obsSnow": 6,
+    "cmPerMm": 1
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "34096",
+    "precip": 7,
+    "tWet": 0,
+    "rh": 98,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "34311",
+    "precip": 6.5,
+    "tWet": 0.1,
+    "rh": 100,
+    "obsSnow": 1,
+    "cmPerMm": 0.15
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "35361",
+    "precip": 6.5,
+    "tWet": 0.1,
+    "rh": 98,
+    "obsSnow": 1,
+    "cmPerMm": 0.15
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "54236",
+    "precip": 5,
+    "tWet": 8.7,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "54421",
+    "precip": 6.5,
+    "tWet": 5.7,
+    "rh": 100,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "54501",
+    "precip": 8.5,
+    "tWet": 8.6,
+    "rh": 99,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "54566",
+    "precip": 9,
+    "tWet": 7.5,
+    "rh": 99,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "54616",
+    "precip": 6.5,
+    "tWet": 8.2,
+    "rh": 98,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "54661",
+    "precip": 7,
+    "tWet": 8.5,
+    "rh": 95,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "54676",
+    "precip": 7,
+    "tWet": 8.2,
+    "rh": 96,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "54721",
+    "precip": 20.5,
+    "tWet": 9.6,
+    "rh": 96,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "54836",
+    "precip": 5,
+    "tWet": 7.9,
+    "rh": 95,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "55022",
+    "precip": 25,
+    "tWet": 10.2,
+    "rh": 99,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "55091",
+    "precip": 12,
+    "tWet": 10.3,
+    "rh": 97,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "55141",
+    "precip": 13.5,
+    "tWet": 9.6,
+    "rh": 99,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "55151",
+    "precip": 12,
+    "tWet": 9.9,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "56146",
+    "precip": 9,
+    "tWet": 10.4,
+    "rh": 100,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "56286",
+    "precip": 5,
+    "tWet": 9.9,
+    "rh": 95,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "57121",
+    "precip": 6,
+    "tWet": 10,
+    "rh": 91,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-11",
+    "sid": "57317",
+    "precip": 6,
+    "tWet": 12.2,
+    "rh": 90,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-12",
+    "sid": "14163",
+    "precip": 6,
+    "tWet": -1.3,
+    "rh": 90,
+    "obsSnow": 11,
+    "cmPerMm": 1.83
+   },
+   {
+    "date": "2026-12-12",
+    "sid": "16091",
+    "precip": 9.5,
+    "tWet": -1.3,
+    "rh": 84,
+    "obsSnow": 11,
+    "cmPerMm": 1.16
+   },
+   {
+    "date": "2026-12-12",
+    "sid": "16217",
+    "precip": 5,
+    "tWet": -2.9,
+    "rh": 86,
+    "obsSnow": 10,
+    "cmPerMm": 2
+   },
+   {
+    "date": "2026-12-12",
+    "sid": "31482",
+    "precip": 7,
+    "tWet": -2.7,
+    "rh": 98,
+    "obsSnow": 6,
+    "cmPerMm": 0.86
+   },
+   {
+    "date": "2026-12-12",
+    "sid": "35552",
+    "precip": 7.5,
+    "tWet": 4,
+    "rh": 98,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-12",
+    "sid": "54191",
+    "precip": 5,
+    "tWet": 7.2,
+    "rh": 96,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-12",
+    "sid": "54236",
+    "precip": 8,
+    "tWet": 7.4,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-12",
+    "sid": "54501",
+    "precip": 9,
+    "tWet": 8.4,
+    "rh": 98,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-12",
+    "sid": "54661",
+    "precip": 5,
+    "tWet": 7.2,
+    "rh": 93,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-12",
+    "sid": "54721",
+    "precip": 15,
+    "tWet": 8.1,
+    "rh": 92,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-12",
+    "sid": "54816",
+    "precip": 11.5,
+    "tWet": 5.2,
+    "rh": 88,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-12",
+    "sid": "54836",
+    "precip": 9,
+    "tWet": 4.3,
+    "rh": 97,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-12",
+    "sid": "54841",
+    "precip": 12.5,
+    "tWet": 5.6,
+    "rh": 88,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-12",
+    "sid": "55022",
+    "precip": 7,
+    "tWet": 9.6,
+    "rh": 83,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-12",
+    "sid": "56146",
+    "precip": 11.5,
+    "tWet": 8.7,
+    "rh": 100,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   }
+  ]
+ }
+}
