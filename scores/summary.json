@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T21:17:40.158Z",
+ "updated": "2026-12-13T21:47:35.194Z",
  "observedDays": 10,
  "from": "2026-12-03",
  "to": "2026-12-13",
@@ -1849,7 +1849,7 @@
    "forecastCm": 37,
    "rawRatio": 2.1,
    "tempPairs": 12,
-   "rawTempDiff": 1
+   "rawTempDiff": 0.9
   },
   "ng_madarao": {
    "pfactor": 1,
@@ -1864,15 +1864,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.6
+     "meanDiff": -0.5
     },
     {
      "level": "mid",
-     "meanDiff": 0.8
+     "meanDiff": 0.9
     },
     {
      "level": "top",
-     "meanDiff": 2
+     "meanDiff": 2.1
     }
    ],
    "depthRise": {
@@ -1924,7 +1924,7 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0
+     "meanDiff": 0.1
     },
     {
      "level": "base",
@@ -1962,7 +1962,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 5.8
+     "meanDiff": 5.7
     }
    ],
    "depthRise": {
@@ -2171,7 +2171,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0.4
+     "meanDiff": 0.3
     },
     {
      "level": "mid",
@@ -2371,7 +2371,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.2
+     "meanDiff": -0.1
     },
     {
      "level": "mid",
@@ -2379,7 +2379,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 2.3
+     "meanDiff": 2.4
     }
    ]
   },
@@ -3906,14 +3906,14 @@
   "misses": [
    {
     "id": "kokusai",
-    "at": "2026-12-14 06:17",
+    "at": "2026-12-14 06:47",
     "obs": 15,
     "fc": 1.9,
     "temp": -8.2
    },
    {
     "id": "ng_shiga_yokoteyama",
-    "at": "2026-12-14 06:17",
+    "at": "2026-12-14 06:47",
     "obs": 0,
     "fc": 8.5,
     "fcTop": 8.7,
@@ -3923,7 +3923,7 @@
    },
    {
     "id": "ng_shiga_shibutoge",
-    "at": "2026-12-14 06:17",
+    "at": "2026-12-14 06:47",
     "obs": 0,
     "fc": 8.6,
     "fcTop": 8.7,
@@ -3933,7 +3933,7 @@
    },
    {
     "id": "ng_shiga_kumanoyu",
-    "at": "2026-12-14 06:17",
+    "at": "2026-12-14 06:47",
     "obs": 0,
     "fc": 8.3,
     "fcTop": 8.4,
@@ -3943,7 +3943,7 @@
    },
    {
     "id": "ng_shiga_ichinose",
-    "at": "2026-12-14 06:17",
+    "at": "2026-12-14 06:47",
     "obs": 0,
     "fc": 8,
     "fcTop": 8,
@@ -3953,7 +3953,7 @@
    },
    {
     "id": "kiroro",
-    "at": "2026-12-14 06:17",
+    "at": "2026-12-14 06:47",
     "obs": 15,
     "fc": 2,
     "temp": -6
