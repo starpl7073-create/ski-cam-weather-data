@@ -181,22 +181,27 @@ export async function build({ points, out = OUT, res = RES, force = FORCE, fetch
     const point = series[i];
     let entry = { id: ids[i], run: runIso, z: Math.round(point.z), grid: point.grid, ...hourlyAtGrid(point, steps, runMs) };
     if (tail?.[i]) entry = appendTail(entry, tail[i], gfsRun);
-    // Hokkaido's Sea of Japan side in a cold outbreak (850 hPa <= -12 °C): the learned band multiplier on those
-    // hours; `preg` marks them so the scoring can undo it (rawEntry)
-    const rf = calibration?.regimes?.[REGIME.name]?.factor;
-    if (inRegimeBox(points[ids[i]]) && Number.isFinite(rf) && rf > 1 && rf <= REGIME.max) {
-      const cold = regimeHours(entry);
-      if (cold) {
-        const preg = entry.p.map((_, k) => (cold[k] ? 1 : 0));
-        if (preg.some(Boolean)) entry = { ...entry, regime: { name: REGIME.name, factor: rf }, preg, p: entry.p.map((v, k) => (preg[k] && Number.isFinite(v) ? Math.round(v * rf) : v)) };
-      }
-    }
-    // learned corrections (scores/calibration.json): the resort's own (from its reports) win over the region's.
-    // The scoring undoes them, so they never learn from themselves.
+    // learned corrections (scores/calibration.json), undone by the scoring so they never learn from themselves.
+    // Hokkaido: its snow misses come from the Sea of Japan bands in cold outbreaks (AMeDAS Dec 6-12: west side
+    // on cold days 1.54, east side 0.91), so the region-wide factor is not spread over the whole island: points
+    // of the west box get max(own, region, regime) on their cold hours (850 hPa <= -12 °C), their own factor
+    // (or none) otherwise; points outside the box only their own.
     const own = calibration?.resorts?.[ids[i]];
-    const factor = Number.isFinite(own?.pfactor) ? own.pfactor : calibration?.regions?.[regionOf(points[ids[i]])]?.factor;
-    if (Number.isFinite(factor) && factor !== 1 && factor >= 0.5 && factor <= 2.5) {
-      entry = { ...entry, pfactor: factor, p: entry.p.map(v => Math.round(v * factor)) };
+    const region = regionOf(points[ids[i]]);
+    const ok = f => Number.isFinite(f) && f >= 0.5 && f <= 2.5;
+    let base = ok(own?.pfactor) ? own.pfactor : region === 'hokkaido' ? 1 : calibration?.regions?.[region]?.factor;
+    if (!ok(base)) base = 1;
+    if (base !== 1) entry = { ...entry, pfactor: base, p: entry.p.map(v => Math.round(v * base)) };
+    if (region === 'hokkaido' && inRegimeBox(points[ids[i]])) {
+      const regionF = calibration?.regions?.hokkaido?.factor, regimeF = calibration?.regimes?.[REGIME.name]?.factor;
+      const cold = Math.min(REGIME.max, Math.max(base, ok(regionF) ? regionF : 1, ok(regimeF) ? regimeF : 1));
+      const hours = regimeHours(entry);
+      if (hours && cold > base) {
+        const extra = Math.round(cold / base * 1000) / 1000;
+        const preg = entry.p.map((_, k) => (hours[k] ? 1 : 0));
+        if (preg.some(Boolean)) entry = { ...entry, regime: { name: REGIME.name, factor: extra, total: Math.round(cold * 100) / 100 }, preg,
+          p: entry.p.map((v, k) => (preg[k] && Number.isFinite(v) ? Math.round(v * extra) : v)) };
+      }
     }
     const tbias = own?.tbias;
     if (Number.isFinite(tbias) && tbias !== 0 && Math.abs(tbias) <= 3) {

@@ -171,14 +171,15 @@ test('factory applies the learned factor to precipitation and records it', async
   const out = await mkdtemp(join(tmpdir(), 'fc-'));
   const ecmwf = fakeEcmwf();
   const points = { kiroro: [43.069, 140.989], yongpyong: [37.646, 128.681] };
-  const calibration = { regions: { hokkaido: { factor: 1.2 }, korea: { factor: 1 } } };
+  const calibration = { regions: { hokkaido: { factor: 1.2 }, korea: { factor: 1.2 } } };
   await build({ points, out, fetchImpl: ecmwf.fetchImpl, now: Date.parse('2026-12-08T09:00:00Z'), runId: undefined, calibration });
   const k = JSON.parse(await readFile(join(out, 'ecmwf', 'kiroro.json'), 'utf8'));
   const y = JSON.parse(await readFile(join(out, 'ecmwf', 'yongpyong.json'), 'utf8'));
-  assert.equal(k.pfactor, 1.2);
-  assert.equal(k.p[0], 60);
-  assert.equal(y.pfactor, undefined);
-  assert.equal(y.p[0], 50);
+  // Hokkaido's region factor is not spread over all hours (only the cold-outbreak hours of the west box get it)
+  assert.equal(k.pfactor, undefined);
+  assert.equal(k.p[0], 50);
+  assert.equal(y.pfactor, 1.2);
+  assert.equal(y.p[0], 60);
 });
 
 test('resort reports: morning snapshot, paired with the run before, factor and temperature bias learned', async () => {
