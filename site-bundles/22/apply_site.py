@@ -6,7 +6,7 @@ usage: python apply_site.py <repo root>"""
 import sys, pathlib, shutil
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
 here = pathlib.Path(__file__).resolve().parent
-TAG = '<script src="/factory-phase.js?v=1"></script>'
+TAG = '<script src="/factory-phase.js?v=3"></script>'
 done = 0
 for page in [root / 'index.html', root / 'dist' / 'index.html']:
     if not page.exists():

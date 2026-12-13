@@ -38,7 +38,7 @@
         if (h.s >= 50 && !SNOW(w._omCode)) w.weather_code = mm >= 2 ? 75 : mm >= 0.5 ? 73 : 71;
         else if (h.s <= 20 && SNOW(w._omCode)) w.weather_code = mm >= 2 ? 65 : mm >= 0.5 ? 63 : 61;
       }
-      w._weather_source = 'SNOW EYE';
+      w._factoryNow = true; // no visible source line: the factory is the site's own forecast (a visible line stays for the MET Norway backup only)
     }
     return original.call(this, id, ...rest);
   };
