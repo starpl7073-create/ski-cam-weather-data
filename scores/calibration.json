@@ -60,8 +60,8 @@
  },
  "regimes": {
   "hokkaidoWestCold": {
-   "factor": 1.5,
-   "source": "seed (Dec 6-12 cold days, AMeDAS 218 vs 141 cm)"
+   "factor": 2.0,
+   "source": "learned: 14 AMeDAS station-days in the box, 75 vs 24 cm (raw 3.06), shrink 15"
   }
  },
  "resorts": {

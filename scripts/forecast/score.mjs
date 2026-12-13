@@ -202,7 +202,9 @@ export function resortPairs(forecasts, resortObserved, levels) {
         const w = forecastWindow(f, endMs, Number.isFinite(o.hours) ? o.hours : 24, hOf(1), true);
         const r1 = v => Math.round(v * 10) / 10;
         if (w !== null) p.snow.push({ at: o.at, obs: o.snow24, fc: r1(w.snow), ...(o.level ? { level: o.level } : {}),
-          ...(o.manual ? { manual: true } : {}), ...(o.kind ? { kind: o.kind } : {}), ...(Number.isFinite(o.depthNow) ? { depth: o.depthNow } : {}), ...(o.wet ? { wet: true } : {}),
+          ...(o.manual ? { manual: true } : {}), ...(o.kind ? { kind: o.kind } : {}), ...(Number.isFinite(o.depthNow) ? { depth: o.depthNow } : {}),
+          // a depth with no stated place may be the summit's (Ryuo, Dec 10: +20 cm; top 7.5, mid 1.2 forecast)
+          ...(o.kind === 'depth_rise' ? { fcTop: r1(forecastWindow(f, endMs, 24, lv[0]) ?? 0), fcBase: r1(forecastWindow(f, endMs, 24, lv[2]) ?? 0) } : {}), ...(o.wet ? { wet: true } : {}),
           ...(Number.isFinite(o.temp) ? { temp: o.temp } : {}),
           // how much fell: snow worked out from the measured precipitation, and the water amounts side by side
           ...(Number.isFinite(o.fell) ? { fell: o.fell, precipObs: o.precip24, precipFc: r1(w.precip) } : {}) });
@@ -257,12 +259,32 @@ export function auditResorts(pairs, learned, levels) {
   const misses = [];
   for (const [id, p] of Object.entries(pairs)) for (const x of p.snow) {
     if (x.kind === 'depth_rise' && learned[id]?.depthFrozen) continue;
-    if (Math.max(x.obs, x.fc) >= 5 && (x.obs >= 3 * Math.max(x.fc, 0.5) || x.fc >= 3 * Math.max(x.obs, 0.5)))
-      misses.push({ id, at: x.at, obs: x.obs, fc: x.fc, ...(x.kind ? { kind: x.kind } : {}), ...(Number.isFinite(x.temp) ? { temp: x.temp } : {}) });
+    const lo = Math.min(x.fc, x.fcTop ?? x.fc, x.fcBase ?? x.fc), hi = Math.max(x.fc, x.fcTop ?? x.fc, x.fcBase ?? x.fc);
+    if (Math.max(x.obs, hi) >= 5 && (x.obs >= 3 * Math.max(hi, 0.5) || lo >= 3 * Math.max(x.obs, 0.5)))
+      misses.push({ id, at: x.at, obs: x.obs, fc: x.fc, ...(x.fcTop !== undefined ? { fcTop: x.fcTop, fcBase: x.fcBase } : {}), ...(x.kind ? { kind: x.kind } : {}), ...(Number.isFinite(x.temp) ? { temp: x.temp } : {}) });
   }
   misses.sort((a, b) => (a.at < b.at ? 1 : -1));
   return { rule: 'misses: obs or forecast >= 5 cm and one at least 3x the other', resortsWithoutData: noData.length,
     resortsWithData: Object.keys(levels).length - noData.length, flagged, misses: misses.slice(0, 40) };
+}
+// AMeDAS stations at 800 m and up: forecast daily mean temperature minus observed, lead 1 (for reading; the
+// slope temperature above the model ground comes from the free atmosphere, which mountain surfaces can beat)
+export function mountainTemp(forecasts, weather, minAlt = 800) {
+  const best = {};
+  for (const f of [...forecasts].sort((a, b) => (a.run < b.run ? -1 : 1))) {
+    for (const [sid, st] of Object.entries(f.stations || {})) {
+      if (!(st.alt >= minAlt)) continue;
+      for (const [date, d] of Object.entries(st.days || {})) {
+        const lead = (Date.parse(date + 'T00:00:00+09:00') - Date.parse(f.run)) / 86400000;
+        if (lead >= 0.3 && lead <= 1.5 && Number.isFinite(d[3])) best[sid + date] = { sid, date, name: st.name, alt: st.alt, fc: d[3] };
+      }
+    }
+  }
+  const rows = Object.values(best).map(r => ({ ...r, obs: weather?.[r.date]?.[r.sid]?.tMean })).filter(r => Number.isFinite(r.obs));
+  const err = rows.map(r => r.fc - r.obs);
+  return { rule: `stations >= ${minAlt} m, forecast mean - observed mean, lead 1`, stationDays: rows.length,
+    meanErr: err.length ? Math.round(err.reduce((a, v) => a + v, 0) / err.length * 10) / 10 : null,
+    rows: rows.sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 30).map(r => ({ date: r.date, name: r.name, alt: r.alt, obs: r.obs, fc: r.fc })) };
 }
 const isDepthKind = kind => kind === 'kma_depth' || kind === 'depth_rise';
 // a thermometer that shows the same number day after day while the forecast swings is a placeholder
@@ -325,7 +347,7 @@ export function learnResorts(pairs) {
 // gives a third to a half of: Dec 9 117 vs 72 cm, Dec 12 95 vs 43 cm (AMeDAS), Hirafu 10 vs 3, Kiroro 15 vs 2.
 // Hours whose 850 hPa temperature is at or below -12 °C at a point of this box get the learned multiplier.
 export const REGIME = { name: 'hokkaidoWestCold', t850: -12, box: { latMin: 42.3, lonMax: 142.3, latMinAll: 41.4 },
-  seed: 1.5, min: 1, max: 2.2, minDays: 10, shrink: 40 };
+  seed: 1.5, min: 1, max: 2.2, minDays: 10, shrink: 15 };
 export const inRegimeBox = ([lat, lon]) => lat >= REGIME.box.latMin && lon <= REGIME.box.lonMax;
 // cold flag per hour from the 850 hPa temperature of an entry (0.1 °C units)
 export function regimeHours(entry) {
@@ -569,13 +591,14 @@ async function observe({ now = Date.now(), days = Number(process.env.OBSERVE_DAY
   summary.resortRule = RESORT_RULE;
   summary.regionsFromResorts = learnRegionsFromResorts(rPairs, points);
   summary.amedasRatioDiagnostic = summary.learnedFactors; // not applied
+  const weather = {};
   try {
-    const weather = {};
     for (const f of (await readdir(join(SCORES, 'weather'))).sort()) { const w = await readJson(join(SCORES, 'weather', f)); weather[w.date] = w.stations; }
     summary.phaseCheck = phaseCheck(forecasts, observed, weather); // for reading: snow or rain, and our temperature error on wet days
   } catch (error) { log('phase check skipped: ' + error.message); }
   summary.regime = learnRegime(forecasts, observed, points);
   summary.audit = auditResorts(rPairs, summary.resorts, levels);
+  try { summary.audit.mountainTemp = mountainTemp(forecasts, weather); } catch (error) { log('mountain check skipped: ' + error.message); }
   delete summary.learnedFactors;
   await writeFile(join(SCORES, 'summary.json'), JSON.stringify(summary, null, 1));
   // what the factory applies on its next build

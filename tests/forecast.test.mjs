@@ -498,7 +498,7 @@ test('Hokkaido west cold outbreak: multiplier on cold hours, undone for scoring,
   const stations = Object.fromEntries(Array.from({ length: 20 }, (_, k) => ['s' + k, { resort: 'kiroro', days: { '2026-12-12': [5, 4, -9, -6, -6, 12] } }]));
   const observed = { '2026-12-12': Object.fromEntries(Object.keys(stations).map(k => [k, 10])) };
   const r = learnRegime([{ run: '2026-12-11T12:00:00.000Z', stations }], observed, points);
-  assert.equal(r.stationDays, 20); assert.equal(r.factor, 1.33); assert.equal(r.source, 'learned');
+  assert.equal(r.stationDays, 20); assert.equal(r.factor, 1.57); assert.equal(r.source, 'learned');
 });
 
 test('stuck thermometer and frozen depth are left out', async () => {
