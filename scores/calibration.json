@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T07:43:32.387Z",
+ "updated": "2026-12-13T08:12:36.349Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -10,12 +10,12 @@
  "note": "Per resort: precipitation multiplier and temperature bias from the resort's own reports. Per region (resorts without reports): multiplier from the reporting resorts of the region. AMeDAS is scored but not applied.",
  "regions": {
   "hokkaido": {
-   "factor": 1.94,
-   "raw": 3.11,
+   "factor": 1.57,
+   "raw": 2.27,
    "pairs": 12,
    "resorts": 5,
-   "observedCm": 110,
-   "forecastCm": 35
+   "observedCm": 90,
+   "forecastCm": 40
   },
   "tohoku": {
    "factor": 1,
@@ -67,7 +67,7 @@
  "resorts": {
   "gt_oze_iwakura": {
    "pfactor": 1,
-   "tbias": -0.3
+   "tbias": -0.4
   },
   "kiroro": {
    "pfactor": 1.45,
