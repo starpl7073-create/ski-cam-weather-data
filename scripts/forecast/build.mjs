@@ -197,7 +197,7 @@ export function checkPoint(entry) {
 
 export async function build({ points, out = OUT, res = RES, force = FORCE, fetchImpl = fetch, now = Date.now(),
   runId = process.env.ECMWF_RUN, concurrency = Number(process.env.ECMWF_CONCURRENCY || 4), calibration = null, gfs = process.env.GFS_TAIL !== 'off',
-  gfsFetch = fetchImpl, useMsm = process.env.MSM_BLEND !== 'off', msmFetch = fetch } = {}) {
+  gfsFetch = fetchImpl, useMsm = process.env.MSM_BLEND === 'on', msmFetch = fetch } = {}) {
   const OUT = out, RES = res, FORCE = force;
   const ids = Object.keys(points);
   const run = runId
