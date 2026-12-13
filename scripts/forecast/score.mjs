@@ -178,8 +178,17 @@ function forecastAt(f, ms, height) {
 export function resortPairs(forecasts, resortObserved, levels) {
   const runs = forecasts.filter(f => f.resorts).sort((a, b) => (a.run < b.run ? 1 : -1)); // newest first
   const pairs = {};
-  for (const day of Object.values(resortObserved)) {
-    for (const [id, o] of Object.entries(day)) {
+  // resorts that post only the depth: the rise from the previous morning is new snow read low (settling), scored
+  // as kind 'depth_rise' beside the others but never used for a factor
+  const prevDepth = {};
+  for (const [date, day] of Object.entries(resortObserved).sort(([a], [b]) => (a < b ? -1 : 1))) {
+    for (const [id, o0] of Object.entries(day)) {
+      let o = o0;
+      const prev = prevDepth[id];
+      if (Number.isFinite(o.depth)) prevDepth[id] = { date, depth: o.depth, depthAt: o.depthAt };
+      if (!Number.isFinite(o.snow24) && Number.isFinite(o.depth) && prev && prev.depthAt === o.depthAt
+        && Date.parse(date) - Date.parse(prev.date) === 86400000)
+        o = { ...o, snow24: Math.max(0, o.depth - prev.depth), kind: 'depth_rise', depthNow: o.depth, ...(o.depthAt === 'top' ? { level: 'top' } : {}) };
       const lv = levels[id];
       if (!lv || !o.at) continue;
       const endMs = at(o.at);
@@ -193,7 +202,7 @@ export function resortPairs(forecasts, resortObserved, levels) {
         const w = forecastWindow(f, endMs, Number.isFinite(o.hours) ? o.hours : 24, hOf(1), true);
         const r1 = v => Math.round(v * 10) / 10;
         if (w !== null) p.snow.push({ at: o.at, obs: o.snow24, fc: r1(w.snow), ...(o.level ? { level: o.level } : {}),
-          ...(o.manual ? { manual: true } : {}), ...(o.kind ? { kind: o.kind } : {}), ...(o.wet ? { wet: true } : {}),
+          ...(o.manual ? { manual: true } : {}), ...(o.kind ? { kind: o.kind } : {}), ...(Number.isFinite(o.depthNow) ? { depth: o.depthNow } : {}), ...(o.wet ? { wet: true } : {}),
           ...(Number.isFinite(o.temp) ? { temp: o.temp } : {}),
           // how much fell: snow worked out from the measured precipitation, and the water amounts side by side
           ...(Number.isFinite(o.fell) ? { fell: o.fell, precipObs: o.precip24, precipFc: r1(w.precip) } : {}) });
@@ -222,7 +231,7 @@ export function learnRegionsFromResorts(pairs, points) {
   for (const [id, { snow }] of Object.entries(pairs)) {
     if (!points[id]) continue;
     const g = (groups[regionOf(points[id])] ??= { n: 0, obs: 0, fc: 0, resorts: 0 });
-    const snowy = snow.filter(x => x.obs >= RESORT_RULE.snowyCm || x.fc >= RESORT_RULE.snowyCm);
+    const snowy = snow.filter(x => !isDepthKind(x.kind) && (x.obs >= RESORT_RULE.snowyCm || x.fc >= RESORT_RULE.snowyCm));
     if (snowy.length) g.resorts++;
     for (const x of snowy) { g.n++; g.obs += x.obs; g.fc += x.fc; }
   }
@@ -238,13 +247,21 @@ export function learnRegionsFromResorts(pairs, points) {
   return out;
 }
 
+const isDepthKind = kind => kind === 'kma_depth' || kind === 'depth_rise';
+// a thermometer that shows the same number day after day while the forecast swings is a placeholder
+// (Shiga Shibutoge, Dec 10-13: 4, 4, 4, 4 °C, closed with no snow): its readings are left out
+export function stuckThermometer(readings) {
+  if (readings.length < 4) return false;
+  const o = readings.map(x => x.obs), f = readings.map(x => x.fc);
+  return Math.max(...o) - Math.min(...o) <= 1 && Math.max(...f) - Math.min(...f) >= 4;
+}
 export function learnResorts(pairs) {
   const out = {};
   for (const [id, { snow, temp }] of Object.entries(pairs)) {
     // snow-depth increase (Korean stations) reads low in settling snow: scored, but it does not set the factor
     // above freezing at the report, a miss is rain against snow, not too much or too little precipitation
     // (Madarao, Dec 10-13: 0 cm at +0.1..+3.9 °C against 13 cm forecast): those days do not set the factor
-    const candidates = snow.filter(x => x.kind !== 'kma_depth' && (x.obs >= RESORT_RULE.snowyCm || x.fc >= RESORT_RULE.snowyCm));
+    const candidates = snow.filter(x => !isDepthKind(x.kind) && (x.obs >= RESORT_RULE.snowyCm || x.fc >= RESORT_RULE.snowyCm));
     const snowy = candidates.filter(x => !(Number.isFinite(x.temp) && x.temp > 0));
     const phaseDays = candidates.length - snowy.length;
     const sumO = snowy.reduce((a, x) => a + x.obs, 0), sumF = snowy.reduce((a, x) => a + x.fc, 0);
@@ -256,8 +273,13 @@ export function learnResorts(pairs) {
     }
     // the bias is learned only from readings whose height is known (base with a separate summit reading, the summit
     // reading itself, or a KMA station); for the others, report the height they fit best and leave them out
-    const known = temp.filter(x => x.level);
-    const unknown = temp.filter(x => !x.level && Number.isFinite(x.fcTop));
+    const stuck = stuckThermometer(temp);
+    const known = stuck ? [] : temp.filter(x => x.level);
+    const unknown = stuck ? [] : temp.filter(x => !x.level && Number.isFinite(x.fcTop));
+    // a depth that never moves (Shiga, Dec 9-13: 20, 30, 30 cm every day, areas not open yet) is not being measured
+    const rises0 = snow.filter(x => x.kind === 'depth_rise');
+    const depthFrozen = rises0.length >= 3 && new Set(rises0.map(x => x.depth)).size === 1;
+    const rises = depthFrozen ? [] : rises0;
     const fit = unknown.length ? ['top', 'mid', 'base'].map(lvl => {
       const key = { top: 'fcTop', mid: 'fcMid', base: 'fc' }[lvl];
       const d = unknown.map(x => x.obs - x[key]);
@@ -269,7 +291,10 @@ export function learnResorts(pairs) {
     out[id] = { pfactor: Math.round(pfactor * 100) / 100, tbias: Math.round(tbias * 10) / 10,
       snowyPairs: snowy.length, ...(phaseDays ? { aboveFreezingDays: phaseDays } : {}), observedCm: Math.round(sumO), forecastCm: Math.round(sumF), rawRatio: raw === null ? null : Math.round(raw * 100) / 100,
       tempPairs: diffs.length, rawTempDiff: diffs.length ? Math.round(mean * 10) / 10 : null,
-      ...(fit ? { unknownHeightReadings: unknown.length, thermometerFits: fit } : {}) };
+      ...(fit ? { unknownHeightReadings: unknown.length, thermometerFits: fit } : {}),
+      ...(stuck ? { stuckThermometer: temp.length } : {}), ...(depthFrozen ? { depthFrozen: rises0.length } : {}),
+      ...(rises.length ? { depthRise: { days: rises.length, observedCm: Math.round(rises.reduce((a, x) => a + x.obs, 0)),
+        forecastCm: Math.round(rises.reduce((a, x) => a + x.fc, 0)) } } : {}) };
   }
   return out;
 }
@@ -571,8 +596,10 @@ export function collectReports(weather, now = Date.now()) {
     // otherwise unknown (a summit, mid-mountain or valley reading all look the same). A summit-only page
     // (Asahidake's Sugatami station) gives just the top.
     const tempTop = Number.isFinite(r.top_temperature_c) && Math.abs(r.top_temperature_c) <= 40 ? r.top_temperature_c : null;
-    if (snow24 === null && temp === null && tempTop === null) continue;
-    (byDate[stamp.slice(0, 10)] ??= {})[id] = { at: stamp, snow24, temp, ...(Number.isFinite(r.measure_height_m) ? { height: r.measure_height_m } : {}), ...(tempTop !== null ? { tempTop, ...(temp !== null ? { tempLevel: 'base' } : {}) } : {}),
+    const depthOk = v => Number.isFinite(v) && v >= 0 && v <= 1000;
+    const depthNow = depthOk(r.snow_depth_cm) ? r.snow_depth_cm : depthOk(r.top_snow_depth_cm) ? r.top_snow_depth_cm : null;
+    if (snow24 === null && temp === null && tempTop === null && depthNow === null) continue;
+    (byDate[stamp.slice(0, 10)] ??= {})[id] = { at: stamp, snow24, temp, ...(depthNow !== null ? { depth: depthNow, depthAt: depthOk(r.snow_depth_cm) ? 'base' : 'top' } : {}), ...(Number.isFinite(r.measure_height_m) ? { height: r.measure_height_m } : {}), ...(tempTop !== null ? { tempTop, ...(temp !== null ? { tempLevel: 'base' } : {}) } : {}),
       source: r.source_name, ...(stamp !== r.reported_at || slipped ? { assumedTime: true } : {}),
       ...(typeof r.fetched_at_jst === 'string' ? { fetched: r.fetched_at_jst } : {}) };
   }

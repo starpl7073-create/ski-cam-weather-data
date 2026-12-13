@@ -500,3 +500,15 @@ test('Hokkaido west cold outbreak: multiplier on cold hours, undone for scoring,
   const r = learnRegime([{ run: '2026-12-11T12:00:00.000Z', stations }], observed, points);
   assert.equal(r.stationDays, 20); assert.equal(r.factor, 1.33); assert.equal(r.source, 'learned');
 });
+
+test('stuck thermometer and frozen depth are left out', async () => {
+  const { stuckThermometer, learnResorts } = await import('../scripts/forecast/score.mjs');
+  const flat = [4, 4, 4, 4].map((obs, i) => ({ obs, fc: [-3, 2, 5, -1][i] }));
+  assert.equal(stuckThermometer(flat), true);
+  assert.equal(stuckThermometer(flat.map((x, i) => ({ ...x, obs: x.fc + 0.5 }))), false);
+  const snow = [0, 0, 0].map((obs, i) => ({ at: `2026-12-1${i} 08:00`, obs, fc: 5, kind: 'depth_rise', depth: 30 }));
+  const out = learnResorts({ a: { snow, temp: [] } }).a;
+  assert.equal(out.depthFrozen, 3);
+  assert.equal(out.depthRise, undefined);
+  assert.equal(out.pfactor, 1);
+});
