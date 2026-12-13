@@ -113,7 +113,9 @@ def hakuba_detail(url):
         return {}
     point, _, temp, _, today = cells[:5]
     num_or_none = lambda v, lo, hi: float(v) if re.fullmatch(r"-?\d+(\.\d+)?", v) and lo <= float(v) <= hi else None
-    out = {"temperature_c": num_or_none(temp, -40, 40), "snowfall_24h_cm": num_or_none(today, 0, 200),
+    # 'today's snowfall' has no stated window (since midnight? since the morning report?), so it is kept apart
+    # from a 24 h figure and not used to learn from until its window is known
+    out = {"temperature_c": num_or_none(temp, -40, 40), "snowfall_today_cm": num_or_none(today, 0, 200),
            "measure_point": point or None}
     if point in HAKUBA_POINT_HEIGHT:
         out["measure_height_m"] = HAKUBA_POINT_HEIGHT[point]
