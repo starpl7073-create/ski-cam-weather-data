@@ -541,6 +541,7 @@ async function observe({ now = Date.now(), days = Number(process.env.OBSERVE_DAY
 }
 
 // Morning reports: one per resort per day (the first report after 05:00 with a clock time), kept as given.
+const isMorning = stamp => { const h = Number(String(stamp).slice(11, 13)); return h >= 5 && h < 12; };
 export function collectReports(weather, now = Date.now()) {
   const byDate = {};
   for (const [id, r] of Object.entries(weather.resorts || {})) {
@@ -664,6 +665,9 @@ async function resorts({ now = Date.now() } = {}) {
     for (const [id, r] of Object.entries(reports)) {
       const old = day.resorts[id];
       if (old && !(r.fetched && (!old.fetched || r.fetched > old.fetched))) continue;
+      // ...but only within the morning: an afternoon page counts from another hour (Hirafu, Dec 13: 07:43 showed
+      // 10 cm, 17:12 showed 0 for '24H') and the forecast is scored against the morning report
+      if (old && isMorning(old.at) && !isMorning(r.at)) continue;
       if (old && JSON.stringify({ ...old, fetched: 0 }) === JSON.stringify({ ...r, fetched: 0 })) continue;
       day.resorts[id] = r; added++;
     }
