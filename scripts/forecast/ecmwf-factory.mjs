@@ -84,14 +84,16 @@ export const PRESSURE_PARAMS = ['t', 'r', 'gh', 'u', 'v'];
 // Collect 2t, 2d, 10 m wind (10u/10v), gusts (10fg) and accumulated tp at every step for every point, plus model
 // orography; with `pressure`, also t/r/gh/u/v on the pressure levels (stored as e.g. 't850').
 export async function collectPoints(points, { date, hour, resolution = '0p1', fetchImpl = fetch, concurrency = 2, log = () => {},
-  pressure = [], gusts = false, maxStep = Infinity } = {}) {
-  const steps = runSteps(hour).filter(step => step <= maxStep);
+  pressure = [], gusts = false, maxStep = Infinity, minStep = 0, sfcParams = ['2t', '2d', 'tp', '10u', '10v'], pressureParams = PRESSURE_PARAMS } = {}) {
+  // minStep > 0 (replays of past runs): step 0 is kept for the orography only
+  const steps = runSteps(hour).filter(step => step <= maxStep && (step >= minStep || step === 0));
   const opts = { fetchImpl };
   const series = points.map(() => ({ z: null, steps: {} }));
   const jobs = [];
   for (const step of steps) {
-    for (const param of ['2t', '2d', 'tp', '10u', '10v', ...(step === 0 ? ['z'] : []), ...(gusts && step > 0 ? ['10fg'] : [])]) jobs.push([step, 'sfc', param, null]);
-    for (const level of pressure) for (const param of PRESSURE_PARAMS) jobs.push([step, 'pl', param, level]);
+    if (step === 0 && minStep > 0) { jobs.push([step, 'sfc', 'z', null]); continue; }
+    for (const param of [...sfcParams, ...(step === 0 ? ['z'] : []), ...(gusts && step > 0 ? ['10fg'] : [])]) jobs.push([step, 'sfc', param, null]);
+    for (const level of pressure) for (const param of pressureParams) jobs.push([step, 'pl', param, level]);
   }
   const indexes = new Map();
   let next = 0, done = 0;
@@ -114,7 +116,7 @@ export async function collectPoints(points, { date, hour, resolution = '0p1', fe
     }
   };
   await Promise.all(Array.from({ length: concurrency }, worker));
-  return { steps, series };
+  return { steps: minStep > 0 ? steps.filter(st => st >= minStep) : steps, series };
 }
 
 const relativeHumidity = (t, td) => Math.min(100, 100 * Math.exp(17.625 * td / (243.04 + td)) / Math.exp(17.625 * t / (243.04 + t)));

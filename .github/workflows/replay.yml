@@ -1,0 +1,43 @@
+name: Replay our factory on past seasons
+
+on:
+  workflow_dispatch:
+    inputs:
+      season:
+        description: "2024-25, 2025-26 or empty for both"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: replay-${{ github.event.inputs.season }}
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test tests/backtest.test.mjs tests/forecast.test.mjs
+      - name: Fetch the archived ECMWF runs (D-1 00 UTC) at the stations
+        env:
+          REPLAY_SEASON: ${{ github.event.inputs.season }}
+          ECMWF_ATTEMPTS: "10"
+        run: node scripts/backtest/replay.mjs fetch
+      - name: Replay and score
+        if: always()
+        run: node scripts/backtest/replay.mjs run
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add backtest
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Replay: our factory on past seasons"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done

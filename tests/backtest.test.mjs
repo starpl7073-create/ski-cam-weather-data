@@ -24,3 +24,18 @@ test('walk forward learns only from earlier days', () => {
   assert.ok(rows[2].factor > rows[1].factor);  // more past, more learned
   assert.ok(score(rows, 'learned').mae < score(rows, 'raw').mae);
 });
+
+test('factory replay: corrections as the build applies them, learned from earlier days only', async () => {
+  const { corrected, replayWalk } = await import('../scripts/backtest/replay.mjs');
+  const n = 30, e = { z: 300, start: '2025-01-01T22:00', t: Array(n).fill(-50), rh: Array(n).fill(95), p: Array(n).fill(50),
+    pl: { levels: [925, 850, 700], gh: [Array(n).fill(700), Array(n).fill(1400), Array(n).fill(2900)], t: [Array(n).fill(-80), Array(n).fill(-130), Array(n).fill(-200)], r: [Array(n).fill(90), Array(n).fill(90), Array(n).fill(90)] } };
+  const c = corrected(e, { factor: 1.5, cold: 2, wc: 0.5, box: true });
+  assert.equal(c.p[0], 100); assert.equal(c.t[0], -55); // cold hour: max(1.5, 2) = 2; wet: -0.5 °C
+  const days = {}, obs = { s: { days: {} } };
+  for (const D of ['2025-01-02', '2025-01-03', '2025-01-04']) {
+    const start = new Date(Date.parse(D + 'T00:00:00Z') - 2 * 3600000).toISOString().slice(0, 13) + ':00';
+    days[D] = { stations: { s: { ...e, start } } }; obs.s.days[D] = { snow: 40, p: 15, t: -5 };
+  }
+  const rows = replayWalk({ s: { lat: 37, lon: 139, alt: 300 } }, obs, days);
+  assert.equal(rows.length, 3); assert.equal(rows[0].factor, 1); assert.ok(rows[2].factor > 1);
+});
