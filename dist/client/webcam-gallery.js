@@ -174,7 +174,7 @@ const resortCameraGallery = {
     ["노지리호 테라스", "Lake Nojiri Terrace", "frame", "https://www.youtube.com/embed/TC8CSCLKrGg"]
   ],
   ng_togakushi: [
-    ["제1주차장", "Parking 1", "frame", "https://skiday.app/w7GhBcSWfKE0GAXVYsxT/869223047442841/embed"],
+    // Parking 1 removed Dec 14: camera 869223047442841 now films Furano (the official Togakushi page links a 404)
     ["제6 쿼드 정상", "Quad 6 summit", "frame", "https://skiday.app/w7GhBcSWfKE0GAXVYsxT/869223047445760/embed"],
     ["제3 쿼드 베이스", "Quad 3 base", "frame", "https://skiday.app/w7GhBcSWfKE0GAXVYsxT/869223046912240/embed"],
     ["D 지점", "Camera D", "frame", "https://skiday.app/w7GhBcSWfKE0GAXVYsxT/869223046914691/embed"]
@@ -288,9 +288,7 @@ const resortCameraGallery = {
   hk_sapporo_moiwayama_ski_resort: [
     ["스키장 전경", "Ski area", "frame", "https://www.youtube.com/embed/m8W5HGisjgU"]
   ],
-  kc_hachikita: [
-    ["스키장 전경", "Ski area", "frame", "https://www.youtube.com/embed/K03B2gGEj0I"]
-  ],
+  // kc_hachikita: YouTube K03B2gGEj0I deleted (Dec 14 check; the official page still embeds it) -> official page only
   mount_racey: [
     ["스키장 전경", "Ski area", "frame", "https://www.youtube.com/embed/mstAFJcoe8E"]
   ],

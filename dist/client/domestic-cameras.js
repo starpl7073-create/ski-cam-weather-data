@@ -59,7 +59,7 @@ const domesticCameras = {
     ko: '알펜시아', en: 'Alpensia', type: 'embed',
     official: 'https://www.alpensia.com/guide/web-cam.do',
     cameras: [
-      ["1", "스키장 전경", "Ski Area", "https://www.youtube.com/embed/kE62d_yM-t8?autoplay=1&mute=1&playsinline=1"]
+      ["1", "스키장 전경", "Ski Area", "https://www.youtube.com/embed/mNElgJ0XYTU?autoplay=1&mute=1&playsinline=1"]
     ]
   },
   high1: {
