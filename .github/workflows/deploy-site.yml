@@ -68,22 +68,65 @@ jobs:
           echo "url=https://snow-eye.$sub.workers.dev" >> "$GITHUB_OUTPUT"
 
       - name: Deploy
-        run: npx wrangler deploy --var SNOW_ALERT_CONTACT:${{ steps.sub.outputs.url }}
+        run: npx wrangler deploy --var SNOW_ALERT_CONTACT:https://snow-eye.pages.dev
 
-      - name: Push-alert keys (create once, never printed)
+      - name: Pages site (snow-eye.pages.dev style address; the Worker above keeps the hourly jobs)
+        id: pages
         run: |
-          if ! npx wrangler secret list --format json | grep -q SNOW_ALERT_PRIVATE_KEY; then
+          set -e
+          # build: static files + the same server code as a _worker.js folder; only /api/* and /mcp run code
+          rm -rf pages && mkdir -p pages/out
+          cp -r dist/client/. pages/out/
+          cp -r dist/server pages/out/_worker.js
+          echo '{"version":1,"include":["/api/*","/mcp"],"exclude":[]}' > pages/out/_routes.json
+          dbid=$(node -e 'const s=require("fs").readFileSync("wrangler.jsonc","utf8");process.stdout.write(s.match(/"database_id": "([^"]+)"/)[1])')
+          api=https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects
+          auth="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          sub_of() { curl -s -H "$auth" $api/$1 | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{process.stdout.write(JSON.parse(s).result?.subdomain||"")}catch{}})'; }
+          name=""
+          for n in snow-eye snoweye snow-eye-ski snoweye-ski; do
+            d=$(sub_of $n)
+            if [ -z "$d" ]; then
+              curl -s -X POST -H "$auth" -H "Content-Type: application/json" --data "{\"name\":\"$n\",\"production_branch\":\"site\"}" $api | head -c 300; echo
+              d=$(sub_of $n)
+            fi
+            echo "$n -> $d"
+            if [ "$d" = "$n.pages.dev" ]; then name=$n; break; fi
+            if [ -n "$d" ]; then
+              owned=$(curl -s -H "$auth" $api/$n | grep -c '"deployment_configs"' || true)
+              # a project we just created whose address got a random suffix: someone else has the name
+              [ "$owned" != "0" ] && curl -s -X DELETE -H "$auth" $api/$n >/dev/null
+            fi
+          done
+          [ -n "$name" ] || { echo "no free pages.dev name"; exit 1; }
+          url=https://$name.pages.dev
+          cat > pages/wrangler.json <<JSON
+          {"name":"$name","pages_build_output_dir":"./out","compatibility_date":"2026-06-01",
+           "d1_databases":[{"binding":"DB","database_name":"snow-eye","database_id":"$dbid"}],
+           "vars":{"SNOW_ALERT_CONTACT":"$url"}}
+          JSON
+          cd pages && npx wrangler pages deploy --branch site --commit-dirty=true
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Push-alert keys (created once, the same pair in the site and the Worker, never printed)
+        run: |
+          name=${{ steps.pages.outputs.name }}
+          if ! npx wrangler pages secret list --project-name $name 2>/dev/null | grep -q SNOW_ALERT_PRIVATE_KEY; then
             node scripts/vapid.mjs > /tmp/vapid.json
-            node -e 'process.stdout.write(require("/tmp/vapid.json").publicKey)' | npx wrangler secret put SNOW_ALERT_PUBLIC_KEY
-            node -e 'process.stdout.write(require("/tmp/vapid.json").privateKey)' | npx wrangler secret put SNOW_ALERT_PRIVATE_KEY
+            for k in PUBLIC PRIVATE; do
+              f=$([ $k = PUBLIC ] && echo publicKey || echo privateKey)
+              node -e "process.stdout.write(require('/tmp/vapid.json').$f)" | npx wrangler secret put SNOW_ALERT_${k}_KEY
+              node -e "process.stdout.write(require('/tmp/vapid.json').$f)" | npx wrangler pages secret put SNOW_ALERT_${k}_KEY --project-name $name
+            done
             rm -f /tmp/vapid.json
           fi
 
       - name: Check the live site
         run: |
-          url=${{ steps.sub.outputs.url }}
-          sleep 10
-          for p in / /factory-phase.js "/api/weather/elevation-grid?id=yongpyong" /api/resort-seasons /api/resort-webcams; do
+          url=${{ steps.pages.outputs.url }}
+          sleep 20
+          for p in / /factory-phase.js "/api/weather/elevation-grid?id=yongpyong&levels=1440,1100,760" /api/resort-seasons /api/resort-webcams; do
             code=$(curl -s -o /tmp/body -w '%{http_code}' "$url$p")
             echo "$code $p $(head -c 160 /tmp/body | tr '\n' ' ')"
           done
