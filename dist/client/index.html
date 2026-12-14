@@ -5450,11 +5450,10 @@ function factorySeasonNote(selected,cutoff,english,coverage){
   const both=own.filter(r=>Number.isFinite(seasonSource.get(r.id).om));
   const a=both.reduce((s,r)=>s+seasonSource.get(r.id).ours,0),b=both.reduce((s,r)=>s+seasonSource.get(r.id).om,0);
   const f=new Date(seasonSource.get(own[0].id).from+9*3600000).toISOString(),c=new Date(cutoff+9*3600000).toISOString();
+  const fd=new Date(seasonSource.get(own[0].id).from+9*3600000-3600000).toISOString();
   return english
-    ? 'SNOW EYE own forecast (snowiest height) · Open-Meteo before '+f.slice(5,10)+' '+f.slice(11,13)+':00 · new snow since Sep 1 through '+c.slice(0,10)+' '+c.slice(11,16)+' · '+coverage+'/'+selected.length+' resorts'
-      +(both.length?' · same hours: SNOW EYE '+a.toFixed(0)+' cm / Open-Meteo '+b.toFixed(0)+' cm ('+both.length+' resorts)':'')
-    : 'SNOW EYE 자체 예보 (가장 많이 온 고도) · '+Number(f.slice(5,7))+'월 '+Number(f.slice(8,10))+'일 '+f.slice(11,13)+'시 이전은 Open-Meteo · 9월 1일부터 '+Number(c.slice(5,7))+'월 '+Number(c.slice(8,10))+'일 '+c.slice(11,16)+'까지 내린 눈 합계 · '+selected.length+'곳 중 '+coverage+'곳 집계'
-      +(both.length?' · 같은 기간 비교 ('+both.length+'곳 합계): SNOW EYE '+a.toFixed(0)+' cm / Open-Meteo '+b.toFixed(0)+' cm':'');
+    ? 'SNOW EYE calculation (snowiest height) · new snow from Sep 1 to '+c.slice(5,10).replace('-','/')+' '+c.slice(11,16)+' · up to '+fd.slice(5,10).replace('-','/')+' it is Open-Meteo, which may read low · '+coverage+' resorts'
+    : 'SNOW EYE 계산 (가장 많이 온 고도) · 9월 1일부터 '+Number(c.slice(5,7))+'월 '+Number(c.slice(8,10))+'일 '+c.slice(11,16)+'까지 내린 눈 합계 · '+Number(fd.slice(5,7))+'월 '+Number(fd.slice(8,10))+'일까지는 Open-Meteo 값이라 적게 잡혔을 수 있어요 · '+coverage+'곳 집계';
 }
 async function loadSeasonSnow(){
   if(document.hidden||navigator.onLine===false)return;
