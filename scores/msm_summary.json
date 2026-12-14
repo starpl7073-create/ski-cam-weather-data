@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-13T14:03:23.819Z",
+ "updated": "2026-12-14T06:29:30.732Z",
  "model": "JMA MSM 5 km via Open-Meteo (jma_msm)",
- "runs": 15,
+ "runs": 16,
  "note": "Scored only: nothing here changes the published forecast.",
  "headToHead": {
   "rule": "raw models, lead 1, same resort and report window; closer = at least 0.5 cm nearer the observation",
@@ -517,6 +517,38 @@
     "msm": 0.2
    }
   ]
+ },
+ "walkForward": {
+  "ecmwf": {
+   "rule": "per-resort precipitation factor learned only from earlier days, applied to the next; snowy = any of the three >= 3 cm",
+   "days": 7,
+   "reportDays": 50,
+   "snowyDays": 27,
+   "observed": 255,
+   "raw": {
+    "total": 124.8,
+    "mae": 6.13
+   },
+   "learned": {
+    "total": 134.4,
+    "mae": 6.14
+   }
+  },
+  "msm": {
+   "rule": "per-resort precipitation factor learned only from earlier days, applied to the next; snowy = any of the three >= 3 cm",
+   "days": 5,
+   "reportDays": 35,
+   "snowyDays": 17,
+   "observed": 160,
+   "raw": {
+    "total": 98.3,
+    "mae": 8.19
+   },
+   "learned": {
+    "total": 129.2,
+    "mae": 9.91
+   }
+  }
  },
  "amedas": {
   "headToHead": {
@@ -1520,11 +1552,11 @@
     "cmPerMm": 1.12
    },
    "<-2": {
-    "days": 16,
-    "precip": 109,
-    "obsSnow": 162,
+    "days": 18,
+    "precip": 131,
+    "obsSnow": 217,
     "fcSnow": 56,
-    "cmPerMm": 1.49
+    "cmPerMm": 1.66
    },
    "0..1": {
     "days": 13,
@@ -1534,8 +1566,8 @@
     "cmPerMm": 0.36
    },
    ">=3": {
-    "days": 244,
-    "precip": 4490,
+    "days": 252,
+    "precip": 4559,
     "obsSnow": 0,
     "fcSnow": 4,
     "cmPerMm": 0
@@ -1555,170 +1587,10 @@
     "cmPerMm": 0.02
    }
   },
-  "wetDays": 298,
+  "wetDays": 308,
   "meanTempErrOnWetDays": 0.1,
   "meanTempErrWhileWet": 0.6,
   "rows": [
-   {
-    "date": "2026-12-10",
-    "sid": "54501",
-    "name": "Nagaoka",
-    "precip": 12.5,
-    "tWet": 7.1,
-    "rh": 95,
-    "obsSnow": 0,
-    "cmPerMm": 0,
-    "fcSnow": 0,
-    "fcPrecip": 2,
-    "fcTemp": 6.2,
-    "tempErr": -0.6,
-    "fcTWet": 6.7,
-    "wetTempErr": -0.4
-   },
-   {
-    "date": "2026-12-10",
-    "sid": "54566",
-    "name": "Sumon",
-    "precip": 8.5,
-    "tWet": 6.4,
-    "rh": 96,
-    "obsSnow": 0,
-    "cmPerMm": 0,
-    "fcSnow": 0,
-    "fcPrecip": 2.4,
-    "fcTemp": 5.7,
-    "tempErr": 0,
-    "fcTWet": 6.6,
-    "wetTempErr": 0.2
-   },
-   {
-    "date": "2026-12-10",
-    "sid": "54616",
-    "name": "Koide",
-    "precip": 7.5,
-    "tWet": 7,
-    "rh": 92,
-    "obsSnow": 0,
-    "cmPerMm": 0,
-    "fcSnow": 0,
-    "fcPrecip": 2.4,
-    "fcTemp": 6.1,
-    "tempErr": -0.7,
-    "fcTWet": 6.1,
-    "wetTempErr": -0.9
-   },
-   {
-    "date": "2026-12-10",
-    "sid": "54661",
-    "name": "Yasuzuka",
-    "precip": 8,
-    "tWet": 6.5,
-    "rh": 88,
-    "obsSnow": 0,
-    "cmPerMm": 0,
-    "fcSnow": 0,
-    "fcPrecip": 3.5,
-    "fcTemp": 6.7,
-    "tempErr": 0.2,
-    "fcTWet": 7.8,
-    "wetTempErr": 1.3
-   },
-   {
-    "date": "2026-12-10",
-    "sid": "54676",
-    "name": "Tokamachi",
-    "precip": 9,
-    "tWet": 6.1,
-    "rh": 91,
-    "obsSnow": 0,
-    "cmPerMm": 0,
-    "fcSnow": 0,
-    "fcPrecip": 2.2,
-    "fcTemp": 5.2,
-    "tempErr": -0.8,
-    "fcTWet": 4.9,
-    "wetTempErr": -1.2
-   },
-   {
-    "date": "2026-12-10",
-    "sid": "54721",
-    "name": "Nou",
-    "precip": 16.5,
-    "tWet": 7.3,
-    "rh": 87,
-    "obsSnow": 0,
-    "cmPerMm": 0,
-    "fcSnow": 0,
-    "fcPrecip": 2.7,
-    "fcTemp": 7.7,
-    "tempErr": 0.4,
-    "fcTWet": 8,
-    "wetTempErr": 0.7
-   },
-   {
-    "date": "2026-12-10",
-    "sid": "54816",
-    "name": "Sekiyama",
-    "precip": 6,
-    "tWet": 5.8,
-    "rh": 88,
-    "obsSnow": 0,
-    "cmPerMm": 0,
-    "fcSnow": 0,
-    "fcPrecip": 2,
-    "fcTemp": 5.9,
-    "tempErr": 0.2,
-    "fcTWet": 6.7,
-    "wetTempErr": 0.9
-   },
-   {
-    "date": "2026-12-10",
-    "sid": "54836",
-    "name": "Tsunan",
-    "precip": 10.5,
-    "tWet": 5.1,
-    "rh": 98,
-    "obsSnow": 0,
-    "cmPerMm": 0,
-    "fcSnow": 0,
-    "fcPrecip": 4.4,
-    "fcTemp": 4.2,
-    "tempErr": -0.4,
-    "fcTWet": 4.9,
-    "wetTempErr": -0.2
-   },
-   {
-    "date": "2026-12-10",
-    "sid": "54841",
-    "name": "Yuzawa",
-    "precip": 6,
-    "tWet": 6.1,
-    "rh": 89,
-    "obsSnow": 0,
-    "cmPerMm": 0,
-    "fcSnow": 0,
-    "fcPrecip": 4,
-    "fcTemp": 6.3,
-    "tempErr": 0.1,
-    "fcTWet": 7.5,
-    "wetTempErr": 1.4
-   },
-   {
-    "date": "2026-12-10",
-    "sid": "55022",
-    "name": "Asahi",
-    "precip": 10,
-    "tWet": 8.4,
-    "rh": 78,
-    "obsSnow": 0,
-    "cmPerMm": 0,
-    "fcSnow": 0,
-    "fcPrecip": 4.6,
-    "fcTemp": 8.6,
-    "tempErr": -0.3,
-    "fcTWet": 9.5,
-    "wetTempErr": 1.1
-   },
    {
     "date": "2026-12-10",
     "sid": "55091",
@@ -2514,6 +2386,96 @@
     "tempErr": 0.4,
     "fcTWet": 9.3,
     "wetTempErr": 0.6
+   },
+   {
+    "date": "2026-12-13",
+    "sid": "15041",
+    "precip": 11,
+    "tWet": -6,
+    "rh": 94,
+    "obsSnow": 30,
+    "cmPerMm": 2.73
+   },
+   {
+    "date": "2026-12-13",
+    "sid": "15356",
+    "precip": 11.5,
+    "tWet": -3,
+    "rh": 84,
+    "obsSnow": 25,
+    "cmPerMm": 2.17
+   },
+   {
+    "date": "2026-12-13",
+    "sid": "56146",
+    "precip": 5.5,
+    "tWet": 7.4,
+    "rh": 94,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-13",
+    "sid": "63071",
+    "precip": 7.5,
+    "tWet": 8.3,
+    "rh": 96,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-13",
+    "sid": "63121",
+    "precip": 6.5,
+    "tWet": 9.6,
+    "rh": 91,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-13",
+    "sid": "66046",
+    "precip": 10,
+    "tWet": 7.3,
+    "rh": 94,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-13",
+    "sid": "66091",
+    "precip": 10,
+    "tWet": 7.1,
+    "rh": 97,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-13",
+    "sid": "66136",
+    "precip": 10.5,
+    "tWet": 9.3,
+    "rh": 88,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-13",
+    "sid": "68276",
+    "precip": 9,
+    "tWet": 9.3,
+    "rh": 87,
+    "obsSnow": 0,
+    "cmPerMm": 0
+   },
+   {
+    "date": "2026-12-13",
+    "sid": "69246",
+    "precip": 10,
+    "tWet": 8.9,
+    "rh": 96,
+    "obsSnow": 0,
+    "cmPerMm": 0
    }
   ]
  }
