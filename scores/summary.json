@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T23:47:21.949Z",
+ "updated": "2026-12-14T00:17:21.442Z",
  "observedDays": 10,
  "from": "2026-12-03",
  "to": "2026-12-13",
@@ -1707,7 +1707,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 1.2
+     "meanDiff": 1.1
     },
     {
      "level": "base",
@@ -1717,7 +1717,7 @@
    "depthRise": {
     "days": 6,
     "observedCm": 15,
-    "forecastCm": 2
+    "forecastCm": 3
    }
   },
   "appi": {
@@ -1833,13 +1833,13 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 1.2,
+   "tbias": 1,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 14,
-   "rawTempDiff": 2
+   "rawTempDiff": 1.8
   },
   "kiroro": {
    "pfactor": 1.39,
@@ -2107,11 +2107,7 @@
      "meanDiff": 1.4
     }
    ],
-   "depthRise": {
-    "days": 6,
-    "observedCm": 0,
-    "forecastCm": 4
-   }
+   "depthFrozen": 6
   },
   "gt_katashina": {
    "pfactor": 1,
@@ -2289,22 +2285,22 @@
    ]
   },
   "hirafu": {
-   "pfactor": 1.27,
+   "pfactor": 1.62,
    "tbias": 0,
    "snowyPairs": 3,
-   "observedCm": 15,
+   "observedCm": 25,
    "forecastCm": 8,
-   "rawRatio": 1.97,
+   "rawRatio": 3.29,
    "tempPairs": 0,
    "rawTempDiff": null
   },
   "niseko": {
-   "pfactor": 1.27,
+   "pfactor": 1.62,
    "tbias": 0,
    "snowyPairs": 3,
-   "observedCm": 15,
+   "observedCm": 25,
    "forecastCm": 8,
-   "rawRatio": 1.97,
+   "rawRatio": 3.29,
    "tempPairs": 0,
    "rawTempDiff": null
   },
@@ -2416,11 +2412,11 @@
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 1,
-   "rawTempDiff": 2.7,
+   "rawTempDiff": 4.6,
    "depthRise": {
     "days": 1,
     "observedCm": 0,
-    "forecastCm": 12
+    "forecastCm": 11
    }
   },
   "alpensia": {
@@ -2844,11 +2840,11 @@
  },
  "regionsFromResorts": {
   "hokkaido": {
-   "factor": 1.66,
-   "raw": 2.06,
+   "factor": 1.78,
+   "raw": 2.24,
    "pairs": 25,
    "resorts": 6,
-   "observedCm": 223,
+   "observedCm": 243,
    "forecastCm": 108
   },
   "tohoku": {
@@ -3922,16 +3918,20 @@
    {
     "id": "ng_shiga_yakebitai",
     "depthFrozen": true
+   },
+   {
+    "id": "ng_sugadaira",
+    "depthFrozen": true
    }
   ],
   "misses": [
    {
     "id": "asahidake",
-    "at": "2026-12-14 08:00",
+    "at": "2026-12-14 09:00",
     "obs": 0,
-    "fc": 11.5,
-    "fcTop": 11.5,
-    "fcBase": 11.5,
+    "fc": 11.3,
+    "fcTop": 11.3,
+    "fcBase": 11.3,
     "kind": "depth_rise"
    },
    {
@@ -4268,14 +4268,14 @@
   "days": 7,
   "reportDays": 50,
   "snowyDays": 26,
-  "observed": 233,
+  "observed": 253,
   "raw": {
    "total": 120.1,
-   "mae": 6
+   "mae": 6.25
   },
   "learned": {
    "total": 129.7,
-   "mae": 6.02
+   "mae": 6.26
   }
  }
 }
