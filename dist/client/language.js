@@ -1213,6 +1213,7 @@ const snowEyeLanguage = (() => {
     ["시간별 보기", "Hourly"],
     ["SNOW EYE 자체 예보", "SNOW EYE forecast"],
     ["Open-Meteo 예보", "Open-Meteo forecast"],
+    ["예보 불러오는 중…", "Loading the forecast…"],
     ["시간대별 강설량", "Hourly snowfall"],
     ["SNOW EYE 자체 예보 · 왼쪽 날짜를 누르면 바뀌어요", "SNOW EYE forecast · tap a day on the left"],
     ["◀ 전날", "◀ Prev"],
