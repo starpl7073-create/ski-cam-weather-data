@@ -82,7 +82,8 @@ async function checkPage(url) {
   const html = r.body ? r.body.toString('utf8') : '';
   const pic = (html.match(/https?:\/\/[^"'\s)]+?\.(?:jpe?g|webp)(?:\?[^"'\s)]*)?/i) || [])[0];
   if (/skiday\.app/.test(url)) {
-    if (!pic) return { ok: false, why: 'camera page without a picture' };
+    // skiday draws the picture by script (checked in a browser on Dec 14); here only the page itself
+    if (!pic) return { ok: true, why: 'skiday page reachable (picture not checkable here)', warn: true };
     const im = await checkImage(pic.replace(/&amp;/g, '&'));
     return { ...im, why: 'skiday camera: ' + im.why, picture: pic };
   }
