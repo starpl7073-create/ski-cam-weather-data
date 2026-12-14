@@ -3,12 +3,13 @@
 //   node scripts/notice.mjs ids                 resorts that already have notices, with their latest date
 //   node scripts/notice.mjs last <resortId>     the latest notice line of one resort
 //   node scripts/notice.mjs add '<json>'        append one notice (season dates copied from the latest line when left out)
-//   node scripts/notice.mjs check               every inline script of the page still parses
+//   node scripts/notice.mjs check               every inline script of the page still parses; server notice list synced
 //   node scripts/notice.mjs batch <n>           the resorts of morning batch n (scripts/notice-watch.json)
 //   node scripts/notice.mjs setpage <id> <url>  remember a resort's official notice page (found by search)
 // A notice: {"id","noticeLabel","source","checkedAt"} (+ optional season, openingDate, closingDate, openedDate).
 // noticeLabel: Korean, short, " · " between parts, starting with the date it is about (e.g. "12/14 ...").
 import { readFileSync, writeFileSync } from 'node:fs';
+import { syncServer } from './notice-server.mjs';
 
 const FILE = new URL('../dist/client/index.html', import.meta.url).pathname;
 const html = () => readFileSync(FILE, 'utf8');
@@ -76,9 +77,12 @@ if (cmd === 'ids') {
   const bad = checkScripts(next);
   if (bad.length) throw new Error('page would break: ' + bad[0]);
   writeFileSync(FILE, next);
+  syncServer(); // the 업데이트 list is served from dist/server/index.js
   console.log('added ' + JSON.stringify(out));
 } else if (cmd === 'check') {
   const bad = checkScripts(s);
+  const sv = syncServer();
+  if (sv.changed) console.log('server notice list was behind the page; synced (' + sv.rows + ' rows)');
   console.log(bad.length ? 'BROKEN: ' + bad.join(' | ') : 'ok');
   process.exit(bad.length ? 1 : 0);
 } else if (cmd === 'batch') {
