@@ -152,13 +152,22 @@ html:lang(en) .elev-grid-date[aria-current="date"] b{font-size:11px;letter-spaci
   .inline-hourly-table th:nth-child(2),.inline-hourly-table td:nth-child(2){text-align:left}
   .inline-hourly-body .hourly-chart{cursor:zoom-in}
 }
-#chartZoom{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;background:#071d33;color:#e8f6ff}
+#chartZoom{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;background:#071d33;color:#e8f6ff;overflow:hidden}
+#chartZoom[open]{display:flex;flex-direction:column}
 #chartZoom::backdrop{background:#000a}
-#chartZoom .cz-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #285778}
-#chartZoom .cz-head button{width:36px;height:36px;border-radius:9px;border:1px solid #80b8d7;background:#eaf5fc;color:#082b49;font-size:18px;font-weight:800}
-#chartZoom .cz-scroll{overflow-x:auto;padding:12px}
-#chartZoom .cz-scroll .hourly-chart{width:1400px;margin:0}
-#chartZoom .cz-scroll .hourly-chart svg{height:292px} /* viewBox 576x120: same proportions, text not stretched */
+#chartZoom .cz-head{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid #285778;flex:none}
+#chartZoom .cz-head button{flex:none;width:34px;height:34px;border-radius:8px;border:1px solid #80b8d7;background:#eaf5fc;color:#082b49;font-size:18px;font-weight:800;line-height:1}
+#chartZoom .cz-title{font-size:15px}
+#chartZoom .cz-body{flex:1;display:grid;grid-template-rows:auto repeat(24,minmax(0,1fr));padding:4px 10px 8px;min-height:0}
+#chartZoom .cz-sum{font-size:12px;color:#b9d3e4;padding:2px 0 4px}
+#chartZoom .cz-row{display:grid;grid-template-columns:34px 44px minmax(0,1fr) 92px;align-items:center;gap:6px;font-size:12px;border-bottom:1px solid #12324f;min-height:0}
+#chartZoom .cz-row.now{background:#12456b}
+#chartZoom .cz-h{color:#9dbbd1}#chartZoom .cz-t{text-align:right;color:#eaf6ff}
+#chartZoom .cz-bars{display:flex;flex-direction:column;justify-content:center;gap:2px;height:100%}
+#chartZoom .cz-bars i{display:block;height:58%;min-height:3px;border-radius:3px;background:#f07c93}
+#chartZoom .cz-bars i.cz-rain{height:22%;background:#5aa9e6}#chartZoom .cz-bars i.cz-rain.sleet{background:#a99be8}
+#chartZoom .cz-bars i[style^="width:0%"]{display:none}
+#chartZoom .cz-v{text-align:right;color:#ffd7df;font-weight:700;white-space:nowrap}#chartZoom .cz-v em{font-style:normal;color:#8cd5ff;font-weight:400}#chartZoom .cz-v em.sleet{color:#c7bcff}
 .forecast-panel{min-width:0;border:1px solid #e2eeea;border-radius:14px;padding:12px;background:#fff}
 .forecast-panel-title{font-size:15px;font-weight:800;color:#254b52;padding:4px 2px 11px;border-bottom:1px solid #e8f0ee;margin-bottom:11px}
 .forecast-panel-title small{display:block;font-size:11px;font-weight:400;color:#789098;margin-top:4px}
@@ -4314,7 +4323,7 @@ elevGridRender=function(){
   if(lastForecastData&&forecastDialog.open&&elevGridState.model?.source==='ecmwf'&&elevGridState.id===selectedForecastResort&&forecastDays.dataset.factory!==activeLocalElevation)renderForecast(lastForecastData);
 };
 /* Hourly view inside the 16-day window: the factory's hours (same as the height grid) for the chosen day and height. */
-let inlineHourlyDate=null;
+let inlineHourlyDate=null,inlineHourlyLast=null;
 function inlineHourlyShow(date,scroll){
   inlineHourlyDate=date;
   forecastDays.querySelectorAll('[data-forecast-date]').forEach(b=>b.classList.toggle('selected',b.dataset.forecastDate===date));
@@ -4346,24 +4355,31 @@ function inlineHourlyRender(){
         '<td>'+(Number.isFinite(h.wind_speed_10m[i])?Math.round(h.wind_speed_10m[i]):'—')+'</td></tr>';
     }).join('');
     const model=hourlyByTime(own,date),hours=[...model.times.keys()].sort();
+    inlineHourlyLast={date,hours:h.time.map(t=>t.slice(11,13)),snow:h.snowfall.map(v=>v||0),rain:h.rain.map(v=>v||0),code:h.weather_code,temp:h.temperature_2m,nowH};
     body.innerHTML=hourlyChart(model,hours,date)+'<table class="inline-hourly-table"><thead><tr><th>시간</th><th>기온</th><th>눈 cm</th><th>비 mm</th><th>바람 m/s</th></tr></thead><tbody>'+rows+'</tbody></table>'+
       '<div class="inline-hourly-total">하루 합계 · 눈 '+snowSum.toFixed(1)+' cm · 비·진눈깨비 '+rainSum.toFixed(1)+' mm (0시~24시)</div><button type="button" class="inline-hourly-more">시간별 창으로 크게 보기</button>';
   }
   body.querySelector('.inline-hourly-more').onclick=()=>openHourly(id,date,'default',activeLocalElevation);
-  body.querySelector('.hourly-chart')?.addEventListener('click',e=>{if(!window.matchMedia('(max-width:680px)').matches)return;e.stopImmediatePropagation();chartZoomOpen(body.querySelector('.hourly-chart'))},true);
+  body.querySelector('.hourly-chart')?.addEventListener('click',e=>{if(!window.matchMedia('(max-width:680px)').matches)return;e.stopImmediatePropagation();chartZoomOpen()},true);
   body.querySelector('.hourly-chart svg')?.addEventListener('click',e=>{const t=e.target.closest('[data-hour]')?.dataset.hour;const row=t&&body.querySelector('tr[data-hour="'+t+'"]');if(row){row.scrollIntoView({block:'center',behavior:'smooth'});row.classList.add('hourly-flash');setTimeout(()=>row.classList.remove('hourly-flash'),1200)}});
   inlineHourlyAlign();
   snowEyeLanguage.translateTree(document.getElementById('inlineHourlyPanel'));
 }
-/* Phone: tapping the hourly chart opens it large (scrolls sideways). */
-function chartZoomOpen(chart){
+/* Phone: tapping the hourly chart opens it on one screen: the 24 hours top to bottom, bars sideways. */
+function chartZoomOpen(){
+  const L=inlineHourlyLast;if(!L)return;
   let d=document.getElementById('chartZoom');
-  if(!d){d=document.createElement('dialog');d.id='chartZoom';d.innerHTML='<div class="cz-head"><b>시간대별 강설량</b><button type="button" aria-label="닫기">✕</button></div><div class="cz-scroll"></div>';
+  if(!d){d=document.createElement('dialog');d.id='chartZoom';d.innerHTML='<div class="cz-head"><button type="button" aria-label="닫기">✕</button><b class="cz-title"></b></div><div class="cz-body"></div>';
     document.body.appendChild(d);d.querySelector('button').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})}
-  const c=chart.cloneNode(true);c.querySelector('.hourly-chart-legend span:last-child')?.remove();
-  const sc=d.querySelector('.cz-scroll');sc.innerHTML='';sc.appendChild(c);
+  const f=formatForecastDate(L.date),max=Math.max(1,...L.snow,...L.rain.map(v=>v*0.8));
+  const total=L.snow.reduce((a,v)=>a+v,0),rain=L.rain.reduce((a,v)=>a+v,0);
+  d.querySelector('.cz-title').textContent='시간대별 강설량 · '+f.date+' '+f.day.slice(0,1);
+  d.querySelector('.cz-body').innerHTML='<div class="cz-sum">합계 <b>'+total.toFixed(1)+' cm</b>'+(rain>=0.1?' · 비·진눈깨비 '+rain.toFixed(1)+' mm':'')+'</div>'+
+    L.hours.map((hh,i)=>{const sn=L.snow[i],rn=L.rain[i],sl=L.code[i]===68;
+      return '<div class="cz-row'+(Number(hh)===L.nowH?' now':'')+'"><span class="cz-h">'+hh+'시</span><span class="cz-t">'+(Number.isFinite(L.temp[i])?L.temp[i].toFixed(1)+'°':'')+'</span>'+
+        '<span class="cz-bars"><i class="cz-snow" style="width:'+(sn/max*100)+'%"></i>'+(rn>=0.05?'<i class="cz-rain'+(sl?' sleet':'')+'" style="width:'+(Math.min(100,rn*0.8/max*100))+'%"></i>':'')+'</span>'+
+        '<span class="cz-v">'+(sn>=0.05?sn.toFixed(1)+'cm':'')+(rn>=0.05?' <em class="'+(sl?'sleet':'')+'">'+rn.toFixed(1)+'mm</em>':'')+'</span></div>'}).join('');
   snowEyeLanguage.translateTree(d);d.showModal();
-  const now=c.querySelector('line[stroke-dasharray]');if(now){const x=Number(now.getAttribute("x1"))/576*1400;sc.scrollLeft=Math.max(0,x-sc.clientWidth/2)}
 }
 /* The right panel's date buttons sit on the same line as the left panel's height buttons (titles differ in height). */
 function inlineHourlyAlign(){
