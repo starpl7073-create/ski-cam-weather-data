@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T07:48:47.300Z",
+ "updated": "2026-12-14T08:18:59.092Z",
  "observedDays": 10,
  "from": "2026-12-03",
  "to": "2026-12-13",
@@ -1625,9 +1625,9 @@
    "tempPairs": 0,
    "rawTempDiff": null,
    "depthRise": {
-    "days": 5,
+    "days": 6,
     "observedCm": 0,
-    "forecastCm": 4
+    "forecastCm": 13
    }
   },
   "ng_norikura": {
@@ -2422,6 +2422,31 @@
     "observedCm": 0,
     "forecastCm": 11
    }
+  },
+  "ng_kashimayari": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 0,
+   "rawTempDiff": null,
+   "unknownHeightReadings": 1,
+   "thermometerFits": [
+    {
+     "level": "top",
+     "meanDiff": -2.7
+    },
+    {
+     "level": "mid",
+     "meanDiff": -4.4
+    },
+    {
+     "level": "base",
+     "meanDiff": -6
+    }
+   ]
   },
   "alpensia": {
    "pfactor": 1,
@@ -3912,8 +3937,8 @@
  },
  "audit": {
   "rule": "misses: obs or forecast >= 5 cm and one at least 3x the other",
-  "resortsWithoutData": 201,
-  "resortsWithData": 49,
+  "resortsWithoutData": 200,
+  "resortsWithData": 50,
   "flagged": [
    {
     "id": "ng_shiga_takamagahara",

@@ -337,6 +337,26 @@
    "source": "가와바 스키장 공식",
    "fetched": "2026-12-14T09:16:03+09:00",
    "tempFetched": "2026-12-14T08:47:05+09:00"
+  },
+  "ng_hakuba47": {
+   "at": "2026-12-14 08:00",
+   "snow24": null,
+   "temp": null,
+   "depth": 50,
+   "depthAt": "base",
+   "height": 1450,
+   "source": "Hakuba Valley 공식",
+   "tempLate": true,
+   "fetched": "2026-12-14T17:18:41+09:00"
+  },
+  "ng_kashimayari": {
+   "at": "2026-12-14 16:52",
+   "snow24": null,
+   "temp": -2,
+   "depth": 0,
+   "depthAt": "base",
+   "source": "Hakuba Valley 공식",
+   "fetched": "2026-12-14T17:18:41+09:00"
   }
  }
 }
