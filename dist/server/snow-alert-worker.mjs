@@ -77,7 +77,8 @@ export function createSnowAlertWorker(resorts, coordinates, targets = {}, archiv
         const page = Number(new URL(request.url).searchParams.get('page')||0);
         if (request.method !== 'GET' || !Number.isSafeInteger(page) || page<0 || page>Math.ceil(archive.length/20)) return new Response(null,{status:400});
         const denied = await limitCatalogReads(request,env.DB,5);
-        if (denied) return denied;
+        // the notice list is public; when the database is out (daily limit) the list still loads
+        if (denied && denied.status !== 503) return denied;
         return Response.json({rows:archive.slice(page*20,(page+1)*20),more:(page+1)*20<archive.length},{headers:{'Cache-Control':'private, no-store'}});
       }
       if (path.startsWith('/api/catalog/')) return catalogLink(request, env.DB, targets);

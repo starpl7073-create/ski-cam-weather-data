@@ -5704,7 +5704,7 @@ addResortUpdate('kc_hachi','웹캠 공식 통합 주소로 변경 · 현재 지�
 addResortUpdate('kc_hachikita','관광협회 공식 카메라 페이지 연결 · 실시간 재생 미확인','https://hachikita.jp/live-camera/','2026-11-18');
 addResortUpdate('ni_gala','공식 웹캠 주소 복구 · 11/18 카메라 이미지 확인','https://gala.co.jp/summer/livecam/','2026-11-18');
 addResortUpdate('high1','공식 웹캠 17개 지점 안내 · 하이원 탑 영상 데이터 수신 확인','https://www.high1.com/ski/slopeView.do?key=748&mode=p','2026-11-18');
-let archivePage=0, archiveBusy=false;
+let archivePage=0, archiveBusy=false, archiveLocal=false;
 const moreUpdates=document.createElement('button');
 moreUpdates.type='button';
 moreUpdates.className='more-updates';
@@ -5731,7 +5731,11 @@ async function loadArchivePage(){
     archivePage++;
     moreUpdates.hidden=!page.more;
     renderResortUpdates();
-  }catch{moreUpdates.textContent=snowEyeLanguage.isEnglish()?'Retry':'다시 시도';}
+  }catch{
+    // the server list is out: show the notices this page carries (the same list) all at once
+    if(!archiveLocal){archiveLocal=true;for(const row of archivedSeasonNotices)addArchivedNotice(row);moreUpdates.hidden=true;renderResortUpdates();}
+    else moreUpdates.textContent=snowEyeLanguage.isEnglish()?'Retry':'다시 시도';
+  }
   finally{archiveBusy=false;moreUpdates.disabled=false;}
 }
 moreUpdates.onclick=loadArchivePage;
