@@ -1342,7 +1342,7 @@
    "name": "유노마루 스키장",
    "country": "jp",
    "region": "나가노",
-   "page": null,
+   "page": "https://yunomaru.co.jp/",
    "batch": 3
   },
   {
@@ -1422,7 +1422,7 @@
    "name": "핫카이 산로쿠",
    "country": "jp",
    "region": "니가타",
-   "page": null,
+   "page": "https://hakkai36.com/calendar/",
    "batch": 3
   },
   {
@@ -1510,7 +1510,7 @@
    "name": "마츠다이 패밀리",
    "country": "jp",
    "region": "니가타",
-   "page": null,
+   "page": "https://ski.matsudai.jp/",
    "batch": 3
   },
   {
@@ -1534,7 +1534,7 @@
    "name": "무이카 스노우 리조트",
    "country": "jp",
    "region": "니가타",
-   "page": null,
+   "page": "https://www.muikamachi.com/ski/course.php",
    "batch": 3
   },
   {
@@ -1646,7 +1646,7 @@
    "name": "타카야나기 가루루",
    "country": "jp",
    "region": "니가타",
-   "page": null,
+   "page": "https://www.garuru-kururu.jp/ski/",
    "batch": 3
   },
   {
