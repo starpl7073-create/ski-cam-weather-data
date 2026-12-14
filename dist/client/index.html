@@ -4396,7 +4396,8 @@ function chartZoomOpen(){
 function inlineHourlyAlign(){
   const left=document.getElementById('localWeatherSource'),right=document.querySelector('#inlineHourlyPanel .forecast-panel-title');if(!left||!right)return;
   right.style.minHeight='';
-  if(window.matchMedia('(max-width:680px)').matches)return;
+  // side by side (PC and phone alike, Dec 14): the title lines end at the same height; stacked: nothing to match
+  if(Math.abs(left.getBoundingClientRect().top-right.getBoundingClientRect().top)>4)return;
   right.style.boxSizing='border-box';const h=left.getBoundingClientRect().height;if(h>right.getBoundingClientRect().height)right.style.minHeight=h+'px';
 }
 window.addEventListener('resize',()=>{if(forecastDialog.open)inlineHourlyAlign()});
