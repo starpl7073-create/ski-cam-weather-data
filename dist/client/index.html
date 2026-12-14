@@ -157,8 +157,8 @@ html:lang(en) .elev-grid-date[aria-current="date"] b{font-size:11px;letter-spaci
 #chartZoom .cz-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #285778}
 #chartZoom .cz-head button{width:36px;height:36px;border-radius:9px;border:1px solid #80b8d7;background:#eaf5fc;color:#082b49;font-size:18px;font-weight:800}
 #chartZoom .cz-scroll{overflow-x:auto;padding:12px}
-#chartZoom .cz-scroll .hourly-chart{width:1150px;margin:0}
-#chartZoom .cz-scroll .hourly-chart svg{height:62dvh}
+#chartZoom .cz-scroll .hourly-chart{width:1400px;margin:0}
+#chartZoom .cz-scroll .hourly-chart svg{height:292px} /* viewBox 576x120: same proportions, text not stretched */
 .forecast-panel{min-width:0;border:1px solid #e2eeea;border-radius:14px;padding:12px;background:#fff}
 .forecast-panel-title{font-size:15px;font-weight:800;color:#254b52;padding:4px 2px 11px;border-bottom:1px solid #e8f0ee;margin-bottom:11px}
 .forecast-panel-title small{display:block;font-size:11px;font-weight:400;color:#789098;margin-top:4px}
@@ -4363,7 +4363,7 @@ function chartZoomOpen(chart){
   const c=chart.cloneNode(true);c.querySelector('.hourly-chart-legend span:last-child')?.remove();
   const sc=d.querySelector('.cz-scroll');sc.innerHTML='';sc.appendChild(c);
   snowEyeLanguage.translateTree(d);d.showModal();
-  const now=c.querySelector('line[stroke-dasharray]');if(now){const x=Number(now.getAttribute('x1'))/576*1150;sc.scrollLeft=Math.max(0,x-sc.clientWidth/2)}
+  const now=c.querySelector('line[stroke-dasharray]');if(now){const x=Number(now.getAttribute("x1"))/576*1400;sc.scrollLeft=Math.max(0,x-sc.clientWidth/2)}
 }
 /* The right panel's date buttons sit on the same line as the left panel's height buttons (titles differ in height). */
 function inlineHourlyAlign(){
