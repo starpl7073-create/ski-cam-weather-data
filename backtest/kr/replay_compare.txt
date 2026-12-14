@@ -1,0 +1,8 @@
+2024-25
+   factory   {"snowyDays":189,"observed":1084,"forecast":1064,"mae":3.48,"bigDays":28,"bigCaught":21,"falseAlarms":6}  mountain {"snowyDays":32,"observed":295,"forecast":319,"mae":5.31,"bigDays":9,"bigCaught":8,"falseAlarms":1}
+   msm       {"snowyDays":189,"observed":1084,"forecast":1055,"mae":4.4,"bigDays":28,"bigCaught":21,"falseAlarms":9}  mountain {"snowyDays":32,"observed":295,"forecast":345,"mae":6.13,"bigDays":9,"bigCaught":8,"falseAlarms":2}
+   blendRaw  {"snowyDays":189,"observed":1084,"forecast":1059,"mae":3.65,"bigDays":28,"bigCaught":24,"falseAlarms":7}  mountain {"snowyDays":32,"observed":295,"forecast":332,"mae":5.4,"bigDays":9,"bigCaught":8,"falseAlarms":0}
+2025-26
+   factory   {"snowyDays":62,"observed":233,"forecast":224,"mae":3.57,"bigDays":4,"bigCaught":2,"falseAlarms":4}  mountain {"snowyDays":14,"observed":85,"forecast":96,"mae":4.89,"bigDays":3,"bigCaught":2,"falseAlarms":2}
+   msm       {"snowyDays":62,"observed":233,"forecast":207,"mae":2.98,"bigDays":4,"bigCaught":3,"falseAlarms":0}  mountain {"snowyDays":14,"observed":85,"forecast":84,"mae":4.09,"bigDays":3,"bigCaught":3,"falseAlarms":0}
+   blendRaw  {"snowyDays":62,"observed":233,"forecast":216,"mae":3.07,"bigDays":4,"bigCaught":2,"falseAlarms":1}  mountain {"snowyDays":14,"observed":85,"forecast":90,"mae":4.24,"bigDays":3,"bigCaught":2,"falseAlarms":1}
