@@ -36,7 +36,10 @@ const linear = (x, a, b) => (x <= a ? 1 : x >= b ? 0 : 1 - (x - a) / (b - a));
 // Was 0.5 / 2.0 °C; AMeDAS station-days (Dec 4-12, >= 5 mm) settled 0.36 cm/mm at 0..1 °C and 0.07 at 1..2 °C
 // while the old line gave 1.0 and 0.58 (Kusatsu, Oku-Nikko, Nasu, Madarao: rain called snow). Below 0 °C unchanged.
 // The site's server and page use the same two numbers (SNOW EYE bundle 21).
-export const SNOW_WB = -0.5, RAIN_WB = 1.0;
+// PHASE_LINE="a,b" overrides the two numbers for backtest experiments only (scripts/backtest/phase-e2e.mjs).
+const PHASE_LINE = (process.env.PHASE_LINE || '').split(',').map(Number);
+export const SNOW_WB = PHASE_LINE.length === 2 && PHASE_LINE.every(Number.isFinite) ? PHASE_LINE[0] : -0.5;
+export const RAIN_WB = PHASE_LINE.length === 2 && PHASE_LINE.every(Number.isFinite) ? PHASE_LINE[1] : 1.0;
 export const snowFraction = (t, rh) => linear(wetBulb(t, rh), SNOW_WB, RAIN_WB);
 export function snowCm(precip, t, rh) {
   const fraction = snowFraction(t, rh);
