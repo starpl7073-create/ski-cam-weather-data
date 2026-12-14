@@ -334,7 +334,7 @@
    "name": "호타카 보쿠조",
    "country": "jp",
    "region": "군마·도치기",
-   "page": null,
+   "page": "https://k-hotaka.jp/ogna/news/",
    "batch": 1
   },
   {
@@ -350,7 +350,7 @@
    "name": "가루이자와 스노우 파크",
    "country": "jp",
    "region": "군마·도치기",
-   "page": null,
+   "page": "https://karuizawa.holidayinnresorts.com/ski/",
    "batch": 1
   },
   {
@@ -382,7 +382,7 @@
    "name": "만자 온천",
    "country": "jp",
    "region": "군마·도치기",
-   "page": null,
+   "page": "https://www.princehotels.co.jp/ski/manza/winter/",
    "batch": 1
   },
   {
@@ -534,7 +534,7 @@
    "name": "고쿠라쿠자카",
    "country": "jp",
    "region": "기후·호쿠리쿠",
-   "page": null,
+   "page": "https://www.tateyama36.co.jp/news/",
    "batch": 1
   },
   {
@@ -582,7 +582,7 @@
    "name": "히루가노 고원",
    "country": "jp",
    "region": "기후·호쿠리쿠",
-   "page": null,
+   "page": "https://www.hiruganokogen.com/news/",
    "batch": 1
   },
   {
