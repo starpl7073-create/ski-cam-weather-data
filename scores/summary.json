@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T02:18:20.809Z",
+ "updated": "2026-12-14T02:47:20.601Z",
  "observedDays": 10,
  "from": "2026-12-03",
  "to": "2026-12-13",
@@ -1864,11 +1864,11 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.6
+     "meanDiff": -0.5
     },
     {
      "level": "mid",
-     "meanDiff": 0.9
+     "meanDiff": 1
     },
     {
      "level": "top",
@@ -2104,7 +2104,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 1.3
+     "meanDiff": 1.4
     }
    ],
    "depthRise": {
@@ -2171,7 +2171,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.2
+     "meanDiff": -0.3
     },
     {
      "level": "mid",
@@ -3927,7 +3927,7 @@
   "misses": [
    {
     "id": "kokusai",
-    "at": "2026-12-14 11:18",
+    "at": "2026-12-14 11:46",
     "obs": 5,
     "fc": 1.6,
     "temp": -9.4
