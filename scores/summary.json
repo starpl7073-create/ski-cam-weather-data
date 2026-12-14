@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T01:16:51.595Z",
+ "updated": "2026-12-14T01:48:00.512Z",
  "observedDays": 10,
  "from": "2026-12-03",
  "to": "2026-12-13",
@@ -1742,7 +1742,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 4.4
+     "meanDiff": 4.5
     }
    ]
   },
@@ -1868,11 +1868,11 @@
     },
     {
      "level": "mid",
-     "meanDiff": 0.8
+     "meanDiff": 0.9
     },
     {
      "level": "top",
-     "meanDiff": 2
+     "meanDiff": 2.2
     }
    ],
    "depthRise": {
@@ -2100,7 +2100,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -1
+     "meanDiff": -0.9
     },
     {
      "level": "top",
@@ -2171,11 +2171,11 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.1
+     "meanDiff": -0.2
     },
     {
      "level": "mid",
-     "meanDiff": 2
+     "meanDiff": 1.9
     },
     {
      "level": "top",
@@ -3902,12 +3902,12 @@
  },
  "regime": {
   "name": "hokkaidoWestCold",
-  "rule": "850 hPa <= -12 °C, lat >= 42.3, lon <= 142.3",
-  "stationDays": 30,
-  "observedCm": 135,
-  "forecastCm": 70,
-  "rawRatio": 1.92,
-  "factor": 1.62,
+  "rule": "850 hPa <= -12 °C, lat >= 42.3, lon <= 142.3, learned at stations >= 150 m",
+  "stationDays": 10,
+  "observedCm": 35,
+  "forecastCm": 14,
+  "rawRatio": 2.48,
+  "factor": 2.19,
   "source": "learned"
  },
  "audit": {

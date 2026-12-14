@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T01:16:51.595Z",
+ "updated": "2026-12-14T01:48:00.512Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -65,7 +65,7 @@
  },
  "regimes": {
   "hokkaidoWestCold": {
-   "factor": 1.62,
+   "factor": 2.19,
    "source": "learned"
   }
  },
