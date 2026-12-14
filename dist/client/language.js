@@ -190,6 +190,7 @@ const snowEyeLanguage = (() => {
     ['일본 기상청(JMA)','Japan Meteorological Agency (JMA)'], ['한국 기상청(KMA)','Korea Meteorological Administration (KMA)'],
     ['공식 예보 비교','Compare official forecast'],
     ['고도별 신설량은 모델 추정치예요. 인근 관측소에서 측정한 적설은 ‘현재 상황’에서 확인하세요.','Snowfall by elevation is a model estimate. See Current conditions for snow depth measured at a nearby station.'],
+    ['고도별 신설량은 모델 추정치예요.','Snowfall by elevation is a model estimate.'],
     ['요청 제한(HTTP 429) · 날씨 제공처에서 잠시 조회를 막았어요.','Request limit reached (HTTP 429). Try again shortly.'],
     ['응답 시간초과 · 날씨 서버가 응답하지 않았어요.','The weather service timed out.'],
     ['날씨 서버 연결 실패 · 잠시 후 다시 확인해 주세요.','Could not connect to the weather service. Try again shortly.'],
