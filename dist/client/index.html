@@ -104,11 +104,11 @@ html:lang(en) .elev-grid-date[aria-current="date"] b{font-size:11px;letter-spaci
 .elev-cell.selected{background:#184766;box-shadow:inset 0 0 0 2px #70cee9}
 .elev-bars{display:flex;align-items:flex-end;gap:3px;height:30px}
 .elev-bar{width:12px;border-radius:3px 3px 0 0;min-height:0}
-.elev-bar.snow{background:#ef6f86}.elev-bar.rain{background:#5aa7d6}
+.elev-bar.snow{background:#ef6f86}.elev-bar.rain{background:#5aa7d6}.elev-bar.rain.sleet{background:#a99be8}
 .elev-val{font-size:11px;font-weight:800;line-height:1.25;white-space:nowrap}
 .elev-val.snow{font-size:13px}
 .elev-val-icon{font-size:.75em;margin-right:1px}
-.elev-val.snow{color:#ff9eb0}.elev-val.rain{color:#8cd5ff;font-weight:700}
+.elev-val.snow{color:#ff9eb0}.elev-val.rain{color:#8cd5ff;font-weight:700}.elev-val.rain.sleet{color:#c7bcff}.elev-sleet-note{color:#c7bcff}
 .elev-val.zero{color:#a6bece;font-weight:500}
 .elev-val.missing{color:#a1b7c7;font-weight:500}
 .elev-partial{color:#ffd190;font-size:10px}
@@ -4027,6 +4027,10 @@ function weatherIcon(code,isDay){
     return '<svg class="weather-symbol-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+
       (code===3?'<g transform="translate(0 3)">'+cloud+'</g>':cloud+detail)+'</svg>';
   }
+  if(code===68){ /* SNOW EYE: sleet (rain and snow mixed), wet-bulb below 1 °C */
+    return '<svg class="weather-symbol-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 14.5a3.5 3.5 0 0 1-.4-7 5.7 5.7 0 0 1 10.7-.6 3.9 3.9 0 1 1 .7 7.6Z" fill="#c9d6e6"/>'+
+      '<path d="m8.5 17-1.4 3" stroke="#77d7ff" stroke-width="1.8" stroke-linecap="round"/><g stroke="#f2fbff" stroke-width="1.4" stroke-linecap="round"><path d="M15 16.3v4.2M13.2 17.3l3.6 2.2M13.2 19.5l3.6-2.2"/></g></svg>';
+  }
   if([71,73,75,77,85,86].includes(code)){
     const arm='<path d="M12 12V3m-3 3 3 2.5L15 6"/>';
     const crystal=[0,60,120,180,240,300].map(angle=>'<g transform="rotate('+angle+' 12 12)">'+arm+'</g>').join('');
@@ -4035,12 +4039,12 @@ function weatherIcon(code,isDay){
   if([95,96,99].includes(code))return '⛈️';
   return '—';
 }
-function weatherLabel(code){if(!Number.isFinite(code))return '자료 없음';if(code===0)return '맑음';if(code<=2)return '구름 조금';if(code===3)return '흐림';if(code<=48)return '안개';if(code<=57)return '이슬비';if(code<=67)return '비';if(code<=77)return '눈';if(code<=82)return '소나기';if(code<=86)return '눈';if(code>=95)return '뇌우';return '날씨'}
+function weatherLabel(code){if(!Number.isFinite(code))return '자료 없음';if(code===0)return '맑음';if(code<=2)return '구름 조금';if(code===3)return '흐림';if(code<=48)return '안개';if(code<=57)return '이슬비';if(code<=67)return '비';if(code===68)return '진눈깨비';if(code<=77)return '눈';if(code<=82)return '소나기';if(code<=86)return '눈';if(code>=95)return '뇌우';return '날씨'}
 function isStrongWind(wind){return Number.isFinite(wind)&&wind>=8}
 function weatherScene(code,isDay,wind){
   if([71,73,75,77,85,86].includes(code))return 'snow';
   if([65,82,95,96,99].includes(code))return 'storm';
-  if([51,53,55,56,57,61,63,66,67,80,81].includes(code))return 'rain';
+  if([51,53,55,56,57,61,63,66,67,68,80,81].includes(code))return 'rain';
   if(isStrongWind(wind))return 'wind';
   if(code===0)return isDay===0||isDay===false?'night':isDay?'sun':'';
   if(code===1||code===2)return isDay===0||isDay===false?'partly-night':'partly-day';
@@ -4451,10 +4455,10 @@ function elevHourlyFromGrid(id,date,level){
   const h={time:[],temperature_2m:[],snowfall:[],rain:[],precipitation:[],wind_speed_10m:[],wind_gusts_10m:[],visibility_class:[],weather_code:[]};
   row.time.forEach((t,i)=>{if(t.slice(0,10)!==date)return;
     const T=row.temperature_2m?.[i],P=row.precipitation?.[i],split=elevSelfSplit(P,T,row.relative_humidity_2m?.[i],row.freezing_level_height?.[i],elev);
-    const snow=split?split.snow:null,rain=split?split.rain:null,vis=row.visibility_class?.[i];
+    const snow=split?split.snow:null,rain=split?split.rain:null,sleet=split?split.sleet:0,vis=row.visibility_class?.[i];
     h.time.push(t);h.temperature_2m.push(T);h.precipitation.push(P);h.snowfall.push(snow);h.rain.push(rain);
     h.wind_speed_10m.push(row.wind_speed_10m?.[i]??null);h.wind_gusts_10m.push(row.wind_gusts_10m?.[i]??null);h.visibility_class.push(Number.isFinite(vis)?vis:null);
-    h.weather_code.push(snow>=1.5?75:snow>=0.5?73:snow>=0.1?71:rain>=4?65:rain>=1?63:rain>=0.1?61:vis===2?45:null);
+    h.weather_code.push(snow>=1.5?75:snow>=0.5?73:snow>=0.1&&!(sleet*2>=rain&&rain>=snow)?71:rain>=0.1&&sleet*2>=rain?68:rain>=4?65:rain>=1?63:rain>=0.1?61:vis===2?45:null);
   });
   return h.time.length?{hourly:h}:null;
 }
@@ -4619,11 +4623,15 @@ function elevWetBulb(t,rh){
 function elevLinear(x,a,b){return x<=a?1:x>=b?0:1-(x-a)/(b-a)}
 function elevSelfSplit(precip,t,rh,fl,elev){
   if(!Number.isFinite(precip)||!Number.isFinite(t))return null;
-  const byTemp=elevLinear(elevWetBulb(t,rh),-0.5,1.0);
+  const tw=elevWetBulb(t,rh),byTemp=elevLinear(tw,-0.5,1.0);
   const byLevel=Number.isFinite(fl)&&Number.isFinite(elev)?elevLinear(Math.max(fl,0)-elev,600,1300):1;
   const frac=Math.min(byTemp,byLevel);
   const ratio=t>=0?10:t<=-10?15:10-t*0.5;
-  return {snow:precip*frac*ratio/10,rain:precip*(1-frac)};
+  /* sleet: the liquid part below 1 °C wet-bulb. KMA present weather, 24 stations, 2 seasons: when the forecast
+     wet-bulb was 0.25-1.0 °C only 24-48 % of the hours were plain rain (the rest sleet or snow); at 1.0-1.5 °C
+     46-61 %, above 2.5 °C 97-98 % (ski-cam-weather-data scripts/backtest/phase-label.mjs). Amounts unchanged. */
+  const liquid=precip*(1-frac);
+  return {snow:precip*frac*ratio/10,rain:liquid,sleet:tw<1.0?liquid:0};
 }
 function elevPeriodOf(stamp){
   const date=stamp.slice(0,10),h=Number(stamp.slice(11,13));
@@ -4638,13 +4646,13 @@ function elevGridBuild(rows,elevations=[]){
     (h.time||[]).forEach((stamp,i)=>{
       const [date,period]=elevPeriodOf(stamp);if(!first||date<first.slice(0,10))return;
       const key=date+'|'+period;
-      const c=cells.get(key)??{snow:0,rain:0,selfSnow:0,selfRain:0,n:0,selfN:0,tmin:null,tmax:null,wind:null,fl:null};
+      const c=cells.get(key)??{snow:0,rain:0,selfSnow:0,selfRain:0,selfSleet:0,n:0,selfN:0,tmin:null,tmax:null,wind:null,fl:null};
       const t=h.temperature_2m?.[i],p=h.precipitation?.[i],sf=h.snowfall?.[i];
       const liquid=(Number.isFinite(h.rain?.[i])?h.rain[i]:0)+(Number.isFinite(h.showers?.[i])?h.showers[i]:0);
       const hasRain=Number.isFinite(h.rain?.[i])||Number.isFinite(h.showers?.[i]);
       if(Number.isFinite(sf)&&hasRain){c.snow+=sf;c.rain+=liquid;c.n++}
       const self=elevSelfSplit(p,t,h.relative_humidity_2m?.[i],h.freezing_level_height?.[i],elevations[li]);
-      if(self){c.selfSnow+=self.snow;c.selfRain+=self.rain;c.selfN++}
+      if(self){c.selfSnow+=self.snow;c.selfRain+=self.rain;c.selfSleet+=self.sleet||0;c.selfN++}
       if(Number.isFinite(t)){c.tmin=c.tmin===null?t:Math.min(c.tmin,t);c.tmax=c.tmax===null?t:Math.max(c.tmax,t)}
       const fl=h.freezing_level_height?.[i];if(Number.isFinite(fl))c.fl=Math.max(0,Math.min(c.fl??Infinity,fl));
       const w=h.wind_speed_10m?.[i];if(Number.isFinite(w))c.wind=Math.max(c.wind??0,w);
@@ -4661,14 +4669,14 @@ function elevGridBuild(rows,elevations=[]){
   while(dates.length<16){const d=new Date(dates[dates.length-1]+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+1);dates.push(d.toISOString().slice(0,10))}
   dates.unshift(...pastDates);
   const day=(cells,date,useSelf)=>{
-    let total=0,rain=0,any=false,partial=false;
+    let total=0,rain=0,sleet=0,any=false,partial=false;
     for(const p of ELEV_PERIODS){
       const c=cells.get(date+'|'+p.key),n=useSelf?c?.selfN:c?.n;
       if(!c||!n){partial=true;continue}
       if(n<p.n)partial=true;any=true;
-      total+=useSelf?c.selfSnow:c.snow;rain+=useSelf?c.selfRain:c.rain;
+      total+=useSelf?c.selfSnow:c.snow;rain+=useSelf?c.selfRain:c.rain;if(useSelf)sleet+=c.selfSleet||0;
     }
-    return any?{snow:total,rain,partial}:null;
+    return any?{snow:total,rain,sleet,partial}:null;
   };
   // Is precipitation actually different between elevations, or one shared model cell?
   const same=key=>rows.every(r=>Array.isArray(r[key])&&r[key].length===rows[0][key]?.length&&
@@ -4806,9 +4814,9 @@ function elevGridRender(){
       if(!d)inner='<div class="elev-bars"></div><span class="elev-val missing"'+(date>m.lastData?' title="받은 예보가 이 날짜까지 닿지 않아요">예보 없음':'>자료 없음')+'</span>';
       else{
         const sh=Math.round(d.snow/maxSnow*30),rh=Math.round(d.rain/maxRain*30);
-        inner='<div class="elev-bars">'+(d.snow>=0.5?'<span class="elev-bar snow" style="height:'+Math.max(sh,3)+'px"></span>':'')+(d.rain>=0.5?'<span class="elev-bar rain" style="height:'+Math.max(rh,3)+'px"></span>':'')+'</div>'+
+        inner='<div class="elev-bars">'+(d.snow>=0.5?'<span class="elev-bar snow" style="height:'+Math.max(sh,3)+'px"></span>':'')+(d.rain>=0.5?'<span class="elev-bar rain'+(d.sleet*2>=d.rain?' sleet':'')+'" style="height:'+Math.max(rh,3)+'px"></span>':'')+'</div>'+
           '<span class="elev-val snow'+(d.snow<0.5?' zero':'')+'"><span class="elev-val-icon" aria-hidden="true">❄</span>'+elevFmt(d.snow,'cm')+(d.partial?'<span class="elev-partial" title="일부 시간 자료만 있음">*</span>':'')+'</span>'+
-          (d.rain>=0.5?'<span class="elev-val rain"><span class="elev-val-icon" aria-hidden="true">☂</span>'+elevFmt(d.rain,'mm')+'</span>':'');
+          (d.rain>=0.5?(d.sleet*2>=d.rain?'<span class="elev-val rain sleet" title="진눈깨비 (비·눈 섞임)"><span class="elev-val-icon" aria-hidden="true">☂❄</span>'+elevFmt(d.rain,'mm')+'</span>':'<span class="elev-val rain"><span class="elev-val-icon" aria-hidden="true">☂</span>'+elevFmt(d.rain,'mm')+'</span>'):'');
       }
       return '<button type="button" class="elev-cell tier-'+elevTier(date).key+(sel?' selected':'')+'" data-level="'+l.key+'" data-date="'+date+'" aria-label="'+l.label+' '+f.date+' 오전·오후·야간 보기">'+inner+'</button>';
     }).join('')).join('');
@@ -4817,7 +4825,7 @@ function elevGridRender(){
   box.innerHTML='<div class="elev-grid-head"><b>❄ 고도별 신설량 · 지난 3일 + 16일</b>'+srcButtons+'</div>'+
     '<div class="elev-grid-status">'+notes.join(' · ')+'</div>'+
     '<div class="elev-grid-scroll"><div class="elev-grid-table" style="--days:'+m.dates.length+'">'+head+body+'</div></div>'+
-    '<div class="elev-grid-legend"><span class="elev-tier-legend"><i class="elev-tier-dot tier-past"></i>지난 3일(재분석) <i class="elev-tier-dot tier-high"></i>신뢰도 높음 0~2일 <i class="elev-tier-dot tier-mid"></i>보통 3~7일 <i class="elev-tier-dot tier-low"></i>낮음 8일~</span><span><i style="background:#ef6f86"></i>눈 (cm, 0시~24시)</span><span><i style="background:#5aa7d6"></i>비 (mm)</span><span>* 일부 시간 자료만 있음</span><span>'+cfg.note+'</span></div>'+
+    '<div class="elev-grid-legend"><span class="elev-tier-legend"><i class="elev-tier-dot tier-past"></i>지난 3일(재분석) <i class="elev-tier-dot tier-high"></i>신뢰도 높음 0~2일 <i class="elev-tier-dot tier-mid"></i>보통 3~7일 <i class="elev-tier-dot tier-low"></i>낮음 8일~</span><span><i style="background:#ef6f86"></i>눈 (cm, 0시~24시)</span><span><i style="background:#5aa7d6"></i>비 (mm)</span><span><i style="background:#a99be8"></i>진눈깨비 (mm, 비·눈 섞임)</span><span>* 일부 시간 자료만 있음</span><span>'+cfg.note+'</span></div>'+
     '<div id="elevDetail" class="elev-detail"'+(elevGridState.sel?'':' hidden')+'></div>';
   {const sc=box.querySelector('.elev-grid-scroll'),todayCell=sc.querySelector('.elev-grid-date:not(.tier-past)'),corner=sc.querySelector('.elev-grid-corner');
   sc.scrollLeft=keepScroll!==null?keepScroll:(todayCell?Math.max(0,todayCell.offsetLeft-(corner?corner.offsetWidth:0)-Math.round(todayCell.offsetWidth*0.6)):0)}
@@ -4837,7 +4845,7 @@ function elevGridDetail(m,item,useSelf){
     const part=n&&n<p.n?'<span class="elev-partial" title="일부 시간 자료만 있음">*</span>':'';
     return '<tr><td>'+p.label+' <small>'+p.hours+'</small></td>'+
       (()=>{const v=n?(useSelf?c.selfSnow:c.snow):null;return '<td><b class="elev-val snow'+(v!==null&&v<0.05?' zero':'')+'">'+(v===null?'—':val(v,'cm',1))+part+'</b></td>'})()+
-      '<td>'+(n?val(useSelf?c.selfRain:c.rain,'mm',1):'—')+'</td>'+
+      '<td>'+(n?val(useSelf?c.selfRain:c.rain,'mm',1)+(useSelf&&c.selfSleet>=0.1&&c.selfSleet*2>=c.selfRain?' <small class="elev-sleet-note">진눈깨비</small>':''):'—')+'</td>'+
       '<td>'+(c.tmin===null?'—':val(c.tmin,'°',1)+' ~ '+val(c.tmax,'°',1))+'</td>'+
       '<td>'+(c.fl===null?'—':Math.round(c.fl/10)*10+'m')+'</td><td>'+val(c.wind,' m/s')+'</td>'+
       (backup?'':'<td class="self">'+(useSelf?(c.n?val(c.snow,'cm',1):'—'):(c.selfN?val(c.selfSnow,'cm',1):'—'))+'</td>')+'</tr>';
@@ -5781,5 +5789,5 @@ if(snowAlertResort){
   jumpToRankedResort(snowAlertResort.id);
 }
 
-</script><script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js" defer></script><script src="/factory-phase.js?v=3"></script>
+</script><script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js" defer></script><script src="/factory-phase.js?v=4"></script>
 </body></html>

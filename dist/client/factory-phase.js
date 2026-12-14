@@ -1,7 +1,7 @@
 /* SNOW EYE 22: the cards' "now" weather comes from the SNOW EYE factory (now.json), not Open-Meteo's current values.
    Yongpyong, Dec 13 18:45: Open-Meteo said 1 °C and drizzle while it snowed at -0.2 °C (KMA Daegwallyeong) / -0.1 °C
    (resort); the factory had 0.0 °C and snow. Temperature: the factory's base height. Snow or rain, when Open-Meteo
-   reports precipitation: the factory's snow share at the middle height (>= 50 % snow, <= 20 % rain). */
+   reports precipitation: the factory's snow share at the middle height (>= 50 % snow, above 0 % sleet, 0 % rain). */
 (function () {
   const URL = 'https://raw.githubusercontent.com/starpl7073-create/ski-cam-weather-data/forecast/now.json';
   const PRECIP = c => (c >= 51 && c <= 67) || (c >= 71 && c <= 77) || (c >= 80 && c <= 86);
@@ -35,8 +35,11 @@
       w.weather_code = w._omCode;
       const mm = Number.isFinite(h.p) ? h.p / 100 : 0;
       if (Number.isFinite(w._omCode) && PRECIP(w._omCode) && Number.isFinite(h.s)) {
-        if (h.s >= 50 && !SNOW(w._omCode)) w.weather_code = mm >= 2 ? 75 : mm >= 0.5 ? 73 : 71;
-        else if (h.s <= 20 && SNOW(w._omCode)) w.weather_code = mm >= 2 ? 65 : mm >= 0.5 ? 63 : 61;
+        // s > 0 means the wet-bulb is below 1 °C (the snow share starts there): rain there is mostly sleet or snow
+        // (KMA present weather, 2 seasons), so it is shown as sleet (68), plain rain only when s is 0.
+        if (h.s >= 50) { if (!SNOW(w._omCode)) w.weather_code = mm >= 2 ? 75 : mm >= 0.5 ? 73 : 71; }
+        else if (h.s > 0) w.weather_code = 68;
+        else if (SNOW(w._omCode)) w.weather_code = mm >= 2 ? 65 : mm >= 0.5 ? 63 : 61;
       }
       w._factoryNow = true; // no visible source line: the factory is the site's own forecast (a visible line stays for the MET Norway backup only)
     }
