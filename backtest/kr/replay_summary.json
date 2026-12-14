@@ -1,0 +1,110 @@
+{
+ "updated": "2026-12-14T00:36:46.769Z",
+ "rules": {
+  "regionShrink": 15,
+  "regionMin": 0.6,
+  "regionMax": 2.2,
+  "wetShrink": 10,
+  "wetMax": 1.5,
+  "coldHours": 6,
+  "coldShrink": 15,
+  "coldMax": 2.2
+ },
+ "note": "Our factory replayed: ECMWF 0.25° archive runs (D-1 00 UTC), factory slope temperature with pressure levels, factory snow formula; learned = corrections from earlier days of the season only. Truth: JMA daily snowfall, clean values. MSM column: Open-Meteo jma_msm previous_day1, raw.",
+ "seasons": {
+  "2024-25": {
+   "days": 6,
+   "factoryRaw": {
+    "snowyDays": 0,
+    "observed": 0,
+    "forecast": 0,
+    "mae": null,
+    "bigDays": 0,
+    "bigCaught": 0,
+    "falseAlarms": 0
+   },
+   "factoryLearned": {
+    "snowyDays": 0,
+    "observed": 0,
+    "forecast": 0,
+    "mae": null,
+    "bigDays": 0,
+    "bigCaught": 0,
+    "falseAlarms": 0
+   },
+   "onMsmDays": {
+    "factoryRaw": {
+     "snowyDays": 0,
+     "observed": 0,
+     "forecast": 0,
+     "mae": null,
+     "bigDays": 0,
+     "bigCaught": 0,
+     "falseAlarms": 0
+    },
+    "factoryLearned": {
+     "snowyDays": 0,
+     "observed": 0,
+     "forecast": 0,
+     "mae": null,
+     "bigDays": 0,
+     "bigCaught": 0,
+     "falseAlarms": 0
+    },
+    "msm": {
+     "snowyDays": 0,
+     "observed": 0,
+     "forecast": 0,
+     "mae": null,
+     "bigDays": 0,
+     "bigCaught": 0,
+     "falseAlarms": 0
+    },
+    "blend": {
+     "snowyDays": 0,
+     "observed": 0,
+     "forecast": 0,
+     "mae": null,
+     "bigDays": 0,
+     "bigCaught": 0,
+     "falseAlarms": 0
+    }
+   },
+   "byRegion": {
+    "korea": {
+     "factoryLearned": {
+      "snowyDays": 0,
+      "observed": 0,
+      "forecast": 0,
+      "mae": null,
+      "bigDays": 0,
+      "bigCaught": 0,
+      "falseAlarms": 0
+     },
+     "msm": {
+      "snowyDays": 0,
+      "observed": 0,
+      "forecast": 0,
+      "mae": null,
+      "bigDays": 0,
+      "bigCaught": 0,
+      "falseAlarms": 0
+     },
+     "blend": {
+      "snowyDays": 0,
+      "observed": 0,
+      "forecast": 0,
+      "mae": null,
+      "bigDays": 0,
+      "bigCaught": 0,
+      "falseAlarms": 0
+     }
+    }
+   },
+   "learnedAtEnd": {
+    "wetCooling": 0,
+    "coldFactor": 1.5
+   }
+  }
+ }
+}

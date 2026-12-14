@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T00:16:55.666Z",
+ "updated": "2026-12-14T00:36:46.943Z",
  "rules": {
   "regionShrink": 15,
   "regionMin": 0.6,
@@ -12,7 +12,352 @@
  },
  "note": "Lead 24 h forecasts vs JMA daily snowfall (clean values only). learned = factors from earlier days of the same season only. snowy = obs or raw >= 3 cm. bigDaysCaught: obs >= 10 cm and forecast >= 5 cm.",
  "seasons": {
-  "2024-25": {},
-  "2025-26": {}
+  "2024-25": {
+   "ecmwf_ifs025": {
+    "raw": {
+     "stationDays": 2407,
+     "snowyDays": 120,
+     "observed": 49,
+     "forecast": 1067,
+     "mae": 8.58,
+     "bigDays": 2,
+     "bigDaysCaught": 2
+    },
+    "learned": {
+     "stationDays": 2407,
+     "snowyDays": 120,
+     "observed": 49,
+     "forecast": 653,
+     "mae": 5.27,
+     "bigDays": 2,
+     "bigDaysCaught": 2
+    },
+    "byRegion": {
+     "korea": {
+      "raw": {
+       "stationDays": 2407,
+       "snowyDays": 120,
+       "observed": 49,
+       "forecast": 1067,
+       "mae": 8.58,
+       "bigDays": 2,
+       "bigDaysCaught": 2
+      },
+      "learned": {
+       "stationDays": 2407,
+       "snowyDays": 120,
+       "observed": 49,
+       "forecast": 653,
+       "mae": 5.27,
+       "bigDays": 2,
+       "bigDaysCaught": 2
+      }
+     }
+    },
+    "hokkaidoWestCold": {
+     "raw": {
+      "stationDays": 0,
+      "snowyDays": 0,
+      "observed": 0,
+      "forecast": 0,
+      "mae": null,
+      "bigDays": 0,
+      "bigDaysCaught": 0
+     },
+     "learned": {
+      "stationDays": 0,
+      "snowyDays": 0,
+      "observed": 0,
+      "forecast": 0,
+      "mae": null,
+      "bigDays": 0,
+      "bigDaysCaught": 0
+     }
+    },
+    "finalFactors": {
+     "wetCooling": 0
+    }
+   },
+   "jma_msm": {
+    "raw": {
+     "stationDays": 2407,
+     "snowyDays": 111,
+     "observed": 50,
+     "forecast": 975,
+     "mae": 8.94,
+     "bigDays": 2,
+     "bigDaysCaught": 1
+    },
+    "learned": {
+     "stationDays": 2407,
+     "snowyDays": 111,
+     "observed": 50,
+     "forecast": 639,
+     "mae": 5.98,
+     "bigDays": 2,
+     "bigDaysCaught": 1
+    },
+    "byRegion": {
+     "korea": {
+      "raw": {
+       "stationDays": 2407,
+       "snowyDays": 111,
+       "observed": 50,
+       "forecast": 975,
+       "mae": 8.94,
+       "bigDays": 2,
+       "bigDaysCaught": 1
+      },
+      "learned": {
+       "stationDays": 2407,
+       "snowyDays": 111,
+       "observed": 50,
+       "forecast": 639,
+       "mae": 5.98,
+       "bigDays": 2,
+       "bigDaysCaught": 1
+      }
+     }
+    },
+    "hokkaidoWestCold": {
+     "raw": {
+      "stationDays": 0,
+      "snowyDays": 0,
+      "observed": 0,
+      "forecast": 0,
+      "mae": null,
+      "bigDays": 0,
+      "bigDaysCaught": 0
+     },
+     "learned": {
+      "stationDays": 0,
+      "snowyDays": 0,
+      "observed": 0,
+      "forecast": 0,
+      "mae": null,
+      "bigDays": 0,
+      "bigDaysCaught": 0
+     }
+    },
+    "finalFactors": {
+     "wetCooling": 0
+    }
+   },
+   "blendLearned": {
+    "stationDays": 2407,
+    "snowyDays": 120,
+    "observed": 49,
+    "forecast": 594,
+    "mae": 4.95,
+    "bigDays": 2,
+    "bigDaysCaught": 2
+   }
+  },
+  "2025-26": {
+   "ecmwf_ifs": {
+    "raw": {
+     "stationDays": 2290,
+     "snowyDays": 35,
+     "observed": 11,
+     "forecast": 210,
+     "mae": 6.28,
+     "bigDays": 1,
+     "bigDaysCaught": 0
+    },
+    "learned": {
+     "stationDays": 2290,
+     "snowyDays": 35,
+     "observed": 11,
+     "forecast": 149,
+     "mae": 4.55,
+     "bigDays": 1,
+     "bigDaysCaught": 0
+    },
+    "byRegion": {
+     "korea": {
+      "raw": {
+       "stationDays": 2290,
+       "snowyDays": 35,
+       "observed": 11,
+       "forecast": 210,
+       "mae": 6.28,
+       "bigDays": 1,
+       "bigDaysCaught": 0
+      },
+      "learned": {
+       "stationDays": 2290,
+       "snowyDays": 35,
+       "observed": 11,
+       "forecast": 149,
+       "mae": 4.55,
+       "bigDays": 1,
+       "bigDaysCaught": 0
+      }
+     }
+    },
+    "hokkaidoWestCold": {
+     "raw": {
+      "stationDays": 0,
+      "snowyDays": 0,
+      "observed": 0,
+      "forecast": 0,
+      "mae": null,
+      "bigDays": 0,
+      "bigDaysCaught": 0
+     },
+     "learned": {
+      "stationDays": 0,
+      "snowyDays": 0,
+      "observed": 0,
+      "forecast": 0,
+      "mae": null,
+      "bigDays": 0,
+      "bigDaysCaught": 0
+     }
+    },
+    "finalFactors": {
+     "wetCooling": 0
+    }
+   },
+   "ecmwf_ifs025": {
+    "raw": {
+     "stationDays": 2410,
+     "snowyDays": 38,
+     "observed": 11,
+     "forecast": 232,
+     "mae": 6.29,
+     "bigDays": 1,
+     "bigDaysCaught": 0
+    },
+    "learned": {
+     "stationDays": 2410,
+     "snowyDays": 38,
+     "observed": 11,
+     "forecast": 158,
+     "mae": 4.36,
+     "bigDays": 1,
+     "bigDaysCaught": 0
+    },
+    "byRegion": {
+     "korea": {
+      "raw": {
+       "stationDays": 2410,
+       "snowyDays": 38,
+       "observed": 11,
+       "forecast": 232,
+       "mae": 6.29,
+       "bigDays": 1,
+       "bigDaysCaught": 0
+      },
+      "learned": {
+       "stationDays": 2410,
+       "snowyDays": 38,
+       "observed": 11,
+       "forecast": 158,
+       "mae": 4.36,
+       "bigDays": 1,
+       "bigDaysCaught": 0
+      }
+     }
+    },
+    "hokkaidoWestCold": {
+     "raw": {
+      "stationDays": 0,
+      "snowyDays": 0,
+      "observed": 0,
+      "forecast": 0,
+      "mae": null,
+      "bigDays": 0,
+      "bigDaysCaught": 0
+     },
+     "learned": {
+      "stationDays": 0,
+      "snowyDays": 0,
+      "observed": 0,
+      "forecast": 0,
+      "mae": null,
+      "bigDays": 0,
+      "bigDaysCaught": 0
+     }
+    },
+    "finalFactors": {
+     "wetCooling": 0
+    }
+   },
+   "jma_msm": {
+    "raw": {
+     "stationDays": 2410,
+     "snowyDays": 29,
+     "observed": 11,
+     "forecast": 210,
+     "mae": 7.64,
+     "bigDays": 1,
+     "bigDaysCaught": 0
+    },
+    "learned": {
+     "stationDays": 2410,
+     "snowyDays": 29,
+     "observed": 11,
+     "forecast": 153,
+     "mae": 5.65,
+     "bigDays": 1,
+     "bigDaysCaught": 0
+    },
+    "byRegion": {
+     "korea": {
+      "raw": {
+       "stationDays": 2410,
+       "snowyDays": 29,
+       "observed": 11,
+       "forecast": 210,
+       "mae": 7.64,
+       "bigDays": 1,
+       "bigDaysCaught": 0
+      },
+      "learned": {
+       "stationDays": 2410,
+       "snowyDays": 29,
+       "observed": 11,
+       "forecast": 153,
+       "mae": 5.65,
+       "bigDays": 1,
+       "bigDaysCaught": 0
+      }
+     }
+    },
+    "hokkaidoWestCold": {
+     "raw": {
+      "stationDays": 0,
+      "snowyDays": 0,
+      "observed": 0,
+      "forecast": 0,
+      "mae": null,
+      "bigDays": 0,
+      "bigDaysCaught": 0
+     },
+     "learned": {
+      "stationDays": 0,
+      "snowyDays": 0,
+      "observed": 0,
+      "forecast": 0,
+      "mae": null,
+      "bigDays": 0,
+      "bigDaysCaught": 0
+     }
+    },
+    "finalFactors": {
+     "wetCooling": 0
+    }
+   },
+   "blendLearned": {
+    "stationDays": 2290,
+    "snowyDays": 35,
+    "observed": 11,
+    "forecast": 128,
+    "mae": 3.97,
+    "bigDays": 1,
+    "bigDaysCaught": 0
+   }
+  }
  }
 }
