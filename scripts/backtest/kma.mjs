@@ -140,7 +140,52 @@ async function obs() {
   }
 }
 
+// Every snow-measuring ASOS station, every hour of both seasons, for the rain/snow line study:
+//   node scripts/backtest/kma.mjs hours -> backtest/kr/hourly/<season>.json
+//   { stations: {stn: {name, lat, lon, alt}}, cols: [...], hours: {"YYYY-MM-DDTHH:00": {stn: [ta, td, hm, rn, rnDay, sdHr3, sdTot, ww]}} }
+// Missing values are null. rn is KMA's RN column (in winter it is filled every 3 hours); rnDay is the day's running total.
+const HCOL = { ta: 11, td: 12, hm: 13, rn: 15, rnDay: 16, sdHr3: 19, sdTot: 21, ww: 24 };
+async function hours() {
+  if (!KEY) throw new Error('KMA_API_KEY missing');
+  const text = await get('stn_snow.php', { stn: '', mode: '0', help: '0' });
+  const st = {};
+  for (const line of (text || '').split('\n')) {
+    if (line.startsWith('#')) continue;
+    const t = line.trim().split(/\s+/);
+    if (t.length < 7 || !/^\d+$/.test(t[0])) continue;
+    const lon = Number(t[1]), lat = Number(t[2]), alt = Number(t[4]);
+    if ([lon, lat, alt].every(Number.isFinite)) st[t[0]] = { name: t[6], lat, lon, alt };
+  }
+  log(`snow stations: ${Object.keys(st).length}`);
+  await mkdir(join(OUT, 'hourly'), { recursive: true });
+  const cols = Object.keys(HCOL);
+  let shown = false;
+  for (const season of SEASONS) {
+    const out = {}, stamps = [];
+    for (let t = Date.parse(season.from + 'T00:00:00Z'); t <= Date.parse(season.to + 'T00:00:00Z') + 86400000; t += 3600000) stamps.push(t);
+    let missing = 0;
+    for (let i = 0; i < stamps.length; i += 6) {
+      await Promise.all(stamps.slice(i, i + 6).map(async t => {
+        const tm = new Date(t).toISOString().slice(0, 16).replace(/[-T:]/g, '');
+        const body = await get('kma_sfctm2.php', { tm, stn: '0', help: '0' });
+        if (!body) { missing++; return; }
+        const row = {};
+        for (const line of body.split('\n')) {
+          const p = line.trim().split(/\s+/);
+          if (p[0] !== tm || !st[p[1]]) continue;
+          if (!shown) { log('columns sample: ' + p.slice(0, 26).join(' ')); shown = true; }
+          row[p[1]] = cols.map(c => c === 'ww' ? (p[HCOL.ww] && p[HCOL.ww] !== '-9' && p[HCOL.ww] !== '-' ? p[HCOL.ww] : null) : num(p[HCOL[c]]));
+        }
+        out[`${tm.slice(0, 4)}-${tm.slice(4, 6)}-${tm.slice(6, 8)}T${tm.slice(8, 10)}:00`] = row;
+      }));
+      if (i % 720 === 0) log(`${season.name}: ${i}/${stamps.length} hours`);
+    }
+    log(`${season.name}: ${missing} hours without an answer`);
+    await writeFile(join(OUT, 'hourly', season.name + '.json'), JSON.stringify({ stations: st, cols, hours: out }));
+  }
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const cmd = process.argv[2];
-  ({ stations, obs })[cmd]?.().catch(e => { log(e.stack); process.exit(1); }) ?? (log('stations | obs'), process.exit(1));
+  ({ stations, obs, hours })[cmd]?.().catch(e => { log(e.stack); process.exit(1); }) ?? (log('stations | obs'), process.exit(1));
 }

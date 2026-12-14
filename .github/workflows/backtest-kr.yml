@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       step:
-        description: "all | obs | fc | replay | run"
+        description: "all | obs | fc | replay | run | hours"
         default: all
 
 permissions:
@@ -34,6 +34,9 @@ jobs:
         run: |
           node scripts/backtest/kma.mjs stations
           node scripts/backtest/kma.mjs obs
+      - name: Every snow station, every hour (rain/snow line study)
+        if: github.event.inputs.step == 'hours'
+        run: node scripts/backtest/kma.mjs hours
       - name: Model forecasts the day before (Open-Meteo previous runs)
         if: contains('all fc', github.event.inputs.step)
         run: node scripts/backtest/history.mjs fc
