@@ -1,0 +1,24 @@
+
+jma_msm: forecast wet-bulb -> what observers reported (hours with forecast >= 0.3 mm and a reported rain/sleet/snow)
+  below -0.5 (we: snow)          n  583  rain   1%  sleet   2%  snow  98%   our rain share 0%
+  -0.5..0.25 (we: mostly snow)   n  173  rain  16%  sleet  23%  snow  62%   our rain share 31%
+  0.25..1.0 (we: mostly rain)    n  258  rain  24%  sleet  23%  snow  53%   our rain share 74%
+  1.0..1.5 (we: all rain)        n  184  rain  56%  sleet  16%  snow  28%   our rain share 100%
+  1.5..2.5 (we: all rain)        n  348  rain  67%  sleet  16%  snow  18%   our rain share 100%
+  above 2.5 (we: all rain)       n 2073  rain  98%  sleet   1%  snow   1%   our rain share 100%
+
+ecmwf_ifs025: forecast wet-bulb -> what observers reported (hours with forecast >= 0.3 mm and a reported rain/sleet/snow)
+  below -0.5 (we: snow)          n  698  rain   1%  sleet   5%  snow  93%   our rain share 0%
+  -0.5..0.25 (we: mostly snow)   n  244  rain  20%  sleet  25%  snow  55%   our rain share 27%
+  0.25..1.0 (we: mostly rain)    n  360  rain  32%  sleet  23%  snow  45%   our rain share 76%
+  1.0..1.5 (we: all rain)        n  259  rain  46%  sleet  21%  snow  33%   our rain share 100%
+  1.5..2.5 (we: all rain)        n  522  rain  75%  sleet  16%  snow   9%   our rain share 100%
+  above 2.5 (we: all rain)       n 2805  rain  97%  sleet   2%  snow   1%   our rain share 100%
+
+ecmwf_ifs: forecast wet-bulb -> what observers reported (hours with forecast >= 0.3 mm and a reported rain/sleet/snow)
+  below -0.5 (we: snow)          n  282  rain   2%  sleet   4%  snow  94%   our rain share 0%
+  -0.5..0.25 (we: mostly snow)   n   51  rain  24%  sleet  27%  snow  49%   our rain share 27%
+  0.25..1.0 (we: mostly rain)    n  125  rain  48%  sleet  27%  snow  25%   our rain share 78%
+  1.0..1.5 (we: all rain)        n  103  rain  61%  sleet  22%  snow  17%   our rain share 100%
+  1.5..2.5 (we: all rain)        n  217  rain  82%  sleet  12%  snow   6%   our rain share 100%
+  above 2.5 (we: all rain)       n 1299  rain  98%  sleet   2%  snow   0%   our rain share 100%
