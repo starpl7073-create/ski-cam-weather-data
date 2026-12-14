@@ -54,3 +54,24 @@ test('daily snow from today: past hours of today count, a partly covered day at 
   assert.equal(d.days.length, 2, '12-11 and 12-12 whole; 12-13 has 5 h');
   assert.ok(Math.abs(d.days[0][0] - d.days[1][0]) < 0.01);
 });
+
+test('early season replay replaces Open-Meteo before only when its runs are complete', async () => {
+  const { loadEarly, totals, emptyLedger } = await import('../scripts/forecast/season.mjs');
+  const { mkdtemp, writeFile } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const L = emptyLedger(Date.UTC(2026, 8, 3));
+  L.resorts.x = { days: { '2026-09-03': [1, 1, 1] }, hours: {} }; // ledger starts 09-03 00:00 JST
+  L.before = { cm: { x: 9 } };
+  const dir = await mkdtemp(join(tmpdir(), 'early-'));
+  const runs = ['2026083112', '2026090100', '2026090112', '2026090200', '2026090212'];
+  await writeFile(join(dir, 'a.json'), JSON.stringify({ before: '2026-09-03', runs: runs.slice(0, 3), resorts: { x: { '2026-09-01': [2, 1, 0] } } }));
+  await writeFile(join(dir, 'b.json'), JSON.stringify({ before: '2026-09-03', runs: runs.slice(3), resorts: { x: { '2026-09-01': [1, 1, 1], '2026-09-02': [3, 2, 1] } } }));
+  L.early = await loadEarly(L, dir);
+  assert.deepEqual(L.early.missing, []);
+  assert.deepEqual(L.early.cm.x, [6, 4, 2]);
+  assert.deepEqual(totals(L).x.before, [6, 4, 2]);
+  await writeFile(join(dir, 'b.json'), JSON.stringify({ before: '2026-09-03', runs: [], resorts: {} }));
+  const few = await loadEarly(L, dir);
+  assert.equal(few.missing.length, 2); // within MAX_EARLY_MISSING
+});

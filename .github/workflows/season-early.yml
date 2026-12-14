@@ -1,0 +1,52 @@
+name: Season early replay
+# September 1 until the season ledger begins, replayed with today's factory from archived ECMWF runs,
+# so the season totals stop leaning on Open-Meteo. Chunks of 8 days run side by side, each writes its own file.
+on:
+  workflow_dispatch:
+    inputs:
+      chunks:
+        description: 'JSON list of {"from","to"} run ids (YYYYMMDDHH, UTC); empty = the whole early season'
+        default: ""
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      chunks: ${{ steps.p.outputs.chunks }}
+    steps:
+      - id: p
+        run: |
+          if [ -n '${{ inputs.chunks }}' ]; then echo 'chunks=${{ inputs.chunks }}' >> "$GITHUB_OUTPUT"; else
+          echo 'chunks=[{"from":"2026083112","to":"2026090800"},{"from":"2026090812","to":"2026091600"},{"from":"2026091612","to":"2026092400"},{"from":"2026092412","to":"2026100200"},{"from":"2026100212","to":"2026101000"},{"from":"2026101012","to":"2026101800"},{"from":"2026101812","to":"2026102600"},{"from":"2026102612","to":"2026110300"},{"from":"2026110312","to":"2026111100"},{"from":"2026111112","to":"2026111900"},{"from":"2026111912","to":"2026112700"},{"from":"2026112712","to":"2026120500"},{"from":"2026120512","to":"2026120512"}]' >> "$GITHUB_OUTPUT"; fi
+  replay:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        chunk: ${{ fromJson(needs.plan.outputs.chunks) }}
+    concurrency:
+      group: season-early-${{ matrix.chunk.from }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Replay the runs of this chunk
+        env:
+          FROM: ${{ matrix.chunk.from }}
+          TO: ${{ matrix.chunk.to }}
+          ECMWF_CONCURRENCY: "3"
+        run: node scripts/forecast/season_early.mjs
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add scores/season_early
+          git diff --cached --quiet && exit 0
+          git commit -m "Season early replay ${{ matrix.chunk.from }}-${{ matrix.chunk.to }}"
+          for i in 1 2 3 4 5 6; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 20 + 5)); done
