@@ -62,7 +62,9 @@ for (let ms = runMs(FROM); ms <= runMs(TO); ms += 12 * hourMs) {
   try {
     // 0.1° files are kept ~2 months; the archive keeps 0.25° much longer: use it for older runs
     const opts = { points, out, runId: id, force: true, calibration, gfs: false, concurrency: Number(process.env.ECMWF_CONCURRENCY || 3) };
-    try { await build({ ...opts, res: '0p1' }); }
+    const old = now - ms > 50 * 24 * hourMs; // 0.1° is gone by then: straight to 0.25°
+    if (old) await build({ ...opts, res: '0p25' });
+    else try { await build({ ...opts, res: '0p1' }); }
     catch (error) { if (!/\b404 /.test(String(error.message))) throw error; await build({ ...opts, res: '0p25' }); process.stdout.write(`run ${id}: 0.25°\n`); }
     let added = 0;
     const totals = {};
