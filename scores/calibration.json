@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T01:48:00.512Z",
+ "updated": "2026-12-14T02:18:20.809Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -24,11 +24,11 @@
   },
   "tohoku": {
    "factor": 1,
-   "raw": 0.75,
+   "raw": 0.73,
    "pairs": 2,
    "resorts": 1,
    "observedCm": 12,
-   "forecastCm": 16
+   "forecastCm": 17
   },
   "central": {
    "factor": 1,
