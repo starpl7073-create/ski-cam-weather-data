@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T15:12:41.164Z",
+ "updated": "2026-12-14T01:34:43.663Z",
  "rules": {
   "regionShrink": 15,
   "regionMin": 0.6,
@@ -15,216 +15,216 @@
   "2024-25": {
    "days": 118,
    "factoryRaw": {
-    "snowyDays": 4166,
-    "observed": 43635,
-    "forecast": 30229,
-    "mae": 6.01,
-    "bigDays": 1629,
-    "bigCaught": 1311,
-    "falseAlarms": 74
+    "snowyDays": 4917,
+    "observed": 48620,
+    "forecast": 34698,
+    "mae": 5.8,
+    "bigDays": 1806,
+    "bigCaught": 1444,
+    "falseAlarms": 108
    },
    "factoryLearned": {
-    "snowyDays": 4166,
-    "observed": 43635,
-    "forecast": 45607,
-    "mae": 6.15,
-    "bigDays": 1629,
-    "bigCaught": 1475,
-    "falseAlarms": 180
+    "snowyDays": 4917,
+    "observed": 48620,
+    "forecast": 50395,
+    "mae": 5.99,
+    "bigDays": 1806,
+    "bigCaught": 1610,
+    "falseAlarms": 239
    },
    "onMsmDays": {
     "factoryRaw": {
-     "snowyDays": 4166,
-     "observed": 43635,
-     "forecast": 30229,
-     "mae": 6.01,
-     "bigDays": 1629,
-     "bigCaught": 1311,
-     "falseAlarms": 74
+     "snowyDays": 4917,
+     "observed": 48620,
+     "forecast": 34698,
+     "mae": 5.8,
+     "bigDays": 1806,
+     "bigCaught": 1444,
+     "falseAlarms": 108
     },
     "factoryLearned": {
-     "snowyDays": 4166,
-     "observed": 43635,
-     "forecast": 45607,
-     "mae": 6.15,
-     "bigDays": 1629,
-     "bigCaught": 1475,
-     "falseAlarms": 180
+     "snowyDays": 4917,
+     "observed": 48620,
+     "forecast": 50395,
+     "mae": 5.99,
+     "bigDays": 1806,
+     "bigCaught": 1610,
+     "falseAlarms": 239
     },
     "msm": {
-     "snowyDays": 4166,
-     "observed": 43635,
-     "forecast": 37932,
-     "mae": 5.92,
-     "bigDays": 1629,
-     "bigCaught": 1341,
-     "falseAlarms": 75
+     "snowyDays": 4917,
+     "observed": 48620,
+     "forecast": 42215,
+     "mae": 5.67,
+     "bigDays": 1806,
+     "bigCaught": 1481,
+     "falseAlarms": 91
     },
     "blend": {
-     "snowyDays": 4166,
-     "observed": 43635,
-     "forecast": 41769,
-     "mae": 5.29,
-     "bigDays": 1629,
-     "bigCaught": 1486,
-     "falseAlarms": 97
+     "snowyDays": 4917,
+     "observed": 48620,
+     "forecast": 46305,
+     "mae": 5.14,
+     "bigDays": 1806,
+     "bigCaught": 1640,
+     "falseAlarms": 129
     }
    },
    "byRegion": {
     "hokkaidoWestCold": {
      "factoryLearned": {
-      "snowyDays": 360,
-      "observed": 3158,
-      "forecast": 2819,
-      "mae": 5.33,
-      "bigDays": 127,
-      "bigCaught": 99,
-      "falseAlarms": 12
+      "snowyDays": 649,
+      "observed": 5447,
+      "forecast": 5235,
+      "mae": 5.67,
+      "bigDays": 220,
+      "bigCaught": 172,
+      "falseAlarms": 38
      },
      "msm": {
-      "snowyDays": 360,
-      "observed": 3158,
-      "forecast": 2106,
-      "mae": 5.57,
-      "bigDays": 127,
-      "bigCaught": 81,
-      "falseAlarms": 5
+      "snowyDays": 649,
+      "observed": 5447,
+      "forecast": 4123,
+      "mae": 5.41,
+      "bigDays": 220,
+      "bigCaught": 157,
+      "falseAlarms": 10
      },
      "blend": {
-      "snowyDays": 360,
-      "observed": 3158,
-      "forecast": 2463,
-      "mae": 4.85,
-      "bigDays": 127,
-      "bigCaught": 94,
-      "falseAlarms": 11
+      "snowyDays": 649,
+      "observed": 5447,
+      "forecast": 4679,
+      "mae": 5,
+      "bigDays": 220,
+      "bigCaught": 178,
+      "falseAlarms": 25
      }
     },
     "hokkaido": {
      "factoryLearned": {
-      "snowyDays": 759,
-      "observed": 5349,
-      "forecast": 5671,
-      "mae": 4.78,
-      "bigDays": 175,
-      "bigCaught": 139,
-      "falseAlarms": 22
+      "snowyDays": 988,
+      "observed": 6757,
+      "forecast": 7231,
+      "mae": 4.64,
+      "bigDays": 216,
+      "bigCaught": 173,
+      "falseAlarms": 27
      },
      "msm": {
-      "snowyDays": 759,
-      "observed": 5349,
-      "forecast": 4673,
-      "mae": 4.4,
-      "bigDays": 175,
-      "bigCaught": 141,
-      "falseAlarms": 25
+      "snowyDays": 988,
+      "observed": 6757,
+      "forecast": 5820,
+      "mae": 4.28,
+      "bigDays": 216,
+      "bigCaught": 175,
+      "falseAlarms": 32
      },
      "blend": {
-      "snowyDays": 759,
-      "observed": 5349,
-      "forecast": 5172,
-      "mae": 4.17,
-      "bigDays": 175,
-      "bigCaught": 149,
-      "falseAlarms": 23
+      "snowyDays": 988,
+      "observed": 6757,
+      "forecast": 6526,
+      "mae": 4.04,
+      "bigDays": 216,
+      "bigCaught": 187,
+      "falseAlarms": 29
      }
     },
     "tohoku": {
      "factoryLearned": {
-      "snowyDays": 791,
-      "observed": 8053,
-      "forecast": 8561,
-      "mae": 6.5,
-      "bigDays": 319,
-      "bigCaught": 291,
-      "falseAlarms": 34
+      "snowyDays": 831,
+      "observed": 8303,
+      "forecast": 8746,
+      "mae": 6.36,
+      "bigDays": 327,
+      "bigCaught": 294,
+      "falseAlarms": 40
      },
      "msm": {
-      "snowyDays": 791,
-      "observed": 8053,
-      "forecast": 7025,
-      "mae": 5.55,
-      "bigDays": 319,
-      "bigCaught": 268,
+      "snowyDays": 831,
+      "observed": 8303,
+      "forecast": 7182,
+      "mae": 5.48,
+      "bigDays": 327,
+      "bigCaught": 273,
       "falseAlarms": 9
      },
      "blend": {
-      "snowyDays": 791,
-      "observed": 8053,
-      "forecast": 7793,
-      "mae": 5.14,
-      "bigDays": 319,
-      "bigCaught": 297,
+      "snowyDays": 831,
+      "observed": 8303,
+      "forecast": 7964,
+      "mae": 5.05,
+      "bigDays": 327,
+      "bigCaught": 304,
       "falseAlarms": 18
      }
     },
     "central": {
      "factoryLearned": {
-      "snowyDays": 1336,
-      "observed": 16064,
-      "forecast": 16506,
-      "mae": 6.49,
-      "bigDays": 593,
-      "bigCaught": 566,
-      "falseAlarms": 73
+      "snowyDays": 1458,
+      "observed": 16580,
+      "forecast": 16904,
+      "mae": 6.37,
+      "bigDays": 609,
+      "bigCaught": 576,
+      "falseAlarms": 91
      },
      "msm": {
-      "snowyDays": 1336,
-      "observed": 16064,
-      "forecast": 14709,
-      "mae": 6.58,
-      "bigDays": 593,
-      "bigCaught": 522,
-      "falseAlarms": 20
+      "snowyDays": 1458,
+      "observed": 16580,
+      "forecast": 15237,
+      "mae": 6.27,
+      "bigDays": 609,
+      "bigCaught": 534,
+      "falseAlarms": 23
      },
      "blend": {
-      "snowyDays": 1336,
-      "observed": 16064,
-      "forecast": 15608,
-      "mae": 5.75,
-      "bigDays": 593,
-      "bigCaught": 566,
-      "falseAlarms": 29
+      "snowyDays": 1458,
+      "observed": 16580,
+      "forecast": 16071,
+      "mae": 5.57,
+      "bigDays": 609,
+      "bigCaught": 578,
+      "falseAlarms": 35
      }
     },
     "hokuriku_gifu": {
      "factoryLearned": {
-      "snowyDays": 610,
-      "observed": 7492,
-      "forecast": 8788,
-      "mae": 7.18,
-      "bigDays": 279,
-      "bigCaught": 259,
-      "falseAlarms": 26
+      "snowyDays": 681,
+      "observed": 8014,
+      "forecast": 9048,
+      "mae": 6.96,
+      "bigDays": 298,
+      "bigCaught": 274,
+      "falseAlarms": 31
      },
      "msm": {
-      "snowyDays": 610,
-      "observed": 7492,
-      "forecast": 6372,
-      "mae": 6.46,
-      "bigDays": 279,
-      "bigCaught": 227,
-      "falseAlarms": 12
+      "snowyDays": 681,
+      "observed": 8014,
+      "forecast": 6807,
+      "mae": 6.24,
+      "bigDays": 298,
+      "bigCaught": 240,
+      "falseAlarms": 13
      },
      "blend": {
-      "snowyDays": 610,
-      "observed": 7492,
-      "forecast": 7580,
-      "mae": 5.89,
-      "bigDays": 279,
-      "bigCaught": 260,
-      "falseAlarms": 11
+      "snowyDays": 681,
+      "observed": 8014,
+      "forecast": 7927,
+      "mae": 5.74,
+      "bigDays": 298,
+      "bigCaught": 273,
+      "falseAlarms": 18
      }
     },
     "west": {
      "factoryLearned": {
       "snowyDays": 310,
       "observed": 3519,
-      "forecast": 3262,
-      "mae": 6.11,
+      "forecast": 3231,
+      "mae": 6.07,
       "bigDays": 136,
       "bigCaught": 121,
-      "falseAlarms": 13
+      "falseAlarms": 12
      },
      "msm": {
       "snowyDays": 310,
@@ -238,17 +238,256 @@
      "blend": {
       "snowyDays": 310,
       "observed": 3519,
-      "forecast": 3154,
+      "forecast": 3139,
       "mae": 5.81,
       "bigDays": 136,
       "bigCaught": 120,
-      "falseAlarms": 5
+      "falseAlarms": 4
      }
     }
    },
    "learnedAtEnd": {
-    "wetCooling": 0.24,
-    "coldFactor": 2
+    "wetCooling": 0.17,
+    "coldFactor": 1.68
+   }
+  },
+  "2025-26": {
+   "days": 121,
+   "factoryRaw": {
+    "snowyDays": 3629,
+    "observed": 35459,
+    "forecast": 25443,
+    "mae": 5.71,
+    "bigDays": 1295,
+    "bigCaught": 1024,
+    "falseAlarms": 93
+   },
+   "factoryLearned": {
+    "snowyDays": 3629,
+    "observed": 35459,
+    "forecast": 35927,
+    "mae": 5.75,
+    "bigDays": 1295,
+    "bigCaught": 1177,
+    "falseAlarms": 190
+   },
+   "onMsmDays": {
+    "factoryRaw": {
+     "snowyDays": 3629,
+     "observed": 35459,
+     "forecast": 25443,
+     "mae": 5.71,
+     "bigDays": 1295,
+     "bigCaught": 1024,
+     "falseAlarms": 93
+    },
+    "factoryLearned": {
+     "snowyDays": 3629,
+     "observed": 35459,
+     "forecast": 35927,
+     "mae": 5.75,
+     "bigDays": 1295,
+     "bigCaught": 1177,
+     "falseAlarms": 190
+    },
+    "msm": {
+     "snowyDays": 3629,
+     "observed": 35459,
+     "forecast": 30232,
+     "mae": 5.47,
+     "bigDays": 1295,
+     "bigCaught": 1053,
+     "falseAlarms": 77
+    },
+    "blend": {
+     "snowyDays": 3629,
+     "observed": 35459,
+     "forecast": 33079,
+     "mae": 4.98,
+     "bigDays": 1295,
+     "bigCaught": 1178,
+     "falseAlarms": 106
+    }
+   },
+   "byRegion": {
+    "hokkaido": {
+     "factoryLearned": {
+      "snowyDays": 774,
+      "observed": 5472,
+      "forecast": 5921,
+      "mae": 4.39,
+      "bigDays": 189,
+      "bigCaught": 167,
+      "falseAlarms": 25
+     },
+     "msm": {
+      "snowyDays": 774,
+      "observed": 5472,
+      "forecast": 4536,
+      "mae": 4.3,
+      "bigDays": 189,
+      "bigCaught": 138,
+      "falseAlarms": 18
+     },
+     "blend": {
+      "snowyDays": 774,
+      "observed": 5472,
+      "forecast": 5228,
+      "mae": 3.87,
+      "bigDays": 189,
+      "bigCaught": 161,
+      "falseAlarms": 17
+     }
+    },
+    "tohoku": {
+     "factoryLearned": {
+      "snowyDays": 665,
+      "observed": 6447,
+      "forecast": 6524,
+      "mae": 6.15,
+      "bigDays": 246,
+      "bigCaught": 222,
+      "falseAlarms": 45
+     },
+     "msm": {
+      "snowyDays": 665,
+      "observed": 6447,
+      "forecast": 5926,
+      "mae": 5.3,
+      "bigDays": 246,
+      "bigCaught": 208,
+      "falseAlarms": 13
+     },
+     "blend": {
+      "snowyDays": 665,
+      "observed": 6447,
+      "forecast": 6225,
+      "mae": 4.98,
+      "bigDays": 246,
+      "bigCaught": 225,
+      "falseAlarms": 22
+     }
+    },
+    "central": {
+     "factoryLearned": {
+      "snowyDays": 911,
+      "observed": 10451,
+      "forecast": 10976,
+      "mae": 6.65,
+      "bigDays": 365,
+      "bigCaught": 342,
+      "falseAlarms": 63
+     },
+     "msm": {
+      "snowyDays": 911,
+      "observed": 10451,
+      "forecast": 9224,
+      "mae": 6.25,
+      "bigDays": 365,
+      "bigCaught": 320,
+      "falseAlarms": 23
+     },
+     "blend": {
+      "snowyDays": 911,
+      "observed": 10451,
+      "forecast": 10100,
+      "mae": 5.79,
+      "bigDays": 365,
+      "bigCaught": 343,
+      "falseAlarms": 31
+     }
+    },
+    "hokuriku_gifu": {
+     "factoryLearned": {
+      "snowyDays": 471,
+      "observed": 5077,
+      "forecast": 5011,
+      "mae": 5.77,
+      "bigDays": 189,
+      "bigCaught": 178,
+      "falseAlarms": 22
+     },
+     "msm": {
+      "snowyDays": 471,
+      "observed": 5077,
+      "forecast": 4043,
+      "mae": 5.52,
+      "bigDays": 189,
+      "bigCaught": 158,
+      "falseAlarms": 6
+     },
+     "blend": {
+      "snowyDays": 471,
+      "observed": 5077,
+      "forecast": 4527,
+      "mae": 4.99,
+      "bigDays": 189,
+      "bigCaught": 181,
+      "falseAlarms": 11
+     }
+    },
+    "west": {
+     "factoryLearned": {
+      "snowyDays": 233,
+      "observed": 3075,
+      "forecast": 2965,
+      "mae": 6.48,
+      "bigDays": 112,
+      "bigCaught": 105,
+      "falseAlarms": 12
+     },
+     "msm": {
+      "snowyDays": 233,
+      "observed": 3075,
+      "forecast": 2543,
+      "mae": 6.43,
+      "bigDays": 112,
+      "bigCaught": 89,
+      "falseAlarms": 1
+     },
+     "blend": {
+      "snowyDays": 233,
+      "observed": 3075,
+      "forecast": 2754,
+      "mae": 5.73,
+      "bigDays": 112,
+      "bigCaught": 103,
+      "falseAlarms": 6
+     }
+    },
+    "hokkaidoWestCold": {
+     "factoryLearned": {
+      "snowyDays": 575,
+      "observed": 4937,
+      "forecast": 4531,
+      "mae": 5.39,
+      "bigDays": 194,
+      "bigCaught": 163,
+      "falseAlarms": 23
+     },
+     "msm": {
+      "snowyDays": 575,
+      "observed": 4937,
+      "forecast": 3961,
+      "mae": 5.57,
+      "bigDays": 194,
+      "bigCaught": 140,
+      "falseAlarms": 16
+     },
+     "blend": {
+      "snowyDays": 575,
+      "observed": 4937,
+      "forecast": 4246,
+      "mae": 4.9,
+      "bigDays": 194,
+      "bigCaught": 165,
+      "falseAlarms": 19
+     }
+    }
+   },
+   "learnedAtEnd": {
+    "wetCooling": 0.14,
+    "coldFactor": 1.55
    }
   }
  }

@@ -493,12 +493,13 @@ test('Hokkaido west cold outbreak: multiplier on cold hours, undone for scoring,
   assert.deepEqual(rawEntry(pub).p, [100, 100, 100]);
   // too few cold station-days: the seed
   assert.equal(learnRegime([], {}, {}).factor, REGIME.seed);
-  // 20 cold station-days, observed twice the forecast: 1 + 1 * 20/60
+  // 20 cold station-days at hill stations, observed 2.2 x the forecast: seed 2 + 0.2 * 20/35; coast stations ignored
   const points = { kiroro: [43.08, 140.98] };
-  const stations = Object.fromEntries(Array.from({ length: 20 }, (_, k) => ['s' + k, { resort: 'kiroro', days: { '2026-12-12': [5, 4, -9, -6, -6, 12] } }]));
-  const observed = { '2026-12-12': Object.fromEntries(Object.keys(stations).map(k => [k, 10])) };
+  const stations = Object.fromEntries(Array.from({ length: 20 }, (_, k) => ['s' + k, { resort: 'kiroro', alt: 300, days: { '2026-12-12': [5, 4, -9, -6, -6, 12] } }]));
+  stations.coast = { resort: 'kiroro', alt: 20, days: { '2026-12-12': [5, 4, -9, -6, -6, 12] } };
+  const observed = { '2026-12-12': { ...Object.fromEntries(Object.keys(stations).map(k => [k, 11])), coast: 5 } };
   const r = learnRegime([{ run: '2026-12-11T12:00:00.000Z', stations }], observed, points);
-  assert.equal(r.stationDays, 20); assert.equal(r.factor, 1.57); assert.equal(r.source, 'learned');
+  assert.equal(r.stationDays, 20); assert.equal(r.factor, 2.11); assert.equal(r.source, 'learned');
 });
 
 test('stuck thermometer and frozen depth are left out', async () => {

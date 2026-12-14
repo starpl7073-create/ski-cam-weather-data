@@ -394,8 +394,14 @@ export function learnResorts(pairs) {
 // Cold north-westerlies over the sea build narrow snow bands (Otaru, Sapporo, Niseko, Kiroro) that the 9 km model
 // gives a third to a half of: Dec 9 117 vs 72 cm, Dec 12 95 vs 43 cm (AMeDAS), Hirafu 10 vs 3, Kiroro 15 vs 2.
 // Hours whose 850 hPa temperature is at or below -12 °C at a point of this box get the learned multiplier.
+// minAlt: learned only from stations at 150 m or higher. Two seasons of JMA truth (Dec 14, all 15 box stations):
+// on cold days the coast is not under-forecast (Wakkanai 0.9-1.1, Rumoi 0.9, Otaru 0.9-1.1) while the hills are
+// (Kutchan 2.0-2.5, Kimobetsu 2.1-2.5, Yubari 2.4-2.5); the coast diluted the factor the resorts (all in the hills) need.
+// Blend of ECMWF x k with MSM at those hill stations: k 1 -> 5.31/4.73 cm, k 2 -> 5.04/4.44 cm. Not cold: no change.
 export const REGIME = { name: 'hokkaidoWestCold', t850: -12, box: { latMin: 42.3, lonMax: 142.3, latMinAll: 41.4 },
-  seed: 1.5, min: 1, max: 2.2, minDays: 10, shrink: 15 };
+  seed: 2.0, min: 1, max: 2.2, minDays: 10, shrink: 15, minAlt: 150 };
+// The seed is the two-season answer (hill stations, cold days: obs/ECMWF 2.5 and 2.0, best k in the blend 2.0-2.25);
+// this season's days move the factor away from it as they pile up (shrunk towards the seed, not towards 1).
 export const inRegimeBox = ([lat, lon]) => lat >= REGIME.box.latMin && lon <= REGIME.box.lonMax;
 // cold flag per hour from the 850 hPa temperature of an entry (0.1 °C units)
 export function regimeHours(entry) {
@@ -412,16 +418,16 @@ export function learnRegime(forecasts, observed, points) {
     if (!run) continue;
     for (const [sid, st] of Object.entries(run.stations)) {
       const d = st.days?.[date], v = o?.[sid];
-      if (!d || !Number.isFinite(v) || !(d[5] >= 6) || !points?.[st.resort] || !inRegimeBox(points[st.resort])) continue;
+      if (!d || !Number.isFinite(v) || !(d[5] >= 6) || !(st.alt >= REGIME.minAlt) || !points?.[st.resort] || !inRegimeBox(points[st.resort])) continue;
       obs += v; fc += d[0]; n++;
     }
   }
   const raw = fc > 1 ? obs / fc : null;
   const learned = raw !== null && n >= REGIME.minDays
-    ? Math.min(REGIME.max, Math.max(REGIME.min, 1 + (raw - 1) * n / (n + REGIME.shrink))) : null;
-  return { name: REGIME.name, rule: `850 hPa <= ${REGIME.t850} °C, lat >= ${REGIME.box.latMin}, lon <= ${REGIME.box.lonMax}`,
+    ? Math.min(REGIME.max, Math.max(REGIME.min, REGIME.seed + (raw - REGIME.seed) * n / (n + REGIME.shrink))) : null;
+  return { name: REGIME.name, rule: `850 hPa <= ${REGIME.t850} °C, lat >= ${REGIME.box.latMin}, lon <= ${REGIME.box.lonMax}, learned at stations >= ${REGIME.minAlt} m`,
     stationDays: n, observedCm: Math.round(obs), forecastCm: Math.round(fc), rawRatio: raw === null ? null : Math.round(raw * 100) / 100,
-    factor: Math.round((learned ?? REGIME.seed) * 100) / 100, source: learned === null ? 'seed (Dec 6-12 cold days, AMeDAS 218 vs 141 cm)' : 'learned' };
+    factor: Math.round((learned ?? REGIME.seed) * 100) / 100, source: learned === null ? 'seed (JMA 2024-25 and 2025-26, hill stations of the box on cold days)' : 'learned' };
 }
 
 // ---- scoring ----
