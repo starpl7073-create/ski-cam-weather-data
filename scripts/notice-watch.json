@@ -1,0 +1,155 @@
+{
+ "note": "Resorts the daily notice task checks: official notice/news pages. Add or change pages here.",
+ "resorts": [
+  {
+   "id": "hk_hokkaido_green_land_white_park",
+   "name": "홋카이도 그린랜드 화이트 파크",
+   "page": "https://h-greenland.com/ski/"
+  },
+  {
+   "id": "ni_naspa",
+   "name": "나스파 스키가든",
+   "page": "https://niigata-kankou.or.jp/ski/detail_10688.html"
+  },
+  {
+   "id": "ng_nozawa",
+   "name": "노자와 온천",
+   "page": "https://nozawaski.com/report/41712/"
+  },
+  {
+   "id": "cortina",
+   "name": "하쿠바 코르티나",
+   "page": "https://www.hgp.co.jp/cortina/ski/"
+  },
+  {
+   "id": "ng_shiga_yokoteyama",
+   "name": "시가고원 요코테야마",
+   "page": "https://yokoteyama2307.com/news/"
+  },
+  {
+   "id": "geto",
+   "name": "게토고원",
+   "page": "https://www.getokogen.com/winter/"
+  },
+  {
+   "id": "goryu",
+   "name": "하쿠바 고류 / 47",
+   "page": "https://www.hakubagoryu.jp/information/news/12514/"
+  },
+  {
+   "id": "happo",
+   "name": "핫포원",
+   "page": "https://www.happo-one.jp/news/40126/"
+  },
+  {
+   "id": "tsugaike",
+   "name": "츠가이케",
+   "page": "https://www.tsugaike.gr.jp/archives/19361"
+  },
+  {
+   "id": "phoenix",
+   "name": "휘닉스 평창",
+   "page": "https://phoenixhnr.co.kr/page/customer/notice/14512"
+  },
+  {
+   "id": "alpensia",
+   "name": "알펜시아",
+   "page": "https://www.fnnews.com/news/202611051608303057"
+  },
+  {
+   "id": "vivaldi",
+   "name": "비발디파크",
+   "page": "https://www.sonohotelsresorts.com/skiboard/info"
+  },
+  {
+   "id": "ng_hakuba47",
+   "name": "하쿠바 47",
+   "page": "https://hakuba47.co.jp/en/news/news-129/"
+  },
+  {
+   "id": "onikobe",
+   "name": "오니코베",
+   "page": "https://www.onikoube.com/green/info/"
+  },
+  {
+   "id": "kc_mineyama",
+   "name": "미네야마 고원",
+   "page": "https://mineyama-kogen-resort.com/information/"
+  },
+  {
+   "id": "kc_banshu_tokura",
+   "name": "반슈 토쿠라",
+   "page": "https://banshu-tokura.com/2026-27-season-open/"
+  },
+  {
+   "id": "ng_ninja",
+   "name": "미네노하라 고원 스키장",
+   "page": "https://minenoharakogen.com/"
+  },
+  {
+   "id": "yongpyong",
+   "name": "모나 용평",
+   "page": "https://www.yongpyong.co.kr/kor/skiNboard/slope/openStatusBoard.do"
+  },
+  {
+   "id": "elysian",
+   "name": "엘리시안 강촌",
+   "page": "https://www.mdtoday.co.kr/news/articleView.html?idxno=626671"
+  },
+  {
+   "id": "o2",
+   "name": "오투리조트",
+   "page": "https://www.ikld.kr/news/articleView.html?idxno=344618"
+  },
+  {
+   "id": "muju",
+   "name": "무주 덕유산",
+   "page": "https://www.metroseoul.co.kr/article/20261122500103"
+  },
+  {
+   "id": "jisan",
+   "name": "지산 포레스트",
+   "page": "https://www.jisanresort.co.kr/m/ski/"
+  },
+  {
+   "id": "welli",
+   "name": "웰리힐리파크",
+   "page": "https://www.wellihillipark.com/"
+  },
+  {
+   "id": "high1",
+   "name": "하이원",
+   "page": "https://www.high1.com/ski/selectBbsNttView.do?bbsNo=85&nttNo=163273&key=756"
+  },
+  {
+   "id": "eden",
+   "name": "에덴밸리",
+   "page": "https://www.edenvalley.co.kr/Inc_board/inc_list.asp?BoardPID=12942&ConfigPID=1"
+  },
+  {
+   "id": "ng_karuizawa",
+   "name": "가루이자와 프린스 호텔",
+   "page": "https://www.princehotels.co.jp/ski/karuizawa/winter/"
+  },
+  {
+   "id": "rusutsu",
+   "name": "루스츠 리조트",
+   "page": "https://rusutsu.com/en/lift-and-trail-status/"
+  },
+  {
+   "id": "kiroro",
+   "name": "키로로 스노우 월드",
+   "page": "https://www.kiroro.co.jp/dashboard/"
+  },
+  {
+   "id": "teine",
+   "name": "삿포로 테이네",
+   "page": "https://sapporo-teine.com/snow/lang/en/trailstatus/"
+  },
+  {
+   "id": "kurodake",
+   "name": "다이세츠잔 소운쿄·쿠로다케 스키장",
+   "page": "https://www.rinyu.co.jp/kurodake/information/02/p0053.htm"
+  }
+ ]
+}

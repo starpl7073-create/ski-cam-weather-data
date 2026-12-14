@@ -1,0 +1,84 @@
+// Resort operation notices shown in the site's "업데이트" list (archivedSeasonNotices in dist/client/index.html).
+// The daily notice task uses this instead of editing the page by hand.
+//   node scripts/notice.mjs ids                 resorts that already have notices, with their latest date
+//   node scripts/notice.mjs last <resortId>     the latest notice line of one resort
+//   node scripts/notice.mjs add '<json>'        append one notice (season dates copied from the latest line when left out)
+//   node scripts/notice.mjs check               every inline script of the page still parses
+// A notice: {"id","noticeLabel","source","checkedAt"} (+ optional season, openingDate, closingDate, openedDate).
+// noticeLabel: Korean, short, " · " between parts, starting with the date it is about (e.g. "12/14 ...").
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const FILE = new URL('../dist/client/index.html', import.meta.url).pathname;
+const html = () => readFileSync(FILE, 'utf8');
+const START = 'const archivedSeasonNotices=[';
+
+function block(s) {
+  const i = s.indexOf(START);
+  if (i < 0) throw new Error('archivedSeasonNotices not found');
+  const j = s.indexOf('\n];', i);
+  return { i, j, text: s.slice(i, j) };
+}
+function linesOf(text, id) {
+  const re = new RegExp(`(?:"id"|\\bid):\\s*["']${id}["']`);
+  return text.split('\n').filter(l => re.test(l));
+}
+function field(line, name) {
+  const m = line.match(new RegExp(`(?:"${name}"|\\b${name}):\\s*(?:"([^"]*)"|'([^']*)'|null)`));
+  return m ? (m[1] ?? m[2] ?? null) : undefined;
+}
+function resortIds(s) {
+  const m = s.match(/const resorts=(\[[\s\S]*?\]);\n/);
+  return new Set(JSON.parse(m[1]).map(r => r.id));
+}
+function checkScripts(s) {
+  const bad = [];
+  for (const m of s.matchAll(/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g)) {
+    try { new Function(m[1]); } catch (e) { bad.push(e.message); }
+  }
+  return bad;
+}
+
+const [cmd, arg] = process.argv.slice(2);
+const s = html();
+const { j, text } = block(s);
+if (cmd === 'ids') {
+  const latest = {};
+  for (const l of text.split('\n')) {
+    const id = field(l, 'id'); if (!id) continue;
+    const c = field(l, 'checkedAt') || '';
+    if (!latest[id] || c > latest[id]) latest[id] = c;
+  }
+  console.log(Object.entries(latest).sort((a, b) => (b[1] > a[1] ? 1 : -1)).map(([id, c]) => `${id} ${c}`).join('\n'));
+} else if (cmd === 'last') {
+  const l = linesOf(text, arg);
+  console.log(l.length ? l[l.length - 1].trim() : '(no notice yet)');
+} else if (cmd === 'add') {
+  const n = JSON.parse(arg);
+  const ids = resortIds(s);
+  if (!ids.has(n.id)) throw new Error('unknown resort id ' + n.id);
+  if (typeof n.noticeLabel !== 'string' || n.noticeLabel.length < 6 || n.noticeLabel.length > 120 || /[<>`]/.test(n.noticeLabel)) throw new Error('noticeLabel: 6-120 chars, no < > `');
+  if (!/^https:\/\/[^\s"'<>]+$/.test(n.source || '')) throw new Error('source must be an https link to the official notice');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(n.checkedAt || '')) throw new Error('checkedAt YYYY-MM-DD');
+  const dup = linesOf(text, n.id).some(l => field(l, 'source') === n.source && field(l, 'noticeLabel') === n.noticeLabel);
+  if (dup) { console.log('already there'); process.exit(0); }
+  const prev = linesOf(text, n.id).pop();
+  const out = { id: n.id };
+  for (const k of ['season', 'openingDate', 'openedDate', 'closingDate']) {
+    const v = n[k] !== undefined ? n[k] : prev ? field(prev, k) : undefined;
+    if (v !== undefined) out[k] = v;
+  }
+  out.season = out.season || '2026';
+  for (const k of ['openingDate', 'openedDate', 'closingDate']) if (out[k] != null && !/^\d{4}-\d{2}-\d{2}$/.test(out[k])) throw new Error(k + ' YYYY-MM-DD');
+  Object.assign(out, { source: n.source, noticeLabel: n.noticeLabel, checkedAt: n.checkedAt });
+  const next = s.slice(0, j) + '\n  ' + JSON.stringify(out) + ',' + s.slice(j);
+  const bad = checkScripts(next);
+  if (bad.length) throw new Error('page would break: ' + bad[0]);
+  writeFileSync(FILE, next);
+  console.log('added ' + JSON.stringify(out));
+} else if (cmd === 'check') {
+  const bad = checkScripts(s);
+  console.log(bad.length ? 'BROKEN: ' + bad.join(' | ') : 'ok');
+  process.exit(bad.length ? 1 : 0);
+} else {
+  console.log('ids | last <id> | add <json> | check');
+}
