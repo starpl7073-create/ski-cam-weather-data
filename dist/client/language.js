@@ -1224,6 +1224,7 @@ const snowEyeLanguage = (() => {
     ["눈 cm", "Snow cm"],
     ["비 mm", "Rain mm"],
     ["바람 m/s", "Wind m/s"],
+    ["바람", "Wind"],
     ["진눈깨비 (mm, 비·눈 섞임)", "Sleet (mm, rain and snow mixed)"],
     ["진눈깨비 (비·눈 섞임)", "Sleet (rain and snow mixed)"],
     ["06–12시", "06:00–12:00"],
