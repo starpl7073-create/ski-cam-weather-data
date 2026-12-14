@@ -171,11 +171,13 @@ export function firstHour(ledger) {
 export const MAX_EARLY_MISSING = 4;
 const runKey = ms => new Date(ms).toISOString().slice(0, 13).replace(/[-T]/g, '');
 const runOf = id => Date.UTC(+id.slice(0, 4), +id.slice(4, 6) - 1, +id.slice(6, 8), +id.slice(8, 10));
-export async function loadEarly(ledger, dir = join(ROOT, 'scores', 'season_early')) {
+export async function loadEarly(ledger, dir = join(ROOT, 'scores', 'season_early'), { gate = true } = {}) {
   const first = firstHour(ledger);
   if (first === null) return null;
+  // published only after the replay was checked against JMA/KMA observations (scores/season_early/verified.json)
+  if (gate) { try { if (!JSON.parse(await readFile(join(dir, 'verified.json'), 'utf8')).ok) return null; } catch { return null; } }
   let names = [];
-  try { names = (await readdir(dir)).filter(n => n.endsWith('.json')); } catch { return null; }
+  try { names = (await readdir(dir)).filter(n => n.endsWith('.json') && n !== 'verified.json'); } catch { return null; }
   const firstDay = new Date(first + 9 * hourMs).toISOString().slice(0, 10);
   const byRun = {};
   for (const name of names) {

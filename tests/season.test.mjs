@@ -69,7 +69,8 @@ test('early season replay: the unbroken tail of runs before the ledger, Open-Met
     byRun: { '2026090500': r([50, 50, 50]), '2026091712': r([2, 1, 0]), '2026091800': r([1, 1, 1]) } }));
   await writeFile(join(dir, 'b.json'), JSON.stringify({ before: '2026-09-20', runs: ['2026091900', '2026091912'],
     byRun: { '2026091900': r([3, 2, 1]), '2026091912': r([1, 0, 0]) } }));
-  L.early = await loadEarly(L, dir);
+  assert.equal(await loadEarly(L, dir), null); // not verified yet
+  L.early = await loadEarly(L, dir, { gate: false });
   assert.equal(L.early.from, '2026-09-17T12:00:00.000Z');
   assert.deepEqual(L.early.missing, ['2026091812']);
   assert.deepEqual(L.early.cm.x, [7, 4, 2]);
