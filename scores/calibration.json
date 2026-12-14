@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T00:17:21.442Z",
+ "updated": "2026-12-14T00:47:52.802Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -76,7 +76,7 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 1
+   "tbias": 1.1
   },
   "kiroro": {
    "pfactor": 1.39,
@@ -93,10 +93,6 @@
   "niseko": {
    "pfactor": 1.62,
    "tbias": 0
-  },
-  "kamui": {
-   "pfactor": 1,
-   "tbias": -0.1
   },
   "alpensia": {
    "pfactor": 1,
