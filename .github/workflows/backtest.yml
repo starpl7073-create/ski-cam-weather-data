@@ -9,6 +9,13 @@ on:
       only_empty:
         description: "obs: fetch only stations with no days yet (1) or all (empty)"
         default: ""
+      obs_from:
+        description: "obs: another period, from (YYYY-MM-DD); with obs_to and obs_dir"
+        default: ""
+      obs_to:
+        default: ""
+      obs_dir:
+        default: ""
 
 permissions:
   contents: write
@@ -30,6 +37,9 @@ jobs:
       - name: Steps
         env:
           OBS_ONLY_EMPTY: ${{ github.event.inputs.only_empty }}
+          OBS_FROM: ${{ github.event.inputs.obs_from }}
+          OBS_TO: ${{ github.event.inputs.obs_to }}
+          OBS_DIR: ${{ github.event.inputs.obs_dir }}
         run: |
           for s in ${{ github.event.inputs.steps }}; do echo "== $s"; node scripts/backtest/history.mjs $s; done
       - name: Commit

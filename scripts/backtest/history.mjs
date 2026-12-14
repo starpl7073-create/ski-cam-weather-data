@@ -90,14 +90,17 @@ export function parseDaily(html, kind) {
 }
 async function obs() {
   const { stations: st } = await readJson(join(OUT, 'stations.json'));
-  await mkdir(join(OUT, 'obs'), { recursive: true });
+  // OBS_FROM/OBS_TO (YYYY-MM-DD) + OBS_DIR: another period into another folder (this season's check of the replay)
+  const seasons = process.env.OBS_FROM ? [{ from: process.env.OBS_FROM, to: process.env.OBS_TO }] : SEASONS;
+  const dir = process.env.OBS_DIR ? join(ROOT, process.env.OBS_DIR) : join(OUT, 'obs');
+  await mkdir(dir, { recursive: true });
   for (const [sid, s] of Object.entries(st)) {
     // OBS_ONLY_EMPTY=1: fetch only stations whose file has no days (Dec 14: manned stations were all empty —
     // their pages write class='data2_s' with single quotes and the parser only knew double quotes)
-    if (process.env.OBS_ONLY_EMPTY) { try { if (Object.keys((await readJson(join(OUT, 'obs', sid + '.json'))).days).length) continue; } catch {} }
+    if (process.env.OBS_ONLY_EMPTY) { try { if (Object.keys((await readJson(join(dir, sid + '.json'))).days).length) continue; } catch {} }
     const days = {};
-    for (const season of SEASONS) {
-      for (let m = new Date(season.from + 'T00:00:00Z'); m <= new Date(season.to + 'T00:00:00Z'); m.setUTCMonth(m.getUTCMonth() + 1)) {
+    for (const season of seasons) {
+      for (let m = new Date(season.from.slice(0, 8) + '01T00:00:00Z'); m <= new Date(season.to + 'T00:00:00Z'); m.setUTCMonth(m.getUTCMonth() + 1)) {
         const y = m.getUTCFullYear(), mo = m.getUTCMonth() + 1;
         const html = await get(`${JMA}/view/daily_${s.kind}1.php?prec_no=${s.prec}&block_no=${s.block}&year=${y}&month=${mo}&day=&view=`);
         if (!html) continue;
@@ -105,7 +108,7 @@ async function obs() {
         await sleep(400);
       }
     }
-    await writeFile(join(OUT, 'obs', sid + '.json'), JSON.stringify({ sid, ...s, days }));
+    await writeFile(join(dir, sid + '.json'), JSON.stringify({ sid, ...s, days }));
     log(`obs ${sid} ${s.name}: ${Object.values(days).filter(v => v.snow !== null).length} clean snow days`);
   }
 }

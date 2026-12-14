@@ -7,6 +7,9 @@ on:
       chunks:
         description: 'JSON list of {"from","to"} run ids (YYYYMMDDHH, UTC); empty = the whole early season'
         default: ""
+      stations:
+        description: '1 = replay at the JMA stations instead of the resorts (to check against observations)'
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -29,7 +32,7 @@ jobs:
       matrix:
         chunk: ${{ fromJson(needs.plan.outputs.chunks) }}
     concurrency:
-      group: season-early-${{ matrix.chunk.from }}
+      group: season-early-${{ inputs.stations }}-${{ matrix.chunk.from }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
@@ -42,12 +45,13 @@ jobs:
           TO: ${{ matrix.chunk.to }}
           ECMWF_CONCURRENCY: "2"
           ECMWF_ATTEMPTS: "20"
+          STATIONS: ${{ inputs.stations }}
         run: node scripts/forecast/season_early.mjs
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
-          git add scores/season_early
+          git add -A scores/
           git diff --cached --quiet && exit 0
           git commit -m "Season early replay ${{ matrix.chunk.from }}-${{ matrix.chunk.to }}"
           for i in 1 2 3 4 5 6; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 20 + 5)); done

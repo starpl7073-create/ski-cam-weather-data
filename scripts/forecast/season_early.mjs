@@ -22,8 +22,18 @@ const runMs = id => Date.UTC(+id.slice(0, 4), +id.slice(4, 6) - 1, +id.slice(6, 
 const runId = ms => new Date(ms).toISOString().slice(0, 13).replace(/[-T]/g, '');
 
 const now = Date.now();
-const { points } = await read(join(ROOT, 'data', 'forecast_points.json'));
-const { levels } = await read(join(ROOT, 'data', 'resort_levels.json'));
+// STATIONS=1: the same replay at the JMA snow stations (backtest/stations.json, each at its own height) to check
+// it against what the stations measured -> scores/season_early_st/
+const STATIONS = process.env.STATIONS === '1';
+let points, levels;
+if (STATIONS) {
+  const { stations } = await read(join(ROOT, 'backtest', 'stations.json'));
+  points = {}; levels = {};
+  for (const [sid, st] of Object.entries(stations)) { points['st' + sid] = [st.lat, st.lon]; levels['st' + sid] = [st.alt, st.alt, st.alt]; }
+} else {
+  ({ points } = await read(join(ROOT, 'data', 'forecast_points.json')));
+  ({ levels } = await read(join(ROOT, 'data', 'resort_levels.json')));
+}
 const calibration = await read(join(ROOT, 'scores', 'calibration.json'), null);
 const main = await read(join(ROOT, 'scores', 'season.json'), null);
 const first = main ? firstHour(main) : null;
@@ -33,7 +43,7 @@ const FROM = process.env.FROM, TO = process.env.TO;
 if (!/^\d{10}$/.test(FROM || '') || !/^\d{10}$/.test(TO || '')) throw new Error('FROM and TO: YYYYMMDDHH');
 const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null; // retry just these runs
 
-const file = join(ROOT, 'scores', 'season_early', FROM + '.json');
+const file = join(ROOT, 'scores', STATIONS ? 'season_early_st' : 'season_early', FROM + '.json');
 await mkdir(dirname(file), { recursive: true });
 let old = await read(file, null);
 if (old && !old.byRun) old = null; // the first format kept days only: replay again
@@ -50,7 +60,10 @@ for (let ms = runMs(FROM); ms <= runMs(TO); ms += 12 * hourMs) {
   if (ms + 12 * hourMs > first + 12 * hourMs) break; // nothing of this run is before the ledger
   const out = await mkdtemp(join(tmpdir(), 'early-'));
   try {
-    await build({ points, out, runId: id, force: true, calibration, gfs: false, concurrency: Number(process.env.ECMWF_CONCURRENCY || 3) });
+    // 0.1° files are kept ~2 months; the archive keeps 0.25° much longer: use it for older runs
+    const opts = { points, out, runId: id, force: true, calibration, gfs: false, concurrency: Number(process.env.ECMWF_CONCURRENCY || 3) };
+    try { await build({ ...opts, res: '0p1' }); }
+    catch (error) { if (!/\b404 /.test(String(error.message))) throw error; await build({ ...opts, res: '0p25' }); process.stdout.write(`run ${id}: 0.25°\n`); }
     let added = 0;
     const totals = {};
     for (const pid of Object.keys(points)) {
