@@ -1,7 +1,8 @@
 import { webcamMedia } from './webcam-media.mjs';
 import { fetchOpenMeteoWithKey, openMeteoKey } from './open-meteo-key.mjs';
 import { fetchElevationGrid, recordForecasts, saveElevationGridTool, saveFactoryGrid } from './elevation-forecast.mjs';
-import { catalogLink, limitCatalogReads } from './catalog-access.mjs';
+import { catalogLink } from './catalog-access.mjs';
+import { readThrough } from './edge-cache.mjs';
 import { fetchSeasonSnow } from './season-snow.mjs';
 import { handleSnowAlertApi } from './snow-alert-api.mjs';
 import { runSnowAlertScan } from './snow-alert-server.mjs';
@@ -76,9 +77,6 @@ export function createSnowAlertWorker(resorts, coordinates, targets = {}, archiv
       if (path === '/api/catalog/archive') {
         const page = Number(new URL(request.url).searchParams.get('page')||0);
         if (request.method !== 'GET' || !Number.isSafeInteger(page) || page<0 || page>Math.ceil(archive.length/20)) return new Response(null,{status:400});
-        const denied = await limitCatalogReads(request,env.DB,5);
-        // the notice list is public; when the database is out (daily limit) the list still loads
-        if (denied && denied.status !== 503) return denied;
         return Response.json({rows:archive.slice(page*20,(page+1)*20),more:(page+1)*20<archive.length},{headers:{'Cache-Control':'private, no-store'}});
       }
       if (path.startsWith('/api/catalog/')) return catalogLink(request, env.DB, targets);
@@ -92,17 +90,17 @@ export function createSnowAlertWorker(resorts, coordinates, targets = {}, archiv
       if (path === '/api/weather/season-snow') return fetchSeasonSnow(request, catalog);
       if (path === '/api/weather/snow-rankings') return fetchSnowRankingBackup(request, catalog);
       if (path === '/api/resort-season-notices' && request.method === 'GET') {
-        return env.DB.prepare("SELECT resort_id AS id, opening_date AS openingDate, closing_date AS closingDate, opened_date AS openedDate, ('/api/catalog/notice/' || notice_id) AS source, checked_at AS checkedAt FROM resort_season_notices ORDER BY notice_id DESC LIMIT 100").all()
-          .then(({results}) => Response.json(results, { headers: { 'Cache-Control': 'public, max-age=300' } }))
+        return readThrough('season-notices', 300, () => env.DB.prepare("SELECT resort_id AS id, opening_date AS openingDate, closing_date AS closingDate, opened_date AS openedDate, ('/api/catalog/notice/' || notice_id) AS source, checked_at AS checkedAt FROM resort_season_notices ORDER BY notice_id DESC LIMIT 100").all().then(r => r.results))
+          .then(results => Response.json(results, { headers: { 'Cache-Control': 'public, max-age=300' } }))
           .catch(() => new Response(null, { status: 503 }));
       }
       if (path === '/api/resort-seasons' && request.method === 'GET') {
-        return readResortSeasons(env.DB)
+        return readThrough('resort-seasons', 300, () => readResortSeasons(env.DB))
           .then(rows => Response.json(rows.map(row=>({...row, source:'/api/catalog/season/'+row.id+'/'+row.season})), { headers: { 'Cache-Control': 'public, max-age=300' } }))
           .catch(() => new Response(null, { status: 503 }));
       }
       if (path === '/api/resort-webcams' && request.method === 'GET') {
-        return readResortWebcams(env.DB)
+        return readThrough('resort-webcams', 300, () => readResortWebcams(env.DB))
           .then(rows => Response.json(rows.map(row=>({...row, url:'/api/catalog/webcam/'+row.id})), { headers: { 'Cache-Control': 'public, max-age=300' } }))
           .catch(() => new Response(null, { status: 503 }));
       }

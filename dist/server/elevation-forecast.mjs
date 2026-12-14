@@ -5,6 +5,7 @@
 //   forecast_log so it can be scored later against observed snowfall (lead days 0-15).
 
 import { fetchOpenMeteoWithKey, openMeteoKey } from './open-meteo-key.mjs';
+import { recall, remember } from './edge-cache.mjs';
 
 export const ELEVATION_GRIDS = {
   goryu: [1676, 1313, 950]
@@ -121,20 +122,19 @@ export async function downloadBackupGrid(resort, levels, contact, fetchImpl = fe
   }));
 }
 
+// Grid cache: Cloudflare's edge cache first (no daily limit). D1 is only read, for grids stored there
+// (factory grids saved through MCP, older entries); it is no longer written on visits.
 async function readCache(db, id) {
+  const copy = await recall('grid:' + id);
+  if (copy) return copy;
   if (!db) return null;
   try {
     const row = await db.prepare('SELECT fetched_at, body FROM forecast_grid_cache WHERE resort_id = ?').bind(id).first();
     return row ? { fetchedAt: row.fetched_at, rows: JSON.parse(row.body) } : null;
   } catch { return null; }
 }
-async function writeCache(db, id, fetchedAt, rows) {
-  if (!db) return;
-  try {
-    await db.prepare(`INSERT INTO forecast_grid_cache (resort_id, fetched_at, body) VALUES (?, ?, ?)
-      ON CONFLICT (resort_id) DO UPDATE SET fetched_at = excluded.fetched_at, body = excluded.body`)
-      .bind(id, fetchedAt, JSON.stringify(rows)).run();
-  } catch {}
+async function writeCache(_db, id, fetchedAt, rows) {
+  await remember('grid:' + id, { fetchedAt, rows }, 2 * 86400);
 }
 
 // Grids built by the SNOW EYE forecast factory (ecmwf-factory.mjs, ECMWF IFS open data) are pushed by

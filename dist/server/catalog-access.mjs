@@ -1,3 +1,4 @@
+import { readThrough } from './edge-cache.mjs';
 const interval = 600;
 const allowance = 60;
 export async function catalogLink(request, db, targets) {
@@ -9,16 +10,12 @@ export async function catalogLink(request, db, targets) {
   const season = path.match(/^\/api\/catalog\/season\/([\w-]+)\/(\d{4})$/);
   if (!known && !webcam && !notice && !season) return new Response(null,{status:404});
   try {
-    // camera streams: the player shows them anyway, so no counting (it spent a database write per camera);
-    // other links baked into the worker still open when the database is out (daily limit)
-    const stream = known && path.startsWith('/api/catalog/link/stream-');
-    const denied = stream ? null : await limitCatalogReads(request, db);
-    if (denied && !(known && denied.status === 503)) return denied;
+    // no per-visitor counting any more: it cost a D1 write on every link and broke links when D1 ran out
     const headers = {'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'};
     let target = targets[path];
-    if (webcam) target = await db.prepare('SELECT url FROM resort_official_webcams WHERE resort_id=?').bind(webcam[1]).first('url');
-    if (notice) target = await db.prepare('SELECT source FROM resort_season_notices WHERE notice_id=?').bind(notice[1]).first('source');
-    if (season) target = await db.prepare('SELECT source FROM resort_season_dates WHERE resort_id=? AND season=?').bind(season[1],season[2]).first('source');
+    if (webcam) target = await readThrough('webcam:'+webcam[1], 3600, () => db.prepare('SELECT url FROM resort_official_webcams WHERE resort_id=?').bind(webcam[1]).first('url'));
+    if (notice) target = await readThrough('notice:'+notice[1], 86400, () => db.prepare('SELECT source FROM resort_season_notices WHERE notice_id=?').bind(notice[1]).first('source'));
+    if (season) target = await readThrough('season:'+season[1]+':'+season[2], 3600, () => db.prepare('SELECT source FROM resort_season_dates WHERE resort_id=? AND season=?').bind(season[1],season[2]).first('source'));
     if (!target || !/^https?:\/\//i.test(target)) return new Response(null,{status:404,headers});
     return new Response(null,{status:302,headers:{...headers,Location:target}});
   } catch { return new Response(null,{status:503,headers:{'Cache-Control':'no-store'}}); }
