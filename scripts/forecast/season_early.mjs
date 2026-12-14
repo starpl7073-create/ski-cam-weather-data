@@ -3,15 +3,17 @@
 // totals no longer lean on Open-Meteo for those months. Same method as season_backfill.mjs: the first 12 h of every
 // 00/12 UTC ECMWF run from the AWS archive, today's interpolation, snow formula and calibration (no MSM blend:
 // Open-Meteo keeps no archive of MSM runs). Each chunk of runs writes its own file, so chunks can run side by side:
-//   scores/season_early/<FROM>.json   { from, to, runs: [ok runs], skipped: [runs], resorts: { id: { 'YYYY-MM-DD': [top, mid, base] } } }
-// Days are Japan days; only days before the ledger's first day are kept (the ledger starts at 00:00 JST).
+//   scores/season_early/<FROM>.json   { from, to, before, runs: [ok runs], skipped: [runs], byRun: { run: { id: [top, mid, base] } } }
+// byRun: the snow of the run's own first 12 hours, only hours before the ledger's first hour.
+// The archive does not reach back to September (0p1 files are kept ~2 months), so the reader uses the unbroken
+// tail of runs that ends at the ledger and Open-Meteo before it.
 //   FROM=2026083112 TO=2026091500 node scripts/forecast/season_early.mjs
 import { readFile, writeFile, mkdtemp, rm, mkdir } from 'node:fs/promises';
 import { join, resolve, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { build } from './build.mjs';
-import { emptyLedger, addEntry, fold, firstHour } from './season.mjs';
+import { firstHour, snowAtHour } from './season.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = async (p, f) => { try { return JSON.parse(await readFile(p, 'utf8')); } catch { return f; } };
@@ -33,8 +35,9 @@ const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null; // 
 
 const file = join(ROOT, 'scores', 'season_early', FROM + '.json');
 await mkdir(dirname(file), { recursive: true });
-const old = await read(file, null);
-const ledger = emptyLedger(now);
+let old = await read(file, null);
+if (old && !old.byRun) old = null; // the first format kept days only: replay again
+const byRun = old?.byRun || {};
 // a retry keeps what the chunk already had and adds the runs that were skipped
 const done = new Set(old?.runs || []);
 const skipped = [];
@@ -49,10 +52,21 @@ for (let ms = runMs(FROM); ms <= runMs(TO); ms += 12 * hourMs) {
   try {
     await build({ points, out, runId: id, force: true, calibration, gfs: false, concurrency: Number(process.env.ECMWF_CONCURRENCY || 3) });
     let added = 0;
+    const totals = {};
     for (const pid of Object.keys(points)) {
       const entry = await read(join(out, 'ecmwf', pid + '.json'), null); if (!entry) continue;
-      added += addEntry(ledger, pid, entry, levels[pid] || [entry.z, entry.z, entry.z], ms);
+      const lv = levels[pid] || [entry.z, entry.z, entry.z];
+      const t0 = Date.parse(entry.start.length === 16 ? entry.start + ':00Z' : entry.start) - 9 * hourMs;
+      const sum = [0, 0, 0]; let n = 0;
+      for (let i = 0; i < entry.p.length; i++) {
+        const h = t0 + i * hourMs, lead = (h - ms) / hourMs; // value of the hour ending at h
+        if (lead < 1 || lead > 12 || h > first) continue;
+        const cm = snowAtHour(entry, i, lv); if (!cm) continue;
+        for (let k = 0; k < 3; k++) sum[k] += cm[k]; n++;
+      }
+      if (n) { totals[pid] = sum.map(v => Math.round(v * 100) / 100); added += n; }
     }
+    byRun[id] = totals;
     if (!added) throw new Error('no hours');
     done.add(id);
     process.stdout.write(`run ${id}: ${added} hours\n`);
@@ -60,16 +74,7 @@ for (let ms = runMs(FROM); ms <= runMs(TO); ms += 12 * hourMs) {
   finally { await rm(out, { recursive: true, force: true }); }
   await new Promise(r => setTimeout(r, 5000));
 }
-fold(ledger, now + 400 * 24 * hourMs); // every hour into its Japan day
-const resorts = old?.resorts || {};
-for (const [id, r] of Object.entries(ledger.resorts)) {
-  const days = (resorts[id] ??= {});
-  for (const [day, v] of Object.entries(r.days)) {
-    if (day >= lastDay) continue;
-    days[day] = (days[day] || [0, 0, 0]).map((x, k) => Math.round((x + v[k]) * 10) / 10);
-  }
-}
 const oldSkipped = (old?.skipped || []).filter(id => !done.has(id));
 await writeFile(file, JSON.stringify({ from: FROM, to: TO, before: lastDay, runs: [...done].sort(),
-  skipped: [...new Set([...oldSkipped, ...skipped])].sort(), resorts }));
+  skipped: [...new Set([...oldSkipped, ...skipped])].sort(), byRun }));
 process.stdout.write(`chunk ${FROM}-${TO}: ${done.size} runs, skipped ${skipped.join(' ') || 'none'}\n`);

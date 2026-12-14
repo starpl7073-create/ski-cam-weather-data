@@ -145,8 +145,11 @@ export function totals(ledger, nowMs = Infinity) {
       if (ms <= nowMs) for (let k = 0; k < 3; k++) sum[k] += v[k];
       else next.push([ms, v.slice(0, 3)]);
     }
-    const early = ledger.early?.cm?.[id];
-    const before = Array.isArray(early) ? early.map(r1) : ledger.before?.cm?.[id];
+    const early = ledger.early?.cm?.[id], om = ledger.before?.cm?.[id];
+    // the replay counts only when Open-Meteo fills the months before it exactly (or it starts with the season)
+    const aligned = ledger.early && (Date.parse(ledger.early.from) <= hourOf(ledger.start)
+      || (ledger.before && Date.parse(ledger.before.to) === Date.parse(ledger.early.from) && Number.isFinite(om)));
+    const before = Array.isArray(early) && aligned ? early.map(v => r1(v + (Date.parse(ledger.early.from) <= hourOf(ledger.start) ? 0 : om))) : om;
     out[id] = { ours: sum.map(r1), next: next.sort((a, b) => a[0] - b[0]), ...(Array.isArray(before) || Number.isFinite(before) ? { before: Array.isArray(before) ? before : r1(before) } : {}) };
   }
   return out;
@@ -161,41 +164,51 @@ export function firstHour(ledger) {
   return first;
 }
 
-// The early season replayed with our factory (scripts/forecast/season_early.mjs, one file per chunk of runs).
-// Used only when the chunks cover every run from the season start to the ledger's first hour, give or take
-// MAX_EARLY_MISSING runs (a run the archive lacks leaves 12 hours out).
+// The early season replayed with our factory (scripts/forecast/season_early.mjs, one file per chunk of runs, the
+// snow of each run's first 12 h). The archive keeps only ~2 months, so the replay covers the unbroken tail of runs
+// that ends at the ledger: `from` is its first run, allowing MAX_EARLY_MISSING runs (12 h each) to be absent.
+// Open-Meteo `before` then covers only the season start to `from`.
 export const MAX_EARLY_MISSING = 4;
+const runKey = ms => new Date(ms).toISOString().slice(0, 13).replace(/[-T]/g, '');
+const runOf = id => Date.UTC(+id.slice(0, 4), +id.slice(4, 6) - 1, +id.slice(6, 8), +id.slice(8, 10));
 export async function loadEarly(ledger, dir = join(ROOT, 'scores', 'season_early')) {
-  const first = firstHour(ledger), start = hourOf(ledger.start);
+  const first = firstHour(ledger);
   if (first === null) return null;
   let names = [];
   try { names = (await readdir(dir)).filter(n => n.endsWith('.json')); } catch { return null; }
-  if (!names.length) return null;
-  const runs = new Set(), cm = {};
   const firstDay = new Date(first + 9 * hourMs).toISOString().slice(0, 10);
+  const byRun = {};
   for (const name of names) {
     const chunk = JSON.parse(await readFile(join(dir, name), 'utf8'));
-    if (chunk.before !== firstDay) continue; // made against another ledger start
-    chunk.runs.forEach(r => runs.add(r));
-    for (const [id, days] of Object.entries(chunk.resorts)) {
+    if (chunk.before !== firstDay || !chunk.byRun) continue; // made against another ledger start, or the old format
+    for (const id of chunk.runs) if (chunk.byRun[id]) byRun[id] = chunk.byRun[id];
+  }
+  const last = Math.floor((first - 1) / (12 * hourMs)) * 12 * hourMs; // the last run with hours before the ledger
+  const present = Object.keys(byRun).map(runOf).filter(ms => ms <= last).sort((x, y) => x - y);
+  let from = null, missing = [];
+  for (const start of present) {
+    const gap = [];
+    for (let ms = start; ms <= last; ms += 12 * hourMs) if (!byRun[runKey(ms)]) gap.push(runKey(ms));
+    if (gap.length <= MAX_EARLY_MISSING) { from = start; missing = gap; break; }
+  }
+  if (from === null) return null;
+  const cm = {};
+  for (let ms = from; ms <= last; ms += 12 * hourMs) {
+    for (const [id, v] of Object.entries(byRun[runKey(ms)] || {})) {
       const sum = (cm[id] ??= [0, 0, 0]);
-      for (const v of Object.values(days)) for (let k = 0; k < 3; k++) sum[k] += v[k];
+      for (let k = 0; k < 3; k++) sum[k] += v[k];
     }
   }
-  const missing = [];
-  for (let ms = Math.floor(start / (12 * hourMs)) * 12 * hourMs; ms < first; ms += 12 * hourMs) {
-    const id = new Date(ms).toISOString().slice(0, 13).replace(/[-T]/g, '');
-    if (!runs.has(id)) missing.push(id);
-  }
-  if (missing.length > MAX_EARLY_MISSING) return null;
   for (const id of Object.keys(cm)) cm[id] = cm[id].map(r1);
-  return { source: 'SNOW EYE replay (archived ECMWF runs, first 12 h each)', from: ledger.start, to: new Date(first).toISOString(), missing, cm };
+  return { source: 'SNOW EYE replay (archived ECMWF runs, first 12 h each)', from: new Date(from).toISOString(), to: new Date(first).toISOString(), missing, cm };
 }
 
 // The file the site reads: season totals and the comparison with Open-Meteo.
 //   resorts[id].ours    cm that fell from oursFrom to `through`, [top, mid, base]
 //   resorts[id].next    the hours after `through` (from `nextFrom`, one per hour), [top, mid, base] each
 //   resorts[id].before  Open-Meteo, season start to oursFrom (when it could be fetched)
+const earlyAligned = ledger => !!ledger.early && (Date.parse(ledger.early.from) <= hourOf(ledger.start)
+  || (!!ledger.before && Date.parse(ledger.before.to) === Date.parse(ledger.early.from)));
 export function publicSeason(ledger, nowMs = Date.now()) {
   const through = Math.floor(nowMs / hourMs) * hourMs;
   const t = totals(ledger, through);
@@ -205,7 +218,8 @@ export function publicSeason(ledger, nowMs = Date.now()) {
     season: ledger.season, start: ledger.start, updated: new Date(nowMs).toISOString(), run: ledger.run,
     oursFrom: ours0 === null ? null : new Date(ours0).toISOString(), through: new Date(through).toISOString(),
     nextFrom: Number.isFinite(nextFrom) ? new Date(nextFrom).toISOString() : null,
-    before: ledger.early ? { source: ledger.early.source, from: ledger.early.from, to: ledger.early.to, heights: true, missingRuns: ledger.early.missing }
+    before: earlyAligned(ledger) ? { source: ledger.early.source + ' + ' + (ledger.before?.source || ''), from: ledger.start, to: ledger.early.to,
+        heights: true, ours: ledger.early.from, missingRuns: ledger.early.missing }
       : ledger.before ? { source: ledger.before.source, from: ledger.before.from, to: ledger.before.to } : null,
     heights: ledger.heights,
     note: 'cm of snow that fell (not depth): `before` (season start to oursFrom: SNOW EYE replay [top, mid, base] when before.heights, else one Open-Meteo number) + SNOW EYE `ours` (to through) + `next` hours as they pass. [top, mid, base].',
@@ -344,12 +358,14 @@ async function compare(out) {
   const log = m => process.stdout.write(m + '\n');
   // `before` must end where our ledger begins: the ledger was rebuilt back to Dec 6 00:00 JST after `before` had been
   // fetched to Dec 6 21:00, so those 21 hours were counted twice. Fetched again whenever the two do not meet.
-  if (first !== null && (!ledger.before || Date.parse(ledger.before.to) !== first)) {
+  ledger.early = await loadEarly(ledger) || undefined;
+  const beforeTo = ledger.early ? Date.parse(ledger.early.from) : first;
+  if (first !== null && beforeTo > Date.parse(ledger.start) && (!ledger.before || Date.parse(ledger.before.to) !== beforeTo)) {
     const start = Date.parse(ledger.start);
-    log(`Open-Meteo before: ${new Date(start).toISOString()} -> ${new Date(first).toISOString()}`);
+    log(`Open-Meteo before: ${new Date(start).toISOString()} -> ${new Date(beforeTo).toISOString()}`);
     try {
-      ledger.before = { source: 'Open-Meteo historical forecast (snowfall)', from: new Date(start).toISOString(), to: new Date(first).toISOString(),
-        cm: await omTotals(points, ids, start, first, { log }) };
+      ledger.before = { source: 'Open-Meteo historical forecast (snowfall)', from: new Date(start).toISOString(), to: new Date(beforeTo).toISOString(),
+        cm: await omTotals(points, ids, start, beforeTo, { log }) };
       await writeFile(LEDGER, JSON.stringify(ledger));
     } catch (error) { log('before not refetched: ' + error.message); }
   }
