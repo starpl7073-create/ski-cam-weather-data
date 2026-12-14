@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T20:54:39.267Z",
+ "updated": "2026-12-14T21:24:05.994Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -24,11 +24,11 @@
   },
   "tohoku": {
    "factor": 1,
-   "raw": 0.71,
-   "pairs": 3,
+   "raw": 0.73,
+   "pairs": 2,
    "resorts": 1,
-   "observedCm": 14,
-   "forecastCm": 20
+   "observedCm": 12,
+   "forecastCm": 17
   },
   "central": {
    "factor": 1,
@@ -83,7 +83,7 @@
    "tbias": 0.5
   },
   "kokusai": {
-   "pfactor": 1.6,
+   "pfactor": 1.59,
    "tbias": 0
   },
   "hirafu": {
