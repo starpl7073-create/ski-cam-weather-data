@@ -38,18 +38,19 @@ const num = v => { const x = Number(v); return Number.isFinite(x) && x > -9 ? x 
 
 async function stations() {
   if (!KEY) throw new Error('KMA_API_KEY missing');
-  const text = await get('stn_inf.php', { inf: 'SFC', stn: '', tm: '202512010000', help: '0' });
+  // stn_snow.php lists the stations that measure snow (the live collector uses the same list)
+  const text = await get('stn_snow.php', { stn: '', mode: '0', help: '0' });
   const out = {};
   for (const line of (text || '').split('\n')) {
     if (line.startsWith('#')) continue;
     const t = line.trim().split(/\s+/);
-    if (!STATIONS.includes(t[0])) continue;
+    if (t.length < 7 || !STATIONS.includes(t[0])) continue;
     const lon = Number(t[1]), lat = Number(t[2]), alt = Number(t[4]);
     if (![lon, lat, alt].every(Number.isFinite)) continue;
-    out[t[0]] = { name: t[10] || t[0], lat, lon, alt };
+    out[t[0]] = { name: t[6], lat, lon, alt };
   }
   await mkdir(OUT, { recursive: true });
-  await writeFile(join(OUT, 'stations.json'), JSON.stringify({ note: 'KMA ASOS stations for the Korea backtest', stations: out }, null, 1));
+  await writeFile(join(OUT, 'stations.json'), JSON.stringify({ note: 'KMA ASOS snow stations for the Korea backtest', stations: out }, null, 1));
   for (const [id, s] of Object.entries(out)) log(`station ${id} ${s.name} ${s.lat.toFixed(3)} ${s.lon.toFixed(3)} ${s.alt} m`);
   log(`stations ${Object.keys(out).length}/${STATIONS.length}`);
 }
@@ -100,27 +101,39 @@ async function obs() {
   if (!KEY) throw new Error('KMA_API_KEY missing');
   const { stations: st } = JSON.parse(await (await import('node:fs/promises')).readFile(join(OUT, 'stations.json'), 'utf8'));
   await mkdir(join(OUT, 'obs'), { recursive: true });
+  const ids = Object.keys(st), days = Object.fromEntries(ids.map(id => [id, {}]));
   let shown = false;
-  for (const [sid, s] of Object.entries(st)) {
-    const days = {};
-    for (const season of SEASONS) {
-      const hours = {};
-      // month by month, plus the 00:00 after the last day
-      for (let m = new Date(season.from + 'T00:00:00Z'); m <= new Date(season.to + 'T00:00:00Z'); m.setUTCMonth(m.getUTCMonth() + 1)) {
-        const end = new Date(Date.UTC(m.getUTCFullYear(), m.getUTCMonth() + 1, 1));
-        const f = d => d.toISOString().slice(0, 10).replaceAll('-', '');
-        const text = await get('kma_sfctm3.php', { tm1: f(m) + '0000', tm2: f(end) + '0000', stn: sid, help: '0' });
-        if (!text) { log(`obs ${sid} ${f(m)}: no answer`); continue; }
+  for (const season of SEASONS) {
+    const hours = Object.fromEntries(ids.map(id => [id, {}]));
+    const stamps = [];
+    for (let t = Date.parse(season.from + 'T01:00:00Z'); t <= Date.parse(season.to + 'T00:00:00Z') + 86400000; t += 3600000) stamps.push(t);
+    // one call per hour for every station (kma_sfctm2.php, the endpoint the live collector is approved for)
+    let missing = 0;
+    for (let i = 0; i < stamps.length; i += 6) {
+      await Promise.all(stamps.slice(i, i + 6).map(async t => {
+        const tm = new Date(t).toISOString().slice(0, 16).replace(/[-T:]/g, '');
+        const text = await get('kma_sfctm2.php', { tm, stn: '0', help: '0' });
+        if (!text) { missing++; return; }
         if (!shown) { const line = text.split('\n').find(l => /^\s*\d{12}\s/.test(l)); log('sample row: ' + (line || '').trim().slice(0, 200)); shown = true; }
-        Object.assign(hours, parseHourly(text));
-        await sleep(300);
-      }
-      const measures = Object.values(hours).some(h => h.sdDay !== null || h.sdTot !== null);
-      if (!measures) log(`obs ${sid}: no snow readings in ${season.name} -> snow unknown`);
-      Object.assign(days, dailyFromHours(hours, measures));
+        for (const line of text.split('\n')) {
+          const p = line.trim().split(/\s+/);
+          if (!hours[p[COL.stn]] || p[COL.tm] !== tm) continue;
+          Object.assign(hours[p[COL.stn]], parseHourly(line));
+        }
+      }));
+      if (i % 480 === 0) log(`${season.name}: ${i}/${stamps.length} hours`);
     }
-    await writeFile(join(OUT, 'obs', sid + '.json'), JSON.stringify({ sid, ...s, days }));
-    const v = Object.values(days);
+    log(`${season.name}: ${missing} hours without an answer`);
+    for (const id of ids) {
+      const measures = Object.values(hours[id]).some(h => h.sdDay !== null || h.sdTot !== null);
+      if (!measures) log(`obs ${id}: no snow readings in ${season.name} -> snow unknown`);
+      Object.assign(days[id], dailyFromHours(hours[id], measures));
+    }
+  }
+  for (const [sid, s] of Object.entries(st)) {
+    const d = Object.fromEntries(Object.entries(days[sid]).filter(([D]) => SEASONS.some(x => D >= x.from && D <= x.to)));
+    await writeFile(join(OUT, 'obs', sid + '.json'), JSON.stringify({ sid, ...s, days: d }));
+    const v = Object.values(d);
     log(`obs ${sid} ${s.name}: ${v.length} days, snow known ${v.filter(x => x.snow !== null).length}, snowy(>=1cm) ${v.filter(x => x.snow >= 1).length}, total ${Math.round(v.reduce((a, x) => a + (x.snow || 0), 0))} cm, depth-gain total ${Math.round(v.reduce((a, x) => a + (x.gain || 0), 0))} cm`);
   }
 }
