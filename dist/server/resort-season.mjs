@@ -10,7 +10,9 @@ const officialHosts = {
   kiroro: ['www.kiroro.co.jp'],
   teine: ['sapporo-teine.com'],
   kurodake: ['www.rinyu.co.jp'],
-  ...Object.fromEntries(['niseko','hirafu','hanazono','niseko_village','annupuri'].map(id => [id,['www.niseko.ne.jp']]))
+  ...Object.fromEntries(['niseko','hirafu','hanazono','niseko_village','annupuri'].map(id => [id,['www.niseko.ne.jp']])),
+  // Dec 14: Hanazono announces on its own site; the old site rejected that source ('SNOW EYE update failed')
+  hanazono: ['www.niseko.ne.jp', 'hanazononiseko.com', 'www.hanazononiseko.com']
 };
 
 const officialSocial = new Map([

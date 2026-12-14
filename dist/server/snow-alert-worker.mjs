@@ -7,6 +7,7 @@ import { handleSnowAlertApi } from './snow-alert-api.mjs';
 import { runSnowAlertScan } from './snow-alert-server.mjs';
 import { listMissingWebcams, readResortWebcams, saveOfficialWebcam, webcamTools } from './resort-webcam.mjs';
 import { readResortSeasons, seasonUpdateTool, updateResortSeason } from './resort-season.mjs';
+import { syncSeasonsFromOldSite } from './season-sync.mjs';
 
 const scanTool = {
   name: 'check_snow_alerts',
@@ -111,7 +112,8 @@ export function createSnowAlertWorker(resorts, coordinates, targets = {}, archiv
     scheduled(_event, env, context) {
       context.waitUntil(Promise.allSettled([
         Promise.resolve().then(() => runSnowAlertScan(env)),
-        Promise.resolve().then(() => recordForecasts(env, catalog))
+        Promise.resolve().then(() => recordForecasts(env, catalog)),
+        Promise.resolve().then(() => syncSeasonsFromOldSite(env)).then(r => console.log('season sync', JSON.stringify(r)), e => console.log('season sync failed', e.message))
       ]));
     }
   };
