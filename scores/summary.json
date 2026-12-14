@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T20:23:04.854Z",
+ "updated": "2026-12-14T20:54:39.267Z",
  "observedDays": 11,
  "from": "2026-12-03",
  "to": "2026-12-14",
@@ -1738,7 +1738,7 @@
     },
     {
      "level": "mid",
-     "meanDiff": 2.2
+     "meanDiff": 2.3
     },
     {
      "level": "top",
@@ -1894,7 +1894,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 3.5
+     "meanDiff": 3.6
     },
     {
      "level": "mid",
@@ -1924,7 +1924,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0.5
+     "meanDiff": 0.6
     },
     {
      "level": "mid",
@@ -1970,7 +1970,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 1.5
+     "meanDiff": 1.6
     },
     {
      "level": "mid",
@@ -2116,11 +2116,11 @@
     },
     {
      "level": "mid",
-     "meanDiff": -1.2
+     "meanDiff": -1.1
     },
     {
      "level": "base",
-     "meanDiff": -3.6
+     "meanDiff": -3.5
     }
    ],
    "depthRise": {
@@ -2165,7 +2165,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 3.8
+     "meanDiff": 3.7
     }
    ]
   },
@@ -4036,7 +4036,7 @@
   "misses": [
    {
     "id": "ng_madarao",
-    "at": "2026-12-15 05:10",
+    "at": "2026-12-15 05:40",
     "obs": 0,
     "fc": 6.9,
     "temp": -1.6
