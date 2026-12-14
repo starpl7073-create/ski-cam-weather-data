@@ -14,7 +14,7 @@ import { dailyAt, regionOf, inRegimeBox, REGIME } from '../forecast/score.mjs';
 import { SEASONS } from './history.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const OUT = join(ROOT, 'backtest');
+const OUT = join(ROOT, process.env.BT_DIR || 'backtest');
 const log = m => process.stderr.write(m + '\n');
 const readJson = async p => JSON.parse(await readFile(p, 'utf8'));
 const LEVELS = [925, 850, 700];

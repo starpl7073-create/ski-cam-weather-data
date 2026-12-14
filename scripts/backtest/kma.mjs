@@ -1,0 +1,131 @@
+// Korea truth for the backtest: KMA ASOS hourly observations (API hub, kma_sfctm3.php), past seasons.
+//   node scripts/backtest/kma.mjs stations -> backtest/kr/stations.json (ASOS points near our Korean resorts + snowy neighbours)
+//   node scripts/backtest/kma.mjs obs      -> backtest/kr/obs/<stn>.json, the same layout as the JMA truth
+// Needs KMA_API_KEY (Actions secret). URLs carry the key: never printed.
+// A day D is hours 01:00..24:00 KST (the 24:00 reading is 00:00 of D+1), as the factory and JMA count it.
+//   snow  = KMA's daily new snow (SD_DAY, 일 신적설), the day's highest reading
+//   gain  = sum of the hourly rises of snow depth (SD_TOT), like JMA's 降雪の深さ合計
+// A day keeps snow=null unless at least 20 of its 24 hours were reported (missing hours are not zero snow).
+import { writeFile, mkdir } from 'node:fs/promises';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { SEASONS } from './history.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const OUT = join(ROOT, 'backtest', 'kr');
+const BASE = 'https://apihub.kma.go.kr/api/typ01/url';
+const KEY = process.env.KMA_API_KEY;
+const log = m => process.stderr.write(m + '\n');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+// near our resorts (live kma-snow.json) plus the snowy ASOS of Gangwon and the inland mountains
+export const STATIONS = ['100', '216', '101', '203', '284', '114', '212', '257', '211', '105', '104', '90', '95', '217', '121', '221', '202', '106', '127', '135', '248'];
+// kma_sfctm2/3 columns (whitespace separated), as scripts/kma_snow.py reads them
+const COL = { tm: 0, stn: 1, ta: 11, hm: 13, rn: 15, sd_day: 20, sd_tot: 21 };
+
+async function get(endpoint, params) {
+  const url = `${BASE}/${endpoint}?${new URLSearchParams({ ...params, authKey: KEY })}`;
+  for (let i = 0; i < 4; i++) {
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(90000) });
+      const buf = await r.arrayBuffer(), text = new TextDecoder('euc-kr').decode(buf);
+      if (!r.ok || text.trimStart().startsWith('{')) throw new Error(`${endpoint} HTTP ${r.status} ${text.slice(0, 120)}`);
+      return text;
+    } catch (e) { log(`${endpoint}: ${e.message}`); await sleep(4000 * (i + 1)); }
+  }
+  return null;
+}
+const num = v => { const x = Number(v); return Number.isFinite(x) && x > -9 ? x : null; };
+
+async function stations() {
+  if (!KEY) throw new Error('KMA_API_KEY missing');
+  const text = await get('stn_inf.php', { inf: 'SFC', stn: '', tm: '202512010000', help: '0' });
+  const out = {};
+  for (const line of (text || '').split('\n')) {
+    if (line.startsWith('#')) continue;
+    const t = line.trim().split(/\s+/);
+    if (!STATIONS.includes(t[0])) continue;
+    const lon = Number(t[1]), lat = Number(t[2]), alt = Number(t[4]);
+    if (![lon, lat, alt].every(Number.isFinite)) continue;
+    out[t[0]] = { name: t[10] || t[0], lat, lon, alt };
+  }
+  await mkdir(OUT, { recursive: true });
+  await writeFile(join(OUT, 'stations.json'), JSON.stringify({ note: 'KMA ASOS stations for the Korea backtest', stations: out }, null, 1));
+  for (const [id, s] of Object.entries(out)) log(`station ${id} ${s.name} ${s.lat.toFixed(3)} ${s.lon.toFixed(3)} ${s.alt} m`);
+  log(`stations ${Object.keys(out).length}/${STATIONS.length}`);
+}
+
+export function parseHourly(text) {
+  const hours = {};
+  for (const line of text.split('\n')) {
+    if (!line.trim() || line.startsWith('#')) continue;
+    const t = line.trim().split(/\s+/);
+    if (!/^\d{12}$/.test(t[COL.tm])) continue;
+    const tm = t[COL.tm];
+    const stamp = `${tm.slice(0, 4)}-${tm.slice(4, 6)}-${tm.slice(6, 8)}T${tm.slice(8, 10)}:00`;
+    hours[stamp] = { ta: num(t[COL.ta]), rn: num(t[COL.rn]), sdDay: num(t[COL.sd_day]), sdTot: num(t[COL.sd_tot]) };
+  }
+  return hours;
+}
+// hours -> {D: {p, t, snow, gain, depth, hours}}
+export function dailyFromHours(hours, measures = true) {
+  const days = {};
+  const stamps = Object.keys(hours).sort();
+  let lastDepth = null;
+  for (const s of stamps) {
+    const h = hours[s];
+    const d = new Date(Date.parse(s + ':00Z') - 3600000).toISOString().slice(0, 10); // 00:00 belongs to the day before
+    const x = (days[d] ??= { n: 0, p: 0, pn: 0, tsum: 0, tn: 0, sd: null, gain: 0, depth: null, depthN: 0 });
+    x.n++;
+    if (h.rn !== null) { x.p += h.rn; x.pn++; } else x.pn++; // a blank hourly rain means none fell (KMA leaves it empty)
+    if (h.ta !== null) { x.tsum += h.ta; x.tn++; }
+    if (h.sdDay !== null) x.sd = Math.max(x.sd ?? 0, h.sdDay);
+    if (h.sdTot !== null) {
+      x.depthN++; x.depth = Math.max(x.depth ?? 0, h.sdTot);
+      if (lastDepth !== null && h.sdTot > lastDepth) x.gain += h.sdTot - lastDepth;
+      lastDepth = h.sdTot;
+    }
+  }
+  const r1 = v => Math.round(v * 10) / 10;
+  return Object.fromEntries(Object.entries(days).map(([d, x]) => {
+    const full = x.n >= 20;
+    // snow: KMA's own daily new snow when reported. KMA leaves the snow columns empty (-9) when there is no snow,
+    // so a fully reported day without a figure is 0 — but only at a station that reports snow at all that season.
+    const snow = !full || !measures ? null : x.sd !== null ? x.sd : 0;
+    return [d, { p: full ? r1(x.p) : null, t: x.tn >= 20 ? r1(x.tsum / x.tn) : null, snow: snow === null ? null : r1(snow),
+      gain: full && measures ? r1(x.gain) : null, depth: x.depth, hours: x.n }];
+  }));
+}
+
+async function obs() {
+  if (!KEY) throw new Error('KMA_API_KEY missing');
+  const { stations: st } = JSON.parse(await (await import('node:fs/promises')).readFile(join(OUT, 'stations.json'), 'utf8'));
+  await mkdir(join(OUT, 'obs'), { recursive: true });
+  let shown = false;
+  for (const [sid, s] of Object.entries(st)) {
+    const days = {};
+    for (const season of SEASONS) {
+      const hours = {};
+      // month by month, plus the 00:00 after the last day
+      for (let m = new Date(season.from + 'T00:00:00Z'); m <= new Date(season.to + 'T00:00:00Z'); m.setUTCMonth(m.getUTCMonth() + 1)) {
+        const end = new Date(Date.UTC(m.getUTCFullYear(), m.getUTCMonth() + 1, 1));
+        const f = d => d.toISOString().slice(0, 10).replaceAll('-', '');
+        const text = await get('kma_sfctm3.php', { tm1: f(m) + '0000', tm2: f(end) + '0000', stn: sid, help: '0' });
+        if (!text) { log(`obs ${sid} ${f(m)}: no answer`); continue; }
+        if (!shown) { const line = text.split('\n').find(l => /^\s*\d{12}\s/.test(l)); log('sample row: ' + (line || '').trim().slice(0, 200)); shown = true; }
+        Object.assign(hours, parseHourly(text));
+        await sleep(300);
+      }
+      const measures = Object.values(hours).some(h => h.sdDay !== null || h.sdTot !== null);
+      if (!measures) log(`obs ${sid}: no snow readings in ${season.name} -> snow unknown`);
+      Object.assign(days, dailyFromHours(hours, measures));
+    }
+    await writeFile(join(OUT, 'obs', sid + '.json'), JSON.stringify({ sid, ...s, days }));
+    const v = Object.values(days);
+    log(`obs ${sid} ${s.name}: ${v.length} days, snow known ${v.filter(x => x.snow !== null).length}, snowy(>=1cm) ${v.filter(x => x.snow >= 1).length}, total ${Math.round(v.reduce((a, x) => a + (x.snow || 0), 0))} cm, depth-gain total ${Math.round(v.reduce((a, x) => a + (x.gain || 0), 0))} cm`);
+  }
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const cmd = process.argv[2];
+  ({ stations, obs })[cmd]?.().catch(e => { log(e.stack); process.exit(1); }) ?? (log('stations | obs'), process.exit(1));
+}

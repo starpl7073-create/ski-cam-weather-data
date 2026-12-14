@@ -1,0 +1,56 @@
+name: Korea backtest (KMA truth)
+
+# Past seasons in Korea: KMA ASOS observations as truth; ECMWF (factory replay from the archive), MSM and
+# the blend, each forecast the evening before. Answers: does the MSM blend help or hurt in Korea?
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "all | obs | fc | replay | run"
+        default: all
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest-kr
+  cancel-in-progress: false
+
+jobs:
+  korea:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      BT_DIR: backtest/kr
+      KMA_API_KEY: ${{ secrets.KMA_API_KEY }}
+      ECMWF_ATTEMPTS: "10"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: KMA stations and observations
+        if: contains('all obs', github.event.inputs.step)
+        run: |
+          node scripts/backtest/kma.mjs stations
+          node scripts/backtest/kma.mjs obs
+      - name: Model forecasts the day before (Open-Meteo previous runs)
+        if: contains('all fc', github.event.inputs.step)
+        run: node scripts/backtest/history.mjs fc
+      - name: Our factory replayed (archived ECMWF runs)
+        if: contains('all replay', github.event.inputs.step)
+        run: node scripts/backtest/replay.mjs fetch
+      - name: Score
+        if: always()
+        run: |
+          node scripts/backtest/replay.mjs run || true
+          node scripts/backtest/history.mjs run || true
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add backtest/kr
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Korea backtest: KMA truth, ECMWF replay, MSM"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done

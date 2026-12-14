@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { snowCm, wetBulb, regionOf } from '../forecast/score.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const OUT = join(ROOT, 'backtest');
+const OUT = join(ROOT, process.env.BT_DIR || 'backtest');
 const JMA = 'https://www.data.jma.go.jp/stats/etrn';
 const PREV = 'https://previous-runs-api.open-meteo.com/v1/forecast';
 export const SEASONS = [
