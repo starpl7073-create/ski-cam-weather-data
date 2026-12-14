@@ -29,7 +29,12 @@ for (let ms = Math.floor(fromMs / (12 * hourMs)) * 12 * hourMs; ms < toMs; ms +=
   const id = new Date(ms).toISOString().slice(0, 13).replace(/[-T]/g, '');
   if (!byRun[id]) missing.push(id);
 }
-const days = []; for (let ms = fromMs; ms < toMs; ms += 24 * hourMs) days.push(new Date(ms + 9 * hourMs).toISOString().slice(0, 10));
+// days touched by a missing run are left out on both sides (and every run that touches such a day)
+const jday = ms => new Date(ms + 9 * hourMs - 1).toISOString().slice(0, 10); // the day of the hour ending at ms
+const runDays = id => [...new Set([1, 12].map(k => jday(runMs(id) + k * hourMs)))];
+const dropped = new Set(missing.flatMap(runDays));
+const days = []; for (let ms = fromMs; ms < toMs; ms += 24 * hourMs) { const d = new Date(ms + 9 * hourMs).toISOString().slice(0, 10); if (!dropped.has(d)) days.push(d); }
+const kept = used.filter(id => runDays(id).every(d => !dropped.has(d) && d >= FROM && d < before));
 
 const rows = [];
 for (const n of await readdir(join(ROOT, 'backtest', 'obs2627'))) {
@@ -38,7 +43,7 @@ for (const n of await readdir(join(ROOT, 'backtest', 'obs2627'))) {
   let obs = 0, clean = true;
   for (const d of days) { const v = o.days[d]?.snow; if (v === null || v === undefined) { clean = false; break; } obs += v; }
   if (!clean) continue;
-  let fc = 0; for (const id of used) fc += byRun[id][sid]?.[0] || 0;
+  let fc = 0; for (const id of kept) fc += byRun[id][sid]?.[0] || 0;
   rows.push({ sid: o.sid, name: o.name, alt: o.alt, region: regionOf([o.lat, o.lon]), hill: o.alt >= 150, obs, fc });
 }
 const line = (label, list) => {
@@ -46,7 +51,7 @@ const line = (label, list) => {
   return `${label.padEnd(28)} stations ${String(list.length).padStart(3)}  measured ${o.toFixed(0).padStart(6)} cm  replay ${f.toFixed(0).padStart(6)} cm  ratio ${(o ? f / o : NaN).toFixed(2)}`;
 };
 const out = [
-  `Early-season replay vs JMA stations, Japan days ${FROM} .. ${days[days.length - 1]} (${days.length} days, ${used.length} runs, missing ${missing.length}${missing.length ? ': ' + missing.slice(0, 8).join(' ') : ''})`,
+  `Early-season replay vs JMA stations, Japan days ${FROM} .. ${days[days.length - 1]} (${days.length} days kept, ${dropped.size} left out for missing runs; ${kept.length} runs, missing ${missing.length}${missing.length ? ': ' + missing.slice(0, 8).join(' ') : ''})`,
   'Only stations with every day clean. Replay = the factory at the station (its own height), first 12 h of each run.',
   '',
   line('all', rows),

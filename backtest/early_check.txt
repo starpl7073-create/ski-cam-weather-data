@@ -1,0 +1,64 @@
+Early-season replay vs JMA stations, Japan days 2026-10-21 .. 2026-12-05 (38 days kept, 8 left out for missing runs; 71 runs, missing 6: 2026102200 2026102300 2026102312 2026102612 2026112112 2026112400)
+Only stations with every day clean. Replay = the factory at the station (its own height), first 12 h of each run.
+
+all                          stations  51  measured   2087 cm  replay   2200 cm  ratio 1.05
+central                      stations  20  measured    315 cm  replay    341 cm  ratio 1.08
+hokkaido                     stations  19  measured   1406 cm  replay   1577 cm  ratio 1.12
+hokuriku_gifu                stations   3  measured     16 cm  replay     25 cm  ratio 1.59
+tohoku                       stations   9  measured    350 cm  replay    255 cm  ratio 0.73
+hokkaido hill (>=150 m)      stations   9  measured    772 cm  replay    801 cm  ratio 1.04
+hokkaido coast (<150 m)      stations  10  measured    634 cm  replay    777 cm  ratio 1.22
+honshu >=500 m               stations  14  measured    452 cm  replay    435 cm  ratio 0.96
+
+per station (measured / replay cm):
+  層雲峡       540 m hokkaido    172 /   225
+  酸ケ湯       890 m tohoku      166 /   109
+  倶知安       176 m hokkaido    162 /   132
+  名寄         89 m hokkaido    130 /   100
+  和寒        150 m hokkaido    129 /    87
+  旭川        120 m hokkaido    125 /    75
+  ぬかびら源泉郷   540 m hokkaido     86 /    82
+  湯田        250 m tohoku       81 /    39
+  幾寅        350 m hokkaido     79 /    87
+  岩見沢        42 m hokkaido     74 /    80
+  小樽         25 m hokkaido     64 /    78
+  稚内          3 m hokkaido     62 /   123
+  猪苗代       519 m central      61 /    20
+  留萌         24 m hokkaido     51 /   126
+  桧枝岐       973 m central      51 /    53
+  富良野       174 m hokkaido     50 /    66
+  札幌         17 m hokkaido     50 /    55
+  日高        280 m hokkaido     48 /    70
+  信濃町       685 m central      46 /    27
+  湯沢         74 m tohoku       37 /    30
+  守門        222 m central      33 /     5
+  小谷        550 m central      32 /    30
+  白馬        703 m central      31 /    59
+  芽室         90 m hokkaido     29 /    51
+  紋別         16 m hokkaido     27 /    45
+  阿仁合       120 m tohoku       26 /    26
+  登別        197 m hokkaido     24 /    33
+  恵庭島松       30 m hokkaido     22 /    45
+  大沼        165 m hokkaido     22 /    19
+  野沢温泉      576 m central      22 /    28
+  碇ケ関       135 m tohoku       21 /    17
+  大町        784 m central      20 /    44
+  開田高原     1130 m hokuriku_gifu    16 /    25
+  雫石        195 m tohoku       11 /    18
+  新川        265 m tohoku        7 /     8
+  菅平       1253 m central       7 /    22
+  津南        452 m central       7 /    15
+  飯山        313 m central       3 /     2
+  関山        350 m central       2 /     6
+  鰺ケ沢        40 m tohoku        1 /     8
+  白石         86 m tohoku        0 /     1
+  長野        418 m central       0 /     8
+  軽井沢       999 m central       0 /     8
+  松本        610 m central       0 /     2
+  諏訪        760 m central       0 /     4
+  飯田        516 m central       0 /     2
+  安塚        126 m central       0 /     0
+  十日町       170 m central       0 /     1
+  湯沢        340 m central       0 /     4
+  七尾         58 m hokuriku_gifu     0 /     0
+  白山河内      136 m hokuriku_gifu     0 /     0

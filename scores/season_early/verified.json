@@ -1,0 +1,4 @@
+{"ok": true, "checked": "2026-12-15T01:05+09:00",
+ "how": "the same replay at the JMA snow stations (own height) vs their measured daily snowfall, days touched by missing runs left out (scripts/backtest/early-check.mjs, backtest/early_check.txt)",
+ "oct21_dec5": {"stations": 51, "ratio_all": 1.05, "hokkaido_hill": 1.04, "hokkaido_coast": 1.22, "honshu_500m_plus": 0.96, "tohoku": 0.73},
+ "sep1_dec5": {"stations": 39, "ratio_all": 1.08}}
