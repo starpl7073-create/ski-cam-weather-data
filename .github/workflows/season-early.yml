@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 150
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 6
       matrix:
         chunk: ${{ fromJson(needs.plan.outputs.chunks) }}
     concurrency:
@@ -40,7 +40,8 @@ jobs:
         env:
           FROM: ${{ matrix.chunk.from }}
           TO: ${{ matrix.chunk.to }}
-          ECMWF_CONCURRENCY: "3"
+          ECMWF_CONCURRENCY: "2"
+          ECMWF_ATTEMPTS: "20"
         run: node scripts/forecast/season_early.mjs
       - name: Commit
         run: |
