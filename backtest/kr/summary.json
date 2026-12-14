@@ -1,0 +1,18 @@
+{
+ "updated": "2026-12-14T00:16:55.666Z",
+ "rules": {
+  "regionShrink": 15,
+  "regionMin": 0.6,
+  "regionMax": 2.2,
+  "wetShrink": 10,
+  "wetMax": 1.5,
+  "coldT": -4,
+  "coldShrink": 15,
+  "coldMax": 2.2
+ },
+ "note": "Lead 24 h forecasts vs JMA daily snowfall (clean values only). learned = factors from earlier days of the same season only. snowy = obs or raw >= 3 cm. bigDaysCaught: obs >= 10 cm and forecast >= 5 cm.",
+ "seasons": {
+  "2024-25": {},
+  "2025-26": {}
+ }
+}
