@@ -39,7 +39,7 @@ for (const n of await readdir(join(ROOT, 'backtest', 'obs2627'))) {
   for (const d of days) { const v = o.days[d]?.snow; if (v === null || v === undefined) { clean = false; break; } obs += v; }
   if (!clean) continue;
   let fc = 0; for (const id of used) fc += byRun[id][sid]?.[0] || 0;
-  rows.push({ sid: o.sid, name: o.name, alt: o.alt, region: regionOf(o.lat, o.lon), hill: o.alt >= 150, obs, fc });
+  rows.push({ sid: o.sid, name: o.name, alt: o.alt, region: regionOf([o.lat, o.lon]), hill: o.alt >= 150, obs, fc });
 }
 const line = (label, list) => {
   const o = list.reduce((s, r) => s + r.obs, 0), f = list.reduce((s, r) => s + r.fc, 0);
