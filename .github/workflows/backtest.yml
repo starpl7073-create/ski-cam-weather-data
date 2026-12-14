@@ -6,6 +6,9 @@ on:
       steps:
         description: "stations obs fc run (space separated)"
         default: "stations obs fc run"
+      only_empty:
+        description: "obs: fetch only stations with no days yet (1) or all (empty)"
+        default: ""
 
 permissions:
   contents: write
@@ -25,6 +28,8 @@ jobs:
           node-version: 20
       - run: node --test tests/backtest.test.mjs
       - name: Steps
+        env:
+          OBS_ONLY_EMPTY: ${{ github.event.inputs.only_empty }}
         run: |
           for s in ${{ github.event.inputs.steps }}; do echo "== $s"; node scripts/backtest/history.mjs $s; done
       - name: Commit

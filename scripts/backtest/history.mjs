@@ -76,7 +76,7 @@ async function stations() {
 const clean = v => (v === '--' ? 0 : /^-?\d+(\.\d+)?$/.test(v) ? Number(v) : null);
 export function parseDaily(html, kind) {
   const rows = {};
-  const table = html.match(/<table[^>]*class="data2_s"[\s\S]*?<\/table>/);
+  const table = html.match(/<table[^>]*class=['"]data2_s['"][\s\S]*?<\/table>/);
   if (!table) return rows;
   for (const tr of table[0].matchAll(/<tr class="mtx"[^>]*>([\s\S]*?)<\/tr>/g)) {
     const cells = [...tr[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(c => c[1].replace(/<[^>]+>/g, '').replace(/&nbsp;/g, '').trim());
@@ -92,6 +92,9 @@ async function obs() {
   const { stations: st } = await readJson(join(OUT, 'stations.json'));
   await mkdir(join(OUT, 'obs'), { recursive: true });
   for (const [sid, s] of Object.entries(st)) {
+    // OBS_ONLY_EMPTY=1: fetch only stations whose file has no days (Dec 14: manned stations were all empty —
+    // their pages write class='data2_s' with single quotes and the parser only knew double quotes)
+    if (process.env.OBS_ONLY_EMPTY) { try { if (Object.keys((await readJson(join(OUT, 'obs', sid + '.json'))).days).length) continue; } catch {} }
     const days = {};
     for (const season of SEASONS) {
       for (let m = new Date(season.from + 'T00:00:00Z'); m <= new Date(season.to + 'T00:00:00Z'); m.setUTCMonth(m.getUTCMonth() + 1)) {

@@ -39,3 +39,11 @@ test('factory replay: corrections as the build applies them, learned from earlie
   const rows = replayWalk({ s: { lat: 37, lon: 139, alt: 300 } }, obs, days);
   assert.equal(rows.length, 3); assert.equal(rows[0].factor, 1); assert.ok(rows[2].factor > 1);
 });
+
+test('manned-station pages (single-quoted table class) parse', async () => {
+  const { parseDaily } = await import('../scripts/backtest/history.mjs');
+  const cells = ['<td><div class="a_print"><a href="x">1</a></div></td>', ...'1008.1|1011.5|3.5|2.0|1.0|-2.4|1.4|-4.6|77|48|2.1|6.6|北西|10.8|西北西|4.0|6|33|雪|晴'.split('|').map(v => `<td class="data_0_0">${v}</td>`)].join('');
+  const html = `<table id='tablefix1' class='data2_s'><tr class="mtx"><th>日</th></tr><tr class="mtx" style="text-align:right;">${cells}</tr></table>`;
+  const d = parseDaily(html, 's');
+  assert.equal(d[1].snow, 6); assert.equal(d[1].depth, 33); assert.equal(d[1].p, 3.5); assert.equal(d[1].t, -2.4);
+});
