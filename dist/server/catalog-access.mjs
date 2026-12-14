@@ -9,8 +9,11 @@ export async function catalogLink(request, db, targets) {
   const season = path.match(/^\/api\/catalog\/season\/([\w-]+)\/(\d{4})$/);
   if (!known && !webcam && !notice && !season) return new Response(null,{status:404});
   try {
-    const denied = await limitCatalogReads(request, db);
-    if (denied) return denied;
+    // camera streams: the player shows them anyway, so no counting (it spent a database write per camera);
+    // other links baked into the worker still open when the database is out (daily limit)
+    const stream = known && path.startsWith('/api/catalog/link/stream-');
+    const denied = stream ? null : await limitCatalogReads(request, db);
+    if (denied && !(known && denied.status === 503)) return denied;
     const headers = {'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'};
     let target = targets[path];
     if (webcam) target = await db.prepare('SELECT url FROM resort_official_webcams WHERE resort_id=?').bind(webcam[1]).first('url');
