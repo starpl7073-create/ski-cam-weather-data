@@ -1211,7 +1211,6 @@ const snowEyeLanguage = (() => {
     ["16일 예보로 돌아가기", "Back to the 16-day forecast"],
     ["맑음/흐림만", "sky (clear/cloudy) only from"],
     ["시간별 보기", "Hourly"],
-    ["고도별 신설량은 모델 추정치예요.", "Snowfall by height is a model estimate."],
     ["SNOW EYE 자체 예보", "SNOW EYE forecast"],
     ["Open-Meteo 예보", "Open-Meteo forecast"],
     ["예보 불러오는 중…", "Loading the forecast…"],
