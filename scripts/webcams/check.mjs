@@ -76,6 +76,16 @@ async function checkPage(url) {
   if (r.status === 0) return { ok: false, why: `no answer (${r.error})` };
   if (r.status >= 400) return { ok: false, why: `HTTP ${r.status}`, final: r.url };
   if (/image\//.test(r.type)) return checkImage(url);
+  // an embed that forwards to a YouTube player (camstreamer): check that video is live
+  if (/youtube\.com\/embed\//.test(r.url)) { const y = await checkYoutube(r.url); return { ...y, why: 'forwards to YouTube: ' + y.why }; }
+  // a camera page that shows a picture (skiday.app and others): the newest .jpg on it must be fresh
+  const html = r.body ? r.body.toString('utf8') : '';
+  const pic = (html.match(/https?:\/\/[^"'\s)]+?\.(?:jpe?g|webp)(?:\?[^"'\s)]*)?/i) || [])[0];
+  if (/skiday\.app/.test(url)) {
+    if (!pic) return { ok: false, why: 'camera page without a picture' };
+    const im = await checkImage(pic.replace(/&amp;/g, '&'));
+    return { ...im, why: 'skiday camera: ' + im.why, picture: pic };
+  }
   const moved = r.url && r.url.replace(/\/$/, '') !== url.replace(/\/$/, '');
   return { ok: true, why: `page ${r.status}${moved ? ' (moved to ' + r.url.slice(0, 90) + ')' : ''}`, moved: moved || undefined };
 }
