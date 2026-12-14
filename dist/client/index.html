@@ -4279,12 +4279,19 @@ function formatForecastDate(iso){const d=new Date(iso+'T12:00:00');return {date:
 let snowSortEnabled=false;let lastForecastData=null;
 const snowSortButton=document.getElementById("snowSortButton");
 snowSortButton.onclick=()=>{snowSortEnabled=!snowSortEnabled;snowSortButton.setAttribute("aria-pressed",String(snowSortEnabled));snowSortButton.textContent=snowSortEnabled?"📅 날짜순 보기":"❄ 예상 강설량 많은 날 순으로 보기";if(lastForecastData)renderForecast(lastForecastData)};
+function factorySourceLine(fx){
+  const el=document.getElementById('localWeatherSource'),r=resorts.find(x=>x.id===selectedForecastResort);if(!el||!r)return;
+  const flag=r.country==='kr'?'🇰🇷 한국 스키장':'🇯🇵 일본 스키장';
+  el.innerHTML=fx.used?flag+"<small>SNOW EYE 자체 예보 (ECMWF·MSM) · 해발 "+fx.elev+"m · 맑음/흐림만 <a href='https://open-meteo.com/' target='_blank' rel='noopener'>Open-Meteo</a> · 기상청 실측 자료 아님</small>"
+    :flag+"<small><a href='https://open-meteo.com/' target='_blank' rel='noopener'>Open-Meteo</a> · 기상청 실측 자료 아님</small>";
+  snowEyeLanguage.translateTree(el);
+}
 function forecastDetailRows(code,wind,snow){
   const condition=weatherLabel(code);
   return '<small class="forecast-detail-row forecast-conditions"><span title="'+condition+'">'+condition+'</span><span>· 최대풍속 '+wind+'</span></small>'+
     '<small class="forecast-detail-row snow-value">❄ 예상 강설 '+snow+'</small>';
 }
-function renderForecast(data){lastForecastData=data;const d=data.daily;document.getElementById('localSnowSummary').textContent='';if(!d||!Array.isArray(d.time)||!d.time.length){forecastStatus.textContent='예보 데이터가 없습니다.';return}forecastStatus.textContent='';const indices=d.time.map((_,i)=>i);if(snowSortEnabled)indices.sort((a,b)=>{const av=Number.isFinite(d.snowfall_sum?.[a])?d.snowfall_sum[a]:-1;const bv=Number.isFinite(d.snowfall_sum?.[b])?d.snowfall_sum[b]:-1;return bv-av||a-b});forecastDays.innerHTML=indices.map(i=>{const iso=d.time[i];const date=formatForecastDate(iso),code=d.weather_code?.[i],hi=d.temperature_2m_max?.[i],lo=d.temperature_2m_min?.[i],wind=d.wind_speed_10m_max?.[i],snow=d.snowfall_sum?.[i];return '<button type="button" class="forecast-day" data-forecast-date="'+iso+'" aria-label="'+date.date+' 시간별 날씨 보기"><div class="forecast-date"><b>'+date.date+'</b> <span>'+date.day+'</span></div><span class="forecast-symbol" aria-hidden="true">'+weatherIcon(code,true)+'</span><div class="forecast-figures"><b>'+gfsVal(hi,'°')+' / '+gfsVal(lo,'°')+'</b>'+forecastDetailRows(code,gfsVal(wind,' m/s'),gfsVal(snow,' cm'))+'</div></button>'}).join('');forecastDays.querySelectorAll('[data-forecast-date]').forEach(btn=>btn.onclick=()=>openHourly(selectedForecastResort,btn.dataset.forecastDate,'default',activeLocalElevation))}
+function renderForecast(data){lastForecastData=data;const fx=factoryDailyOverlay(data,selectedForecastResort,activeLocalElevation);data=fx.data;factorySourceLine(fx);const d=data.daily;document.getElementById('localSnowSummary').textContent='';if(!d||!Array.isArray(d.time)||!d.time.length){forecastStatus.textContent='예보 데이터가 없습니다.';return}forecastStatus.textContent='';const indices=d.time.map((_,i)=>i);if(snowSortEnabled)indices.sort((a,b)=>{const av=Number.isFinite(d.snowfall_sum?.[a])?d.snowfall_sum[a]:-1;const bv=Number.isFinite(d.snowfall_sum?.[b])?d.snowfall_sum[b]:-1;return bv-av||a-b});forecastDays.innerHTML=indices.map(i=>{const iso=d.time[i];const date=formatForecastDate(iso),code=d.weather_code?.[i],hi=d.temperature_2m_max?.[i],lo=d.temperature_2m_min?.[i],wind=d.wind_speed_10m_max?.[i],snow=d.snowfall_sum?.[i];return '<button type="button" class="forecast-day" data-forecast-date="'+iso+'" aria-label="'+date.date+' 시간별 날씨 보기"><div class="forecast-date"><b>'+date.date+'</b> <span>'+date.day+'</span></div><span class="forecast-symbol" aria-hidden="true">'+weatherIcon(code,true)+'</span><div class="forecast-figures"><b>'+gfsVal(hi,'°')+' / '+gfsVal(lo,'°')+'</b>'+forecastDetailRows(code,gfsVal(wind,' m/s'),gfsVal(snow,' cm'))+'</div></button>'}).join('');forecastDays.querySelectorAll('[data-forecast-date]').forEach(btn=>btn.onclick=()=>openHourly(selectedForecastResort,btn.dataset.forecastDate,'default',activeLocalElevation))}
 
 // Forecast read failures are displayed independently for both providers.
 function forecastErrorText(e){
@@ -4461,6 +4468,36 @@ function elevHourlyFromGrid(id,date,level){
     h.weather_code.push(snow>=1.5?75:snow>=0.5?73:snow>=0.1&&!(sleet*2>=rain&&rain>=snow)?71:rain>=0.1&&sleet*2>=rain?68:rain>=4?65:rain>=1?63:rain>=0.1?61:vis===2?45:null);
   });
   return h.time.length?{hourly:h}:null;
+}
+/* SNOW EYE own daily values for the lower 16-day list (Dec 14): temperature, wind, snow, rain and sleet from the
+   factory (ECMWF with MSM, the same numbers as the height grid above, 00-24 local). Open-Meteo stays only for the sky
+   on dry days (clear or cloudy: the factory has no cloud cover) and for days past the factory's last hour. */
+function factoryDailyFor(id,level){
+  const m=elevGridState.model;if(!m||elevGridState.id!==id||m.source!=='ecmwf')return null;
+  const cfg=elevGridConfig(id),li=cfg?.levels.findIndex(l=>l.key===level);if(!cfg||li<0)return null;
+  const row=m.rows[li],elev=cfg.levels[li].m;if(!row?.time?.length)return null;
+  const days=new Map();
+  row.time.forEach((t,i)=>{
+    const date=t.slice(0,10),d=days.get(date)??{hi:-Infinity,lo:Infinity,wind:0,snow:0,rain:0,sleet:0,n:0};
+    const T=row.temperature_2m?.[i],P=row.precipitation?.[i];if(!Number.isFinite(T)||!Number.isFinite(P))return;
+    const split=elevSelfSplit(P,T,row.relative_humidity_2m?.[i],row.freezing_level_height?.[i],elev);
+    d.hi=Math.max(d.hi,T);d.lo=Math.min(d.lo,T);const w=row.wind_speed_10m?.[i];if(Number.isFinite(w))d.wind=Math.max(d.wind,w);
+    if(split){d.snow+=split.snow;d.rain+=split.rain;d.sleet+=split.sleet||0}d.n++;days.set(date,d);
+  });
+  return {days,elev};
+}
+function factoryDailyOverlay(data,id,level){
+  const f=id&&factoryDailyFor(id,level),d=data?.daily;if(!f||!d?.time)return {data,used:false};
+  const out={...data,daily:{...d,weather_code:[...(d.weather_code||[])],temperature_2m_max:[...(d.temperature_2m_max||[])],temperature_2m_min:[...(d.temperature_2m_min||[])],wind_speed_10m_max:[...(d.wind_speed_10m_max||[])],snowfall_sum:[...(d.snowfall_sum||[])]}};
+  let used=0;
+  d.time.forEach((date,i)=>{
+    const x=f.days.get(date);if(!x||x.n<20)return;used++;
+    const o=out.daily,om=d.weather_code?.[i];
+    o.temperature_2m_max[i]=Math.round(x.hi*10)/10;o.temperature_2m_min[i]=Math.round(x.lo*10)/10;o.wind_speed_10m_max[i]=Math.round(x.wind*10)/10;
+    o.snowfall_sum[i]=Math.round(x.snow*10)/10;
+    o.weather_code[i]=x.snow>=0.5?(x.snow>=5?75:x.snow>=2?73:71):x.rain>=0.5?(x.sleet*2>=x.rain?68:x.rain>=10?65:x.rain>=3?63:61):(Number.isFinite(om)&&om<=48?om:3);
+  });
+  return {data:out,used:used>0,elev:f.elev};
 }
 /* Hour-by-hour snowfall chart above the hourly table: snow (pink) and rain (blue) bars, total, peak hour, now line. */
 function hourlyChart(model,hours,date){
@@ -4758,6 +4795,7 @@ async function elevGridRefresh(id){
     if(result.source==='backup'||result.stale)elevGridScheduleRetry(id);
   }else{elevGridState.failed=true;elevGridScheduleRetry(id)}
   elevGridRender();
+  if(lastForecastData&&selectedForecastResort===id&&forecastDialog.open)renderForecast(lastForecastData); // the list below switches to the factory values
 }
 function elevGridScheduleRetry(id){
   clearTimeout(elevGridState.retryTimer);
