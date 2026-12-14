@@ -56,14 +56,16 @@ export function dailyAt(entry, height) {
     // the value at hh:00 is the hour before it, so 00:00 belongs to the previous day
     const date = new Date(start + (i - 1) * 3600000).toISOString().slice(0, 10);
     const t = tv / 10 + (entry.z - height) * LAPSE, p = entry.p[i] / 100;
-    const d = (days[date] ??= { snow: 0, precip: 0, hours: 0, tmin: Infinity, tsum: 0, pt: 0, cold: 0 });
+    const d = (days[date] ??= { snow: 0, precip: 0, hours: 0, tmin: Infinity, tsum: 0, pt: 0, cold: 0, csum: 0, cn: 0 });
+    if (Number.isFinite(entry.c?.[i])) { d.csum += entry.c[i]; d.cn++; }
     d.snow += snowCm(p, t, entry.rh[i]); d.precip += p; d.hours++; d.tmin = Math.min(d.tmin, t); d.tsum += t; d.pt += p * t;
     if (cold?.[i]) d.cold++;
   });
-  // [snow cm, precipitation mm, min temp, mean temp, temp while it rained or snowed (null if dry), cold-outbreak hours]
+  // [snow cm, precipitation mm, min temp, mean temp, temp while it rained or snowed (null if dry), cold-outbreak hours,
+  //  mean cloud cover % (null before Dec 14: collected to check it against observed cloud before the site uses it)]
   const r1 = v => Math.round(v * 10) / 10;
   return Object.fromEntries(Object.entries(days).filter(([, d]) => d.hours === 24)
-    .map(([date, d]) => [date, [r1(d.snow), r1(d.precip), r1(d.tmin), r1(d.tsum / 24), d.precip > 0 ? r1(d.pt / d.precip) : null, d.cold]]));
+    .map(([date, d]) => [date, [r1(d.snow), r1(d.precip), r1(d.tmin), r1(d.tsum / 24), d.precip > 0 ? r1(d.pt / d.precip) : null, d.cold, d.cn >= 20 ? Math.round(d.csum / d.cn) : null]]));
 }
 
 // One resort per station: the closest one.

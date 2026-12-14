@@ -104,7 +104,7 @@ export async function collectPoints(points, { date, hour, resolution = '0p1', fe
       if (!indexes.has(key)) indexes.set(key, readIndex(date, hour, resolution, step, opts, kind));
       const entry = (await indexes.get(key)).find(line => line.param === param && (level === null || String(line.levelist) === String(level)));
       if (!entry) {
-        if (param === '10fg') continue; // gusts are optional
+        if (param === '10fg' || param === 'tcc') continue; // gusts and cloud cover are optional
         throw new Error(`Missing ${param}${level ?? ''} at step ${step}`);
       }
       const bytes = await readField(date, hour, resolution, step, entry, opts, kind);

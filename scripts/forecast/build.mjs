@@ -43,6 +43,8 @@ const jst = ms => new Date(ms + 9 * 3600000).toISOString().slice(0, 13) + ':00';
 // over each step interval (the value at hh:00 is the preceding hour, as in Open-Meteo).
 export function hourlyAtGrid(point, steps, runMs) {
   const out = { start: jst(runMs + (steps[0] + 1) * 3600000), t: [], rh: [], p: [], w: [], g: [] };
+  const cloud = Number.isFinite(point.steps[steps[1]]?.tcc); // total cloud cover, collected (Dec 14) to replace Open-Meteo's sky once checked
+  if (cloud) out.c = [];
   const levels = PRESSURE_LEVELS.filter(L => Number.isFinite(point.steps[steps[0]]?.['t' + L]));
   if (levels.length) out.pl = { levels, gh: levels.map(() => []), t: levels.map(() => []), r: levels.map(() => []), ws: levels.map(() => []) };
   for (let k = 1; k < steps.length; k++) {
@@ -59,6 +61,7 @@ export function hourlyAtGrid(point, steps, runMs) {
       const u = A['10u'] + (B['10u'] - A['10u']) * w, v = A['10v'] + (B['10v'] - A['10v']) * w;
       out.w.push(Number.isFinite(u) && Number.isFinite(v) ? Math.round(Math.hypot(u, v) * 10) : null);
       out.g.push(Number.isFinite(B['10fg']) ? Math.round(B['10fg'] * 10) : null); // max gust over the step
+      if (cloud) { const a0 = A.tcc ?? B.tcc, c = Number.isFinite(a0) && Number.isFinite(B.tcc) ? a0 + (B.tcc - a0) * w : null; out.c.push(c === null ? null : Math.round(Math.max(0, Math.min(100, c <= 1.0001 ? c * 100 : c)))); }
       levels.forEach((L, li) => {
         const lin = k => A[k + L] + (B[k + L] - A[k + L]) * w;
         out.pl.gh[li].push(Math.round(lin('gh')));
@@ -136,7 +139,7 @@ export const WET_P = 10; // 0.1 mm in the hour (p is in 0.01 mm)
 // Only kept when the grid point is the same.
 // Every hourly array of a file, by name ('t', 'rh', 'p', 'w', 'g', 'pl.t.2', ...), so past/tail hours stay aligned.
 export function seriesNames(entry) {
-  const names = ['t', 'rh', 'p', 'w', 'g', 'preg', 'pwet'].filter(k => Array.isArray(entry[k]));
+  const names = ['t', 'rh', 'p', 'w', 'g', 'c', 'preg', 'pwet'].filter(k => Array.isArray(entry[k]));
   if (entry.pl) for (const k of ['gh', 't', 'r', 'ws']) entry.pl.levels.forEach((_, li) => names.push(`pl.${k}.${li}`));
   if (entry.msm) {
     for (const k of ['weight', 't', 'p', 'rh']) names.push(`msm.${k}`);
@@ -155,7 +158,7 @@ export function getSeries(entry, name) {
 }
 export function mapSeries(entry, fn) {
   const out = { ...entry };
-  for (const k of ['t', 'rh', 'p', 'w', 'g', 'preg', 'pwet']) if (Array.isArray(entry[k])) out[k] = fn(entry[k], k);
+  for (const k of ['t', 'rh', 'p', 'w', 'g', 'c', 'preg', 'pwet']) if (Array.isArray(entry[k])) out[k] = fn(entry[k], k);
   if (entry.pl) {
     out.pl = { ...entry.pl };
     for (const k of ['gh', 't', 'r', 'ws']) out.pl[k] = entry.pl[k].map((arr, li) => fn(arr, `pl.${k}.${li}`));
@@ -215,6 +218,7 @@ export async function build({ points, out = OUT, res = RES, force = FORCE, fetch
   const { steps, series } = await collectPoints(ids.map(id => points[id]), {
     ...run, resolution: RES, concurrency, fetchImpl, log,
     pressure: process.env.ECMWF_PRESSURE === 'off' ? [] : PRESSURE_LEVELS, gusts: true,
+    sfcParams: ['2t', '2d', 'tp', '10u', '10v', 'tcc'],
     maxStep: Number(process.env.ECMWF_MAX_STEP) || Infinity // backfill for scoring only needs the first days
   });
   // GFS fills the 36 h after the ECMWF run ends (ECMWF open data stops at 360 h) so day 16 is complete.
