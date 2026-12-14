@@ -4339,7 +4339,9 @@ function inlineHourlyShow(date,scroll){
   inlineHourlyDate=date;
   forecastDays.querySelectorAll('[data-forecast-date]').forEach(b=>b.classList.toggle('selected',b.dataset.forecastDate===date));
   inlineHourlyRender();
-  if(scroll&&window.matchMedia('(max-width:680px)').matches)document.getElementById('inlineHourlyPanel')?.scrollIntoView({behavior:'smooth',block:'start'});
+  const panel=document.getElementById('inlineHourlyPanel');
+  // only when the panel sits below the list (stacked); side by side it is already in view
+  if(scroll&&panel&&panel.getBoundingClientRect().top>forecastDays.getBoundingClientRect().top+40)panel.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function inlineHourlyRender(){
   const body=document.getElementById('inlineHourlyBody'),info=document.getElementById('inlineHourlyInfo'),dateBtn=document.getElementById('inlineHourlyDate');
