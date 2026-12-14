@@ -142,7 +142,7 @@ button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-web
 .inline-hourly-table th{font-size:11px;font-weight:600;color:#a8c8e4;text-align:right;padding:4px 6px;border-bottom:1px solid #2b5678;position:sticky;top:0;background:#0b2b49}
 .inline-hourly-table th:first-child,.inline-hourly-table td:first-child{text-align:left}
 .inline-hourly-table td{text-align:right;padding:5px 6px;border-bottom:1px solid #173c5c;color:#eaf6ff;white-space:nowrap}
-.inline-hourly-table tr.now td{background:#12456b}.inline-hourly-table th,.inline-hourly-table td,.inline-hourly-table th:first-child,.inline-hourly-table td:first-child{text-align:center!important}.inline-hourly-table td.ih-snow{color:#ff9eb0;font-weight:700}.inline-hourly-table td.ih-rain{color:#8cd5ff}.inline-hourly-table td.ih-rain.sleet{color:#c7bcff}
+.inline-hourly-table tr.now td{background:#12456b}.inline-hourly-table .ih-ic{display:inline-block;min-width:2.1em;text-align:left;white-space:nowrap}.inline-hourly-table th,.inline-hourly-table td,.inline-hourly-table th:first-child,.inline-hourly-table td:first-child{text-align:center!important}.inline-hourly-table td.ih-snow{color:#ff9eb0;font-weight:700}.inline-hourly-table td.ih-rain{color:#8cd5ff}.inline-hourly-table td.ih-rain.sleet{color:#c7bcff}
 .inline-hourly-table td.zero{color:#5f7f99;font-weight:400}.inline-hourly-total{margin:8px 0 2px;color:#a8c8e4;font-size:12px}
 .inline-hourly-more{margin-top:8px;width:100%;padding:7px;border-radius:9px;border:1px solid #397da7;background:#123e60;color:#eaf7ff;font-weight:600;cursor:pointer}
 .forecast-day.selected{border-color:#48b7e9;box-shadow:inset 0 0 0 1px #48b7e9}
@@ -4480,7 +4480,7 @@ function inlineHourlyRender(){
     let snowSum=0,rainSum=0;
     const rows=h.time.map((t,i)=>{
       const hr=Number(t.slice(11,13)),sn=h.snowfall[i]||0,rn=h.rain[i]||0,code=h.weather_code[i];snowSum+=sn;rainSum+=rn;
-      const kind=code===68?'<span class="ih-ic" title="진눈깨비">☂\uFE0E❄\uFE0E</span>':sn>=0.1?'<span class="ih-ic">❄\uFE0E</span>':rn>=0.1?'<span class="ih-ic">☂\uFE0E</span>':'';
+      const kind=code===68?'<span class="ih-ic" title="진눈깨비">☂\uFE0E❄\uFE0E</span>':sn>=0.1?'<span class="ih-ic">❄\uFE0E</span>':rn>=0.1?'<span class="ih-ic">☂\uFE0E</span>':'<span class="ih-ic"></span>';
       return '<tr data-hour="'+t.slice(11,16)+'"'+(hr===nowH?' class="now"':'')+'><td>'+String(hr).padStart(2,'0')+'시 '+kind+'</td><td>'+(Number.isFinite(h.temperature_2m[i])?h.temperature_2m[i].toFixed(1)+'°':'—')+'</td>'+
         '<td class="ih-snow'+(sn<0.05?' zero':'')+'">'+sn.toFixed(1)+'</td><td class="ih-rain'+(code===68?' sleet':'')+(rn<0.05?' zero':'')+'">'+rn.toFixed(1)+'</td>'+
         '<td>'+(Number.isFinite(h.wind_speed_10m[i])?Math.round(h.wind_speed_10m[i]):'—')+'</td></tr>';
