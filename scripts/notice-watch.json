@@ -1822,7 +1822,7 @@
    "name": "오와니 온천",
    "country": "jp",
    "region": "도호쿠",
-   "page": null,
+   "page": "https://www.owani-ski.com/news2_list/",
    "batch": 4
   },
   {
@@ -2246,7 +2246,7 @@
    "name": "알펜시아",
    "country": "kr",
    "region": "강원",
-   "page": "https://www.fnnews.com/news/202611051608303057",
+   "page": "https://www.alpensia.com/en/ski/introduction.do",
    "batch": 4
   },
   {
@@ -2254,7 +2254,7 @@
    "name": "엘리시안 강촌",
    "country": "kr",
    "region": "강원",
-   "page": "https://www.mdtoday.co.kr/news/articleView.html?idxno=626671",
+   "page": "https://www.elysian.co.kr/home",
    "batch": 4
   },
   {
@@ -2270,7 +2270,7 @@
    "name": "오투리조트",
    "country": "kr",
    "region": "강원",
-   "page": "https://www.ikld.kr/news/articleView.html?idxno=344618",
+   "page": "https://www.o2resort.com/SKI/slopeOpen.jsp",
    "batch": 4
   },
   {
@@ -2342,7 +2342,7 @@
    "name": "무주 덕유산",
    "country": "kr",
    "region": "전북",
-   "page": "https://www.metroseoul.co.kr/article/20261122500103",
+   "page": "https://www.mdysresort.com/guide/notice_list.asp",
    "batch": 4
   }
  ]
