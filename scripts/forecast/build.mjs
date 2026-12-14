@@ -271,7 +271,10 @@ export async function build({ points, out = OUT, res = RES, force = FORCE, fetch
     // While it rains or snows the model's air is too warm: melting and evaporation cool it towards 0 °C, which the
     // 9 km model only half does (AMeDAS while wet: forecast +0.6 °C; High1/O2 +0.6..0.7; Yongpyong Dec 13 18:00
     // snowing at 0 °C, forecast +0.4..0.7 and half rain). The learned amount comes off the precipitating hours.
-    const wc = calibration?.wetCooling?.value;
+    // Japan only: in Korea the models are already colder than KMA on wet days (2024-25 and 2025-26, 21 ASOS:
+    // ECMWF -0.2..-0.6 °C, MSM -0.1, mountains -0.4..-0.9), and the Japan amount there made the blend worse
+    // (snow MAE 3.81 -> 4.09 and 3.06 -> 3.33 cm, more false alarms). backtest/kr, Dec 14.
+    const wc = region === 'korea' ? null : calibration?.wetCooling?.value;
     if (Number.isFinite(wc) && wc > 0 && wc <= 1.5) {
       const dt = Math.round(wc * 10), pwet = entry.p.map(v => (Number.isFinite(v) && v >= WET_P ? 1 : 0));
       if (pwet.some(Boolean)) entry = { ...entry, wetCool: Math.round(wc * 100) / 100, pwet,
