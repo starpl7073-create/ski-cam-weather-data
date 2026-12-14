@@ -5428,7 +5428,7 @@ function renderRanking(){
     ? 'Open-Meteo model estimates · New snow since Sep 1 through '+localCutoff.slice(0,10)+' '+localCutoff.slice(11,16)+' local time · '+coverage+'/'+selected.length+' resorts covered'
     : 'Open-Meteo 모델 추정치 · 9월 1일부터 '+Number(localCutoff.slice(5,7))+'월 '+Number(localCutoff.slice(8,10))+'일 '+localCutoff.slice(11,16)+'까지 내린 눈 합계 · '+selected.length+'곳 중 '+coverage+'곳 집계');
   const rankings=[
-    ['예상 강설량 상위 30곳',homeSnowFromFactory()?(english?'SNOW EYE own forecast (ECMWF, snowiest height) · Forecast snowfall over the next '+homeSnowDays+' days':'SNOW EYE 자체 예보 (ECMWF, 가장 많이 오는 고도) · 향후 '+homeSnowDays+'일 예상 신설량 합계'):(english?'Open-Meteo · Standard/GFS models · Forecast snowfall over the next '+homeSnowDays+' days':'Open-Meteo · 일반/GFS 모델 · 향후 '+homeSnowDays+'일 예상 신설량 합계'),forecast],
+    ['예상 강설량 상위 30곳',homeSnowFromFactory()?(english?'SNOW EYE own forecast (ECMWF, snowiest height) · Snowfall over '+homeSnowDays+' days from 00:00 today (includes what already fell today)':'SNOW EYE 자체 예보 (ECMWF·MSM, 가장 많이 오는 고도) · 오늘 0시부터 '+homeSnowDays+'일 동안 내리는 눈 합계 (오늘 이미 내린 눈 포함)'):(english?'Open-Meteo · Standard/GFS models · Snowfall over '+homeSnowDays+' days from 00:00 today (includes what already fell today)':'Open-Meteo · 일반/GFS 모델 · 향후 '+homeSnowDays+'일 예상 신설량 합계'),forecast],
     ['시즌 누적 강설량 상위 30곳',seasonNote,seasonal]
   ];
   const timeOptions={hour:'2-digit',minute:'2-digit',hourCycle:'h23'};
