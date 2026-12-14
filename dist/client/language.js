@@ -1208,6 +1208,7 @@ const snowEyeLanguage = (() => {
     ["00–06시", "00:00–06:00"],
     ["새벽", "Early morning"],
     ["진눈깨비", "Sleet"],
+    ["16일 예보로 돌아가기", "Back to the 16-day forecast"],
     ["진눈깨비 (mm, 비·눈 섞임)", "Sleet (mm, rain and snow mixed)"],
     ["진눈깨비 (비·눈 섞임)", "Sleet (rain and snow mixed)"],
     ["06–12시", "06:00–12:00"],
