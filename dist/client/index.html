@@ -140,6 +140,8 @@ html:lang(en) .elev-grid-date[aria-current="date"] b{font-size:11px;letter-spaci
 .forecast-panel .sfw{margin:0}.forecast-panel .sfw summary{font-size:13px}
 .forecast-panel .forecast-day{grid-template-columns:62px 28px minmax(0,1fr);gap:8px;padding:10px 8px}
 .forecast-panel .forecast-symbol{font-size:21px;width:28px}.forecast-panel .forecast-figures b{font-size:13px}
+/* PC window at 901-1100px: the 62px date column was narrower than "12/14 월요일" and the icon sat on it (Dec 14) */
+@media(min-width:901px){.forecast-panel .forecast-day{grid-template-columns:minmax(5.5rem,max-content) 28px minmax(0,1fr);column-gap:10px}}
 .forecast-panel .forecast-figures small{font-size:11px}
 @media(max-width:680px){.forecast-compare{grid-template-columns:minmax(0,1fr)}.forecast-dialog{width:96vw}.forecast-panel{padding:9px}}
 .gfs-day{cursor:pointer}.gfs-day:hover{background:#eff8f4;border-color:#b9d8ce}.gfs-note{font-size:11px;line-height:1.6;color:#6a8286;margin:12px 3px 0}
