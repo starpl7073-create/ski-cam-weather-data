@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T01:24:37.463Z",
+ "updated": "2026-12-14T03:50:34.743Z",
  "rules": {
   "regionShrink": 15,
   "regionMin": 0.6,
@@ -103,7 +103,7 @@
    },
    "learnedAtEnd": {
     "wetCooling": 0,
-    "coldFactor": 1.5
+    "coldFactor": 2
    }
   },
   "2025-26": {
@@ -197,7 +197,7 @@
    },
    "learnedAtEnd": {
     "wetCooling": 0,
-    "coldFactor": 1.5
+    "coldFactor": 2
    }
   }
  }
