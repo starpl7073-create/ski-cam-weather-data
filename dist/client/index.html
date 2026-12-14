@@ -4334,8 +4334,17 @@ function inlineHourlyRender(){
       '<div class="inline-hourly-total">하루 합계 · 눈 '+snowSum.toFixed(1)+' cm · 비·진눈깨비 '+rainSum.toFixed(1)+' mm (0시~24시)</div><button type="button" class="inline-hourly-more">시간별 창으로 크게 보기</button>';
   }
   body.querySelector('.inline-hourly-more').onclick=()=>openHourly(id,date,'default',activeLocalElevation);
+  inlineHourlyAlign();
   snowEyeLanguage.translateTree(document.getElementById('inlineHourlyPanel'));
 }
+/* The right panel's date buttons sit on the same line as the left panel's height buttons (titles differ in height). */
+function inlineHourlyAlign(){
+  const left=document.getElementById('localWeatherSource'),right=document.querySelector('#inlineHourlyPanel .forecast-panel-title');if(!left||!right)return;
+  right.style.minHeight='';
+  if(window.matchMedia('(max-width:680px)').matches)return;
+  right.style.boxSizing='border-box';const h=left.getBoundingClientRect().height;if(h>right.getBoundingClientRect().height)right.style.minHeight=h+'px';
+}
+window.addEventListener('resize',()=>{if(forecastDialog.open)inlineHourlyAlign()});
 document.querySelectorAll('[data-inline-day]').forEach(b=>b.addEventListener('click',()=>{
   const d=new Date((inlineHourlyDate||new Date(Date.now()+9*3600e3).toISOString().slice(0,10))+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+Number(b.dataset.inlineDay));
   inlineHourlyShow(d.toISOString().slice(0,10),false);
@@ -4346,6 +4355,7 @@ function factorySourceLine(fx){
   el.innerHTML=fx.used?flag+"<small>SNOW EYE 자체 예보 (ECMWF·MSM) · 해발 "+fx.elev+"m · 맑음/흐림만 <a href='https://open-meteo.com/' target='_blank' rel='noopener'>Open-Meteo</a> · 기상청 실측 자료 아님</small>"
     :flag+"<small><a href='https://open-meteo.com/' target='_blank' rel='noopener'>Open-Meteo</a> · 기상청 실측 자료 아님</small>";
   snowEyeLanguage.translateTree(el);
+  if(typeof inlineHourlyAlign==='function')inlineHourlyAlign();
 }
 function forecastDetailRows(code,wind,snow){
   const condition=weatherLabel(code);
