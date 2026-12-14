@@ -3,8 +3,9 @@
 //   node scripts/backtest/kma.mjs obs      -> backtest/kr/obs/<stn>.json, the same layout as the JMA truth
 // Needs KMA_API_KEY (Actions secret). URLs carry the key: never printed.
 // A day D is hours 01:00..24:00 KST (the 24:00 reading is 00:00 of D+1), as the factory and JMA count it.
-//   snow  = KMA's daily new snow (SD_DAY, 일 신적설), the day's highest reading
-//   gain  = sum of the hourly rises of snow depth (SD_TOT), like JMA's 降雪の深さ合計
+//   snow  = sum of the hourly rises of snow depth (SD_TOT): how JMA counts 降雪の深さ合計, the Japan truth.
+//           (KMA's hourly SD_DAY new-snow column is empty at almost every station, so it cannot be the truth.)
+//   kmaNew = SD_DAY where reported (kept for reference)
 // A day keeps snow=null unless at least 20 of its 24 hours were reported (missing hours are not zero snow).
 import { writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
@@ -91,9 +92,10 @@ export function dailyFromHours(hours, measures = true) {
     const full = x.n >= 20;
     // snow: KMA's own daily new snow when reported. KMA leaves the snow columns empty (-9) when there is no snow,
     // so a fully reported day without a figure is 0 — but only at a station that reports snow at all that season.
-    const snow = !full || !measures ? null : x.sd !== null ? x.sd : 0;
-    return [d, { p: full ? r1(x.p) : null, t: x.tn >= 20 ? r1(x.tsum / x.tn) : null, snow: snow === null ? null : r1(snow),
-      gain: full && measures ? r1(x.gain) : null, depth: x.depth, hours: x.n }];
+    const kmaNew = !full || !measures ? null : x.sd !== null ? x.sd : 0;
+    const snow = full && measures ? r1(x.gain) : null;
+    return [d, { p: full ? r1(x.p) : null, t: x.tn >= 20 ? r1(x.tsum / x.tn) : null, snow, gain: snow,
+      kmaNew: kmaNew === null ? null : r1(kmaNew), depth: x.depth, hours: x.n }];
   }));
 }
 
