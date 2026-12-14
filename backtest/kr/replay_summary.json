@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T00:36:46.769Z",
+ "updated": "2026-12-14T01:24:37.463Z",
  "rules": {
   "regionShrink": 15,
   "regionMin": 0.6,
@@ -13,91 +13,185 @@
  "note": "Our factory replayed: ECMWF 0.25° archive runs (D-1 00 UTC), factory slope temperature with pressure levels, factory snow formula; learned = corrections from earlier days of the season only. Truth: JMA daily snowfall, clean values. MSM column: Open-Meteo jma_msm previous_day1, raw.",
  "seasons": {
   "2024-25": {
-   "days": 6,
+   "days": 118,
    "factoryRaw": {
-    "snowyDays": 0,
-    "observed": 0,
-    "forecast": 0,
-    "mae": null,
-    "bigDays": 0,
-    "bigCaught": 0,
-    "falseAlarms": 0
+    "snowyDays": 167,
+    "observed": 1064,
+    "forecast": 1027,
+    "mae": 3.81,
+    "bigDays": 28,
+    "bigCaught": 21,
+    "falseAlarms": 6
    },
    "factoryLearned": {
-    "snowyDays": 0,
-    "observed": 0,
-    "forecast": 0,
-    "mae": null,
-    "bigDays": 0,
-    "bigCaught": 0,
-    "falseAlarms": 0
+    "snowyDays": 167,
+    "observed": 1064,
+    "forecast": 1258,
+    "mae": 4.41,
+    "bigDays": 28,
+    "bigCaught": 23,
+    "falseAlarms": 8
    },
    "onMsmDays": {
     "factoryRaw": {
-     "snowyDays": 0,
-     "observed": 0,
-     "forecast": 0,
-     "mae": null,
-     "bigDays": 0,
-     "bigCaught": 0,
-     "falseAlarms": 0
+     "snowyDays": 167,
+     "observed": 1064,
+     "forecast": 1027,
+     "mae": 3.81,
+     "bigDays": 28,
+     "bigCaught": 21,
+     "falseAlarms": 6
     },
     "factoryLearned": {
-     "snowyDays": 0,
-     "observed": 0,
-     "forecast": 0,
-     "mae": null,
-     "bigDays": 0,
-     "bigCaught": 0,
-     "falseAlarms": 0
+     "snowyDays": 167,
+     "observed": 1064,
+     "forecast": 1258,
+     "mae": 4.41,
+     "bigDays": 28,
+     "bigCaught": 23,
+     "falseAlarms": 8
     },
     "msm": {
-     "snowyDays": 0,
-     "observed": 0,
-     "forecast": 0,
-     "mae": null,
-     "bigDays": 0,
-     "bigCaught": 0,
-     "falseAlarms": 0
+     "snowyDays": 167,
+     "observed": 1064,
+     "forecast": 936,
+     "mae": 4.39,
+     "bigDays": 28,
+     "bigCaught": 21,
+     "falseAlarms": 9
     },
     "blend": {
-     "snowyDays": 0,
-     "observed": 0,
-     "forecast": 0,
-     "mae": null,
-     "bigDays": 0,
-     "bigCaught": 0,
-     "falseAlarms": 0
+     "snowyDays": 167,
+     "observed": 1064,
+     "forecast": 1097,
+     "mae": 3.92,
+     "bigDays": 28,
+     "bigCaught": 24,
+     "falseAlarms": 8
     }
    },
    "byRegion": {
     "korea": {
      "factoryLearned": {
-      "snowyDays": 0,
-      "observed": 0,
-      "forecast": 0,
-      "mae": null,
-      "bigDays": 0,
-      "bigCaught": 0,
-      "falseAlarms": 0
+      "snowyDays": 167,
+      "observed": 1064,
+      "forecast": 1258,
+      "mae": 4.41,
+      "bigDays": 28,
+      "bigCaught": 23,
+      "falseAlarms": 8
      },
      "msm": {
-      "snowyDays": 0,
-      "observed": 0,
-      "forecast": 0,
-      "mae": null,
-      "bigDays": 0,
-      "bigCaught": 0,
+      "snowyDays": 167,
+      "observed": 1064,
+      "forecast": 936,
+      "mae": 4.39,
+      "bigDays": 28,
+      "bigCaught": 21,
+      "falseAlarms": 9
+     },
+     "blend": {
+      "snowyDays": 167,
+      "observed": 1064,
+      "forecast": 1097,
+      "mae": 3.92,
+      "bigDays": 28,
+      "bigCaught": 24,
+      "falseAlarms": 8
+     }
+    }
+   },
+   "learnedAtEnd": {
+    "wetCooling": 0,
+    "coldFactor": 1.5
+   }
+  },
+  "2025-26": {
+   "days": 113,
+   "factoryRaw": {
+    "snowyDays": 59,
+    "observed": 231,
+    "forecast": 220,
+    "mae": 3.7,
+    "bigDays": 4,
+    "bigCaught": 2,
+    "falseAlarms": 4
+   },
+   "factoryLearned": {
+    "snowyDays": 59,
+    "observed": 231,
+    "forecast": 225,
+    "mae": 3.87,
+    "bigDays": 4,
+    "bigCaught": 2,
+    "falseAlarms": 4
+   },
+   "onMsmDays": {
+    "factoryRaw": {
+     "snowyDays": 59,
+     "observed": 231,
+     "forecast": 220,
+     "mae": 3.7,
+     "bigDays": 4,
+     "bigCaught": 2,
+     "falseAlarms": 4
+    },
+    "factoryLearned": {
+     "snowyDays": 59,
+     "observed": 231,
+     "forecast": 225,
+     "mae": 3.87,
+     "bigDays": 4,
+     "bigCaught": 2,
+     "falseAlarms": 4
+    },
+    "msm": {
+     "snowyDays": 59,
+     "observed": 231,
+     "forecast": 197,
+     "mae": 2.98,
+     "bigDays": 4,
+     "bigCaught": 3,
+     "falseAlarms": 0
+    },
+    "blend": {
+     "snowyDays": 59,
+     "observed": 231,
+     "forecast": 211,
+     "mae": 3.21,
+     "bigDays": 4,
+     "bigCaught": 2,
+     "falseAlarms": 2
+    }
+   },
+   "byRegion": {
+    "korea": {
+     "factoryLearned": {
+      "snowyDays": 59,
+      "observed": 231,
+      "forecast": 225,
+      "mae": 3.87,
+      "bigDays": 4,
+      "bigCaught": 2,
+      "falseAlarms": 4
+     },
+     "msm": {
+      "snowyDays": 59,
+      "observed": 231,
+      "forecast": 197,
+      "mae": 2.98,
+      "bigDays": 4,
+      "bigCaught": 3,
       "falseAlarms": 0
      },
      "blend": {
-      "snowyDays": 0,
-      "observed": 0,
-      "forecast": 0,
-      "mae": null,
-      "bigDays": 0,
-      "bigCaught": 0,
-      "falseAlarms": 0
+      "snowyDays": 59,
+      "observed": 231,
+      "forecast": 211,
+      "mae": 3.21,
+      "bigDays": 4,
+      "bigCaught": 2,
+      "falseAlarms": 2
      }
     }
    },
