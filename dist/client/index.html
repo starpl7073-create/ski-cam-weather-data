@@ -4347,7 +4347,7 @@ function inlineHourlyRender(){
   const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
   if(!inlineHourlyDate)inlineHourlyDate=today;
   const date=inlineHourlyDate,f=formatForecastDate(date);
-  dateBtn.innerHTML=f.date+' '+f.day.slice(0,1)+(date===today?'<span class="ih-word"> · 오늘</span>':'');
+  dateBtn.textContent=date===today?'오늘':f.date+' '+f.day.slice(0,1); // today reads just "오늘" (Dec 14)
   const own=elevHourlyFromGrid(id,date,activeLocalElevation);
   if(!own){
     const loading=!elevGridState.model||elevGridState.id!==id;
