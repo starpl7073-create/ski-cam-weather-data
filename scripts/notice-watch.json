@@ -1,155 +1,2349 @@
 {
- "note": "Resorts the daily notice task checks: official notice/news pages. Add or change pages here.",
+ "note": "Every resort of the site, checked every morning in 4 batches. page = official notice/news page (null: not found yet - the task looks up the official site and fills it in).",
  "resorts": [
   {
-   "id": "hk_hokkaido_green_land_white_park",
-   "name": "홋카이도 그린랜드 화이트 파크",
-   "page": "https://h-greenland.com/ski/"
-  },
-  {
-   "id": "ni_naspa",
-   "name": "나스파 스키가든",
-   "page": "https://niigata-kankou.or.jp/ski/detail_10688.html"
-  },
-  {
-   "id": "ng_nozawa",
-   "name": "노자와 온천",
-   "page": "https://nozawaski.com/report/41712/"
-  },
-  {
-   "id": "cortina",
-   "name": "하쿠바 코르티나",
-   "page": "https://www.hgp.co.jp/cortina/ski/"
-  },
-  {
-   "id": "ng_shiga_yokoteyama",
-   "name": "시가고원 요코테야마",
-   "page": "https://yokoteyama2307.com/news/"
-  },
-  {
-   "id": "geto",
-   "name": "게토고원",
-   "page": "https://www.getokogen.com/winter/"
-  },
-  {
-   "id": "goryu",
-   "name": "하쿠바 고류 / 47",
-   "page": "https://www.hakubagoryu.jp/information/news/12514/"
-  },
-  {
-   "id": "happo",
-   "name": "핫포원",
-   "page": "https://www.happo-one.jp/news/40126/"
-  },
-  {
-   "id": "tsugaike",
-   "name": "츠가이케",
-   "page": "https://www.tsugaike.gr.jp/archives/19361"
-  },
-  {
-   "id": "phoenix",
-   "name": "휘닉스 평창",
-   "page": "https://phoenixhnr.co.kr/page/customer/notice/14512"
-  },
-  {
-   "id": "alpensia",
-   "name": "알펜시아",
-   "page": "https://www.fnnews.com/news/202611051608303057"
-  },
-  {
-   "id": "vivaldi",
-   "name": "비발디파크",
-   "page": "https://www.sonohotelsresorts.com/skiboard/info"
-  },
-  {
-   "id": "ng_hakuba47",
-   "name": "하쿠바 47",
-   "page": "https://hakuba47.co.jp/en/news/news-129/"
-  },
-  {
-   "id": "onikobe",
-   "name": "오니코베",
-   "page": "https://www.onikoube.com/green/info/"
-  },
-  {
-   "id": "kc_mineyama",
-   "name": "미네야마 고원",
-   "page": "https://mineyama-kogen-resort.com/information/"
+   "id": "kc_akaguri",
+   "name": "아카구리사키 오토캠핑장 (스키장 아님)",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": null,
+   "batch": 1
   },
   {
    "id": "kc_banshu_tokura",
    "name": "반슈 토쿠라",
-   "page": "https://banshu-tokura.com/2026-27-season-open/"
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://banshu-tokura.com/2026-27-season-open/",
+   "batch": 1
   },
   {
-   "id": "ng_ninja",
-   "name": "미네노하라 고원 스키장",
-   "page": "https://minenoharakogen.com/"
+   "id": "kc_biwako_valley",
+   "name": "비와코 밸리",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.biwako-valley.com/",
+   "batch": 1
   },
   {
-   "id": "yongpyong",
-   "name": "모나 용평",
-   "page": "https://www.yongpyong.co.kr/kor/skiNboard/slope/openStatusBoard.do"
+   "id": "kc_chikusa",
+   "name": "치쿠사 고원",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.chikusakogen.com/",
+   "batch": 1
   },
   {
-   "id": "elysian",
-   "name": "엘리시안 강촌",
-   "page": "https://www.mdtoday.co.kr/news/articleView.html?idxno=626671"
+   "id": "kc_daisen",
+   "name": "다이센 화이트 리조트",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://daisen-mountain.jp/",
+   "batch": 1
   },
   {
-   "id": "o2",
-   "name": "오투리조트",
-   "page": "https://www.ikld.kr/news/articleView.html?idxno=344618"
+   "id": "kc_daisen_masu",
+   "name": "다이센 마스미즈 고원",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.masumizu.net/",
+   "batch": 1
   },
   {
-   "id": "muju",
-   "name": "무주 덕유산",
-   "page": "https://www.metroseoul.co.kr/article/20261122500103"
+   "id": "kc_dogoyama",
+   "name": "도고야마 고원",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.dogoyamakogen.com/",
+   "batch": 1
   },
   {
-   "id": "jisan",
-   "name": "지산 포레스트",
-   "page": "https://www.jisanresort.co.kr/m/ski/"
+   "id": "kc_geihoku",
+   "name": "게이호쿠 국제 (장기 휴업)",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": null,
+   "batch": 1
   },
   {
-   "id": "welli",
-   "name": "웰리힐리파크",
-   "page": "https://www.wellihillipark.com/"
+   "id": "kc_grand_snow",
+   "name": "그란 스노우 오쿠이부키",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.okuibuki.co.jp/",
+   "batch": 1
   },
   {
-   "id": "high1",
-   "name": "하이원",
-   "page": "https://www.high1.com/ski/selectBbsNttView.do?bbsNo=85&nttNo=163273&key=756"
+   "id": "kc_hachi",
+   "name": "하치 고원",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.hachi-hachikita.co.jp/",
+   "batch": 1
   },
   {
-   "id": "eden",
-   "name": "에덴밸리",
-   "page": "https://www.edenvalley.co.kr/Inc_board/inc_list.asp?BoardPID=12942&ConfigPID=1"
+   "id": "kc_hachikita",
+   "name": "하치키타 고원",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.hachikita.co.jp/",
+   "batch": 1
+  },
+  {
+   "id": "kc_hakodateyama",
+   "name": "하코다테야마",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.hakodateyama.com/",
+   "batch": 1
+  },
+  {
+   "id": "kc_hanamiyama",
+   "name": "하나미야마",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.hanamiyama.co.jp/",
+   "batch": 1
+  },
+  {
+   "id": "kc_hirusen",
+   "name": "히루젠 베어 밸리",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.hiruzenbearvalley.com/",
+   "batch": 1
+  },
+  {
+   "id": "kc_hyogomine",
+   "name": "효노센 국제",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.hyounosen.jp/",
+   "batch": 1
+  },
+  {
+   "id": "kc_hyonosen_tottori",
+   "name": "와카사 효노센",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.hyounosen.co.jp/",
+   "batch": 1
+  },
+  {
+   "id": "kc_hyperbowl",
+   "name": "하이퍼볼 도하쿠",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://tohachi.jp/",
+   "batch": 1
+  },
+  {
+   "id": "kc_ibara",
+   "name": "이바라 (스키장 실체 미확인)",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": null,
+   "batch": 1
+  },
+  {
+   "id": "kc_kagamiganaru",
+   "name": "카가미가나루 스키장",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://qkamura.or.jp/daisen/ski/",
+   "batch": 1
+  },
+  {
+   "id": "kc_kannabe",
+   "name": "칸나베 고원",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://hidaka.kannabe.info/ski/",
+   "batch": 1
+  },
+  {
+   "id": "kc_kunizakai",
+   "name": "쿠니자카이 고원",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.kunizakai.com/",
+   "batch": 1
+  },
+  {
+   "id": "kc_makino",
+   "name": "마키노 고원",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://makinokougen.co.jp/",
+   "batch": 1
+  },
+  {
+   "id": "kc_manba",
+   "name": "만바",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.manba-ski.jp/",
+   "batch": 1
+  },
+  {
+   "id": "kc_megahira",
+   "name": "메가히라",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.megahira.co.jp/",
+   "batch": 1
+  },
+  {
+   "id": "kc_mineyama",
+   "name": "미네야마 고원",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://mineyama-kogen-resort.com/information/",
+   "batch": 1
+  },
+  {
+   "id": "kc_mizuho",
+   "name": "미즈호 하이랜드",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.mizuhohighland.com/",
+   "batch": 1
+  },
+  {
+   "id": "kc_neko",
+   "name": "네코야마",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://nekoyama.net/",
+   "batch": 1
+  },
+  {
+   "id": "kc_oku_kannabe",
+   "name": "오쿠 칸나베",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.okukan.com/",
+   "batch": 1
+  },
+  {
+   "id": "kc_okudaisen",
+   "name": "오쿠다이센 (휴업)",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.town-kofu.jp/2/1/2/10-copy/",
+   "batch": 1
+  },
+  {
+   "id": "kc_omoya",
+   "name": "오지로",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.ojiro.or.jp/",
+   "batch": 1
+  },
+  {
+   "id": "kc_onbara",
+   "name": "온바라 고원",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.onbara-ski.com/",
+   "batch": 1
+  },
+  {
+   "id": "kc_osorakan",
+   "name": "오소라칸 스노우 파크",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.osorakan.co.jp/",
+   "batch": 1
+  },
+  {
+   "id": "kc_rokko",
+   "name": "롯코산 스노우 파크",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.rokkosan.com/ski/",
+   "batch": 1
+  },
+  {
+   "id": "kc_saioto",
+   "name": "유토피아 사이오토",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.saioto.co.jp/",
+   "batch": 1
+  },
+  {
+   "id": "kc_skyvalley",
+   "name": "스카이 밸리",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://skyvalley.jp/",
+   "batch": 1
+  },
+  {
+   "id": "kc_up_kannabe",
+   "name": "업 칸나베",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.up-kannabe.com/",
+   "batch": 1
+  },
+  {
+   "id": "kc_wakasugi",
+   "name": "와카스기 고원 오야",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://www.ooyaski.com/",
+   "batch": 1
+  },
+  {
+   "id": "kc_yawatakogen",
+   "name": "야와타 하이랜드 191 리조트",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://yawata191.com/",
+   "batch": 1
+  },
+  {
+   "id": "kc_yogo",
+   "name": "요고 고원",
+   "country": "jp",
+   "region": "간사이·주고쿠",
+   "page": "https://yogo45.co.jp/",
+   "batch": 1
+  },
+  {
+   "id": "gt_akasawa",
+   "name": "아카사와 스키장",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": "https://akazawaski.wordpress.com/",
+   "batch": 1
+  },
+  {
+   "id": "gt_edelwaiss",
+   "name": "에델바이스 스키 리조트",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": "https://edelsnow.com/",
+   "batch": 1
+  },
+  {
+   "id": "gt_hotaka",
+   "name": "호타카 보쿠조",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": null,
+   "batch": 1
+  },
+  {
+   "id": "gt_hunter",
+   "name": "헌터마운틴 시오바라",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": "https://www.hunter.co.jp/winter/",
+   "batch": 1
+  },
+  {
+   "id": "gt_karuizawa_snow",
+   "name": "가루이자와 스노우 파크",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": null,
+   "batch": 1
+  },
+  {
+   "id": "gt_katashina",
+   "name": "카타시나 고원",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": "https://katashinakogen.co.jp/winter/",
+   "batch": 1
+  },
+  {
+   "id": "gt_kawaba",
+   "name": "카와바",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": "https://www.kawaba.co.jp/",
+   "batch": 1
+  },
+  {
+   "id": "gt_kusatsu",
+   "name": "쿠사츠 온천",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": "https://www.932-onsen.com/winter/",
+   "batch": 1
+  },
+  {
+   "id": "gt_manza",
+   "name": "만자 온천",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": null,
+   "batch": 1
+  },
+  {
+   "id": "gt_marunuma",
+   "name": "마루누마 고원",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": "https://www.marunuma.jp/winter/",
+   "batch": 1
+  },
+  {
+   "id": "gt_minakami_hodaigi",
+   "name": "미나카미 호다이기",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": "https://hodaigi.jp/",
+   "batch": 1
+  },
+  {
+   "id": "gt_minakami_kogen",
+   "name": "미나카미 고원 스키 리조트",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": "https://www.minakami-ski.jp/",
+   "batch": 1
+  },
+  {
+   "id": "gt_mtjeans",
+   "name": "마운트 진즈 나스",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": null,
+   "batch": 1
+  },
+  {
+   "id": "gt_nikko_kirifuri",
+   "name": "닛코 기리후리 고원 스키장",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": "https://www.city.nikko.lg.jp/soshiki/6/1025/4/405.html",
+   "batch": 1
+  },
+  {
+   "id": "gt_nikko_yumoto",
+   "name": "닛코 유모토 온천",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": "https://nikkoyumoto-ski.com/",
+   "batch": 1
+  },
+  {
+   "id": "gt_norn",
+   "name": "노른 미나카미",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": "https://www.norn.co.jp/winter/",
+   "batch": 1
+  },
+  {
+   "id": "gt_okutone",
+   "name": "오쿠토네 스노우 파크",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": "https://okutone.jp/",
+   "batch": 1
+  },
+  {
+   "id": "gt_oze_iwakura",
+   "name": "오제 이와쿠라",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": "https://www.oze-iwakura.co.jp/ski/",
+   "batch": 1
+  },
+  {
+   "id": "gt_oze_tokura",
+   "name": "스노우 파크 오제 토쿠라",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": "https://ozetokura.co.jp/",
+   "batch": 1
+  },
+  {
+   "id": "gt_palcall",
+   "name": "팔콜 츠마고이",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": "https://palcallresort.com/",
+   "batch": 1
+  },
+  {
+   "id": "gt_tambara",
+   "name": "탄바라 스키 파크",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": "https://www.tambara.co.jp/winter/",
+   "batch": 1
+  },
+  {
+   "id": "gt_tanigawadake",
+   "name": "Mt.T 타니가와다케",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": "https://tanigawadake-joch.com/en/mt-t/",
+   "batch": 1
+  },
+  {
+   "id": "gt_white_valley",
+   "name": "화이트밸리 미나카미",
+   "country": "jp",
+   "region": "군마·도치기",
+   "page": "https://www.whitevalley.jp/",
+   "batch": 1
+  },
+  {
+   "id": "gh_charlotte",
+   "name": "히다 타카야마 스키장",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://www.city.takayama.lg.jp/shisetsu/1004139/1023361/1023816.html",
+   "batch": 1
+  },
+  {
+   "id": "gh_ciao",
+   "name": "차오 온타케 스노우 리조트",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": null,
+   "batch": 1
+  },
+  {
+   "id": "gh_dynaland",
+   "name": "다이나랜드",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://www.dynaland.co.jp/",
+   "batch": 1
+  },
+  {
+   "id": "gh_fukui_izumi",
+   "name": "후쿠이 이즈미",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": null,
+   "batch": 1
+  },
+  {
+   "id": "gh_gokurakuzaka",
+   "name": "고쿠라쿠자카",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": null,
+   "batch": 1
+  },
+  {
+   "id": "gh_gujo_vacances",
+   "name": "구조 바캉스 무라 스키장",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "http://www.gujyokogen-hotel.com/ko/",
+   "batch": 1
+  },
+  {
+   "id": "gh_haku",
+   "name": "하쿠산 이치리노 온천 스키장",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://www.sam-hakusan.com/ichirino/",
+   "batch": 1
+  },
+  {
+   "id": "gh_hida_nagareha",
+   "name": "히다 나가레하",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://ski-gifu.gr.jp/",
+   "batch": 1
+  },
+  {
+   "id": "gh_hidasugikogen",
+   "name": "히다 후나야마 스노우 리조트 아르코피아",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": null,
+   "batch": 1
+  },
+  {
+   "id": "gh_hirayu",
+   "name": "히라유 온천",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://www.hirayunomori.com/",
+   "batch": 1
+  },
+  {
+   "id": "gh_hirugano",
+   "name": "히루가노 고원",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": null,
+   "batch": 1
+  },
+  {
+   "id": "gh_honoki",
+   "name": "히다 호노키다이라 스키장",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://hounoki-daira.com/",
+   "batch": 1
+  },
+  {
+   "id": "gh_ibuki",
+   "name": "이비 고원 카이즈키",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "gh_imajo365",
+   "name": "이마조 365",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://imajyo365.jp/",
+   "batch": 2
+  },
+  {
+   "id": "gh_iotani",
+   "name": "이오타니",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "gh_iozen",
+   "name": "이오젠 시영 스키장",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://www.kanazawa-sports.jp/use/search/546/",
+   "batch": 2
+  },
+  {
+   "id": "gh_karigahara",
+   "name": "카리가하라 스키장",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "gh_kuni",
+   "name": "쿠니미다케",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "gh_kuzuryu",
+   "name": "쿠즈류",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://kuzuryu-skiland.com/",
+   "batch": 2
+  },
+  {
+   "id": "gh_meihou",
+   "name": "메이호",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://www.meihoski.co.jp/",
+   "batch": 2
+  },
+  {
+   "id": "gh_montdeus",
+   "name": "몬데우스 파크 스키장",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://montdeus.jp/",
+   "batch": 2
+  },
+  {
+   "id": "gh_nanto",
+   "name": "타이라 스키장",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://gokayama-taira.com/ski",
+   "batch": 2
+  },
+  {
+   "id": "gh_raicho",
+   "name": "라이초 밸리",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "gh_seymour",
+   "name": "하쿠산 세이모어 스키장",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://www.sam-hakusan.com/seymour/",
+   "batch": 2
+  },
+  {
+   "id": "gh_shishiku",
+   "name": "시시쿠 고원",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "gh_ski_jam",
+   "name": "스키잼 가쓰야마",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://www.skijam.jp/",
+   "batch": 2
+  },
+  {
+   "id": "gh_snowpark",
+   "name": "스노우파크 도카이",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "gh_snowwave",
+   "name": "스노우웨이브 파크 시라토리 고원",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "gh_takaoka",
+   "name": "다카오카 쿠로가와",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "gh_takasu",
+   "name": "다카스 스노우 파크",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://www.takasu.gr.jp/",
+   "batch": 2
+  },
+  {
+   "id": "gh_tateyama",
+   "name": "다테야마 산로쿠",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://www.tateyama36.co.jp/",
+   "batch": 2
+  },
+  {
+   "id": "gh_toga",
+   "name": "도가",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "gh_tonami",
+   "name": "토나미 유메노타이라 스키장",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://www.city.tonami.lg.jp/section/1622p/",
+   "batch": 2
+  },
+  {
+   "id": "gh_unazuki",
+   "name": "우나즈키 스노파크",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://www.unazuki-snowpark.com/",
+   "batch": 2
+  },
+  {
+   "id": "gh_ushidake",
+   "name": "우시다케 온천 스키장",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://ushidake.com/ski/",
+   "batch": 2
+  },
+  {
+   "id": "gh_washigatake",
+   "name": "와시가타케",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "gh_whitepia",
+   "name": "화이트피아 다카스",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "gh_winghills",
+   "name": "윙힐스 시로토리",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "gh_yamabiko",
+   "name": "나나오 코로사 스키장",
+   "country": "jp",
+   "region": "기후·호쿠리쿠",
+   "page": "https://www.city.nanao.lg.jp/sportsbunka/kanko/shisetsu/sports/index.html",
+   "batch": 2
+  },
+  {
+   "id": "cortina",
+   "name": "하쿠바 코르티나",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.hgp.co.jp/cortina/ski/",
+   "batch": 2
+  },
+  {
+   "id": "goryu",
+   "name": "하쿠바 고류 / 47",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.hakubagoryu.jp/information/news/12514/",
+   "batch": 2
+  },
+  {
+   "id": "hakuba",
+   "name": "하쿠바 밸리 전체",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.hakubavalley.jp/",
+   "batch": 2
+  },
+  {
+   "id": "happo",
+   "name": "핫포원",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.happo-one.jp/news/40126/",
+   "batch": 2
+  },
+  {
+   "id": "ng_asahi_prime",
+   "name": "아사히 프라임",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.vill.asahi.nagano.jp/official/soshikikarasagasu/sangyoshinkoka/shoko_kanko/1/1/428.html",
+   "batch": 2
+  },
+  {
+   "id": "ng_asama2000",
+   "name": "타카미네 마운틴 파크",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://asama2000.com/",
+   "batch": 2
+  },
+  {
+   "id": "ng_blanche",
+   "name": "블랑슈 타카야마",
+   "country": "jp",
+   "region": "나가노",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "ng_chateraise",
+   "name": "샤토레제 스키 밸리 노베야마",
+   "country": "jp",
+   "region": "나가노",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "ng_echo_valley",
+   "name": "에코 밸리",
+   "country": "jp",
+   "region": "나가노",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "ng_fujimi_kogen",
+   "name": "후지미 고원",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://fujimikogen-ski.jp/",
+   "batch": 2
+  },
+  {
+   "id": "ng_fujimi_panorama",
+   "name": "후지미 파노라마",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.fujimipanorama.com/snow/",
+   "batch": 2
+  },
+  {
+   "id": "ng_hakuba47",
+   "name": "하쿠바 47",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://hakuba47.co.jp/en/news/news-129/",
+   "batch": 2
+  },
+  {
+   "id": "ng_heavens",
+   "name": "헤븐스 소노하라",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://mt-heavens.com/",
+   "batch": 2
+  },
+  {
+   "id": "ng_hiraya",
+   "name": "히라야 고원 스키장",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://hiraya-kougen.com/",
+   "batch": 2
+  },
+  {
+   "id": "ng_iizuna",
+   "name": "이이즈나 리조트",
+   "country": "jp",
+   "region": "나가노",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "ng_ina",
+   "name": "이나 스키 리조트",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://inaski.com/",
+   "batch": 2
+  },
+  {
+   "id": "ng_iwatake",
+   "name": "하쿠바 이와타케",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://iwatake-mountain-resort.com/",
+   "batch": 2
+  },
+  {
+   "id": "ng_jiigatake",
+   "name": "지이가타케",
+   "country": "jp",
+   "region": "나가노",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "ng_jiro",
+   "name": "지부자카 고원 스키장",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://jibuzaka.co.jp/",
+   "batch": 2
+  },
+  {
+   "id": "ng_kaidakogen",
+   "name": "카이다 고원 마이아",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://miaski-resort.com/",
+   "batch": 2
   },
   {
    "id": "ng_karuizawa",
    "name": "가루이자와 프린스 호텔",
-   "page": "https://www.princehotels.co.jp/ski/karuizawa/winter/"
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.princehotels.co.jp/ski/karuizawa/winter/",
+   "batch": 2
   },
   {
-   "id": "rusutsu",
-   "name": "루스츠 리조트",
-   "page": "https://rusutsu.com/en/lift-and-trail-status/"
+   "id": "ng_kashimayari",
+   "name": "카시마야리",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.kashimayari.net/",
+   "batch": 2
+  },
+  {
+   "id": "ng_kijimadaira",
+   "name": "스노 리조트 로맨스의 신",
+   "country": "jp",
+   "region": "나가노",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "ng_kisofukushima",
+   "name": "기소후쿠시마",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://kisofukushima-ski.com/",
+   "batch": 2
+  },
+  {
+   "id": "ng_koumi",
+   "name": "샤토레제 스키 밸리 고우미",
+   "country": "jp",
+   "region": "나가노",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "ng_kurohime",
+   "name": "쿠로히메 고원",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://kurohime-kogen.co.jp/",
+   "batch": 2
+  },
+  {
+   "id": "ng_kurumayama",
+   "name": "쿠루마야마 고원",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://winter.kurumayama-skypark.com/",
+   "batch": 2
+  },
+  {
+   "id": "ng_madarao",
+   "name": "마다라오 고원",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.madarao.jp/ski/",
+   "batch": 2
+  },
+  {
+   "id": "ng_makinoiri",
+   "name": "더 기지마 스노파크",
+   "country": "jp",
+   "region": "나가노",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "ng_mt_norikura",
+   "name": "마운트 노리쿠라",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.norikura.co.jp/snow/",
+   "batch": 2
+  },
+  {
+   "id": "ng_ninja",
+   "name": "미네노하라 고원 스키장",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://minenoharakogen.com/",
+   "batch": 2
+  },
+  {
+   "id": "ng_nomugitoge",
+   "name": "노무기 고개",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://gakutoresort.jp/",
+   "batch": 2
+  },
+  {
+   "id": "ng_norikura",
+   "name": "하쿠바 노리쿠라 온천",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.hakunori.com/",
+   "batch": 2
+  },
+  {
+   "id": "ng_nozawa",
+   "name": "노자와 온천",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://nozawaski.com/report/41712/",
+   "batch": 2
+  },
+  {
+   "id": "ng_ontake2240",
+   "name": "온타케 스키장",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://ontakeskijo.com/",
+   "batch": 2
+  },
+  {
+   "id": "ng_pilatus",
+   "name": "필라투스 다테시나",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.pilatus.jp/",
+   "batch": 2
+  },
+  {
+   "id": "ng_ryuo",
+   "name": "류오 스키 파크",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.ryuoo.com/winter/",
+   "batch": 2
+  },
+  {
+   "id": "ng_sakae",
+   "name": "사카에 클럽",
+   "country": "jp",
+   "region": "나가노",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "ng_saku_parada",
+   "name": "사쿠 스키 가든 파라다",
+   "country": "jp",
+   "region": "나가노",
+   "page": null,
+   "batch": 2
+  },
+  {
+   "id": "ng_sanosaka",
+   "name": "하쿠바 사노사카",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.sanosaka.com/",
+   "batch": 2
+  },
+  {
+   "id": "ng_shiga_bunadaira",
+   "name": "시가고원 부나히라",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
+   "batch": 2
+  },
+  {
+   "id": "ng_shiga_giant",
+   "name": "시가고원 자이언트",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
+   "batch": 2
+  },
+  {
+   "id": "ng_shiga_hasuiike",
+   "name": "시가고원 하스이케",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
+   "batch": 2
+  },
+  {
+   "id": "ng_shiga_higashidate",
+   "name": "시가고원 히가시다테야마",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
+   "batch": 2
+  },
+  {
+   "id": "ng_shiga_ichinose",
+   "name": "시가고원 이치노세 패밀리",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
+   "batch": 2
+  },
+  {
+   "id": "ng_shiga_kidoike",
+   "name": "시가고원 키도이케",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
+   "batch": 2
+  },
+  {
+   "id": "ng_shiga_kumanoyu",
+   "name": "시가고원 쿠마노유",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.kumanoyu.co.jp/",
+   "batch": 2
+  },
+  {
+   "id": "ng_shiga_maruiike",
+   "name": "시가고원 마루이케",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
+   "batch": 3
+  },
+  {
+   "id": "ng_shiga_nishidate",
+   "name": "시가고원 니시다테야마",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
+   "batch": 3
+  },
+  {
+   "id": "ng_shiga_okushiga",
+   "name": "시가고원 오쿠시가 고원",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://okushiga.jp/",
+   "batch": 3
+  },
+  {
+   "id": "ng_shiga_shibutoge",
+   "name": "시가고원 시부토게",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.shigakogen.gr.jp/",
+   "batch": 3
+  },
+  {
+   "id": "ng_shiga_sunvalley",
+   "name": "시가고원 선밸리",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
+   "batch": 3
+  },
+  {
+   "id": "ng_shiga_takamagahara",
+   "name": "시가고원 타카마가하라",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
+   "batch": 3
+  },
+  {
+   "id": "ng_shiga_terakoya",
+   "name": "시가고원 테라코야",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
+   "batch": 3
+  },
+  {
+   "id": "ng_shiga_yakebitai",
+   "name": "시가고원 야케비타이야마",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.princehotels.com/ski/shiga_kogen/",
+   "batch": 3
+  },
+  {
+   "id": "ng_shiga_yokoteyama",
+   "name": "시가고원 요코테야마",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://yokoteyama2307.com/news/",
+   "batch": 3
+  },
+  {
+   "id": "ng_shirakaba_2in1",
+   "name": "시라카바 2in1",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://whitebirch.co.jp/shirakaba2in1/",
+   "batch": 3
+  },
+  {
+   "id": "ng_shirakaba_royal",
+   "name": "시라카바호 로열힐",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://royalhill.co.jp/",
+   "batch": 3
+  },
+  {
+   "id": "ng_sugadaira",
+   "name": "스가다이라 고원",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://sugadaira-snowresort.com/",
+   "batch": 3
+  },
+  {
+   "id": "ng_tangram",
+   "name": "탕그램 스키 서커스",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.tangram.jp/ski/",
+   "batch": 3
+  },
+  {
+   "id": "ng_tateshina",
+   "name": "다테시나 도큐 스키장",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.tateshina-tokyu.com/activity/ski/",
+   "batch": 3
+  },
+  {
+   "id": "ng_togakushi",
+   "name": "토가쿠시",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.togakusi.com/ski/",
+   "batch": 3
+  },
+  {
+   "id": "ng_togari",
+   "name": "토가리 온천",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://togari.jp/",
+   "batch": 3
+  },
+  {
+   "id": "ng_xjam",
+   "name": "X-JAM 타카이후지",
+   "country": "jp",
+   "region": "나가노",
+   "page": null,
+   "batch": 3
+  },
+  {
+   "id": "ng_yabuhara",
+   "name": "야부하라 고원",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.yabuhara-kogen.jp/",
+   "batch": 3
+  },
+  {
+   "id": "ng_yomase",
+   "name": "요마세 온천",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.yomase.co.jp/",
+   "batch": 3
+  },
+  {
+   "id": "ng_yunomaru",
+   "name": "유노마루 스키장",
+   "country": "jp",
+   "region": "나가노",
+   "page": null,
+   "batch": 3
+  },
+  {
+   "id": "tsugaike",
+   "name": "츠가이케",
+   "country": "jp",
+   "region": "나가노",
+   "page": "https://www.tsugaike.gr.jp/archives/19361",
+   "batch": 3
+  },
+  {
+   "id": "ni_akakura_kanko",
+   "name": "아카쿠라 관광 리조트",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://www.akr-ski.com/",
+   "batch": 3
+  },
+  {
+   "id": "ni_akakura_onsen",
+   "name": "아카쿠라 온천",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://www.akakura-ski.com/",
+   "batch": 3
+  },
+  {
+   "id": "ni_arai",
+   "name": "롯데 아라이 리조트",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://www.lottehotel.com/arai-resort/",
+   "batch": 3
+  },
+  {
+   "id": "ni_budoh",
+   "name": "부도 스노우 리조트",
+   "country": "jp",
+   "region": "니가타",
+   "page": null,
+   "batch": 3
+  },
+  {
+   "id": "ni_charmant",
+   "name": "샤르망 히우치",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://charmant-hiuchi.jp/",
+   "batch": 3
+  },
+  {
+   "id": "ni_cupid",
+   "name": "큐피드 밸리",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://www.yukidaruma-kogen.com/winter.html",
+   "batch": 3
+  },
+  {
+   "id": "ni_gala",
+   "name": "갈라 유자와",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://gala.co.jp/en/winter/",
+   "batch": 3
+  },
+  {
+   "id": "ni_greenpia",
+   "name": "뉴 그린피아 츠난",
+   "country": "jp",
+   "region": "니가타",
+   "page": null,
+   "batch": 3
+  },
+  {
+   "id": "ni_hakkai_sanroku",
+   "name": "핫카이 산로쿠",
+   "country": "jp",
+   "region": "니가타",
+   "page": null,
+   "batch": 3
+  },
+  {
+   "id": "ni_hakkaisan",
+   "name": "무이카마치 핫카이산",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://www.princehotels.co.jp/ski/hakkaisan/winter/",
+   "batch": 3
+  },
+  {
+   "id": "ni_ikenotaira",
+   "name": "이케노타이라 온천 알펜블릭",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://alpenblick-resort.com/ski",
+   "batch": 3
+  },
+  {
+   "id": "ni_ishiuchi",
+   "name": "이시우치 마루야마",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://ishiuchi.or.jp/en/winter/",
+   "batch": 3
+  },
+  {
+   "id": "ni_iwappara",
+   "name": "이와파라",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://iwa-ppara.com/",
+   "batch": 3
+  },
+  {
+   "id": "ni_joetsu_kokusai",
+   "name": "조에츠 국제",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://www.jkokusai.co.jp/",
+   "batch": 3
+  },
+  {
+   "id": "ni_kagura",
+   "name": "카구라",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://www.princehotels.co.jp/ski/kagura/",
+   "batch": 3
+  },
+  {
+   "id": "ni_kandatsu",
+   "name": "칸다츠 스노우 리조트",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://www.kandatsu.com/",
+   "batch": 3
+  },
+  {
+   "id": "ni_koide",
+   "name": "코이데",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://www.sp-koide.org/",
+   "batch": 3
+  },
+  {
+   "id": "ni_koshi",
+   "name": "코시 고원",
+   "country": "jp",
+   "region": "니가타",
+   "page": null,
+   "batch": 3
+  },
+  {
+   "id": "ni_maiko",
+   "name": "마이코 스노우 리조트",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://www.maiko-resort.com/winter/",
+   "batch": 3
+  },
+  {
+   "id": "ni_matsudai",
+   "name": "마츠다이 패밀리",
+   "country": "jp",
+   "region": "니가타",
+   "page": null,
+   "batch": 3
+  },
+  {
+   "id": "ni_matsunoyama",
+   "name": "마츠노야마 온천",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://matsunoyama-ski.com/",
+   "batch": 3
+  },
+  {
+   "id": "ni_mikawa",
+   "name": "미카와 온천",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://niigata-kankou.or.jp/spot/detail_10722.html",
+   "batch": 3
+  },
+  {
+   "id": "ni_muica",
+   "name": "무이카 스노우 리조트",
+   "country": "jp",
+   "region": "니가타",
+   "page": null,
+   "batch": 3
+  },
+  {
+   "id": "ni_naeba",
+   "name": "나에바",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://www.princehotels.co.jp/ski/naeba/",
+   "batch": 3
+  },
+  {
+   "id": "ni_nagaoka",
+   "name": "나가오카 시영",
+   "country": "jp",
+   "region": "니가타",
+   "page": null,
+   "batch": 3
+  },
+  {
+   "id": "ni_naspa",
+   "name": "나스파 스키가든",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://niigata-kankou.or.jp/ski/detail_10688.html",
+   "batch": 3
+  },
+  {
+   "id": "ni_ninox",
+   "name": "니녹스 스노우 파크",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://www.ninox.co.jp/",
+   "batch": 3
+  },
+  {
+   "id": "ni_okutadami",
+   "name": "오쿠타다미 마루야마",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://www.okutadami.co.jp/ski/index.html",
+   "batch": 3
+  },
+  {
+   "id": "ni_runrun",
+   "name": "큐카무라 묘코 룬룬",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://qkamura.or.jp/myoukou/ski/index.asp",
+   "batch": 3
+  },
+  {
+   "id": "ni_seaside",
+   "name": "이토이가와 시사이드 밸리",
+   "country": "jp",
+   "region": "니가타",
+   "page": null,
+   "batch": 3
+  },
+  {
+   "id": "ni_seki",
+   "name": "세키 온천",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://sekionsen.jp/",
+   "batch": 3
+  },
+  {
+   "id": "ni_shiozawa",
+   "name": "샤토 시오자와",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://chateau-shiozawa.jp/winter/",
+   "batch": 3
+  },
+  {
+   "id": "ni_snowwood",
+   "name": "나카자토 스노우 우드",
+   "country": "jp",
+   "region": "니가타",
+   "page": null,
+   "batch": 3
+  },
+  {
+   "id": "ni_suginohara",
+   "name": "묘코 스기노하라",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://www.princehotels.co.jp/ski/myoko/",
+   "batch": 3
+  },
+  {
+   "id": "ni_suhara",
+   "name": "스하라",
+   "country": "jp",
+   "region": "니가타",
+   "page": null,
+   "batch": 3
+  },
+  {
+   "id": "ni_tainai",
+   "name": "타이나이",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://www.tainairesort.jp/",
+   "batch": 3
+  },
+  {
+   "id": "ni_takayanagi",
+   "name": "타카야나기 가루루",
+   "country": "jp",
+   "region": "니가타",
+   "page": null,
+   "batch": 3
+  },
+  {
+   "id": "ni_tochio",
+   "name": "토치오 패밀리",
+   "country": "jp",
+   "region": "니가타",
+   "page": null,
+   "batch": 3
+  },
+  {
+   "id": "ni_yakushi",
+   "name": "야쿠시",
+   "country": "jp",
+   "region": "니가타",
+   "page": null,
+   "batch": 3
+  },
+  {
+   "id": "ni_yuzawa_kogen",
+   "name": "유자와 고원",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://www.yuzawakogen.com/",
+   "batch": 3
+  },
+  {
+   "id": "ni_yuzawa_nakazato",
+   "name": "유자와 나카자토",
+   "country": "jp",
+   "region": "니가타",
+   "page": "https://www.yuzawa-nakazato.com/",
+   "batch": 3
+  },
+  {
+   "id": "ni_yuzawa_park",
+   "name": "유자와 파크",
+   "country": "jp",
+   "region": "니가타",
+   "page": null,
+   "batch": 3
+  },
+  {
+   "id": "amihari",
+   "name": "아미하리 온천",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://qkamura.or.jp/iwate/ski/",
+   "batch": 3
+  },
+  {
+   "id": "aomori_spring",
+   "name": "아오모리 스프링",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://aomorispring.com/",
+   "batch": 3
+  },
+  {
+   "id": "appi",
+   "name": "앗피고원",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://www.appi.co.jp/",
+   "batch": 3
+  },
+  {
+   "id": "eboshi",
+   "name": "미야기 자오 에보시",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://www.eboshi.co.jp/",
+   "batch": 3
+  },
+  {
+   "id": "gassan",
+   "name": "갓산",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://www.gassankanko.jp/",
+   "batch": 3
+  },
+  {
+   "id": "geto",
+   "name": "게토고원",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://www.getokogen.com/winter/",
+   "batch": 3
+  },
+  {
+   "id": "grandeco",
+   "name": "그란데코",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://resort.en-hotel.com/grandeco/",
+   "batch": 3
+  },
+  {
+   "id": "hachimantai",
+   "name": "하치만타이 리조트",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://www.hachimantai.co.jp/",
+   "batch": 3
+  },
+  {
+   "id": "hakkoda",
+   "name": "핫코다",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://hakkoda-ropeway.jp/",
+   "batch": 3
+  },
+  {
+   "id": "inawashiro",
+   "name": "이나와시로",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://www.inawashiro-ski.com/",
+   "batch": 3
+  },
+  {
+   "id": "jeunesse_kurikoma",
+   "name": "주네스 구리코마",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://jeunesse-ski.com/",
+   "batch": 3
+  },
+  {
+   "id": "kurobushi",
+   "name": "구로후시 고원 정글정글",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://jxj.co.jp/",
+   "batch": 4
+  },
+  {
+   "id": "minowa",
+   "name": "미노와",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://www.inawashiro-minowa.com/",
+   "batch": 4
+  },
+  {
+   "id": "moriyoshi",
+   "name": "모리요시산 아니",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://www.aniski.jp/",
+   "batch": 4
+  },
+  {
+   "id": "nekoma",
+   "name": "네코마 마운틴",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://www.nekoma.co.jp/",
+   "batch": 4
+  },
+  {
+   "id": "onikobe",
+   "name": "오니코베",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://www.onikoube.com/green/info/",
+   "batch": 4
+  },
+  {
+   "id": "owani",
+   "name": "오와니 온천",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": null,
+   "batch": 4
+  },
+  {
+   "id": "shizukuishi",
+   "name": "시즈쿠이시",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://www.princehotels.co.jp/ski/shizukuishi/winter/",
+   "batch": 4
+  },
+  {
+   "id": "spring_valley",
+   "name": "스프링밸리 센다이 이즈미",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://www.springvalley.co.jp/",
+   "batch": 4
+  },
+  {
+   "id": "tazawako",
+   "name": "타자와코",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://www.tazawako-ski.com/",
+   "batch": 4
+  },
+  {
+   "id": "tengamori",
+   "name": "텐가모리 스키장",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://tengamori.com/ski/",
+   "batch": 4
+  },
+  {
+   "id": "tengendai",
+   "name": "텐겐다이 고원",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://www.tengendai.jp/",
+   "batch": 4
+  },
+  {
+   "id": "zao_onsen",
+   "name": "자오 온천",
+   "country": "jp",
+   "region": "도호쿠",
+   "page": "https://zaomountainresort.com/live-camera/",
+   "batch": 4
+  },
+  {
+   "id": "annupuri",
+   "name": "니세코 안누푸리",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://annupuri.info/",
+   "batch": 4
+  },
+  {
+   "id": "asahidake",
+   "name": "아사히다케",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://asahidake.hokkaido.jp/",
+   "batch": 4
+  },
+  {
+   "id": "asarigawa",
+   "name": "아사리가와온센 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://asari-ski.com/",
+   "batch": 4
+  },
+  {
+   "id": "bankei",
+   "name": "삿포로 반케이 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.bankei.co.jp/ski/",
+   "batch": 4
+  },
+  {
+   "id": "furano",
+   "name": "후라노 스키 리조트",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.princehotels.co.jp/ski/furano/winter/",
+   "batch": 4
+  },
+  {
+   "id": "hakodate_nanae",
+   "name": "하코다테 나나에 스노우 파크",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://hakodate-nanae.jp/winter/",
+   "batch": 4
+  },
+  {
+   "id": "hanazono",
+   "name": "니세코 하나조노",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://hanazononiseko.com/",
+   "batch": 4
+  },
+  {
+   "id": "hirafu",
+   "name": "니세코 그랜드 히라후",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.grand-hirafu.jp/",
+   "batch": 4
+  },
+  {
+   "id": "hk_dynasty_ski_resort",
+   "name": "다이너스티 스키 리조트",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.dynasty-resort.jp/",
+   "batch": 4
+  },
+  {
+   "id": "hk_f_village_snow_park",
+   "name": "F빌리지 스노우 파크",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://shorefield.jp/fv-snowpark/",
+   "batch": 4
+  },
+  {
+   "id": "hk_fus_snow_area",
+   "name": "Fu’s 스노우 에어리어",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.fujino-yagai-sports.jp/winter",
+   "batch": 4
+  },
+  {
+   "id": "hk_greenpia_onuma",
+   "name": "그린피아 오누마 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.gp-onuma.com/",
+   "batch": 4
+  },
+  {
+   "id": "hk_hidaka_kokusai_ski_resort",
+   "name": "히다카 국제 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.town.hidaka.hokkaido.jp/culture/?category=60",
+   "batch": 4
+  },
+  {
+   "id": "hk_hokkaido_green_land_white_park",
+   "name": "홋카이도 그린랜드 화이트 파크",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://h-greenland.com/ski/",
+   "batch": 4
+  },
+  {
+   "id": "hk_iwamizawa_haginoyama_citizen_ski_area",
+   "name": "이와미자와 하기노야마 시민 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://haginoyama.com/",
+   "batch": 4
+  },
+  {
+   "id": "hk_karurus_onsen_sanlaiva_ski_area",
+   "name": "가루루스온센 산라이바 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://sanlaiva.com/",
+   "batch": 4
+  },
+  {
+   "id": "hk_kitanaganuma_ski_area",
+   "name": "기타나가누마 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.maoi-net.jp/kosodate_kyoiku/sports/sportsshisetsu/northski.html",
+   "batch": 4
+  },
+  {
+   "id": "hk_kokusetsu_miinamifurano_ski_area",
+   "name": "미나미후라노 국설 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.town.minamifurano.hokkaido.jp/all-facility/minamifuranoski/",
+   "batch": 4
+  },
+  {
+   "id": "hk_mashike_choei_shokanbetsudake_ski_area",
+   "name": "마시케 쇼칸베쓰다케 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html",
+   "batch": 4
+  },
+  {
+   "id": "hk_memuro_ski_resort",
+   "name": "메무로 스키 리조트",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.memuro.net/administration/soshiki/miryoku/shin-arashiyama/2025-1112-1623-114.html",
+   "batch": 4
+  },
+  {
+   "id": "hk_mombetsu_city_oyama_ski_area",
+   "name": "몬베쓰 오야마 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://mombetsu.jp/sisetu/sports/monbetu_2.html",
+   "batch": 4
+  },
+  {
+   "id": "hk_mt_kamoi_kokusai_ski_resort",
+   "name": "가모이다케 국제 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://kamoidake.co.jp/",
+   "batch": 4
+  },
+  {
+   "id": "hk_nukabira_gensenkyo_ski_area",
+   "name": "누카비라 겐센쿄 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.kamishihoro.jp/sp/nukaski",
+   "batch": 4
+  },
+  {
+   "id": "hk_sapporo_moiwayama_ski_resort",
+   "name": "삿포로 모이와야마 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://sapporo-moiwa.jp/",
+   "batch": 4
+  },
+  {
+   "id": "hk_shibetsu_choei_kanayama_ski_area",
+   "name": "시베쓰 가나야마 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": null,
+   "batch": 4
+  },
+  {
+   "id": "hk_shibetsu_city_hinata_ski_area",
+   "name": "시베쓰 히나타 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.city.shibetsu.lg.jp/soshikikarasagasu/gasshukunosato_supotsusuishinka/shiminsupotsukakari/1351.html",
+   "batch": 4
+  },
+  {
+   "id": "hk_snow_cruise_onze",
+   "name": "스노우 크루즈 온즈",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://onze.jp/",
+   "batch": 4
+  },
+  {
+   "id": "hk_toyotomi_onsen_ski_area",
+   "name": "도요토미온센 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": null,
+   "batch": 4
+  },
+  {
+   "id": "hk_usujiri_ski_area",
+   "name": "우스지리 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.city.hakodate.hokkaido.jp/docs/2014032700560/",
+   "batch": 4
+  },
+  {
+   "id": "hk_wakkanai_city_komadori_ski_area",
+   "name": "왓카나이 고마도리 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://w-shinko.co.jp/komadori-ski/",
+   "batch": 4
+  },
+  {
+   "id": "hk_wassamu_higashiyama_ski_area",
+   "name": "왓사무 히가시야마 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.town.wassamu.hokkaido.jp/school-board/facility/ski-resort/",
+   "batch": 4
+  },
+  {
+   "id": "kamui",
+   "name": "카무이 스키 링크스",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.kamui-skilinks.com/",
+   "batch": 4
   },
   {
    "id": "kiroro",
    "name": "키로로 스노우 월드",
-   "page": "https://www.kiroro.co.jp/dashboard/"
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.kiroro.co.jp/dashboard/",
+   "batch": 4
   },
   {
-   "id": "teine",
-   "name": "삿포로 테이네",
-   "page": "https://sapporo-teine.com/snow/lang/en/trailstatus/"
+   "id": "kokusai",
+   "name": "삿포로 국제 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.sapporo-kokusai.jp/",
+   "batch": 4
   },
   {
    "id": "kurodake",
    "name": "다이세츠잔 소운쿄·쿠로다케 스키장",
-   "page": "https://www.rinyu.co.jp/kurodake/information/02/p0053.htm"
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.rinyu.co.jp/kurodake/information/02/p0053.htm",
+   "batch": 4
+  },
+  {
+   "id": "mount_racey",
+   "name": "마운트 레이시 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://yubari-resort.co.jp/",
+   "batch": 4
+  },
+  {
+   "id": "nayoro",
+   "name": "나요로 피야시리 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.nayoro.co.jp/piyashiri/",
+   "batch": 4
+  },
+  {
+   "id": "niseko",
+   "name": "니세코",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.niseko.ne.jp/en/",
+   "batch": 4
+  },
+  {
+   "id": "niseko_moiwa",
+   "name": "니세코 모이와 스키 리조트",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://niseko-moiwa.jp/",
+   "batch": 4
+  },
+  {
+   "id": "niseko_village",
+   "name": "니세코 빌리지",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.niseko-village.com/",
+   "batch": 4
+  },
+  {
+   "id": "pippu",
+   "name": "피푸 스키장",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://pippu.ski/",
+   "batch": 4
+  },
+  {
+   "id": "rusutsu",
+   "name": "루스츠 리조트",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://rusutsu.com/en/lift-and-trail-status/",
+   "batch": 4
+  },
+  {
+   "id": "sahoro",
+   "name": "사호로 리조트",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://sahoro.co.jp/",
+   "batch": 4
+  },
+  {
+   "id": "santa_present",
+   "name": "산타 프레젠트 파크",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.asahikawasantapresentpark.com/cont1/main.html",
+   "batch": 4
+  },
+  {
+   "id": "teine",
+   "name": "삿포로 테이네",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://sapporo-teine.com/snow/lang/en/trailstatus/",
+   "batch": 4
+  },
+  {
+   "id": "tomamu",
+   "name": "호시노 리조트 토마무",
+   "country": "jp",
+   "region": "홋카이도",
+   "page": "https://www.snowtomamu.jp/",
+   "batch": 4
+  },
+  {
+   "id": "alpensia",
+   "name": "알펜시아",
+   "country": "kr",
+   "region": "강원",
+   "page": "https://www.fnnews.com/news/202611051608303057",
+   "batch": 4
+  },
+  {
+   "id": "elysian",
+   "name": "엘리시안 강촌",
+   "country": "kr",
+   "region": "강원",
+   "page": "https://www.mdtoday.co.kr/news/articleView.html?idxno=626671",
+   "batch": 4
+  },
+  {
+   "id": "high1",
+   "name": "하이원",
+   "country": "kr",
+   "region": "강원",
+   "page": "https://www.high1.com/ski/selectBbsNttView.do?bbsNo=85&nttNo=163273&key=756",
+   "batch": 4
+  },
+  {
+   "id": "o2",
+   "name": "오투리조트",
+   "country": "kr",
+   "region": "강원",
+   "page": "https://www.ikld.kr/news/articleView.html?idxno=344618",
+   "batch": 4
+  },
+  {
+   "id": "oak",
+   "name": "오크밸리",
+   "country": "kr",
+   "region": "강원",
+   "page": "https://oakvalley.co.kr/ski/introduction/slope",
+   "batch": 4
+  },
+  {
+   "id": "phoenix",
+   "name": "휘닉스 평창",
+   "country": "kr",
+   "region": "강원",
+   "page": "https://phoenixhnr.co.kr/page/customer/notice/14512",
+   "batch": 4
+  },
+  {
+   "id": "vivaldi",
+   "name": "비발디파크",
+   "country": "kr",
+   "region": "강원",
+   "page": "https://www.sonohotelsresorts.com/skiboard/info",
+   "batch": 4
+  },
+  {
+   "id": "welli",
+   "name": "웰리힐리파크",
+   "country": "kr",
+   "region": "강원",
+   "page": "https://www.wellihillipark.com/",
+   "batch": 4
+  },
+  {
+   "id": "yongpyong",
+   "name": "모나 용평",
+   "country": "kr",
+   "region": "강원",
+   "page": "https://www.yongpyong.co.kr/kor/skiNboard/slope/openStatusBoard.do",
+   "batch": 4
+  },
+  {
+   "id": "jisan",
+   "name": "지산 포레스트",
+   "country": "kr",
+   "region": "경기",
+   "page": "https://www.jisanresort.co.kr/m/ski/",
+   "batch": 4
+  },
+  {
+   "id": "konjiam",
+   "name": "곤지암 리조트",
+   "country": "kr",
+   "region": "경기",
+   "page": "https://konjiamresort.co.kr/main.dev",
+   "batch": 4
+  },
+  {
+   "id": "eden",
+   "name": "에덴밸리",
+   "country": "kr",
+   "region": "경남",
+   "page": "https://www.edenvalley.co.kr/Inc_board/inc_list.asp?BoardPID=12942&ConfigPID=1",
+   "batch": 4
+  },
+  {
+   "id": "muju",
+   "name": "무주 덕유산",
+   "country": "kr",
+   "region": "전북",
+   "page": "https://www.metroseoul.co.kr/article/20261122500103",
+   "batch": 4
   }
  ]
 }

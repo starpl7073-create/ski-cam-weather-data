@@ -4,6 +4,8 @@
 //   node scripts/notice.mjs last <resortId>     the latest notice line of one resort
 //   node scripts/notice.mjs add '<json>'        append one notice (season dates copied from the latest line when left out)
 //   node scripts/notice.mjs check               every inline script of the page still parses
+//   node scripts/notice.mjs batch <n>           the resorts of morning batch n (scripts/notice-watch.json)
+//   node scripts/notice.mjs setpage <id> <url>  remember a resort's official notice page (found by search)
 // A notice: {"id","noticeLabel","source","checkedAt"} (+ optional season, openingDate, closingDate, openedDate).
 // noticeLabel: Korean, short, " · " between parts, starting with the date it is about (e.g. "12/14 ...").
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -79,6 +81,16 @@ if (cmd === 'ids') {
   const bad = checkScripts(s);
   console.log(bad.length ? 'BROKEN: ' + bad.join(' | ') : 'ok');
   process.exit(bad.length ? 1 : 0);
+} else if (cmd === 'batch') {
+  const w = JSON.parse(readFileSync(new URL('./notice-watch.json', import.meta.url), 'utf8'));
+  for (const r of w.resorts.filter(r => String(r.batch) === String(arg))) console.log(`${r.id}\t${r.name}\t${r.page || '(official page unknown)'}`);
+} else if (cmd === 'setpage') {
+  const url = process.argv[4];
+  if (!/^https:\/\/[^\s"'<>]+$/.test(url || '')) throw new Error('https url needed');
+  const f = new URL('./notice-watch.json', import.meta.url);
+  const w = JSON.parse(readFileSync(f, 'utf8'));
+  const r = w.resorts.find(x => x.id === arg); if (!r) throw new Error('unknown id ' + arg);
+  r.page = url; writeFileSync(f, JSON.stringify(w, null, 1)); console.log('page of ' + arg + ' = ' + url);
 } else {
-  console.log('ids | last <id> | add <json> | check');
+  console.log('ids | last <id> | add <json> | check | batch <n> | setpage <id> <url>');
 }
