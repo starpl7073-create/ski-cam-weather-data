@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T15:58:51.349Z",
+ "updated": "2026-12-15T16:31:26.736Z",
  "observedDays": 12,
  "from": "2026-12-03",
  "to": "2026-12-15",
@@ -2629,6 +2629,13 @@
     "fell": 13.9,
     "precipObs": 14.9,
     "precipFc": 4.9
+   },
+   {
+    "at": "2026-12-16 08:00",
+    "obs": 0,
+    "fc": 0.5,
+    "kind": "kma_depth",
+    "wet": true
    }
   ],
   "jisan": [
@@ -2698,6 +2705,13 @@
     "fell": 0,
     "precipObs": 0,
     "precipFc": 0
+   },
+   {
+    "at": "2026-12-16 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth",
+    "wet": true
    }
   ],
   "o2": [
@@ -2766,6 +2780,13 @@
     "fell": 13.9,
     "precipObs": 14.9,
     "precipFc": 11.7
+   },
+   {
+    "at": "2026-12-16 08:00",
+    "obs": 0,
+    "fc": 0.8,
+    "kind": "kma_depth",
+    "wet": true
    }
   ],
   "oak": [
@@ -2835,6 +2856,13 @@
     "fell": 0,
     "precipObs": 0,
     "precipFc": 0
+   },
+   {
+    "at": "2026-12-16 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth",
+    "wet": true
    }
   ],
   "yongpyong": [
