@@ -2247,7 +2247,11 @@
    "country": "kr",
    "region": "강원",
    "page": "https://www.alpensia.com/en/ski/introduction.do",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/alpensia_official",
+    "https://www.facebook.com/alpensia"
+   ]
   },
   {
    "id": "elysian",
@@ -2263,7 +2267,11 @@
    "country": "kr",
    "region": "강원",
    "page": "https://www.high1.com/ski/selectBbsNttView.do?bbsNo=85&nttNo=163273&key=756",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/high1_resort",
+    "https://www.facebook.com/high1forcs"
+   ]
   },
   {
    "id": "o2",
@@ -2271,7 +2279,11 @@
    "country": "kr",
    "region": "강원",
    "page": "https://www.o2resort.com/SKI/slopeOpen.jsp",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/o2_resort",
+    "https://www.facebook.com/o2resort1"
+   ]
   },
   {
    "id": "oak",
@@ -2287,7 +2299,11 @@
    "country": "kr",
    "region": "강원",
    "page": "https://phoenixhnr.co.kr/page/customer/notice/14512",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/phoenixhnr",
+    "https://www.facebook.com/phoenixhnr"
+   ]
   },
   {
    "id": "vivaldi",
@@ -2295,7 +2311,11 @@
    "country": "kr",
    "region": "강원",
    "page": "https://www.sonohotelsresorts.com/skiboard/info",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/sonohotels",
+    "https://www.facebook.com/sonohotelsresorts"
+   ]
   },
   {
    "id": "welli",
@@ -2303,7 +2323,11 @@
    "country": "kr",
    "region": "강원",
    "page": "https://www.wellihillipark.com/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/wellihillipark",
+    "https://www.facebook.com/wellihillipk"
+   ]
   },
   {
    "id": "yongpyong",
@@ -2323,7 +2347,11 @@
    "country": "kr",
    "region": "경기",
    "page": "https://www.jisanresort.co.kr/m/ski/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/jisanresort",
+    "https://www.facebook.com/jisanresort.co.kr"
+   ]
   },
   {
    "id": "konjiam",
@@ -2331,7 +2359,10 @@
    "country": "kr",
    "region": "경기",
    "page": "https://konjiamresort.co.kr/main.dev",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/konjiam_resort"
+   ]
   },
   {
    "id": "eden",
