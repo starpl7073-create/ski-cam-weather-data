@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T00:54:34.948Z",
+ "updated": "2026-12-15T01:25:44.606Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -20,7 +20,7 @@
    "pairs": 29,
    "resorts": 6,
    "observedCm": 328,
-   "forecastCm": 132
+   "forecastCm": 133
   },
   "tohoku": {
    "factor": 1,
@@ -36,7 +36,7 @@
    "pairs": 1,
    "resorts": 1,
    "observedCm": 0,
-   "forecastCm": 7
+   "forecastCm": 5
   },
   "hokuriku_gifu": {
    "factor": 1,
@@ -76,7 +76,7 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 1
+   "tbias": 1.1
   },
   "kiroro": {
    "pfactor": 1.59,

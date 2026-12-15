@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T00:54:34.948Z",
+ "updated": "2026-12-15T01:25:44.606Z",
  "observedDays": 11,
  "from": "2026-12-03",
  "to": "2026-12-14",
@@ -1567,16 +1567,16 @@
    "unknownHeightReadings": 2,
    "thermometerFits": [
     {
-     "level": "base",
-     "meanDiff": -0.7
+     "level": "mid",
+     "meanDiff": 0.7
     },
     {
-     "level": "mid",
-     "meanDiff": 1
+     "level": "base",
+     "meanDiff": -1
     },
     {
      "level": "top",
-     "meanDiff": 3.1
+     "meanDiff": 2.8
     }
    ],
    "depthRise": {
@@ -1643,15 +1643,15 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": 0.2
+     "meanDiff": 0
     },
     {
      "level": "mid",
-     "meanDiff": -2.5
+     "meanDiff": -2.8
     },
     {
      "level": "base",
-     "meanDiff": -5
+     "meanDiff": -5.3
     }
    ],
    "depthRise": {
@@ -1673,15 +1673,15 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -3.3
+     "meanDiff": -3
     },
     {
      "level": "mid",
-     "meanDiff": -4.5
+     "meanDiff": -4.2
     },
     {
      "level": "base",
-     "meanDiff": -5.7
+     "meanDiff": -5.4
     }
    ],
    "depthRise": {
@@ -1703,11 +1703,11 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.5
+     "meanDiff": 0.2
     },
     {
      "level": "base",
-     "meanDiff": -2.3
+     "meanDiff": -2.7
     },
     {
      "level": "top",
@@ -1717,7 +1717,7 @@
    "depthRise": {
     "days": 7,
     "observedCm": 58,
-    "forecastCm": 3
+    "forecastCm": 4
    }
   },
   "appi": {
@@ -1734,15 +1734,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.6
+     "meanDiff": -0.4
     },
     {
      "level": "mid",
-     "meanDiff": 2
+     "meanDiff": 2.3
     },
     {
      "level": "top",
-     "meanDiff": 4.4
+     "meanDiff": 4.6
     }
    ]
   },
@@ -1833,7 +1833,7 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 1,
+   "tbias": 1.1,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
@@ -1856,7 +1856,7 @@
    "tbias": 0,
    "snowyPairs": 1,
    "observedCm": 0,
-   "forecastCm": 7,
+   "forecastCm": 5,
    "rawRatio": 0,
    "tempPairs": 0,
    "rawTempDiff": null,
@@ -1864,7 +1864,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.5
+     "meanDiff": -0.6
     },
     {
      "level": "mid",
@@ -2090,7 +2090,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 2.1
+     "meanDiff": 2
     }
    ],
    "depthRise": {
@@ -2150,22 +2150,22 @@
    "snowyPairs": 8,
    "observedCm": 130,
    "forecastCm": 48,
-   "rawRatio": 2.71,
+   "rawRatio": 2.7,
    "tempPairs": 0,
    "rawTempDiff": null,
    "unknownHeightReadings": 8,
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -1
+     "meanDiff": -0.6
     },
     {
      "level": "mid",
-     "meanDiff": 1.2
+     "meanDiff": 1.5
     },
     {
      "level": "top",
-     "meanDiff": 3.2
+     "meanDiff": 3.5
     }
    ]
   },
@@ -2922,7 +2922,7 @@
    "pairs": 29,
    "resorts": 6,
    "observedCm": 328,
-   "forecastCm": 132
+   "forecastCm": 133
   },
   "tohoku": {
    "factor": 1,
@@ -2938,7 +2938,7 @@
    "pairs": 1,
    "resorts": 1,
    "observedCm": 0,
-   "forecastCm": 7
+   "forecastCm": 5
   },
   "hokuriku_gifu": {
    "factor": 1,
@@ -4042,20 +4042,20 @@
   "misses": [
    {
     "id": "ng_madarao",
-    "at": "2026-12-15 09:40",
+    "at": "2026-12-15 10:10",
     "obs": 0,
-    "fc": 7,
-    "temp": -1.1
+    "fc": 5.1,
+    "temp": -1.4
    },
    {
     "id": "tsugaike",
-    "at": "2026-12-15 09:08",
+    "at": "2026-12-15 10:08",
     "obs": 43,
-    "fc": 1.7,
-    "fcTop": 4,
-    "fcBase": 0.2,
+    "fc": 2,
+    "fcTop": 5.1,
+    "fcBase": 0,
     "kind": "depth_rise",
-    "temp": 0
+    "temp": 1
    },
    {
     "id": "ng_shiga_kumanoyu",
@@ -4494,12 +4494,12 @@
   "snowyDays": 32,
   "observed": 340,
   "raw": {
-   "total": 155.8,
-   "mae": 7.29
+   "total": 154.1,
+   "mae": 7.23
   },
   "learned": {
-   "total": 179.3,
-   "mae": 6.87
+   "total": 177.8,
+   "mae": 6.8
   }
  }
 }
