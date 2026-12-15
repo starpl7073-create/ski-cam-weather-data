@@ -9,7 +9,9 @@
 // A notice: {"id","noticeLabel","source","checkedAt"} (+ optional season, openingDate, closingDate, openedDate).
 // noticeLabel: Korean, short, " · " between parts, starting with the date it is about (e.g. "12/14 ...").
 import { readFileSync, writeFileSync } from 'node:fs';
-import { syncServer } from './notice-server.mjs';
+import { syncServer as syncServerStrict } from './notice-server.mjs';
+// The deploy also syncs the server list, so a checkout without dist/server (scheduled tasks) is fine.
+const syncServer = () => { try { return syncServerStrict(); } catch (error) { console.log('server notice list not synced here (' + error.message.split('\n')[0] + '); the deploy syncs it'); return { changed: false }; } };
 
 const FILE = new URL('../dist/client/index.html', import.meta.url).pathname;
 const html = () => readFileSync(FILE, 'utf8');

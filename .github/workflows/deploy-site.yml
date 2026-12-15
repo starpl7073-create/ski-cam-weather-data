@@ -25,6 +25,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Notice list for the 업데이트 panel (the worker serves it from dist/server/index.js)
+        run: node scripts/notice-server.mjs
+
       - name: Install wrangler
         run: npm install --no-save --no-audit --no-fund wrangler@4
 
