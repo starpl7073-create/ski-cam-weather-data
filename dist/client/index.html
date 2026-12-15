@@ -2195,12 +2195,12 @@ function krCurrent(id,item){
   const source=(en?'Nearby KMA AWS ':'인근 기상청 AWS ')+ids.join('/')+' '+stamp;
   // An AWS detector does not distinguish precipitation type.
   if(wet&&model&&!item.failedAt&&Date.now()-item.at<weatherTTL){
-    const label=w.weather_code===68?(en?'Sleet?':'진눈깨비 추정'):model==='snow'?(en?'Snow?':'눈 추정'):(en?'Rain?':'비 추정');
+    const label=w.weather_code===68?(en?'Sleet?':'진눈깨비'):model==='snow'?(en?'Snow?':'눈'):(en?'Rain?':'비');
     return {...w,krLabel:label,krInfo:source+' · '+label};
   }
   if(!model&&!flags.includes(true))return w;
   // Never substitute a precipitation detector's state for sky conditions.
-  const note=wet?(en?'Precip. nearby':'근처에 눈·비'):dry?(en?'No nearby signal':'인근 강수 신호 없음'):
+  const note=wet?(en?'Precip. nearby':'근처에 눈·비'):dry?'':
     !recent||flags.includes(null)||flags.includes(undefined)?(en?'No recent report':'인근 관측 대기'):
     (en?'Reports differ':'주변 관측 다름');
   const c=w.cloud_cover;
@@ -2209,7 +2209,7 @@ function krCurrent(id,item){
   const label=sky===0?(en?'Clear':'맑음'):sky===2?(en?'Mostly cloudy':'구름 많음'):sky===3?(en?'Overcast':'흐림'):
     !model?weatherLabel(w.weather_code):w.weather_code===68?(en?'Sleet forecast':'진눈깨비 예보'):
     model==='snow'?(en?'Snow forecast':'눈 예보'):(en?'Rain forecast':'비 예보');
-  const info=(hasSky?(en?'Model cloud cover ':'예상 구름량 ')+c+'% · ':'')+source+' · '+note;
+  const info=(hasSky?(en?'Model cloud cover ':'예상 구름량 ')+c+'% · ':'')+source+(note?' · '+note:'');
   return {...w,weather_code:sky??(model?null:w.weather_code),krLabel:label,krInfo:info,
     krNote:note,krPartial:!dry,krFallback:!hasSky&&!!model};
 
