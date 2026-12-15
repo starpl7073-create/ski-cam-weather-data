@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T20:00:49.017Z",
+ "updated": "2026-12-15T20:30:52.708Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -80,7 +80,7 @@
   },
   "kiroro": {
    "pfactor": 1.98,
-   "tbias": 0.1
+   "tbias": 0
   },
   "gt_oze_iwakura": {
    "pfactor": 1,
