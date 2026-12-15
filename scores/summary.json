@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T14:29:19.422Z",
+ "updated": "2026-12-15T15:00:43.570Z",
  "observedDays": 11,
  "from": "2026-12-03",
  "to": "2026-12-14",
@@ -4313,9 +4313,65 @@
   ],
   "mountainTemp": {
    "rule": "stations >= 800 m, forecast mean - observed mean, lead 1",
-   "stationDays": 24,
-   "meanErr": -0.5,
+   "stationDays": 32,
+   "meanErr": -0.4,
    "rows": [
+    {
+     "date": "2026-12-15",
+     "name": "Kaida Highlands",
+     "alt": 1130,
+     "obs": 2,
+     "fc": 2.4
+    },
+    {
+     "date": "2026-12-15",
+     "name": "Karuizawa",
+     "alt": 999,
+     "obs": -0.6,
+     "fc": -0.3
+    },
+    {
+     "date": "2026-12-15",
+     "name": "Sugadaira",
+     "alt": 1253,
+     "obs": -2.4,
+     "fc": -1.2
+    },
+    {
+     "date": "2026-12-15",
+     "name": "Kusatsu",
+     "alt": 1223,
+     "obs": -0.9,
+     "fc": -1.4
+    },
+    {
+     "date": "2026-12-15",
+     "name": "Oku-Nikko",
+     "alt": 1292,
+     "obs": -1.9,
+     "fc": -1.6
+    },
+    {
+     "date": "2026-12-15",
+     "name": "Dorobu",
+     "alt": 925,
+     "obs": -0.3,
+     "fc": 0.4
+    },
+    {
+     "date": "2026-12-15",
+     "name": "Hinoemata",
+     "alt": 973,
+     "obs": 0.2,
+     "fc": -1.7
+    },
+    {
+     "date": "2026-12-15",
+     "name": "Sukayu",
+     "alt": 890,
+     "obs": -8.2,
+     "fc": -8.5
+    },
     {
      "date": "2026-12-14",
      "name": "Kaida Highlands",
@@ -4469,20 +4525,6 @@
      "alt": 925,
      "obs": 2.7,
      "fc": 3.4
-    },
-    {
-     "date": "2026-12-12",
-     "name": "Hinoemata",
-     "alt": 973,
-     "obs": 2.8,
-     "fc": 1
-    },
-    {
-     "date": "2026-12-12",
-     "name": "Sukayu",
-     "alt": 890,
-     "obs": -3.4,
-     "fc": -4.3
     }
    ]
   }
