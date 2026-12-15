@@ -1072,7 +1072,10 @@
    "country": "jp",
    "region": "기후·호쿠리쿠",
    "page": "https://whitepia.jp/news/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/whitepiatakasu"
+   ]
   },
   {
    "id": "gh_winghills",
@@ -1241,7 +1244,10 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://mt-heavens.com/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/mtheavens"
+   ]
   },
   {
    "id": "ng_hiraya",
