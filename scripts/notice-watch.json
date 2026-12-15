@@ -2437,7 +2437,11 @@
    "country": "jp",
    "region": "도호쿠",
    "page": "https://jxj.co.jp/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.facebook.com/jangle.jungle",
+    "https://www.instagram.com/janglejungle5555"
+   ]
   },
   {
    "id": "minowa",
@@ -2453,7 +2457,12 @@
    "country": "jp",
    "region": "도호쿠",
    "page": "https://www.aniski.jp/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://twitter.com/aniski001",
+    "https://www.instagram.com/moriyosizan",
+    "https://www.facebook.com/aniski.jp"
+   ]
   },
   {
    "id": "nekoma",
@@ -2461,7 +2470,12 @@
    "country": "jp",
    "region": "도호쿠",
    "page": "https://www.nekoma.co.jp/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/nekoma.mountain",
+    "https://twitter.com/nekoma_mountain",
+    "https://www.facebook.com/nekoma.mountain"
+   ]
   },
   {
    "id": "onikobe",
@@ -2469,14 +2483,19 @@
    "country": "jp",
    "region": "도호쿠",
    "page": "https://www.onikoube.com/green/info/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.facebook.com/onikoubeski",
+    "https://x.com/onikoube",
+    "https://www.instagram.com/onikoube_ski_resort"
+   ]
   },
   {
    "id": "owani",
    "name": "오와니 온천",
    "country": "jp",
    "region": "도호쿠",
-   "page": "https://www.owani-ski.com/news2_list/",
+   "page": "https://www.owani-ski.com/",
    "batch": 4
   },
   {
@@ -2485,7 +2504,10 @@
    "country": "jp",
    "region": "도호쿠",
    "page": "https://www.princehotels.co.jp/ski/shizukuishi/winter/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/shizukuishi_prince_resort"
+   ]
   },
   {
    "id": "spring_valley",
@@ -2493,7 +2515,12 @@
    "country": "jp",
    "region": "도호쿠",
    "page": "https://www.springvalley.co.jp/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.facebook.com/springvalley.sendaiizumi",
+    "https://www.instagram.com/springvalley_sendai_izumi",
+    "https://twitter.com/springvalley022"
+   ]
   },
   {
    "id": "tazawako",
@@ -2501,7 +2528,12 @@
    "country": "jp",
    "region": "도호쿠",
    "page": "https://www.tazawako-ski.com/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/akita_tazawako_snow_resort",
+    "https://twitter.com/tazawakoski",
+    "https://line.me/R/ti/p/@635xdazj"
+   ]
   },
   {
    "id": "tengamori",
@@ -2517,14 +2549,18 @@
    "country": "jp",
    "region": "도호쿠",
    "page": "https://www.tengendai.jp/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.facebook.com/Tengendai",
+    "https://www.instagram.com/tengendai_official"
+   ]
   },
   {
    "id": "zao_onsen",
    "name": "자오 온천",
    "country": "jp",
    "region": "도호쿠",
-   "page": "https://zaomountainresort.com/live-camera/",
+   "page": "https://zaomountainresort.com/ski/",
    "batch": 4
   },
   {
@@ -2533,7 +2569,11 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://annupuri.info/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/nisekoannupuriskiarea",
+    "https://www.facebook.com/nisekoannupuriskiarea"
+   ]
   },
   {
    "id": "asahidake",
@@ -2541,7 +2581,12 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://asahidake.hokkaido.jp/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.facebook.com/asahidakeropeway",
+    "https://twitter.com/asahidake_2291",
+    "https://www.instagram.com/asahidakeropeway"
+   ]
   },
   {
    "id": "asarigawa",
@@ -2549,7 +2594,11 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://asari-ski.com/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.facebook.com/asari.ski.official",
+    "https://www.instagram.com/sasson_asari_official"
+   ]
   },
   {
    "id": "bankei",
@@ -2557,7 +2606,11 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://www.bankei.co.jp/ski/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/sapporo_bankei_skiarea",
+    "https://twitter.com/sapporo_bankei"
+   ]
   },
   {
    "id": "furano",
@@ -2565,7 +2618,11 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://www.princehotels.co.jp/ski/furano/winter/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.facebook.com/furanoskiarea",
+    "https://www.instagram.com/furanoski_official"
+   ]
   },
   {
    "id": "hakodate_nanae",
@@ -2573,7 +2630,11 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://hakodate-nanae.jp/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.facebook.com/hakodate.nanae.snowpark",
+    "https://www.instagram.com/hakodatenanae"
+   ]
   },
   {
    "id": "hanazono",
@@ -2581,7 +2642,12 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://hanazononiseko.com/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://line.me/R/ti/p/%40eje2098p",
+    "https://www.facebook.com/Hanazononiseko",
+    "https://www.instagram.com/hanazononiseko"
+   ]
   },
   {
    "id": "hirafu",
@@ -2589,7 +2655,11 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://www.grand-hirafu.jp/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.facebook.com/nisekotokyugrandhirafu",
+    "https://www.instagram.com/nisekograndhirafu"
+   ]
   },
   {
    "id": "hk_dynasty_ski_resort",
@@ -2605,7 +2675,10 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://shorefield.jp/fv-snowpark/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/fvsnowpark"
+   ]
   },
   {
    "id": "hk_fus_snow_area",
@@ -2613,7 +2686,11 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://www.fujino-yagai-sports.jp/winter",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/fus_sapporo",
+    "https://x.com/FusSapporo"
+   ]
   },
   {
    "id": "hk_greenpia_onuma",
@@ -2621,7 +2698,11 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://www.gp-onuma.com/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/greenpiaonuma",
+    "https://twitter.com/greenpiaonuma"
+   ]
   },
   {
    "id": "hk_hidaka_kokusai_ski_resort",
@@ -2629,7 +2710,12 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://www.town.hidaka.hokkaido.jp/culture/?category=60",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://twitter.com/hidaka_camp_ski",
+    "https://instagram.com/hidaka_camp_ski",
+    "https://facebook.com/hidaka.kokusai"
+   ]
   },
   {
    "id": "hk_hokkaido_green_land_white_park",
@@ -2637,7 +2723,12 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://h-greenland.com/ski/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/whitepark_iwamizawa",
+    "https://twitter.com/Hgreenland1015",
+    "https://www.facebook.com/hokkaidogreenland"
+   ]
   },
   {
    "id": "hk_iwamizawa_haginoyama_citizen_ski_area",
@@ -2653,7 +2744,12 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://sanlaiva.com/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.facebook.com/KarurusuSANLAIVA",
+    "https://twitter.com/SANLAIVA_K",
+    "https://www.instagram.com/sanlaiva"
+   ]
   },
   {
    "id": "hk_kitanaganuma_ski_area",
@@ -2701,7 +2797,10 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://kamoidake.co.jp/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/kamoidake_ski_unkai"
+   ]
   },
   {
    "id": "hk_nukabira_gensenkyo_ski_area",
@@ -2717,14 +2816,19 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://sapporo-moiwa.jp/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.facebook.com/SAPPOROMOIWAYAMASKIRESORT",
+    "https://x.com/SapporoMoiwaSki",
+    "https://www.instagram.com/sapporo_moiwayama_skiarea"
+   ]
   },
   {
    "id": "hk_shibetsu_choei_kanayama_ski_area",
    "name": "시베쓰 가나야마 스키장",
    "country": "jp",
    "region": "홋카이도",
-   "page": null,
+   "page": "https://shibetsutown.jp/culture/?content=738",
    "batch": 4
   },
   {
@@ -2741,14 +2845,18 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://onze.jp/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://twitter.com/snowcruiseonze",
+    "https://www.instagram.com/snowcruiseonze"
+   ]
   },
   {
    "id": "hk_toyotomi_onsen_ski_area",
    "name": "도요토미온센 스키장",
    "country": "jp",
    "region": "홋카이도",
-   "page": null,
+   "page": "https://www.town.toyotomi.hokkaido.jp/section/syoukoukankouka/a7cug60000001fqi.html",
    "batch": 4
   },
   {
@@ -2773,7 +2881,12 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://www.town.wassamu.hokkaido.jp/school-board/facility/ski-resort/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://twitter.com/wassamu_ski",
+    "https://www.facebook.com/wassamuski1979",
+    "https://www.instagram.com/wassamuski1979"
+   ]
   },
   {
    "id": "kamui",
@@ -2781,7 +2894,11 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://www.kamui-skilinks.com/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.facebook.com/kamuiskilinks.1984",
+    "https://www.instagram.com/kamuiskilinks"
+   ]
   },
   {
    "id": "kiroro",
@@ -2789,7 +2906,13 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://www.kiroro.co.jp/dashboard/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://page.line.me/zml2698u",
+    "https://www.facebook.com/kirororesort",
+    "https://www.instagram.com/kirororesort",
+    "https://twitter.com/KIRORO_RESORT"
+   ]
   },
   {
    "id": "kokusai",
@@ -2797,7 +2920,12 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://www.sapporo-kokusai.jp/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://twitter.com/sapporo_KOKUSAI",
+    "https://www.facebook.com/sapporoKOKUSAI",
+    "https://www.instagram.com/sapporo_kokusai"
+   ]
   },
   {
    "id": "kurodake",
@@ -2805,7 +2933,12 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://www.rinyu.co.jp/kurodake/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://twitter.com/rinyu_kurodake",
+    "https://www.facebook.com/KURODAKEROPEWAY",
+    "https://www.instagram.com/kurodakeropeway"
+   ]
   },
   {
    "id": "mount_racey",
@@ -2813,7 +2946,11 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://yubari-resort.co.jp/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.facebook.com/mountracey.skiresort",
+    "https://www.instagram.com/mountracey_ski"
+   ]
   },
   {
    "id": "nayoro",
@@ -2821,7 +2958,11 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://www.nayoro.co.jp/piyashiri/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.facebook.com/piyashiri1973",
+    "https://www.instagram.com/piyashiri__746"
+   ]
   },
   {
    "id": "niseko",
@@ -2829,7 +2970,11 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://www.niseko.ne.jp/en/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/nisekounited",
+    "https://www.facebook.com/NisekoUnited"
+   ]
   },
   {
    "id": "niseko_moiwa",
@@ -2837,7 +2982,12 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://niseko-moiwa.jp/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.facebook.com/NisekoMoiwaSkiResort",
+    "https://www.instagram.com/niseko_moiwa_official",
+    "https://x.com/NisekoMoiwaSki1"
+   ]
   },
   {
    "id": "niseko_village",
@@ -2845,7 +2995,11 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://www.niseko-village.com/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.facebook.com/nisekovillage",
+    "https://www.instagram.com/nisekovillage"
+   ]
   },
   {
    "id": "pippu",
@@ -2853,7 +3007,12 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://pippu.ski/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://twitter.com/pippuski",
+    "https://www.facebook.com/pippuski",
+    "https://www.instagram.com/pippuski"
+   ]
   },
   {
    "id": "rusutsu",
@@ -2861,7 +3020,12 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://rusutsu.com/en/lift-and-trail-status/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.facebook.com/RusutsuResort",
+    "https://twitter.com/rusutsuitter",
+    "https://www.instagram.com/rusutsuresort_official"
+   ]
   },
   {
    "id": "sahoro",
@@ -2869,7 +3033,11 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://sahoro-resort.com/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://twitter.com/sahororesort",
+    "https://www.instagram.com/tokachi_sahoro_resort_official"
+   ]
   },
   {
    "id": "santa_present",
@@ -2877,7 +3045,10 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://www.asahikawasantapresentpark.com/cont1/main.html",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://x.com/asahikawa_santa"
+   ]
   },
   {
    "id": "teine",
@@ -2885,7 +3056,12 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://sapporo-teine.com/snow/lang/en/trailstatus/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/sapporoteine_ski",
+    "https://twitter.com/teine1024",
+    "https://www.facebook.com/sapporo.teine"
+   ]
   },
   {
    "id": "tomamu",
@@ -2893,7 +3069,12 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://www.snowtomamu.jp/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.facebook.com/tomamu.hokkaido",
+    "https://twitter.com/snowtomamu",
+    "https://www.instagram.com/hoshinoresorts.tomamu"
+   ]
   },
   {
    "id": "alpensia",
