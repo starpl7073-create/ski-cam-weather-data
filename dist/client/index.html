@@ -5434,127 +5434,77 @@ function jumpToRankedResort(id){
     scrollToResortSection(card,56);
   }
 }
-const seasonSnowCache=restoreWeatherCache('season-snow-v2',validSeasonSnow);
-let seasonSnowLoading=false;
-let seasonSnowPending=false;
-const seasonSnowRetries=new Map();
-const seasonSnowCutoff=()=>Math.floor(Date.now()/3600000)*3600000;
-function validSeasonSnow(item){
-  return Number.isFinite(item.total)&&item.total>=0&&Number.isFinite(item.through);
-}
-/* Season snowfall from the SNOW EYE factory (what fell, base height), Open-Meteo before the factory began. */
 const SNOW_EYE_SEASON_URL='https://raw.githubusercontent.com/starpl7073-create/ski-cam-weather-data/forecast/season.json';
-let factorySeason=null,factorySeasonAt=0;
-const seasonSource=new Map([...seasonSnowCache].flatMap(([id,item])=>
-  item.source?.through===item.through&&Number.isFinite(item.source?.from)?[[id,item.source]]:[]));
-async function factorySeasonData(ids){
-  try{
-    if(!factorySeason||Date.now()-factorySeasonAt>30*60000){
-      const r=await fetch(SNOW_EYE_SEASON_URL,{cache:'no-cache',signal:AbortSignal.timeout(15000)});
-      if(!r.ok)return null;
-      factorySeason=await r.json();factorySeasonAt=Date.now();
-    }
-    const f=factorySeason,hour=3600000,local=9*hour,cutoff=seasonSnowCutoff();
-    const start=Date.parse(f.start),from=Date.parse(f.oursFrom),through=Date.parse(f.through),nextFrom=Date.parse(f.nextFrom);
-    // the file carries the 12 h after `through` one by one; a build that is late by more than that leaves a gap: use Open-Meteo then
-    if(![start,from,through].every(Number.isFinite)||cutoff-through>18*hour)return null;
-    const rows=ids.map(id=>f.resorts?.[id]);
-    if(rows.some(r=>!Array.isArray(r?.ours)||!Number.isFinite(r.ours[2])))return null;
-    // the height (top/mid/base) where the most snow fell
-    // replayed early season (SNOW EYE, per height): the whole season is ours, at the height where the most fell
-    const perHeight=rows.every(r=>Array.isArray(r.before)&&r.before.length===3);
-    const ours=rows.map(r=>Math.max(...[0,1,2].map(l=>{let v=(Number(r.ours[l])||0)+(perHeight?Number(r.before[l])||0:0);(r.next||[]).forEach((x,k)=>{if(Number.isFinite(nextFrom)&&nextFrom+k*hour<=cutoff&&Number.isFinite(x?.[l]))v+=x[l]});return v})));
-    if(perHeight){const omUntil=Date.parse(f.before?.ours);ids.forEach((id,i)=>seasonSource.set(id,{ours:ours[i],om:null,from:start,through:cutoff,whole:true,omUntil:Number.isFinite(omUntil)&&omUntil>start?omUntil:null}));
-      return {through:new Date(cutoff).toISOString(),totals:ids.map((id,i)=>({id,cm:Math.round(ours[i]*10)/10}))};}
-    const {requestSnowfallTotals}=await import('/season-snow-data.mjs');
-    const locs=ids.map(id=>{const [latitude,longitude]=weatherCoords[id];return {id,latitude,longitude}});
-    const key='snow-eye-season-before-v1-'+f.oursFrom+'-'+ids.join(',');
-    let before=null;
-    try{before=JSON.parse(localStorage.getItem(key))}catch{}
-    if(!(Array.isArray(before)&&before.length===ids.length&&before.every(Number.isFinite))){
-      before=rows.every(r=>Number.isFinite(r.before))?rows.map(r=>r.before)
-        :await requestSnowfallTotals(locs,start+local+hour,from+local,weatherFetch);
-      if(before.every(Number.isFinite))try{localStorage.setItem(key,JSON.stringify(before))}catch{}
-    }
-    if(!before.every(Number.isFinite))return null;
-    let om=ids.map(()=>null);
-    try{om=await requestSnowfallTotals(locs,from+local+hour,cutoff+local,weatherFetch)}catch{}
-    ids.forEach((id,i)=>seasonSource.set(id,{ours:ours[i],om:Number.isFinite(om[i])?om[i]:null,from,through:cutoff}));
-    return {through:new Date(cutoff).toISOString(),totals:ids.map((id,i)=>({id,cm:Math.round((before[i]+ours[i])*10)/10}))};
-  }catch{return null}
+const seasonStore='snow-eye-season-snapshot-v3';
+let seasonLevel=0, seasonFile=null, seasonBusy=false, seasonRetry=0, seasonFailed=false;
+function seasonWindow(f,now){
+  const hour=3600000, local=new Date(now+9*hour);
+  const start=Date.UTC(local.getUTCFullYear()-(local.getUTCMonth()<8?1:0),8,1)-9*hour;
+  const through=Date.parse(f?.through), updated=Date.parse(f?.updated), from=Date.parse(f?.oursFrom);
+  if(Date.parse(f?.start)!==start||Date.parse(f.before?.from)!==start||Date.parse(f.before?.to)!==from||
+    !(start<=from&&from<=through&&through<=now&&through%hour===0&&Number.isFinite(updated))||
+    !Array.isArray(f.heights)||f.heights.join(',')!=='top,mid,base'||!f.resorts||!Object.keys(f.resorts).length)return null;
+  const available=Date.parse(f.nextFrom)===through+hour?
+    Object.values(f.resorts).reduce((n,r)=>Array.isArray(r?.next)?Math.max(n,r.next.length):n,0):0;
+  const hours=Math.min(available,Math.floor((now-through)/hour));
+  return {hours,end:through+hours*hour,updated,gaps:Array.isArray(f.before?.missingRuns)?f.before.missingRuns.length:0};
 }
-function factorySeasonNote(selected,cutoff,english,coverage){
-  const own=selected.filter(r=>seasonSource.get(r.id)?.through===cutoff);
-  if(!own.length)return null;
-  const both=own.filter(r=>Number.isFinite(seasonSource.get(r.id).om));
-  const a=both.reduce((s,r)=>s+seasonSource.get(r.id).ours,0),b=both.reduce((s,r)=>s+seasonSource.get(r.id).om,0);
-  const f=new Date(seasonSource.get(own[0].id).from+9*3600000).toISOString(),c=new Date(cutoff+9*3600000).toISOString();
-  const fd=new Date(seasonSource.get(own[0].id).from+9*3600000-3600000).toISOString();
-  const src=seasonSource.get(own[0].id);
-  if(src.whole){
-    // Open-Meteo still fills the first weeks the ECMWF archive no longer holds; the hour ending at omUntil is the last of them
-    const u=src.omUntil?new Date(src.omUntil+9*3600000-3600000).toISOString():null;
-    return english
-      ? 'SNOW EYE calculation (snowiest height) · new snow from Sep 1 to '+c.slice(5,10).replace('-','/')+' '+c.slice(11,16)+(u?' · up to '+u.slice(5,10).replace('-','/')+' it is Open-Meteo, which may read low':'')+' · '+coverage+' resorts'
-      : 'SNOW EYE 계산 (가장 많이 온 고도) · 9월 1일부터 '+Number(c.slice(5,7))+'월 '+Number(c.slice(8,10))+'일 '+c.slice(11,16)+'까지 내린 눈 합계'+(u?' · '+Number(u.slice(5,7))+'월 '+Number(u.slice(8,10))+'일까지는 Open-Meteo 값이라 적게 잡혔을 수 있어요':'')+' · '+coverage+'곳 집계';
+function seasonAmount(row,level,hours){
+  const at=a=>Array.isArray(a)&&a.length===3?a[level]:null;
+  if(hours>0&&!Array.isArray(row?.next))return null;
+  const values=[at(row?.before),at(row?.ours)];
+  for(let i=0;i<hours;i++)values.push(at(row?.next?.[i]));
+  if(!values.every(n=>Number.isFinite(n)&&n>=0))return null;
+  const total=values.reduce((s,n)=>s+Math.round(n*10),0);
+  return Number.isSafeInteger(total)?total/10:null;
+}
+function seasonRanking(selected,f,level,now,english){
+  const win=seasonWindow(f,now);
+  const eligible=selected.filter(r=>r.id!=='niseko'&&r.id!=='hakuba');
+  const values=[];
+  if(win)for(const r of eligible){
+    const total=seasonAmount(f.resorts[r.id],level,win.hours);
+    if(total!==null)values.push({id:r.id,name:r.name,country:r.country,total,fetchedAt:win.end});
   }
-  return english
-    ? 'SNOW EYE calculation (snowiest height) · new snow from Sep 1 to '+c.slice(5,10).replace('-','/')+' '+c.slice(11,16)+' · up to '+fd.slice(5,10).replace('-','/')+' it is Open-Meteo, which may read low · '+coverage+' resorts'
-    : 'SNOW EYE 계산 (가장 많이 온 고도) · 9월 1일부터 '+Number(c.slice(5,7))+'월 '+Number(c.slice(8,10))+'일 '+c.slice(11,16)+'까지 내린 눈 합계 · '+Number(fd.slice(5,7))+'월 '+Number(fd.slice(8,10))+'일까지는 Open-Meteo 값이라 적게 잡혔을 수 있어요 · '+coverage+'곳 집계';
+  const stamp=t=>new Date(t+9*3600000).toISOString().slice(5,16).replace('T',' ');
+  const count=values.length+'/'+eligible.length;
+  const note=!win?(english?'Waiting for season data':'시즌 자료 확인 중'):
+    (english?'SNOW EYE model elevation estimate · New snow since Sep 1 through '+stamp(win.end)+' KST · '+count+' resorts':
+    'SNOW EYE 추정치(모델 고도) · 9월 1일~'+stamp(win.end)+' 누적 신설량 · '+count+'곳 집계')+
+    (english?' · File updated ':' · 자료 갱신 ')+stamp(win.updated)+
+    (win.gaps?(english?' · Missing forecast runs: ':' · 예보 누락 ')+win.gaps+(english?'':'회'):'')+
+    (now-win.end>=3600000?(english?' · Update delayed':' · 갱신 지연'):'');
+  return {values,note,complete:!!win&&eligible.length>0&&values.length===eligible.length};
 }
+function seasonTop(values){
+  const sorted=values.filter(r=>r.total>0).sort((a,b)=>b.total-a.total||a.id.localeCompare(b.id)).slice(0,30);
+  let rank=0;
+  return sorted.map((r,i)=>{
+    if(!i||r.total!==sorted[i-1].total)rank=i+1;
+    return {...r,rank};
+  });
+}
+try{
+  const saved=JSON.parse(localStorage.getItem(seasonStore));
+  if(seasonWindow(saved,Date.now()))seasonFile=saved;
+}catch{}
 async function loadSeasonSnow(){
-  if(document.hidden||navigator.onLine===false)return;
-  if(seasonSnowLoading){seasonSnowPending=true;return;}
-  const selected=new Set(homeSnowSelection().map(resort=>resort.id));
-  const eligible=resorts.filter(resort=>!resort.closed&&weatherCoords[resort.id]?.every(Number.isFinite));
-  const cutoff=seasonSnowCutoff();
-  const batches=[];
-  for(let i=0;i<eligible.length;i+=15){
-    const ids=eligible.slice(i,i+15).map(resort=>resort.id);
-    const key=ids.join(',');
-    if((seasonSnowRetries.get(key)||0)>Date.now())continue;
-    if(ids.some(id=>selected.has(id)&&seasonSnowCache.get(id)?.through!==cutoff))batches.push({key,ids});
-  }
-  if(!batches.length)return;
-  seasonSnowLoading=true;
-  async function loadBatch({key,ids}){
-    seasonSnowRetries.set(key,Date.now()+3*60*1000);
-    try{
-      let data=await factorySeasonData(ids);
-      if(!data)try{
-        const {fetchSeasonSnowDirect}=await import('/season-snow-data.mjs');
-        const locations=ids.map(id=>{
-          const [latitude,longitude]=weatherCoords[id];
-          return {id,latitude,longitude};
-        });
-        data=await fetchSeasonSnowDirect(locations,Date.now(),weatherFetch);
-      }catch{
-        const response=await weatherFetch('/api/weather/season-snow?ids='+encodeURIComponent(key),{
-          signal:AbortSignal.timeout(23000)
-        });
-        if(!response.ok)return;
-        data=await response.json();
-      }
-      const through=Date.parse(data.through);
-      if(!Number.isFinite(through)||through!==seasonSnowCutoff()||
-        !Array.isArray(data.totals)||data.totals.length!==ids.length)return;
-      data.totals.forEach(({id,cm},index)=>{
-        if(id===ids[index]&&Number.isFinite(cm)&&cm>=0){
-          const source=seasonSource.get(id);
-          seasonSnowCache.set(id,{total:cm,through,at:Date.now(),source:source?.through===through?source:null});
-        }
-      });
-    }catch{}
-  }
+  if(document.hidden||seasonBusy)return;
+  if(Date.now()<seasonRetry||navigator.onLine===false){renderRanking();return;}
+  seasonBusy=true;
   try{
-    for(let i=0;i<batches.length;i+=4){
-      await Promise.all(batches.slice(i,i+4).map(loadBatch));
-      renderRanking();
-    }
-  }finally{
-    seasonSnowLoading=false;
-    persistWeatherCache('season-snow-v2',seasonSnowCache,validSeasonSnow);
-    if(seasonSnowPending){seasonSnowPending=false;loadSeasonSnow();}
+    const response=await fetch(SNOW_EYE_SEASON_URL,{cache:'no-cache',signal:AbortSignal.timeout(15000)});
+    if(!response.ok)throw Error('season fetch');
+    const f=await response.json(), now=Date.now();
+    const win=seasonWindow(f,now),previous=seasonWindow(seasonFile,now);
+    if(!win||(previous&&(win.updated<previous.updated||win.end<previous.end))||
+       !Object.values(f.resorts).some(r=>seasonAmount(r,seasonLevel,win.hours)!==null))throw Error('season snapshot');
+    seasonFile=f;seasonFailed=false;
+    try{localStorage.setItem(seasonStore,JSON.stringify(f))}catch{}
+  }catch{seasonFailed=true;}
+  finally{
+    seasonRetry=Date.now()+(seasonFailed?1:5)*60000;
+    seasonBusy=false;renderRanking();
   }
 }
 setInterval(loadSeasonSnow,60000);
@@ -5583,17 +5533,10 @@ function renderRanking(){
     return {id:r.id,name:r.name,country:r.country,total:homeSnowTotal(r.id),
       fetchedAt:item?.fetchedAt??(!item?.error?item?.at:null)};
   });
-  const cutoff=seasonSnowCutoff();
-  const seasonal=selected.map(r=>{
-    const item=seasonSnowCache.get(r.id);
-    const total=item?.through===cutoff?item.total:null;
-    return {id:r.id,name:r.name,country:r.country,total,fetchedAt:item?.through};
-  });
-  const coverage=seasonal.filter(item=>item.total!==null).length;
-  const localCutoff=new Date(cutoff+9*3600000).toISOString();
-  const seasonNote=factorySeasonNote(selected,cutoff,english,coverage)??(english
-    ? 'Open-Meteo model estimates · New snow since Sep 1 through '+localCutoff.slice(0,10)+' '+localCutoff.slice(11,16)+' local time · '+coverage+'/'+selected.length+' resorts covered'
-    : 'Open-Meteo 모델 추정치 · 9월 1일부터 '+Number(localCutoff.slice(5,7))+'월 '+Number(localCutoff.slice(8,10))+'일 '+localCutoff.slice(11,16)+'까지 내린 눈 합계 · '+selected.length+'곳 중 '+coverage+'곳 집계');
+  const season=seasonRanking(selected,seasonFile,seasonLevel,now,english);
+  const seasonal=season.values;
+  const seasonNote=season.note+(seasonFailed?(english?' · Refresh failed':' · 새 자료 조회 실패'):'');
+  const seasonLabels=english?['Top','Mid','Base']:['상단','중단','하단'];
   const rankings=[
     ['예상 강설량 상위 30곳',homeSnowFromFactory()?(english?'SNOW EYE own forecast (ECMWF, snowiest height) · Snowfall over '+homeSnowDays+' days from 00:00 today (includes what already fell today)':'SNOW EYE 자체 예보 (ECMWF·MSM, 가장 많이 오는 고도) · 오늘 0시부터 '+homeSnowDays+'일 동안 내리는 눈 합계 (오늘 이미 내린 눈 포함)'):(english?'Open-Meteo · Standard/GFS models · Snowfall over '+homeSnowDays+' days from 00:00 today (includes what already fell today)':'Open-Meteo · 일반/GFS 모델 · 향후 '+homeSnowDays+'일 예상 신설량 합계'),forecast],
     ['시즌 누적 강설량 상위 30곳',seasonNote,seasonal]
@@ -5606,16 +5549,38 @@ function renderRanking(){
     panel.className='rank-panel';
     const emptyMessage=navigator.onLine===false?'인터넷 연결이 끊겼습니다. 연결되면 자동으로 다시 조회합니다.':
       now<homeSnowProviderCooldown?'날씨를 받아오지 못했습니다. 잠시 후 자동으로 다시 조회합니다.':
-      index===1&&coverage===selected.length&&coverage>0?'아직 기록된 강설량이 없습니다.':
+      index===1&&season.complete?'아직 기록된 강설량이 없습니다.':
       '자료를 불러오는 중이거나 현재 제공되지 않습니다.';
-    const ranked=values.filter(x=>x.total!==null&&(index===0||x.total>0)).sort((a,b)=>b.total-a.total).slice(0,30);
+    const ranked=index===1?seasonTop(values):values.filter(x=>x.total!==null&&(index===0||x.total>0)).sort((a,b)=>b.total-a.total).slice(0,30);
     const periodButtons=index===0?'<div class="snow-period-buttons" role="group" aria-label="예상 강설량 합산 기간">'+
       [3,7].map(days=>'<button type="button" class="'+(days===homeSnowDays?'selected':'')+
         '" data-snow-days="'+days+'" aria-pressed="'+(days===homeSnowDays)+'">'+days+'일</button>').join('')+'</div>':'';
     panel.innerHTML='<div class="rank-header"><h2 class="rank-heading"><span aria-hidden="true">❄️</span><span>'+
       title+'</span></h2>'+periodButtons+'</div>'+
-      (ranked.length?'<ol>'+ranked.map((x,i)=>'<li><button type="button" class="rank-link" data-ranked-resort="'+x.id+'"><span class="rank-resort"><span class="rank-number">'+(i+1)+'</span>'+(rankingCountryFlags[x.country]||'<span></span>')+'<span>'+x.name+'</span></span><b class="rank-value">'+x.total.toFixed(1)+' cm'+(Number.isFinite(x.fetchedAt)?'<small><time datetime="'+new Date(x.fetchedAt).toISOString()+'">'+(index===0?timeFormat:seasonTimeFormat).format(x.fetchedAt)+'</time></small>':'')+'</b></button></li>').join('')+'</ol>':
+      (ranked.length?'<ol>'+ranked.map((x,i)=>'<li><button type="button" class="rank-link" data-ranked-resort="'+x.id+'"><span class="rank-resort"><span class="rank-number">'+(x.rank??i+1)+'</span>'+(rankingCountryFlags[x.country]||'<span></span>')+'<span>'+x.name+'</span></span><b class="rank-value">'+x.total.toFixed(1)+' cm'+(Number.isFinite(x.fetchedAt)?'<small><time datetime="'+new Date(x.fetchedAt).toISOString()+'">'+(index===0?timeFormat:seasonTimeFormat).format(x.fetchedAt)+'</time></small>':'')+'</b></button></li>').join('')+'</ol>':
       '<div class="rank-empty">'+emptyMessage+'</div>')+'<p class="rank-note">'+note+'</p>';
+    if(index===1){
+      const options=document.createElement('div');
+      options.className='snow-period-buttons';
+      options.setAttribute('role','group');
+      options.setAttribute('aria-label',english?'Model elevation':'모델 고도');
+      options.style.cssText='align-self:flex-start;margin-bottom:8px;flex-shrink:0';
+      seasonLabels.forEach((label,l)=>{
+        const b=document.createElement('button');
+        b.type='button';b.textContent=label;b.dataset.seasonLevel=l;
+        b.classList.toggle('selected',l===seasonLevel);
+        b.setAttribute('aria-pressed',String(l===seasonLevel));
+        b.onclick=()=>{
+          seasonLevel=l;renderRanking();
+          const btn=document.querySelector('[data-season-level="'+l+'"]');
+          btn?.focus({preventScroll:true});
+          const list=btn?.closest('aside')?.querySelector('ol');
+          if(list)list.scrollTop=0;
+        };
+        options.appendChild(b);
+      });
+      panel.querySelector('.rank-header').after(options);
+    }
     panels.appendChild(panel);
   });
   if(previous)previous.replaceWith(panels);else grid.appendChild(panels);
