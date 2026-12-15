@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T01:25:44.606Z",
+ "updated": "2026-12-15T01:54:45.184Z",
  "observedDays": 11,
  "from": "2026-12-03",
  "to": "2026-12-14",
@@ -1734,11 +1734,11 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.4
+     "meanDiff": -0.5
     },
     {
      "level": "mid",
-     "meanDiff": 2.3
+     "meanDiff": 2.2
     },
     {
      "level": "top",
@@ -1864,7 +1864,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.6
+     "meanDiff": -0.7
     },
     {
      "level": "mid",
@@ -2082,11 +2082,11 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.3
+     "meanDiff": -0.5
     },
     {
      "level": "mid",
-     "meanDiff": 1.1
+     "meanDiff": 1
     },
     {
      "level": "top",
@@ -2157,7 +2157,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.6
+     "meanDiff": -0.7
     },
     {
      "level": "mid",
@@ -4042,10 +4042,10 @@
   "misses": [
    {
     "id": "ng_madarao",
-    "at": "2026-12-15 10:10",
+    "at": "2026-12-15 10:40",
     "obs": 0,
     "fc": 5.1,
-    "temp": -1.4
+    "temp": -1.2
    },
    {
     "id": "tsugaike",
