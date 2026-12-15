@@ -2195,8 +2195,20 @@ function krCurrent(id,item){
     return {...w,krLabel:label,krInfo:source+' · '+label};
   }
   if(!model&&!flags.includes(true))return w;
-  const label=dry?(en?'No precip. detected':'강수 미감지'):wet?(en?'Precip.':'강수 감지'):(en?'Uncertain':'강수 불확실');
-  return {...w,weather_code:null,krLabel:label,krInfo:source+' · '+label,krMark:dry?'—':wet?'●':'?'};
+  // Never substitute a precipitation detector's state for sky conditions.
+  const note=wet?(en?'Precip. nearby':'근처에 눈·비'):dry?(en?'No nearby signal':'인근 강수 신호 없음'):
+    !recent||flags.includes(null)||flags.includes(undefined)?(en?'No recent report':'인근 관측 대기'):
+    (en?'Reports differ':'주변 관측 다름');
+  const c=w.cloud_cover;
+  const hasSky=Number.isFinite(c)&&c>=0&&c<=100;
+  const sky=hasSky?(c<=50?0:c<=80?2:3):null;
+  const label=sky===0?(en?'Clear':'맑음'):sky===2?(en?'Mostly cloudy':'구름 많음'):sky===3?(en?'Overcast':'흐림'):
+    !model?weatherLabel(w.weather_code):w.weather_code===68?(en?'Sleet forecast':'진눈깨비 예보'):
+    model==='snow'?(en?'Snow forecast':'눈 예보'):(en?'Rain forecast':'비 예보');
+  const info=(hasSky?(en?'Model cloud cover ':'예상 구름량 ')+c+'% · ':'')+source+' · '+note;
+  return {...w,weather_code:sky??(model?null:w.weather_code),krLabel:label,krInfo:info,
+    krNote:note,krPartial:!dry,krFallback:!hasSky&&!!model};
+
 }
 async function refreshKrMinute(){
   if(krLoading||Date.now()<krNext)return;
@@ -2244,7 +2256,7 @@ function updatePrecipitationCounts(candidates){
   let known=0;
   for(const resort of candidates){
     const weather=currentPrecipitationWeather(resort.id);
-    if(!weather||weather.krMark==="?")continue;
+    if(!weather||weather.krPartial)continue;
     known++;
     const kind=precipitationKind(weather);
     if(kind)totals[kind]++;
@@ -4305,6 +4317,11 @@ Object.assign(weatherCoords,{"gt_marunuma":[36.814,139.332],"gt_kawaba":[36.78,1
 Object.assign(weatherCoords,{"gh_takasu":[35.961,136.881],"gh_dynaland":[35.951,136.869],"gh_washigatake":[35.944,136.908],"gh_whitepia":[35.943,136.935],"gh_hirugano":[36.007,136.901],"gh_meihou":[35.915,137.052],"gh_gujo_vacances":[35.945,136.934],"gh_winghills":[35.939,136.831],"gh_snowwave":[35.95,136.828],"gh_ski_jam":[36.084,136.584],"gh_fukui_izumi":[35.909,136.663],"gh_kuzuryu":[35.897,136.683],"gh_imajo365":[35.787,136.217],"gh_karigahara":[36.052,136.488],"gh_haku":[36.276,136.65],"gh_seymour":[36.288,136.624],"gh_shishiku":[36.444,136.638],"gh_iozen":[36.56,136.803],"gh_yamabiko":[37.025,136.969],"gh_ushidake":[36.574,137.023],"gh_tateyama":[36.577,137.398],"gh_raicho":[36.577,137.396],"gh_gokurakuzaka":[36.572,137.392],"gh_unazuki":[36.818,137.587],"gh_iotani":[36.678,137.174],"gh_tonami":[36.585,136.996],"gh_nanto":[36.431,136.947],"gh_toga":[36.46,137.039],"gh_takaoka":[36.737,137.025],"gh_hidasugikogen":[36.008,137.265],"gh_montdeus":[36.061,137.25],"gh_hida_nagareha":[36.365,137.188],"gh_honoki":[36.166,137.564],"gh_hirayu":[36.187,137.55],"gh_charlotte":[36.115,137.39],"gh_ciao":[35.941,137.489],"gh_kuni":[35.56,136.461],"gh_ibuki":[35.556,136.465],"gh_snowpark":[35.708,136.747]});
 Object.assign(weatherCoords,{"kc_biwako_valley":[35.21,135.884],"kc_grand_snow":[35.531,136.402],"kc_hakodateyama":[35.451,136.035],"kc_yogo":[35.689,136.166],"kc_kunizakai":[35.512,136.079],"kc_makino":[35.501,136.038],"kc_akaguri":[35.485,135.616],"kc_hyogomine":[35.37,134.522],"kc_hachikita":[35.442,134.558],"kc_hachi":[35.404,134.536],"kc_skyvalley":[35.441,134.552],"kc_hyperbowl":[35.425,134.526],"kc_up_kannabe":[35.51,134.664],"kc_oku_kannabe":[35.511,134.663],"kc_manba":[35.485,134.67],"kc_banshu_tokura":[35.272,134.553],"kc_chikusa":[35.172,134.424],"kc_wakasugi":[35.313,134.597],"kc_mineyama":[35.163,134.689],"kc_rokko":[34.758,135.253],"kc_omoya":[35.432,134.497],"kc_kannabe":[35.507,134.67],"kc_daisen":[35.386,133.536],"kc_okudaisen":[35.35,133.564],"kc_kagamiganaru":[35.363,133.559],"kc_hanamiyama":[35.155,133.384],"kc_hyonosen_tottori":[35.352,134.472],"kc_daisen_masu":[35.38,133.52],"kc_neko":[35.067,133.167],"kc_mizuho":[34.798,132.252],"kc_osorakan":[34.59,132.128],"kc_megahira":[34.508,132.135],"kc_yawatakogen":[34.685,132.169],"kc_geihoku":[34.707,132.185],"kc_saioto":[34.718,132.253],"kc_dogoyama":[35.047,133.124],"kc_ibara":[34.578,133.467],"kc_hirusen":[35.321,133.636],"kc_onbara":[35.268,134.069]});
 const weatherCache=restoreWeatherCache('current',validCurrentCache), weatherPending=new Set(), weatherTTL=30*60*1000;
+// Refresh only legacy current readings lacking sky data. Leave saved forecasts intact.
+for(const id of Object.keys(krDetectors)){
+  const saved=weatherCache.get(id);
+  if(saved?.data&&!('cloud_cover' in saved.data))saved.at=Math.min(saved.at,Date.now()-weatherTTL-1);
+}
 function renderWeatherUpdatedTime(){
   const label=document.getElementById('weatherUpdated');
   if(!label)return;
@@ -4369,8 +4386,8 @@ function drawWeather(id){
     const summaryIcon=el.closest('.card')?.querySelector('.resort-summary-weather');
     if(summaryIcon){
       const weather=item?.error?null:shown;
-      summaryIcon.innerHTML=weather?.krMark|| (Number.isFinite(weather?.weather_code)?weatherIcon(weather.weather_code,weather.is_day):'');
-      summaryIcon.title=weather?.krInfo|| (weather&&Number.isFinite(weather.weather_code)?weatherLabel(weather.weather_code):'');
+      summaryIcon.innerHTML=weather?.krFallback?'🌡️':Number.isFinite(weather?.weather_code)?weatherIcon(weather.weather_code,weather.is_day):'';
+      summaryIcon.title=weather?.krInfo?(weather.krLabel+' · '+weather.krInfo): (weather&&Number.isFinite(weather.weather_code)?weatherLabel(weather.weather_code):'');
     }
     delete el.dataset.weatherScene;
     delete el.dataset.snowWind;
@@ -4389,11 +4406,11 @@ function drawWeather(id){
     if(scene)el.dataset.weatherScene=scene;
     if(scene==='snow'&&isStrongWind(w.wind_speed_10m))el.dataset.snowWind='true';
     const appReading=(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)&&!desktopToolbar.matches;
-    el.innerHTML='<div class="weather-primary'+(appReading?' app-weather-reading':'')+'"><span class="weather-temp">'+temp+'<span class="weather-degree">°</span></span><span class="weather-detail"'+(label==='비'?' data-rain':'')+'>'+label+'</span></div><div class="weather-wind">'+(isStrongWind(w.wind_speed_10m)?'<span aria-hidden="true">💨 </span>강풍 ':'바람 ')+(wind===null?'자료 없음':wind+' m/s')+'</div>'+(w._weather_source==='MET Norway 대체 예보'?'<div style="font-size:9px;opacity:.75">MET Norway 대체 예보</div>':'')+(previousLabel?'<small class="weather-wind">'+previousLabel+'</small>':'');
+    el.innerHTML='<div class="weather-primary'+(appReading?' app-weather-reading':'')+'"><span class="weather-temp">'+temp+'<span class="weather-degree">°</span></span><span class="weather-detail"'+(label==='비'?' data-rain':'')+'>'+label+'</span></div><div class="weather-wind">'+(isStrongWind(w.wind_speed_10m)?'<span aria-hidden="true">💨 </span>강풍 ':'바람 ')+(wind===null?'자료 없음':wind+' m/s')+'</div>'+(w._weather_source==='MET Norway 대체 예보'?'<div style="font-size:9px;opacity:.75">MET Norway 대체 예보</div>':'')+(w.krNote?'<small style="font-size:10px;line-height:1.3;white-space:normal">'+w.krNote+'</small>':'')+(previousLabel?'<small class="weather-wind">'+previousLabel+'</small>':'');
     el.title=(w.krInfo?w.krInfo+' · ':'')+(w._weather_source?'현재 날씨 출처: '+w._weather_source+' · ':'')+'눌러서 16일 날씨 보기 · 현재 '+temp+'°C · 풍속 '+(wind===null?'자료 없음':wind+' m/s');
   });
 }
-async function fetchWeather(id){const coord=weatherCoords[id];if(!coord||weatherPending.has(id))return;weatherPending.add(id);try{const url='https://api.open-meteo.com/v1/forecast?latitude='+coord[0]+'&longitude='+coord[1]+'&current=temperature_2m,weather_code,wind_speed_10m,is_day,snowfall,precipitation&wind_speed_unit=ms&timezone=auto';const response=await weatherFetch(url);if(!response.ok)throw Error('weather unavailable');const json=await response.json();if(!json.current||!Number.isFinite(json.current.temperature_2m))throw Error('missing temperature');weatherCache.set(id,{data:json.current,at:Date.now()});}catch(e){console.warn('[SNOW EYE] Weather unavailable for',id,e);weatherCache.set(id,{error:true,at:Date.now()});}finally{weatherPending.delete(id);drawWeather(id)}}
+async function fetchWeather(id){const coord=weatherCoords[id];if(!coord||weatherPending.has(id))return;weatherPending.add(id);try{const url='https://api.open-meteo.com/v1/forecast?latitude='+coord[0]+'&longitude='+coord[1]+'&current=temperature_2m,weather_code,wind_speed_10m,is_day,snowfall,precipitation,cloud_cover&wind_speed_unit=ms&timezone=auto';const response=await weatherFetch(url);if(!response.ok)throw Error('weather unavailable');const json=await response.json();if(!json.current||!Number.isFinite(json.current.temperature_2m))throw Error('missing temperature');weatherCache.set(id,{data:json.current,at:Date.now()});}catch(e){console.warn('[SNOW EYE] Weather unavailable for',id,e);weatherCache.set(id,{error:true,at:Date.now()});}finally{weatherPending.delete(id);drawWeather(id)}}
 function metWeatherCode(symbol){
   return symbol.includes('sleet')?66:
       symbol.includes('snow')?71:symbol.includes('thunder')?95:symbol.includes('rain')?61:symbol.includes('fog')?45:
@@ -4452,7 +4469,7 @@ async function updateWeatherCards(force=false){
   async function fetchCurrent(batch){
     const url='https://api.open-meteo.com/v1/forecast?latitude='+batch.map(id=>weatherCoords[id][0]).join(',')+
       '&longitude='+batch.map(id=>weatherCoords[id][1]).join(',')+
-      '&current=temperature_2m,weather_code,wind_speed_10m,is_day,snowfall,precipitation&wind_speed_unit=ms&timezone=auto';
+      '&current=temperature_2m,weather_code,wind_speed_10m,is_day,snowfall,precipitation,cloud_cover&wind_speed_unit=ms&timezone=auto';
     let json;
     try{json=await weatherJsonRequest(url,12000)}
     catch(error){
