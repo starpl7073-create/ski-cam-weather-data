@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14T23:56:05.975Z",
+ "checked": "2026-12-15T09:56:12.991Z",
  "total": 351,
  "problems": 4,
  "results": [
@@ -68,8 +68,8 @@
    "id": "annupuri",
    "name": "니세코 안누푸리",
    "country": "jp",
-   "kind": "frame",
-   "url": "https://www.youtube.com/embed/z4xJYd7931A",
+   "kind": "youtube",
+   "url": "z4xJYd7931A",
    "label": "안누푸리",
    "ok": true,
    "why": "live now",
@@ -80,8 +80,8 @@
    "id": "annupuri",
    "name": "니세코 안누푸리",
    "country": "jp",
-   "kind": "youtube",
-   "url": "z4xJYd7931A",
+   "kind": "frame",
+   "url": "https://www.youtube.com/embed/z4xJYd7931A",
    "label": "안누푸리",
    "ok": true,
    "why": "live now",
@@ -112,6 +112,16 @@
    "id": "appi",
    "name": "앗피고원",
    "country": "jp",
+   "kind": "link",
+   "url": "https://www.appi.co.jp/snow-mountain-resort/info/",
+   "label": "",
+   "ok": true,
+   "why": "page 200"
+  },
+  {
+   "id": "appi",
+   "name": "앗피고원",
+   "country": "jp",
    "kind": "youtube",
    "url": "WKSaS88KhWo",
    "label": "리조트 센터",
@@ -131,16 +141,6 @@
    "why": "live now",
    "video": "G5w7mPr5ATg",
    "title": "安比高原山頂 APPI Resort Live Camera @ TOP"
-  },
-  {
-   "id": "appi",
-   "name": "앗피고원",
-   "country": "jp",
-   "kind": "link",
-   "url": "https://www.appi.co.jp/snow-mountain-resort/info/",
-   "label": "",
-   "ok": true,
-   "why": "page 200"
   },
   {
    "id": "asahidake",
@@ -432,9 +432,9 @@
    "id": "gh_takasu",
    "name": "다카스 스노우 파크",
    "country": "jp",
-   "kind": "frame",
-   "url": "https://www.youtube.com/embed/Vf2IRm5JEWg",
-   "label": "곤돌라 정상",
+   "kind": "youtube",
+   "url": "Vf2IRm5JEWg",
+   "label": "다카스",
    "ok": true,
    "why": "live now",
    "video": "Vf2IRm5JEWg",
@@ -444,9 +444,9 @@
    "id": "gh_takasu",
    "name": "다카스 스노우 파크",
    "country": "jp",
-   "kind": "youtube",
-   "url": "Vf2IRm5JEWg",
-   "label": "다카스",
+   "kind": "frame",
+   "url": "https://www.youtube.com/embed/Vf2IRm5JEWg",
+   "label": "곤돌라 정상",
    "ok": true,
    "why": "live now",
    "video": "Vf2IRm5JEWg",
@@ -510,9 +510,9 @@
    "id": "gh_washigatake",
    "name": "와시가타케",
    "country": "jp",
-   "kind": "youtube",
-   "url": "FHA6fb8yGoI",
-   "label": "와시가타케",
+   "kind": "frame",
+   "url": "https://www.youtube.com/embed/FHA6fb8yGoI",
+   "label": "슬로프",
    "ok": true,
    "why": "live now",
    "video": "FHA6fb8yGoI",
@@ -522,9 +522,9 @@
    "id": "gh_washigatake",
    "name": "와시가타케",
    "country": "jp",
-   "kind": "frame",
-   "url": "https://www.youtube.com/embed/FHA6fb8yGoI",
-   "label": "슬로프",
+   "kind": "youtube",
+   "url": "FHA6fb8yGoI",
+   "label": "와시가타케",
    "ok": true,
    "why": "live now",
    "video": "FHA6fb8yGoI",
@@ -563,24 +563,22 @@
    "name": "하쿠바 고류 / 47",
    "country": "jp",
    "kind": "frame",
+   "url": "https://goryu.panomax.com/",
+   "label": "360° 파노라마",
+   "ok": true,
+   "why": "page 200"
+  },
+  {
+   "id": "goryu",
+   "name": "하쿠바 고류 / 47",
+   "country": "jp",
+   "kind": "frame",
    "url": "https://www.youtube.com/embed/nzJj0EZxMqg",
    "label": "하쿠바47",
    "ok": true,
    "why": "live now",
    "video": "nzJj0EZxMqg",
    "title": "Hakuba47 ライブカメラ"
-  },
-  {
-   "id": "goryu",
-   "name": "하쿠바 고류 / 47",
-   "country": "jp",
-   "kind": "youtube",
-   "url": "SOUN3HgDiSU",
-   "label": "제2주차장",
-   "ok": true,
-   "why": "live now",
-   "video": "SOUN3HgDiSU",
-   "title": "五竜　第2駐車場"
   },
   {
    "id": "goryu",
@@ -599,22 +597,24 @@
    "name": "하쿠바 고류 / 47",
    "country": "jp",
    "kind": "youtube",
+   "url": "SOUN3HgDiSU",
+   "label": "제2주차장",
+   "ok": true,
+   "why": "live now",
+   "video": "SOUN3HgDiSU",
+   "title": "五竜　第2駐車場"
+  },
+  {
+   "id": "goryu",
+   "name": "하쿠바 고류 / 47",
+   "country": "jp",
+   "kind": "youtube",
    "url": "Bvd_ywu_GXo",
    "label": "곤돌라 토미역",
    "ok": true,
    "why": "live now",
    "video": "Bvd_ywu_GXo",
    "title": "五竜　とおみ駅"
-  },
-  {
-   "id": "goryu",
-   "name": "하쿠바 고류 / 47",
-   "country": "jp",
-   "kind": "frame",
-   "url": "https://goryu.panomax.com/",
-   "label": "360° 파노라마",
-   "ok": true,
-   "why": "page 200"
   },
   {
    "id": "goryu",
@@ -662,18 +662,6 @@
    "id": "gt_hunter",
    "name": "헌터마운틴 시오바라",
    "country": "jp",
-   "kind": "youtube",
-   "url": "P3pUDINyISk",
-   "label": "산기슭",
-   "ok": true,
-   "why": "live now",
-   "video": "P3pUDINyISk",
-   "title": "ライブカメラ （山麓）"
-  },
-  {
-   "id": "gt_hunter",
-   "name": "헌터마운틴 시오바라",
-   "country": "jp",
    "kind": "frame",
    "url": "https://camstreamer.com/embed/MvgvQ2KBDlLvQ22sFZrBDWzIUSIznSDyZWi4d02Z",
    "label": "브로드웨이 베이스",
@@ -686,13 +674,25 @@
    "id": "gt_hunter",
    "name": "헌터마운틴 시오바라",
    "country": "jp",
+   "kind": "frame",
+   "url": "https://camstreamer.com/embed/sVEHypWl74RSIMLPSI1k9Rfc1aWx3yB0lInmZh35",
+   "label": "월스트리트 정상",
+   "ok": true,
+   "why": "forwards to YouTube: live now",
+   "video": "IKh47o_FlwU",
+   "title": "ライブカメラ(山頂)"
+  },
+  {
+   "id": "gt_hunter",
+   "name": "헌터마운틴 시오바라",
+   "country": "jp",
    "kind": "youtube",
-   "url": "G-mnIGA9-EQ",
-   "label": "키즈 파크",
+   "url": "P3pUDINyISk",
+   "label": "산기슭",
    "ok": true,
    "why": "live now",
-   "video": "G-mnIGA9-EQ",
-   "title": "ライブカメラ （キッズパーク）"
+   "video": "P3pUDINyISk",
+   "title": "ライブカメラ （山麓）"
   },
   {
    "id": "gt_hunter",
@@ -710,13 +710,13 @@
    "id": "gt_hunter",
    "name": "헌터마운틴 시오바라",
    "country": "jp",
-   "kind": "frame",
-   "url": "https://camstreamer.com/embed/sVEHypWl74RSIMLPSI1k9Rfc1aWx3yB0lInmZh35",
-   "label": "월스트리트 정상",
+   "kind": "youtube",
+   "url": "G-mnIGA9-EQ",
+   "label": "키즈 파크",
    "ok": true,
-   "why": "forwards to YouTube: live now",
-   "video": "IKh47o_FlwU",
-   "title": "ライブカメラ(山頂)"
+   "why": "live now",
+   "video": "G-mnIGA9-EQ",
+   "title": "ライブカメラ （キッズパーク）"
   },
   {
    "id": "gt_hunter",
@@ -744,24 +744,24 @@
    "name": "카타시나 고원",
    "country": "jp",
    "kind": "frame",
-   "url": "https://www.youtube.com/embed/4hmiFQcxkcQ",
-   "label": "차일드 롯지",
-   "ok": true,
-   "why": "live now",
-   "video": "4hmiFQcxkcQ",
-   "title": "かたしな高原ライブ配信（チャイルドロッヂエリア）"
-  },
-  {
-   "id": "gt_katashina",
-   "name": "카타시나 고원",
-   "country": "jp",
-   "kind": "frame",
    "url": "https://www.youtube.com/embed/MYfwJYx-uvU",
    "label": "가에데 코스",
    "ok": true,
    "why": "live now",
    "video": "MYfwJYx-uvU",
    "title": "かたしな高原ライブ配信（かえでコース）"
+  },
+  {
+   "id": "gt_katashina",
+   "name": "카타시나 고원",
+   "country": "jp",
+   "kind": "frame",
+   "url": "https://www.youtube.com/embed/4hmiFQcxkcQ",
+   "label": "차일드 롯지",
+   "ok": true,
+   "why": "live now",
+   "video": "4hmiFQcxkcQ",
+   "title": "かたしな高原ライブ配信（チャイルドロッヂエリア）"
   },
   {
    "id": "gt_katashina",
@@ -781,6 +781,16 @@
    "label": "",
    "ok": true,
    "why": "page 200"
+  },
+  {
+   "id": "gt_kawaba",
+   "name": "카와바",
+   "country": "jp",
+   "kind": "image",
+   "url": "https://livecam.kannet.ne.jp/kawaba-sky/kawaba-ch4.jpg",
+   "label": "플럭스 파크",
+   "ok": true,
+   "why": "picture ok, 1 min old"
   },
   {
    "id": "gt_kawaba",
@@ -807,32 +817,10 @@
    "name": "카와바",
    "country": "jp",
    "kind": "image",
-   "url": "https://livecam.kannet.ne.jp/kawaba-sky/kawaba-ch4.jpg",
-   "label": "플럭스 파크",
-   "ok": true,
-   "why": "picture ok, 1 min old"
-  },
-  {
-   "id": "gt_kawaba",
-   "name": "카와바",
-   "country": "jp",
-   "kind": "image",
    "url": "https://livecam.kannet.ne.jp/kawaba-sky/kawaba-ch2.jpg",
    "label": "입체 주차장",
    "ok": true,
    "why": "picture ok, 1 min old"
-  },
-  {
-   "id": "gt_kusatsu",
-   "name": "쿠사츠 온천",
-   "country": "jp",
-   "kind": "frame",
-   "url": "https://www.youtube.com/embed/hN8mxz3-1pg",
-   "label": "덴구야마 정상",
-   "ok": true,
-   "why": "live now",
-   "video": "hN8mxz3-1pg",
-   "title": "「LIVE CAMERA」草津温泉スキー場　天狗山山頂エリア"
   },
   {
    "id": "gt_kusatsu",
@@ -845,6 +833,18 @@
    "why": "live now",
    "video": "eX7vAL4Jtfk",
    "title": "「LIVECAMERA」草津温泉スキー場　天狗山山麓エリア"
+  },
+  {
+   "id": "gt_kusatsu",
+   "name": "쿠사츠 온천",
+   "country": "jp",
+   "kind": "frame",
+   "url": "https://www.youtube.com/embed/hN8mxz3-1pg",
+   "label": "덴구야마 정상",
+   "ok": true,
+   "why": "live now",
+   "video": "hN8mxz3-1pg",
+   "title": "「LIVE CAMERA」草津温泉スキー場　天狗山山頂エリア"
   },
   {
    "id": "gt_kusatsu",
@@ -974,18 +974,6 @@
    "name": "미나카미 호다이기",
    "country": "jp",
    "kind": "frame",
-   "url": "https://www.youtube.com/embed/8fCqY_QNJ0o",
-   "label": "제2 페어리프트",
-   "ok": true,
-   "why": "live now",
-   "video": "8fCqY_QNJ0o",
-   "title": "群馬県利根郡みなかみ町藤原ライブカメラ"
-  },
-  {
-   "id": "gt_minakami_hodaigi",
-   "name": "미나카미 호다이기",
-   "country": "jp",
-   "kind": "frame",
    "url": "https://www.youtube.com/embed/GDPb7Iizh4s",
    "label": "패밀리 슬로프 2",
    "ok": true,
@@ -998,12 +986,12 @@
    "name": "미나카미 호다이기",
    "country": "jp",
    "kind": "frame",
-   "url": "https://www.youtube.com/embed/QVt4Yb6W1ww",
-   "label": "제2주차장 입구",
+   "url": "https://www.youtube.com/embed/8fCqY_QNJ0o",
+   "label": "제2 페어리프트",
    "ok": true,
    "why": "live now",
-   "video": "QVt4Yb6W1ww",
-   "title": "群馬県利根郡みなかみ町ライブカメラ"
+   "video": "8fCqY_QNJ0o",
+   "title": "群馬県利根郡みなかみ町藤原ライブカメラ"
   },
   {
    "id": "gt_minakami_hodaigi",
@@ -1016,6 +1004,18 @@
    "why": "live now",
    "video": "FNrVE0yzEpA",
    "title": "【公式】ほうだいぎスキー場のライブ配信"
+  },
+  {
+   "id": "gt_minakami_hodaigi",
+   "name": "미나카미 호다이기",
+   "country": "jp",
+   "kind": "frame",
+   "url": "https://www.youtube.com/embed/QVt4Yb6W1ww",
+   "label": "제2주차장 입구",
+   "ok": true,
+   "why": "live now",
+   "video": "QVt4Yb6W1ww",
+   "title": "群馬県利根郡みなかみ町ライブカメラ"
   },
   {
    "id": "gt_minakami_hodaigi",
@@ -1148,12 +1148,12 @@
    "name": "하쿠바 밸리 전체",
    "country": "jp",
    "kind": "frame",
-   "url": "https://www.youtube.com/embed/nzJj0EZxMqg",
-   "label": "하쿠바47",
+   "url": "https://www.youtube.com/embed/21HCv58C99o",
+   "label": "핫포오네 알펜 쿼드",
    "ok": true,
    "why": "live now",
-   "video": "nzJj0EZxMqg",
-   "title": "Hakuba47 ライブカメラ"
+   "video": "21HCv58C99o",
+   "title": "白馬八方尾根 ライブカメラ"
   },
   {
    "id": "hakuba",
@@ -1172,12 +1172,12 @@
    "name": "하쿠바 밸리 전체",
    "country": "jp",
    "kind": "frame",
-   "url": "https://www.youtube.com/embed/21HCv58C99o",
-   "label": "핫포오네 알펜 쿼드",
+   "url": "https://www.youtube.com/embed/nzJj0EZxMqg",
+   "label": "하쿠바47",
    "ok": true,
    "why": "live now",
-   "video": "21HCv58C99o",
-   "title": "白馬八方尾根 ライブカメラ"
+   "video": "nzJj0EZxMqg",
+   "title": "Hakuba47 ライブカメラ"
   },
   {
    "id": "hakuba",
@@ -1203,11 +1203,13 @@
    "id": "hanazono",
    "name": "니세코 하나조노",
    "country": "jp",
-   "kind": "link",
-   "url": "https://www.niseko.ne.jp/en/livecamera/",
-   "label": "",
+   "kind": "frame",
+   "url": "https://www.youtube.com/embed/1ksmiy6EsDo",
+   "label": "하나조노",
    "ok": true,
-   "why": "page 200"
+   "why": "live now",
+   "video": "1ksmiy6EsDo",
+   "title": "[4K] Live Camera - Niseko Hanazono Resort"
   },
   {
    "id": "hanazono",
@@ -1225,13 +1227,11 @@
    "id": "hanazono",
    "name": "니세코 하나조노",
    "country": "jp",
-   "kind": "frame",
-   "url": "https://www.youtube.com/embed/1ksmiy6EsDo",
-   "label": "하나조노",
+   "kind": "link",
+   "url": "https://www.niseko.ne.jp/en/livecamera/",
+   "label": "",
    "ok": true,
-   "why": "live now",
-   "video": "1ksmiy6EsDo",
-   "title": "[4K] Live Camera - Niseko Hanazono Resort"
+   "why": "page 200"
   },
   {
    "id": "happo",
@@ -1244,18 +1244,6 @@
    "why": "live now",
    "video": "21HCv58C99o",
    "title": "白馬八方尾根 ライブカメラ"
-  },
-  {
-   "id": "happo",
-   "name": "핫포원",
-   "country": "jp",
-   "kind": "frame",
-   "url": "https://www.youtube.com/embed/9ej1bDX8Kd8",
-   "label": "우사기다이라",
-   "ok": true,
-   "why": "live now",
-   "video": "9ej1bDX8Kd8",
-   "title": "うさぎ平ゲレンデライブカメラ"
   },
   {
    "id": "happo",
@@ -1286,6 +1274,30 @@
    "name": "핫포원",
    "country": "jp",
    "kind": "frame",
+   "url": "https://www.youtube.com/embed/9ej1bDX8Kd8",
+   "label": "우사기다이라",
+   "ok": true,
+   "why": "live now",
+   "video": "9ej1bDX8Kd8",
+   "title": "うさぎ平ゲレンデライブカメラ"
+  },
+  {
+   "id": "happo",
+   "name": "핫포원",
+   "country": "jp",
+   "kind": "youtube",
+   "url": "hMY3VnL4Pyk",
+   "label": "카메라 2",
+   "ok": true,
+   "why": "live now",
+   "video": "hMY3VnL4Pyk",
+   "title": "ゴンドラ乗り場ライブカメラ"
+  },
+  {
+   "id": "happo",
+   "name": "핫포원",
+   "country": "jp",
+   "kind": "frame",
    "url": "https://www.youtube.com/embed/BHo4tHKIDow",
    "label": "제3주차장",
    "ok": true,
@@ -1304,18 +1316,6 @@
    "why": "live now",
    "video": "9ej1bDX8Kd8",
    "title": "うさぎ平ゲレンデライブカメラ"
-  },
-  {
-   "id": "happo",
-   "name": "핫포원",
-   "country": "jp",
-   "kind": "youtube",
-   "url": "hMY3VnL4Pyk",
-   "label": "카메라 2",
-   "ok": true,
-   "why": "live now",
-   "video": "hMY3VnL4Pyk",
-   "title": "ゴンドラ乗り場ライブカメラ"
   },
   {
    "id": "happo",
@@ -1366,12 +1366,12 @@
    "name": "니세코 그랜드 히라후",
    "country": "jp",
    "kind": "frame",
-   "url": "https://www.youtube.com/embed/taDZzy8yMTw",
-   "label": "마운틴 센터",
+   "url": "https://www.youtube.com/embed/LQ_Cv4aFuq8",
+   "label": "곤돌라 베이스",
    "ok": true,
    "why": "live now",
-   "video": "taDZzy8yMTw",
-   "title": "Niseko Tokyu Grand HIRAFU Live Camera (Mountain Center)"
+   "video": "LQ_Cv4aFuq8",
+   "title": "Niseko Tokyu Grand HIRAFU Live Camera (.Base)"
   },
   {
    "id": "hirafu",
@@ -1390,12 +1390,12 @@
    "name": "니세코 그랜드 히라후",
    "country": "jp",
    "kind": "frame",
-   "url": "https://www.youtube.com/embed/LQ_Cv4aFuq8",
-   "label": "곤돌라 베이스",
+   "url": "https://www.youtube.com/embed/taDZzy8yMTw",
+   "label": "마운틴 센터",
    "ok": true,
    "why": "live now",
-   "video": "LQ_Cv4aFuq8",
-   "title": "Niseko Tokyu Grand HIRAFU Live Camera (.Base)"
+   "video": "taDZzy8yMTw",
+   "title": "Niseko Tokyu Grand HIRAFU Live Camera (Mountain Center)"
   },
   {
    "id": "hirafu",
@@ -1478,20 +1478,20 @@
    "name": "가루루스온센 산라이바 스키장",
    "country": "jp",
    "kind": "image",
-   "url": "https://sanlaiva.com/livecam/cam1/sanlaivaimg01_bk.jpg",
-   "label": "1번 카메라",
+   "url": "https://sanlaiva.com/livecam/cam2/sanlaivaimg02_bk.jpg",
+   "label": "2번 카메라",
    "ok": true,
-   "why": "picture ok, 0 min old"
+   "why": "picture ok, 1 min old"
   },
   {
    "id": "hk_karurus_onsen_sanlaiva_ski_area",
    "name": "가루루스온센 산라이바 스키장",
    "country": "jp",
    "kind": "image",
-   "url": "https://sanlaiva.com/livecam/cam2/sanlaivaimg02_bk.jpg",
-   "label": "2번 카메라",
+   "url": "https://sanlaiva.com/livecam/cam1/sanlaivaimg01_bk.jpg",
+   "label": "1번 카메라",
    "ok": true,
-   "why": "picture ok, 0 min old"
+   "why": "picture ok, 1 min old"
   },
   {
    "id": "hk_karurus_onsen_sanlaiva_ski_area",
@@ -1549,7 +1549,7 @@
    "name": "지산 포레스트",
    "country": "kr",
    "kind": "stream",
-   "url": "/api/catalog/link/stream-jisan-0",
+   "url": "/api/catalog/link/stream-jisan-1",
    "label": "",
    "ok": true,
    "why": "live stream, newest segment loads",
@@ -1560,7 +1560,18 @@
    "name": "지산 포레스트",
    "country": "kr",
    "kind": "stream",
-   "url": "/api/catalog/link/stream-jisan-1",
+   "url": "/api/catalog/link/stream-jisan-4",
+   "label": "",
+   "ok": true,
+   "why": "live stream, newest segment loads",
+   "host": "ant.livecity.co.kr:5443"
+  },
+  {
+   "id": "jisan",
+   "name": "지산 포레스트",
+   "country": "kr",
+   "kind": "stream",
+   "url": "/api/catalog/link/stream-jisan-0",
    "label": "",
    "ok": true,
    "why": "live stream, newest segment loads",
@@ -1583,17 +1594,6 @@
    "country": "kr",
    "kind": "stream",
    "url": "/api/catalog/link/stream-jisan-3",
-   "label": "",
-   "ok": true,
-   "why": "live stream, newest segment loads",
-   "host": "ant.livecity.co.kr:5443"
-  },
-  {
-   "id": "jisan",
-   "name": "지산 포레스트",
-   "country": "kr",
-   "kind": "stream",
-   "url": "/api/catalog/link/stream-jisan-4",
    "label": "",
    "ok": true,
    "why": "live stream, newest segment loads",
@@ -1657,7 +1657,7 @@
    "url": "https://www.manba-ski.jp/livecamera/livecamera.jpg",
    "label": "슬로프",
    "ok": true,
-   "why": "picture ok, 2 min old"
+   "why": "picture ok, 0 min old"
   },
   {
    "id": "kc_manba",
@@ -1694,24 +1694,24 @@
    "name": "오소라칸 스노우 파크",
    "country": "jp",
    "kind": "frame",
-   "url": "https://www.youtube.com/embed/HBJp0uJtBO0",
-   "label": "롯지 앞",
-   "ok": true,
-   "why": "live now",
-   "video": "HBJp0uJtBO0",
-   "title": "【ライブ4K] 恐羅漢ロッジ前メインゲレンデ　標高900ｍ付近です"
-  },
-  {
-   "id": "kc_osorakan",
-   "name": "오소라칸 스노우 파크",
-   "country": "jp",
-   "kind": "frame",
    "url": "https://www.youtube.com/embed/q8BkhRPnlb8",
    "label": "부나자카·히에바타",
    "ok": true,
    "why": "live now",
    "video": "q8BkhRPnlb8",
    "title": "【ライブ4K】 恐羅漢ブナ坂ライブカメラ　ブナ坂・ヒエ畑乗り場付近です"
+  },
+  {
+   "id": "kc_osorakan",
+   "name": "오소라칸 스노우 파크",
+   "country": "jp",
+   "kind": "frame",
+   "url": "https://www.youtube.com/embed/HBJp0uJtBO0",
+   "label": "롯지 앞",
+   "ok": true,
+   "why": "live now",
+   "video": "HBJp0uJtBO0",
+   "title": "【ライブ4K] 恐羅漢ロッジ前メインゲレンデ　標高900ｍ付近です"
   },
   {
    "id": "kc_osorakan",
@@ -1796,18 +1796,6 @@
    "id": "kiroro",
    "name": "키로로 스노우 월드",
    "country": "jp",
-   "kind": "frame",
-   "url": "https://www.youtube.com/embed/RVblxnP4Ry8",
-   "label": "나가미네",
-   "ok": true,
-   "why": "live now",
-   "video": "RVblxnP4Ry8",
-   "title": "長峰エリア"
-  },
-  {
-   "id": "kiroro",
-   "name": "키로로 스노우 월드",
-   "country": "jp",
    "kind": "youtube",
    "url": "q96NwhD6Lrw",
    "label": "베이스",
@@ -1815,18 +1803,6 @@
    "why": "live now",
    "video": "q96NwhD6Lrw",
    "title": "キロロ　ベースエリア"
-  },
-  {
-   "id": "kiroro",
-   "name": "키로로 스노우 월드",
-   "country": "jp",
-   "kind": "frame",
-   "url": "https://www.youtube.com/embed/Y3bXHw8TA2o",
-   "label": "24시간 적설",
-   "ok": true,
-   "why": "live now",
-   "video": "Y3bXHw8TA2o",
-   "title": "積雪カメラ"
   },
   {
    "id": "kiroro",
@@ -1851,6 +1827,30 @@
    "why": "live now",
    "video": "RVblxnP4Ry8",
    "title": "長峰エリア"
+  },
+  {
+   "id": "kiroro",
+   "name": "키로로 스노우 월드",
+   "country": "jp",
+   "kind": "frame",
+   "url": "https://www.youtube.com/embed/RVblxnP4Ry8",
+   "label": "나가미네",
+   "ok": true,
+   "why": "live now",
+   "video": "RVblxnP4Ry8",
+   "title": "長峰エリア"
+  },
+  {
+   "id": "kiroro",
+   "name": "키로로 스노우 월드",
+   "country": "jp",
+   "kind": "frame",
+   "url": "https://www.youtube.com/embed/Y3bXHw8TA2o",
+   "label": "24시간 적설",
+   "ok": true,
+   "why": "live now",
+   "video": "Y3bXHw8TA2o",
+   "title": "積雪カメラ"
   },
   {
    "id": "kiroro",
@@ -1915,12 +1915,12 @@
    "name": "삿포로 국제 스키장",
    "country": "jp",
    "kind": "youtube",
-   "url": "CwctgpN64hc",
-   "label": "베이스",
+   "url": "4SIMlMa3Cvo",
+   "label": "강설 카메라",
    "ok": true,
    "why": "live now",
-   "video": "CwctgpN64hc",
-   "title": "札幌国際スキー場山麓ライブ配信"
+   "video": "4SIMlMa3Cvo",
+   "title": "札幌国際スキー場24時間降雪量ライブカメラ"
   },
   {
    "id": "kokusai",
@@ -1939,12 +1939,12 @@
    "name": "삿포로 국제 스키장",
    "country": "jp",
    "kind": "youtube",
-   "url": "4SIMlMa3Cvo",
-   "label": "강설 카메라",
+   "url": "CwctgpN64hc",
+   "label": "베이스",
    "ok": true,
    "why": "live now",
-   "video": "4SIMlMa3Cvo",
-   "title": "札幌国際スキー場24時間降雪量ライブカメラ"
+   "video": "CwctgpN64hc",
+   "title": "札幌国際スキー場山麓ライブ配信"
   },
   {
    "id": "kokusai",
@@ -1993,17 +1993,6 @@
    "name": "곤지암 리조트",
    "country": "kr",
    "kind": "stream",
-   "url": "/api/catalog/link/stream-konjiam-4",
-   "label": "",
-   "ok": true,
-   "why": "live stream, newest segment loads",
-   "host": "video.fpkorea.com"
-  },
-  {
-   "id": "konjiam",
-   "name": "곤지암 리조트",
-   "country": "kr",
-   "kind": "stream",
    "url": "/api/catalog/link/stream-konjiam-2",
    "label": "",
    "ok": true,
@@ -2020,6 +2009,29 @@
    "ok": true,
    "why": "live stream, newest segment loads",
    "host": "video.fpkorea.com"
+  },
+  {
+   "id": "konjiam",
+   "name": "곤지암 리조트",
+   "country": "kr",
+   "kind": "stream",
+   "url": "/api/catalog/link/stream-konjiam-4",
+   "label": "",
+   "ok": true,
+   "why": "live stream, newest segment loads",
+   "host": "video.fpkorea.com"
+  },
+  {
+   "id": "kurodake",
+   "name": "다이세츠잔 소운쿄·쿠로다케 스키장",
+   "country": "jp",
+   "kind": "frame",
+   "url": "https://www.youtube.com/embed/4CudTiikBCQ",
+   "label": "소운쿄 온천 마을",
+   "ok": true,
+   "why": "live now",
+   "video": "4CudTiikBCQ",
+   "title": "りんゆう黒岳② のライブ配信"
   },
   {
    "id": "kurodake",
@@ -2042,18 +2054,6 @@
    "label": "",
    "ok": true,
    "why": "page 200"
-  },
-  {
-   "id": "kurodake",
-   "name": "다이세츠잔 소운쿄·쿠로다케 스키장",
-   "country": "jp",
-   "kind": "frame",
-   "url": "https://www.youtube.com/embed/4CudTiikBCQ",
-   "label": "소운쿄 온천 마을",
-   "ok": true,
-   "why": "live now",
-   "video": "4CudTiikBCQ",
-   "title": "りんゆう黒岳② のライブ配信"
   },
   {
    "id": "mount_racey",
@@ -2144,6 +2144,16 @@
    "id": "ng_iwatake",
    "name": "하쿠바 이와타케",
    "country": "jp",
+   "kind": "frame",
+   "url": "https://iwatake.panomax.com/",
+   "label": "360° 파노라마",
+   "ok": true,
+   "why": "page 200"
+  },
+  {
+   "id": "ng_iwatake",
+   "name": "하쿠바 이와타케",
+   "country": "jp",
    "kind": "youtube",
    "url": "ocZ1JFpZuaE",
    "label": "이와타케",
@@ -2159,16 +2169,6 @@
    "kind": "link",
    "url": "https://iwatake.panomax.com/",
    "label": "",
-   "ok": true,
-   "why": "page 200"
-  },
-  {
-   "id": "ng_iwatake",
-   "name": "하쿠바 이와타케",
-   "country": "jp",
-   "kind": "frame",
-   "url": "https://iwatake.panomax.com/",
-   "label": "360° 파노라마",
    "ok": true,
    "why": "page 200"
   },
@@ -2285,7 +2285,7 @@
    "url": "https://rewild-ninja-snow-highland.com/131_suzaka-minenohara01.jpg",
    "label": "닌자 리프트 앞",
    "ok": true,
-   "why": "picture ok, 3 min old"
+   "why": "picture ok, 2 min old"
   },
   {
    "id": "ng_ninja",
@@ -2364,7 +2364,7 @@
    "url": "https://nozawaski.sakura.ne.jp/livecam/hikage.jpg",
    "label": "히카게",
    "ok": true,
-   "why": "picture ok, 1 min old"
+   "why": "picture ok, 0 min old"
   },
   {
    "id": "ng_nozawa",
@@ -2614,8 +2614,8 @@
    "name": "토가쿠시",
    "country": "jp",
    "kind": "frame",
-   "url": "https://skiday.app/w7GhBcSWfKE0GAXVYsxT/869223046912240/embed",
-   "label": "제3 쿼드 베이스",
+   "url": "https://skiday.app/w7GhBcSWfKE0GAXVYsxT/869223047445760/embed",
+   "label": "제6 쿼드 정상",
    "ok": true,
    "why": "skiday page reachable (picture not checkable here)",
    "warn": true
@@ -2625,8 +2625,8 @@
    "name": "토가쿠시",
    "country": "jp",
    "kind": "frame",
-   "url": "https://skiday.app/w7GhBcSWfKE0GAXVYsxT/869223047445760/embed",
-   "label": "제6 쿼드 정상",
+   "url": "https://skiday.app/w7GhBcSWfKE0GAXVYsxT/869223046912240/embed",
+   "label": "제3 쿼드 베이스",
    "ok": true,
    "why": "skiday page reachable (picture not checkable here)",
    "warn": true
@@ -2767,7 +2767,7 @@
    "url": "https://www.yukidaruma-kogen.com/html/livecam/ch.jpg",
    "label": "센터하우스",
    "ok": true,
-   "why": "picture ok, 0 min old"
+   "why": "picture ok, 1 min old"
   },
   {
    "id": "ni_cupid",
@@ -2807,24 +2807,24 @@
    "name": "무이카마치 핫카이산",
    "country": "jp",
    "kind": "youtube",
-   "url": "WMU0BXqXjuE",
-   "label": "로프웨이 정상역",
-   "ok": true,
-   "why": "live now",
-   "video": "WMU0BXqXjuE",
-   "title": "八海山ライブカメラ〈山頂駅舎〉"
-  },
-  {
-   "id": "ni_hakkaisan",
-   "name": "무이카마치 핫카이산",
-   "country": "jp",
-   "kind": "youtube",
    "url": "EvwdZ9YK7ZU",
    "label": "로프웨이 베이스",
    "ok": true,
    "why": "live now",
    "video": "EvwdZ9YK7ZU",
    "title": ""
+  },
+  {
+   "id": "ni_hakkaisan",
+   "name": "무이카마치 핫카이산",
+   "country": "jp",
+   "kind": "youtube",
+   "url": "WMU0BXqXjuE",
+   "label": "로프웨이 정상역",
+   "ok": true,
+   "why": "live now",
+   "video": "WMU0BXqXjuE",
+   "title": "八海山ライブカメラ〈山頂駅舎〉"
   },
   {
    "id": "ni_hakkaisan",
@@ -2844,6 +2844,16 @@
    "label": "",
    "ok": true,
    "why": "page 200"
+  },
+  {
+   "id": "ni_ishiuchi",
+   "name": "이시우치 마루야마",
+   "country": "jp",
+   "kind": "image",
+   "url": "https://livecam.ishiuchi.jp/cgi/maruview4_50.cgi",
+   "label": "기타마루야마 패밀리",
+   "ok": true,
+   "why": "picture ok (no date)"
   },
   {
    "id": "ni_ishiuchi",
@@ -2870,6 +2880,16 @@
    "name": "이시우치 마루야마",
    "country": "jp",
    "kind": "image",
+   "url": "https://livecam.ishiuchi.jp/cgi/camview1_50.cgi",
+   "label": "긴자 하단",
+   "ok": true,
+   "why": "picture ok (no date)"
+  },
+  {
+   "id": "ni_ishiuchi",
+   "name": "이시우치 마루야마",
+   "country": "jp",
+   "kind": "image",
    "url": "https://livecam.ishiuchi.jp/cgi/maruview5.cgi",
    "label": "긴자 중단",
    "ok": true,
@@ -2880,18 +2900,8 @@
    "name": "이시우치 마루야마",
    "country": "jp",
    "kind": "image",
-   "url": "https://livecam.ishiuchi.jp/cgi/maruview4_50.cgi",
-   "label": "기타마루야마 패밀리",
-   "ok": true,
-   "why": "picture ok (no date)"
-  },
-  {
-   "id": "ni_ishiuchi",
-   "name": "이시우치 마루야마",
-   "country": "jp",
-   "kind": "image",
-   "url": "https://livecam.ishiuchi.jp/cgi/camview1_50.cgi",
-   "label": "긴자 하단",
+   "url": "https://livecam.ishiuchi.jp/cgi/maruview3_50.cgi",
+   "label": "하쓰카이시 패밀리",
    "ok": true,
    "why": "picture ok (no date)"
   },
@@ -2904,16 +2914,6 @@
    "label": "",
    "ok": true,
    "why": "page 200"
-  },
-  {
-   "id": "ni_ishiuchi",
-   "name": "이시우치 마루야마",
-   "country": "jp",
-   "kind": "image",
-   "url": "https://livecam.ishiuchi.jp/cgi/maruview3_50.cgi",
-   "label": "하쓰카이시 패밀리",
-   "ok": true,
-   "why": "picture ok (no date)"
   },
   {
    "id": "ni_kagura",
@@ -2984,8 +2984,8 @@
    "name": "나에바",
    "country": "jp",
    "kind": "frame",
-   "url": "https://skiday.app/qNZn0zI8wvmOV2CZ3OFY/869223047452949/embed",
-   "label": "대사면",
+   "url": "https://skiday.app/qNZn0zI8wvmOV2CZ3OFY/869223047446750/embed",
+   "label": "다케노코다이라",
    "ok": true,
    "why": "skiday page reachable (picture not checkable here)",
    "warn": true
@@ -2995,8 +2995,8 @@
    "name": "나에바",
    "country": "jp",
    "kind": "frame",
-   "url": "https://skiday.app/qNZn0zI8wvmOV2CZ3OFY/869223047446750/embed",
-   "label": "다케노코다이라",
+   "url": "https://skiday.app/qNZn0zI8wvmOV2CZ3OFY/869223047452949/embed",
+   "label": "대사면",
    "ok": true,
    "why": "skiday page reachable (picture not checkable here)",
    "warn": true
@@ -3057,18 +3057,18 @@
    "name": "유자와 고원",
    "country": "jp",
    "kind": "image",
-   "url": "https://www.yuzawakogen.com/tips/livecam/yuzawakogenPS1.jpg",
-   "label": "고원",
+   "url": "https://www.yuzawakogen.com/tips/livecam/nunobaEW1.jpg",
+   "label": "누노바",
    "ok": true,
-   "why": "picture ok, 0 min old"
+   "why": "picture ok, 1 min old"
   },
   {
    "id": "ni_yuzawa_kogen",
    "name": "유자와 고원",
    "country": "jp",
    "kind": "image",
-   "url": "https://www.yuzawakogen.com/tips/livecam/nunobaEW1.jpg",
-   "label": "누노바",
+   "url": "https://www.yuzawakogen.com/tips/livecam/yuzawakogenPS1.jpg",
+   "label": "고원",
    "ok": true,
    "why": "picture ok, 0 min old"
   },
@@ -3086,34 +3086,12 @@
    "name": "니세코",
    "country": "jp",
    "kind": "frame",
-   "url": "https://www.youtube.com/embed/WMAL8MGGnRg",
-   "label": "니세코 빌리지",
-   "ok": true,
-   "why": "live now",
-   "video": "WMAL8MGGnRg",
-   "title": "Niseko Village Green Leaf"
-  },
-  {
-   "id": "niseko",
-   "name": "니세코",
-   "country": "jp",
-   "kind": "frame",
    "url": "https://www.youtube.com/embed/z4xJYd7931A",
    "label": "안누푸리",
    "ok": true,
    "why": "live now",
    "video": "z4xJYd7931A",
    "title": "[4K]ニセコアンヌプリ国際スキー場ライブカメラ - niseko annupuri international ski"
-  },
-  {
-   "id": "niseko",
-   "name": "니세코",
-   "country": "jp",
-   "kind": "link",
-   "url": "https://www.niseko.ne.jp/en/livecamera/",
-   "label": "",
-   "ok": true,
-   "why": "page 200"
   },
   {
    "id": "niseko",
@@ -3138,6 +3116,28 @@
    "why": "live now",
    "video": "1ksmiy6EsDo",
    "title": "[4K] Live Camera - Niseko Hanazono Resort"
+  },
+  {
+   "id": "niseko",
+   "name": "니세코",
+   "country": "jp",
+   "kind": "frame",
+   "url": "https://www.youtube.com/embed/WMAL8MGGnRg",
+   "label": "니세코 빌리지",
+   "ok": true,
+   "why": "live now",
+   "video": "WMAL8MGGnRg",
+   "title": "Niseko Village Green Leaf"
+  },
+  {
+   "id": "niseko",
+   "name": "니세코",
+   "country": "jp",
+   "kind": "link",
+   "url": "https://www.niseko.ne.jp/en/livecamera/",
+   "label": "",
+   "ok": true,
+   "why": "page 200"
   },
   {
    "id": "niseko_moiwa",
@@ -3167,18 +3167,6 @@
    "id": "niseko_moiwa",
    "name": "니세코 모이와 스키 리조트",
    "country": "jp",
-   "kind": "frame",
-   "url": "https://www.youtube.com/embed/nZ0cCQpWPqk",
-   "label": "모이와 2",
-   "ok": true,
-   "why": "live now",
-   "video": "nZ0cCQpWPqk",
-   "title": "Live Camera - NISEKO MOIWA SKI RESORT OFFICIAL"
-  },
-  {
-   "id": "niseko_moiwa",
-   "name": "니세코 모이와 스키 리조트",
-   "country": "jp",
    "kind": "youtube",
    "url": "nZ0cCQpWPqk",
    "label": "카메라 2",
@@ -3191,18 +3179,20 @@
    "id": "niseko_moiwa",
    "name": "니세코 모이와 스키 리조트",
    "country": "jp",
-   "kind": "link",
-   "url": "https://niseko-moiwa.jp/",
-   "label": "",
+   "kind": "frame",
+   "url": "https://www.youtube.com/embed/nZ0cCQpWPqk",
+   "label": "모이와 2",
    "ok": true,
-   "why": "page 200"
+   "why": "live now",
+   "video": "nZ0cCQpWPqk",
+   "title": "Live Camera - NISEKO MOIWA SKI RESORT OFFICIAL"
   },
   {
-   "id": "niseko_village",
-   "name": "니세코 빌리지",
+   "id": "niseko_moiwa",
+   "name": "니세코 모이와 스키 리조트",
    "country": "jp",
    "kind": "link",
-   "url": "https://www.niseko.ne.jp/en/livecamera/",
+   "url": "https://niseko-moiwa.jp/",
    "label": "",
    "ok": true,
    "why": "page 200"
@@ -3223,9 +3213,9 @@
    "id": "niseko_village",
    "name": "니세코 빌리지",
    "country": "jp",
-   "kind": "youtube",
-   "url": "w1BuUCVYdsQ",
-   "label": "곤돌라 베이스",
+   "kind": "frame",
+   "url": "https://www.youtube.com/embed/w1BuUCVYdsQ",
+   "label": "니세코 곤돌라",
    "ok": true,
    "why": "live now",
    "video": "w1BuUCVYdsQ",
@@ -3235,9 +3225,9 @@
    "id": "niseko_village",
    "name": "니세코 빌리지",
    "country": "jp",
-   "kind": "frame",
-   "url": "https://www.youtube.com/embed/w1BuUCVYdsQ",
-   "label": "니세코 곤돌라",
+   "kind": "youtube",
+   "url": "w1BuUCVYdsQ",
+   "label": "곤돌라 베이스",
    "ok": true,
    "why": "live now",
    "video": "w1BuUCVYdsQ",
@@ -3254,6 +3244,16 @@
    "why": "live now",
    "video": "WMAL8MGGnRg",
    "title": "Niseko Village Green Leaf"
+  },
+  {
+   "id": "niseko_village",
+   "name": "니세코 빌리지",
+   "country": "jp",
+   "kind": "link",
+   "url": "https://www.niseko.ne.jp/en/livecamera/",
+   "label": "",
+   "ok": true,
+   "why": "page 200"
   },
   {
    "id": "o2",
@@ -3302,7 +3302,7 @@
    "name": "휘닉스 평창",
    "country": "kr",
    "kind": "stream",
-   "url": "/api/catalog/link/stream-phoenix-0",
+   "url": "/api/catalog/link/stream-phoenix-2",
    "label": "",
    "ok": true,
    "why": "live stream, newest segment loads",
@@ -3313,7 +3313,7 @@
    "name": "휘닉스 평창",
    "country": "kr",
    "kind": "stream",
-   "url": "/api/catalog/link/stream-phoenix-2",
+   "url": "/api/catalog/link/stream-phoenix-1",
    "label": "",
    "ok": true,
    "why": "live stream, newest segment loads",
@@ -3335,7 +3335,7 @@
    "name": "휘닉스 평창",
    "country": "kr",
    "kind": "stream",
-   "url": "/api/catalog/link/stream-phoenix-1",
+   "url": "/api/catalog/link/stream-phoenix-0",
    "label": "",
    "ok": true,
    "why": "live stream, newest segment loads",
@@ -3399,10 +3399,30 @@
    "name": "루스츠 리조트",
    "country": "jp",
    "kind": "image",
+   "url": "https://powdercam.net/app/show.php?serial_number=00000000996399a2&force=WaU9xDcru3a3cWAm",
+   "label": "이스트 Mt.",
+   "ok": true,
+   "why": "picture ok (no date)"
+  },
+  {
+   "id": "rusutsu",
+   "name": "루스츠 리조트",
+   "country": "jp",
+   "kind": "image",
    "url": "https://powdercam.net/app/show.php?serial_number=00000000ba88488c&force=WaU9xDcru3a3cWAm",
    "label": "웨스트 Mt.",
    "ok": true,
    "why": "picture ok (no date)"
+  },
+  {
+   "id": "rusutsu",
+   "name": "루스츠 리조트",
+   "country": "jp",
+   "kind": "link",
+   "url": "https://rusutsu.com/en/live-mountain-cams/",
+   "label": "",
+   "ok": true,
+   "why": "page 200"
   },
   {
    "id": "rusutsu",
@@ -3422,27 +3442,7 @@
    "url": "https://kamori.co.jp/rusutsu-sys/camera/steamB.jpg?c=1",
    "label": "이조라 적설",
    "ok": true,
-   "why": "picture ok, 9 min old"
-  },
-  {
-   "id": "rusutsu",
-   "name": "루스츠 리조트",
-   "country": "jp",
-   "kind": "link",
-   "url": "https://rusutsu.com/en/live-mountain-cams/",
-   "label": "",
-   "ok": true,
-   "why": "page 200"
-  },
-  {
-   "id": "rusutsu",
-   "name": "루스츠 리조트",
-   "country": "jp",
-   "kind": "image",
-   "url": "https://powdercam.net/app/show.php?serial_number=00000000996399a2&force=WaU9xDcru3a3cWAm",
-   "label": "이스트 Mt.",
-   "ok": true,
-   "why": "picture ok (no date)"
+   "why": "picture ok, 10 min old"
   },
   {
    "id": "sahoro",
@@ -3469,22 +3469,22 @@
    "id": "shizukuishi",
    "name": "시즈쿠이시",
    "country": "jp",
+   "kind": "link",
+   "url": "https://www.princehotels.co.jp/ski/shizukuishi/livecamera/",
+   "label": "",
+   "ok": true,
+   "why": "page 200"
+  },
+  {
+   "id": "shizukuishi",
+   "name": "시즈쿠이시",
+   "country": "jp",
    "kind": "frame",
    "url": "https://skiday.app/9zrnwhEv0zRtnZ1j7sLg/869223040349530/embed",
    "label": "로프웨이 정상",
    "ok": true,
    "why": "skiday page reachable (picture not checkable here)",
    "warn": true
-  },
-  {
-   "id": "shizukuishi",
-   "name": "시즈쿠이시",
-   "country": "jp",
-   "kind": "link",
-   "url": "https://www.princehotels.co.jp/ski/shizukuishi/livecamera/",
-   "label": "",
-   "ok": true,
-   "why": "page 200"
   },
   {
    "id": "teine",
@@ -3502,18 +3502,6 @@
    "id": "teine",
    "name": "삿포로 테이네",
    "country": "jp",
-   "kind": "frame",
-   "url": "https://www.youtube.com/embed/xDwEdlGaE8U",
-   "label": "올림피아 시라카바",
-   "ok": true,
-   "why": "live now",
-   "video": "xDwEdlGaE8U",
-   "title": "サッポロテイネ・オリンピアゾーン　白樺ゲレンデ　ライブカメラ"
-  },
-  {
-   "id": "teine",
-   "name": "삿포로 테이네",
-   "country": "jp",
    "kind": "youtube",
    "url": "E1HhzY5UYAc",
    "label": "하이랜드 정상",
@@ -3521,6 +3509,18 @@
    "why": "live now",
    "video": "E1HhzY5UYAc",
    "title": "サッポロテイネ・ハイランドゾーン　山頂ライブカメラ"
+  },
+  {
+   "id": "teine",
+   "name": "삿포로 테이네",
+   "country": "jp",
+   "kind": "frame",
+   "url": "https://www.youtube.com/embed/xDwEdlGaE8U",
+   "label": "올림피아 시라카바",
+   "ok": true,
+   "why": "live now",
+   "video": "xDwEdlGaE8U",
+   "title": "サッポロテイネ・オリンピアゾーン　白樺ゲレンデ　ライブカメラ"
   },
   {
    "id": "teine",
@@ -3549,17 +3549,6 @@
    "name": "츠가이케",
    "country": "jp",
    "kind": "frame",
-   "url": "https://skiday.app/Y2oE7beX4q7UrkXyQIx9/865036042041226/embed",
-   "label": "로프웨이 정상",
-   "ok": true,
-   "why": "skiday page reachable (picture not checkable here)",
-   "warn": true
-  },
-  {
-   "id": "tsugaike",
-   "name": "츠가이케",
-   "country": "jp",
-   "kind": "frame",
    "url": "https://skiday.app/Y2oE7beX4q7UrkXyQIx9/ie9KVgBJ5G9R1jlmtfxp/embed",
    "label": "곤돌라 정상",
    "ok": true,
@@ -3573,6 +3562,17 @@
    "kind": "frame",
    "url": "https://skiday.app/emHjDgWUUgt0bg1H7v0z/865036047347206/embed",
    "label": "가네노나루오카",
+   "ok": true,
+   "why": "skiday page reachable (picture not checkable here)",
+   "warn": true
+  },
+  {
+   "id": "tsugaike",
+   "name": "츠가이케",
+   "country": "jp",
+   "kind": "frame",
+   "url": "https://skiday.app/Y2oE7beX4q7UrkXyQIx9/865036042041226/embed",
+   "label": "로프웨이 정상",
    "ok": true,
    "why": "skiday page reachable (picture not checkable here)",
    "warn": true
@@ -3623,6 +3623,16 @@
    "id": "welli",
    "name": "웰리힐리파크",
    "country": "kr",
+   "kind": "link",
+   "url": "https://www.wellihillipark.com/home/customer/webcam",
+   "label": "resort url",
+   "ok": true,
+   "why": "page 200"
+  },
+  {
+   "id": "welli",
+   "name": "웰리힐리파크",
+   "country": "kr",
    "kind": "stream",
    "url": "/api/catalog/link/stream-welli-2",
    "label": "",
@@ -3635,21 +3645,11 @@
    "name": "웰리힐리파크",
    "country": "kr",
    "kind": "stream",
-   "url": "/api/catalog/link/stream-welli-0",
+   "url": "/api/catalog/link/stream-welli-4",
    "label": "",
    "ok": true,
    "why": "live stream, newest segment loads",
    "host": "live.wellihillipark.com"
-  },
-  {
-   "id": "welli",
-   "name": "웰리힐리파크",
-   "country": "kr",
-   "kind": "link",
-   "url": "https://www.wellihillipark.com/home/customer/webcam",
-   "label": "resort url",
-   "ok": true,
-   "why": "page 200"
   },
   {
    "id": "welli",
@@ -3667,7 +3667,7 @@
    "name": "웰리힐리파크",
    "country": "kr",
    "kind": "stream",
-   "url": "/api/catalog/link/stream-welli-4",
+   "url": "/api/catalog/link/stream-welli-0",
    "label": "",
    "ok": true,
    "why": "live stream, newest segment loads",
@@ -3710,18 +3710,6 @@
    "name": "자오 온천",
    "country": "jp",
    "kind": "frame",
-   "url": "https://www.youtube.com/embed/416KwGEjTK4",
-   "label": "중앙 슬로프",
-   "ok": true,
-   "why": "live now",
-   "video": "416KwGEjTK4",
-   "title": "中央ゲレンデライブカメラ"
-  },
-  {
-   "id": "zao_onsen",
-   "name": "자오 온천",
-   "country": "jp",
-   "kind": "frame",
    "url": "https://www.youtube.com/embed/D4YiBKIsZVA",
    "label": "우와노다이",
    "ok": true,
@@ -3734,12 +3722,12 @@
    "name": "자오 온천",
    "country": "jp",
    "kind": "frame",
-   "url": "https://www.youtube.com/embed/G-wKM6Dw3kA",
-   "label": "선라이즈",
+   "url": "https://www.youtube.com/embed/416KwGEjTK4",
+   "label": "중앙 슬로프",
    "ok": true,
    "why": "live now",
-   "video": "G-wKM6Dw3kA",
-   "title": "蔵王サンライズライブカメラ"
+   "video": "416KwGEjTK4",
+   "title": "中央ゲレンデライブカメラ"
   },
   {
    "id": "zao_onsen",
@@ -3770,6 +3758,18 @@
    "name": "자오 온천",
    "country": "jp",
    "kind": "frame",
+   "url": "https://www.youtube.com/embed/1vhtYFrjxBw",
+   "label": "중앙 로프웨이 주차장",
+   "ok": true,
+   "why": "live now",
+   "video": "1vhtYFrjxBw",
+   "title": "中央ロープウェイ第一駐車場ライブカメラ"
+  },
+  {
+   "id": "zao_onsen",
+   "name": "자오 온천",
+   "country": "jp",
+   "kind": "frame",
    "url": "https://www.youtube.com/embed/rpHUbj-7pR0",
    "label": "주효코겐역",
    "ok": true,
@@ -3782,12 +3782,12 @@
    "name": "자오 온천",
    "country": "jp",
    "kind": "frame",
-   "url": "https://www.youtube.com/embed/1vhtYFrjxBw",
-   "label": "중앙 로프웨이 주차장",
+   "url": "https://www.youtube.com/embed/G-wKM6Dw3kA",
+   "label": "선라이즈",
    "ok": true,
    "why": "live now",
-   "video": "1vhtYFrjxBw",
-   "title": "中央ロープウェイ第一駐車場ライブカメラ"
+   "video": "G-wKM6Dw3kA",
+   "title": "蔵王サンライズライブカメラ"
   },
   {
    "id": "zao_onsen",
