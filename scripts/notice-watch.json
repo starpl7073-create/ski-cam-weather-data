@@ -2311,7 +2311,11 @@
    "country": "kr",
    "region": "강원",
    "page": "https://www.yongpyong.co.kr/kor/skiNboard/slope/openStatusBoard.do",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/yongpyongresort_official",
+    "https://www.facebook.com/monayongpyong.co.kr"
+   ]
   },
   {
    "id": "jisan",

@@ -6,6 +6,11 @@
 //   node scripts/notice.mjs check               every inline script of the page still parses; server notice list synced
 //   node scripts/notice.mjs batch <n>           the resorts of morning batch n (scripts/notice-watch.json)
 //   node scripts/notice.mjs setpage <id> <url>  remember a resort's official notice page (found by search)
+//   node scripts/notice.mjs setsocial <id> <url> remember a resort's official Instagram / Facebook / X / LINE page
+//   node scripts/notice.mjs needsocial <id> '<why>'  the official site could not be read today: queue it for the
+//                                                SNS check (done in the owner's signed-in Chrome; cloud runs can't log in)
+//   node scripts/notice.mjs socialqueue         the queue (scripts/notice-social-queue.json) + every Korean resort
+//   node scripts/notice.mjs socialdone <id>     take a resort off the queue after its SNS was checked
 // A notice: {"id","noticeLabel","source","checkedAt"} (+ optional season, openingDate, closingDate, openedDate).
 // noticeLabel: Korean, short, " · " between parts, starting with the date it is about (e.g. "12/14 ...").
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -89,7 +94,33 @@ if (cmd === 'ids') {
   process.exit(bad.length ? 1 : 0);
 } else if (cmd === 'batch') {
   const w = JSON.parse(readFileSync(new URL('./notice-watch.json', import.meta.url), 'utf8'));
-  for (const r of w.resorts.filter(r => String(r.batch) === String(arg))) console.log(`${r.id}\t${r.name}\t${r.page || '(official page unknown)'}`);
+  for (const r of w.resorts.filter(r => String(r.batch) === String(arg))) console.log(`${r.id}\t${r.name}\t${r.page || '(official page unknown)'}${(r.social || []).length ? '\tSNS ' + r.social.join(' ') : ''}`);
+} else if (cmd === 'setsocial') {
+  const url = process.argv[4];
+  if (!/^https:\/\/(www\.|m\.|ja-jp\.|ko-kr\.)?(instagram\.com|facebook\.com|x\.com|twitter\.com|line\.me|page\.line\.me)\/[^\s"'<>]+$/.test(url || '')) throw new Error('an https Instagram / Facebook / X / LINE page is needed');
+  const f = new URL('./notice-watch.json', import.meta.url);
+  const w = JSON.parse(readFileSync(f, 'utf8'));
+  const r = w.resorts.find(x => x.id === arg); if (!r) throw new Error('unknown id ' + arg);
+  const clean = url.split('?')[0].replace(/\/$/, '');
+  r.social = [...new Set([...(r.social || []), clean])];
+  writeFileSync(f, JSON.stringify(w, null, 1)); console.log('SNS of ' + arg + ' = ' + r.social.join(' '));
+} else if (['needsocial', 'socialqueue', 'socialdone'].includes(cmd)) {
+  const qf = new URL('./notice-social-queue.json', import.meta.url);
+  let q = []; try { q = JSON.parse(readFileSync(qf, 'utf8')); } catch {}
+  const w = JSON.parse(readFileSync(new URL('./notice-watch.json', import.meta.url), 'utf8'));
+  const byId = Object.fromEntries(w.resorts.map(r => [r.id, r]));
+  if (cmd === 'needsocial') {
+    if (!byId[arg]) throw new Error('unknown id ' + arg);
+    const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+    q = q.filter(x => x.id !== arg).concat([{ id: arg, since: today, why: String(process.argv[4] || '').slice(0, 120) }]);
+    writeFileSync(qf, JSON.stringify(q, null, 1)); console.log('queued for SNS: ' + arg);
+  } else if (cmd === 'socialdone') {
+    q = q.filter(x => x.id !== arg); writeFileSync(qf, JSON.stringify(q, null, 1)); console.log('done: ' + arg);
+  } else {
+    const ids = [...new Set([...q.map(x => x.id), ...w.resorts.filter(r => r.country === 'kr').map(r => r.id)])];
+    for (const id of ids) { const r = byId[id] || {}; const x = q.find(y => y.id === id);
+      console.log(`${id}\t${r.name || ''}\t${(r.social || []).join(' ') || '(SNS unknown)'}\t${r.page || ''}${x ? '\tqueued ' + x.since + ' ' + x.why : '\t(korea: every day)'}`); }
+  }
 } else if (cmd === 'setpage') {
   const url = process.argv[4];
   if (!/^https:\/\/[^\s"'<>]+$/.test(url || '')) throw new Error('https url needed');
@@ -98,5 +129,5 @@ if (cmd === 'ids') {
   const r = w.resorts.find(x => x.id === arg); if (!r) throw new Error('unknown id ' + arg);
   r.page = url; writeFileSync(f, JSON.stringify(w, null, 1)); console.log('page of ' + arg + ' = ' + url);
 } else {
-  console.log('ids | last <id> | add <json> | check | batch <n> | setpage <id> <url>');
+  console.log('ids | last <id> | add <json> | check | batch <n> | setpage <id> <url> | setsocial <id> <url> | needsocial <id> <why> | socialqueue | socialdone <id>');
 }
