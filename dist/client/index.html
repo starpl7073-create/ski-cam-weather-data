@@ -5843,6 +5843,8 @@ addResortUpdate('kc_hachikita','관광협회 공식 카메라 페이지 연결 �
 addResortUpdate('ni_gala','공식 웹캠 주소 복구 · 11/18 카메라 이미지 확인','https://gala.co.jp/summer/livecam/','2026-11-18');
 addResortUpdate('high1','공식 웹캠 17개 지점 안내 · 하이원 탑 영상 데이터 수신 확인','https://www.high1.com/ski/slopeView.do?key=748&mode=p','2026-11-18');
 let archivePage=0, archiveBusy=false, archiveLocal=false;
+// oldest server notice loaded so far: until every page is in, other updates older than this stay hidden so the list has no gap
+let archiveFloor=Infinity;
 const moreUpdates=document.createElement('button');
 moreUpdates.type='button';
 moreUpdates.className='more-updates';
@@ -5866,12 +5868,14 @@ async function loadArchivePage(){
     if(!response.ok)throw Error();
     const page=await response.json();
     for(const row of page.rows) addArchivedNotice(row);
+    for(const row of page.rows){const t=Date.parse(row.checkedAt)||0;if(t&&t<archiveFloor)archiveFloor=t;}
     archivePage++;
     moreUpdates.hidden=!page.more;
+    if(!page.more)archiveFloor=0;
     renderResortUpdates();
   }catch{
     // the server list is out: show the notices this page carries (the same list) all at once
-    if(!archiveLocal){archiveLocal=true;for(const row of archivedSeasonNotices)addArchivedNotice(row);moreUpdates.hidden=true;renderResortUpdates();}
+    if(!archiveLocal){archiveLocal=true;for(const row of archivedSeasonNotices)addArchivedNotice(row);moreUpdates.hidden=true;archiveFloor=0;renderResortUpdates();}
     else moreUpdates.textContent=snowEyeLanguage.isEnglish()?'Retry':'다시 시도';
   }
   finally{archiveBusy=false;moreUpdates.disabled=false;}
@@ -5902,7 +5906,8 @@ function renderResortUpdates(){
   syncNewsBadge();
   const list=resortUpdates.querySelector('ul');
   for(const button of newsCountryButtons)button.setAttribute('aria-pressed',String(button.dataset.newsCountry===newsCountry));
-  const items=resortUpdateItems.filter(visibleNews).sort((a,b)=>b.updatedAt-a.updatedAt);
+  const floor=archiveFloor===Infinity?0:archiveFloor;
+  const items=resortUpdateItems.filter(item=>visibleNews(item)&&item.updatedAt>=floor).sort((a,b)=>b.updatedAt-a.updatedAt);
   const today=snowForecastDate();
   list.replaceChildren();
   for(const item of items){

@@ -77,8 +77,8 @@ export function createSnowAlertWorker(resorts, coordinates, targets = {}, archiv
       if (path.startsWith('/api/webcam-media/')) return webcamMedia(request);
       if (path === '/api/catalog/archive') {
         const page = Number(new URL(request.url).searchParams.get('page')||0);
-        if (request.method !== 'GET' || !Number.isSafeInteger(page) || page<0 || page>Math.ceil(archive.length/20)) return new Response(null,{status:400});
-        return Response.json({rows:archive.slice(page*20,(page+1)*20),more:(page+1)*20<archive.length},{headers:{'Cache-Control':'private, no-store'}});
+        if (request.method !== 'GET' || !Number.isSafeInteger(page) || page<0 || page>Math.ceil(archive.length/50)) return new Response(null,{status:400});
+        return Response.json({rows:archive.slice(page*50,(page+1)*50),more:(page+1)*50<archive.length},{headers:{'Cache-Control':'private, no-store'}});
       }
       if (path.startsWith('/api/catalog/')) return catalogLink(request, env.DB, targets);
       if (path === '/api/weather/open-meteo/v1/forecast' || path === '/api/weather/open-meteo/v1/gfs') {
