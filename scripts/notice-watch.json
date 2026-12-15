@@ -840,7 +840,10 @@
    "country": "jp",
    "region": "기후·호쿠리쿠",
    "page": "https://imajyo365.jp/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/imajyo365"
+   ]
   },
   {
    "id": "gh_iotani",
@@ -880,7 +883,11 @@
    "country": "jp",
    "region": "기후·호쿠리쿠",
    "page": "https://kuzuryu-skiland.com/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/kuzuryu_ski",
+    "https://www.facebook.com/kuzuryusk"
+   ]
   },
   {
    "id": "gh_meihou",
@@ -888,7 +895,12 @@
    "country": "jp",
    "region": "기후·호쿠리쿠",
    "page": "https://www.meihoski.co.jp/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/meihoresort",
+    "https://www.instagram.com/meihoresort",
+    "https://twitter.com/meihoresort"
+   ]
   },
   {
    "id": "gh_montdeus",
@@ -896,7 +908,10 @@
    "country": "jp",
    "region": "기후·호쿠리쿠",
    "page": "https://montdeus.jp/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/montdeushk"
+   ]
   },
   {
    "id": "gh_nanto",
@@ -912,15 +927,24 @@
    "country": "jp",
    "region": "기후·호쿠리쿠",
    "page": "https://www.tateyama36.co.jp/news/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/tateyama_36",
+    "https://www.facebook.com/tateyama36"
+   ]
   },
   {
    "id": "gh_seymour",
    "name": "하쿠산 세이모어 스키장",
    "country": "jp",
    "region": "기후·호쿠리쿠",
-   "page": "https://www.sam-hakusan.com/seymour/",
-   "batch": 2
+   "page": "https://www.sam-hakusan.com/",
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/samhakusan.seymour",
+    "https://www.instagram.com/samhakusan_seymour",
+    "https://www.instagram.com/hakusanseymourski"
+   ]
   },
   {
    "id": "gh_shishiku",
@@ -936,7 +960,11 @@
    "country": "jp",
    "region": "기후·호쿠리쿠",
    "page": "https://jamresort.jp/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/jamresort_official",
+    "https://www.facebook.com/jamresort.official"
+   ]
   },
   {
    "id": "gh_snowpark",
@@ -968,7 +996,12 @@
    "country": "jp",
    "region": "기후·호쿠리쿠",
    "page": "https://www.takasu.gr.jp/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/takasusnowpark",
+    "https://twitter.com/takasu_snowpark",
+    "https://www.instagram.com/takasu_snowpark"
+   ]
   },
   {
    "id": "gh_tateyama",
@@ -976,7 +1009,11 @@
    "country": "jp",
    "region": "기후·호쿠리쿠",
    "page": "https://www.tateyama36.co.jp/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/tateyama_36",
+    "https://www.facebook.com/tateyama36"
+   ]
   },
   {
    "id": "gh_toga",
@@ -1008,15 +1045,26 @@
    "country": "jp",
    "region": "기후·호쿠리쿠",
    "page": "https://ushidake.com/ski/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/usidake",
+    "https://twitter.com/ushidake_ski",
+    "https://www.instagram.com/ushidakeonsen"
+   ]
   },
   {
    "id": "gh_washigatake",
    "name": "와시가타케",
    "country": "jp",
    "region": "기후·호쿠리쿠",
-   "page": "https://ski.washigatake.jp/news/",
-   "batch": 2
+   "page": "https://ski.washigatake.jp/condition/",
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/%E9%B7%B2%E3%83%B6%E5%B2%B3%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4-351539064928070",
+    "https://twitter.com/washigatake",
+    "https://www.instagram.com/washigatake5105",
+    "https://line.me/R/ti/p/-fz6_N6stp"
+   ]
   },
   {
    "id": "gh_whitepia",
@@ -1032,7 +1080,12 @@
    "country": "jp",
    "region": "기후·호쿠리쿠",
    "page": "https://winghills.net/news/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/winghills",
+    "https://www.instagram.com/winghills1350",
+    "https://twitter.com/winghills1350"
+   ]
   },
   {
    "id": "gh_yamabiko",
@@ -1056,7 +1109,11 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.hakubagoryu.jp/information/news/12514/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/hakubagoryuofficial",
+    "https://www.facebook.com/hakubagoryuofficial"
+   ]
   },
   {
    "id": "hakuba",
@@ -1072,15 +1129,25 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.happo-one.jp/news/40126/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/hakuba.happo",
+    "https://twitter.com/hakuba_happo",
+    "https://www.instagram.com/hakubahappoone"
+   ]
   },
   {
    "id": "ng_asahi_prime",
    "name": "아사히 프라임",
    "country": "jp",
    "region": "나가노",
-   "page": "https://www.vill.asahi.nagano.jp/official/soshikikarasagasu/sangyoshinkoka/shoko_kanko/1/1/428.html",
-   "batch": 2
+   "page": "https://asahivalley.jp/winter/",
+   "batch": 2,
+   "social": [
+    "https://twitter.com/asahivalley",
+    "https://www.instagram.com/asahivalley",
+    "https://www.facebook.com/asahivalleyresort"
+   ]
   },
   {
    "id": "ng_asama2000",
@@ -1088,7 +1155,12 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://asama2000.com/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/takamiemountainresort",
+    "https://www.instagram.com/takamine_mountainresort",
+    "https://twitter.com/takamine_MR"
+   ]
   },
   {
    "id": "ng_blanche",
@@ -1096,7 +1168,12 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://blanche-ski.com/winter/accomodation/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/skieronly_blanche",
+    "https://x.com/blanche_ski",
+    "https://www.facebook.com/blanchetakayama"
+   ]
   },
   {
    "id": "ng_chateraise",
@@ -1104,7 +1181,12 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://nobeyama.chateraiseski.jp/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://twitter.com/chateraiseski",
+    "https://www.instagram.com/chateraiseski_n",
+    "https://www.facebook.com/chateraiseski"
+   ]
   },
   {
    "id": "ng_echo_valley",
@@ -1120,7 +1202,12 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://fujimikogen-ski.jp/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/fujimikogen",
+    "https://twitter.com/fkresort",
+    "https://www.instagram.com/fujimikogen_resort"
+   ]
   },
   {
    "id": "ng_fujimi_panorama",
@@ -1128,7 +1215,12 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.fujimipanorama.com/snow/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/fujimipanorama",
+    "https://www.instagram.com/fujimipanorama",
+    "https://x.com/fujimi_panorama"
+   ]
   },
   {
    "id": "ng_hakuba47",
@@ -1136,7 +1228,12 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://hakuba47.co.jp/en/news/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/HKB47official",
+    "https://x.com/Hakuba_47",
+    "https://www.instagram.com/hakuba47mountainresort"
+   ]
   },
   {
    "id": "ng_heavens",
@@ -1152,7 +1249,10 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://hiraya-kougen.com/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/hiraya_resort"
+   ]
   },
   {
    "id": "ng_iizuna",
@@ -1168,7 +1268,11 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://inaski.com/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/inaresort",
+    "https://www.instagram.com/inaskiresort_official"
+   ]
   },
   {
    "id": "ng_iwatake",
@@ -1184,7 +1288,11 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://jiigatake.com/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/jigatake_snow_resort",
+    "https://www.instagram.com/jigatake_park_omachi"
+   ]
   },
   {
    "id": "ng_jiro",
@@ -1208,7 +1316,11 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.princehotels.co.jp/ski/karuizawa/winter/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/Karuizawaprincehotelsuki",
+    "https://www.instagram.com/karusuki_official"
+   ]
   },
   {
    "id": "ng_kashimayari",
@@ -1216,15 +1328,25 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.kashimayari.net/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/kashimayari.ski_park",
+    "https://x.com/kashimayariSV",
+    "https://www.facebook.com/kashimayariSV",
+    "https://page.line.me/orf9355l"
+   ]
   },
   {
    "id": "ng_kijimadaira",
    "name": "스노 리조트 로맨스의 신",
    "country": "jp",
    "region": "나가노",
-   "page": "https://kijimadaira.org/article/detail/news/26-27season-ski-open/",
-   "batch": 2
+   "page": "https://kijimadaira-ski.com/information",
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/snowresort_romance",
+    "https://x.com/romance_ski"
+   ]
   },
   {
    "id": "ng_kisofukushima",
@@ -1232,7 +1354,13 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://kisofukushima-ski.com/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/kisofukushimaski",
+    "https://twitter.com/kisofuku_ski_jo",
+    "https://www.instagram.com/kisofukushimaskijo",
+    "https://line.me/R/ti/p/@639osnqw"
+   ]
   },
   {
    "id": "ng_koumi",
@@ -1240,7 +1368,12 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://koumi.chateraiseski.jp/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://twitter.com/reex_ski",
+    "https://www.facebook.com/%E5%B0%8F%E6%B5%B7%E3%83%AA%E3%82%A8%E3%83%83%E3%82%AF%E3%82%B9%E3%82%B9%E3%82%AD%E3%83%BC%E3%83%90%E3%83%AC%E3%83%BC-109878523849771",
+    "https://www.instagram.com/chateraiseskivalleykoumi"
+   ]
   },
   {
    "id": "ng_kurohime",
@@ -1248,7 +1381,12 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://kurohime-kogen.co.jp/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/kurohime_kogen_snowpark",
+    "https://www.facebook.com/kurohime.kogen",
+    "https://x.com/kurohime_kogen"
+   ]
   },
   {
    "id": "ng_kurumayama",
@@ -1256,7 +1394,11 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://winter.kurumayama-skypark.com/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/Kurumayama1925",
+    "https://www.instagram.com/kurumayama_skyplaza"
+   ]
   },
   {
    "id": "ng_madarao",
@@ -1264,7 +1406,12 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.madarao.jp/ski/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/madaraoski",
+    "https://www.instagram.com/madarao.ski",
+    "https://twitter.com/the_madarao"
+   ]
   },
   {
    "id": "ng_makinoiri",
@@ -1288,7 +1435,12 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://minenoharakogen.com/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/minenoharakogen",
+    "https://x.com/NinjaSnowLand",
+    "https://page.line.me/782eiytk"
+   ]
   },
   {
    "id": "ng_nomugitoge",
@@ -1304,7 +1456,11 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.hakunori.com/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/hakunoriski",
+    "https://www.instagram.com/hakunori_official"
+   ]
   },
   {
    "id": "ng_nozawa",
@@ -1312,7 +1468,12 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://nozawaski.com/report/41712/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/nozawaonsen.snowresort",
+    "https://www.instagram.com/nozawaski",
+    "https://x.com/nozawanaski"
+   ]
   },
   {
    "id": "ng_ontake2240",
@@ -1320,7 +1481,12 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://ontakeskijo.com/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/ontakeskijo",
+    "https://facebook.com/ontakeskijo",
+    "https://twitter.com/ontakeskijo"
+   ]
   },
   {
    "id": "ng_pilatus",
@@ -1336,7 +1502,12 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.ryuoo.com/winter/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/soraterrace.ryuooski",
+    "https://www.instagram.com/soraterrace_ryuooski",
+    "https://twitter.com/ryuooski"
+   ]
   },
   {
    "id": "ng_sakae",
@@ -1352,7 +1523,12 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.saku-parada.jp/ski/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/sakuparada",
+    "https://twitter.com/39parada",
+    "https://www.instagram.com/sakuparada"
+   ]
   },
   {
    "id": "ng_sanosaka",
@@ -1368,7 +1544,10 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/ShigaKogen.Ski"
+   ]
   },
   {
    "id": "ng_shiga_giant",
@@ -1376,7 +1555,10 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/ShigaKogen.Ski"
+   ]
   },
   {
    "id": "ng_shiga_hasuiike",
@@ -1384,7 +1566,10 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/ShigaKogen.Ski"
+   ]
   },
   {
    "id": "ng_shiga_higashidate",
@@ -1392,7 +1577,10 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/ShigaKogen.Ski"
+   ]
   },
   {
    "id": "ng_shiga_ichinose",
@@ -1400,7 +1588,10 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/ShigaKogen.Ski"
+   ]
   },
   {
    "id": "ng_shiga_kidoike",

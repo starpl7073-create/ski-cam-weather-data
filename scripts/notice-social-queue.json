@@ -68,5 +68,90 @@
   "id": "gh_fukui_izumi",
   "since": "2026-12-16",
   "why": "공식 사이트 못 찾음"
+ },
+ {
+  "id": "gh_nanto",
+  "since": "2026-12-16",
+  "why": "공식 사이트 접속 실패(robots), 홈에 겨울 공지 없음"
+ },
+ {
+  "id": "gh_unazuki",
+  "since": "2026-12-16",
+  "why": "공식 사이트 접속 실패(robots) 2회"
+ },
+ {
+  "id": "gh_whitepia",
+  "since": "2026-12-16",
+  "why": "공식 사이트 접속 실패(robots), 홈 공지 목록 미표시"
+ },
+ {
+  "id": "gh_seymour",
+  "since": "2026-12-16",
+  "why": "세이모어 페이지 접속 실패, 그룹 홈에 개장 정보 없음"
+ },
+ {
+  "id": "ng_mt_norikura",
+  "since": "2026-12-16",
+  "why": "공식 사이트 접속 실패(robots) 2회"
+ },
+ {
+  "id": "ng_nomugitoge",
+  "since": "2026-12-16",
+  "why": "공식 사이트 접속 실패(robots) 2회"
+ },
+ {
+  "id": "ng_pilatus",
+  "since": "2026-12-16",
+  "why": "공지 페이지 접속 실패(robots), 홈은 상태만"
+ },
+ {
+  "id": "ng_sanosaka",
+  "since": "2026-12-16",
+  "why": "공식 사이트 접속 실패(robots) 2회"
+ },
+ {
+  "id": "ng_heavens",
+  "since": "2026-12-16",
+  "why": "자바스크립트 전용이라 내용 없음 2회"
+ },
+ {
+  "id": "ng_makinoiri",
+  "since": "2026-12-16",
+  "why": "공식 사이트가 다른 주소로 이동, 본문 미확인"
+ },
+ {
+  "id": "gh_tonami",
+  "since": "2026-12-16",
+  "why": "스키장 사이트 접속 실패(robots), 시 페이지 2023년 정보"
+ },
+ {
+  "id": "gh_yamabiko",
+  "since": "2026-12-16",
+  "why": "시설 사이트 접속 실패(robots), 시 페이지에 공지 없음"
+ },
+ {
+  "id": "ng_kaidakogen",
+  "since": "2026-12-16",
+  "why": "공식 사이트 본문 비어 있음"
+ },
+ {
+  "id": "gh_iotani",
+  "since": "2026-12-16",
+  "why": "공식 사이트 못 찾음"
+ },
+ {
+  "id": "gh_snowpark",
+  "since": "2026-12-16",
+  "why": "공식 사이트 못 찾음"
+ },
+ {
+  "id": "gh_snowwave",
+  "since": "2026-12-16",
+  "why": "공식 사이트 못 찾음"
+ },
+ {
+  "id": "gh_takaoka",
+  "since": "2026-12-16",
+  "why": "공식 사이트 못 찾음"
  }
 ]
