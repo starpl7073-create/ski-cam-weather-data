@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T02:24:55.218Z",
+ "updated": "2026-12-15T02:54:35.007Z",
  "observedDays": 11,
  "from": "2026-12-03",
  "to": "2026-12-14",
@@ -1734,11 +1734,11 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.5
+     "meanDiff": -0.6
     },
     {
      "level": "mid",
-     "meanDiff": 2.2
+     "meanDiff": 2.1
     },
     {
      "level": "top",
@@ -1833,7 +1833,7 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 1.1,
+   "tbias": 1,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
@@ -1864,7 +1864,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.6
+     "meanDiff": -0.7
     },
     {
      "level": "mid",
@@ -2082,15 +2082,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.5
+     "meanDiff": -0.6
     },
     {
      "level": "mid",
-     "meanDiff": 1
+     "meanDiff": 0.9
     },
     {
      "level": "top",
-     "meanDiff": 2
+     "meanDiff": 1.9
     }
    ],
    "depthRise": {
@@ -2161,11 +2161,11 @@
     },
     {
      "level": "mid",
-     "meanDiff": 1.5
+     "meanDiff": 1.4
     },
     {
      "level": "top",
-     "meanDiff": 3.5
+     "meanDiff": 3.4
     }
    ]
   },
@@ -4042,10 +4042,10 @@
   "misses": [
    {
     "id": "ng_madarao",
-    "at": "2026-12-15 11:10",
+    "at": "2026-12-15 11:40",
     "obs": 0,
     "fc": 5.1,
-    "temp": -1.1
+    "temp": -0.7
    },
    {
     "id": "tsugaike",
