@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T22:39:50.561Z",
+ "updated": "2026-12-16T23:09:58.101Z",
  "observedDays": 13,
  "from": "2026-12-03",
  "to": "2026-12-16",
@@ -1749,15 +1749,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 1.3
+     "meanDiff": 1.2
     },
     {
      "level": "base",
-     "meanDiff": -1.3
+     "meanDiff": -1.4
     },
     {
      "level": "top",
-     "meanDiff": 3.6
+     "meanDiff": 3.5
     }
    ]
   },
@@ -1853,13 +1853,13 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 0.9,
+   "tbias": 0.8,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 20,
-   "rawTempDiff": 1.3
+   "rawTempDiff": 1.2
   },
   "kiroro": {
    "pfactor": 1.59,
@@ -1884,7 +1884,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.7
+     "meanDiff": -0.6
     },
     {
      "level": "mid",
@@ -1943,16 +1943,16 @@
    "unknownHeightReadings": 9,
    "thermometerFits": [
     {
-     "level": "top",
+     "level": "base",
      "meanDiff": 0
     },
     {
      "level": "mid",
-     "meanDiff": -0.4
+     "meanDiff": 0.3
     },
     {
-     "level": "base",
-     "meanDiff": -0.7
+     "level": "top",
+     "meanDiff": 0.7
     }
    ],
    "depthRise": {
@@ -2151,15 +2151,15 @@
   },
   "gt_oze_iwakura": {
    "pfactor": 1,
-   "tbias": 0,
+   "tbias": -0.1,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 16,
-   "rawTempDiff": 0.1,
+   "tempPairs": 18,
+   "rawTempDiff": -0.1,
    "depthRise": {
-    "days": 8,
+    "days": 9,
     "observedCm": 0,
     "forecastCm": 4
    }
@@ -2228,19 +2228,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 8,
+   "unknownHeightReadings": 9,
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0
+     "meanDiff": -0.2
     },
     {
      "level": "mid",
-     "meanDiff": 2.1
+     "meanDiff": 1.9
     },
     {
      "level": "top",
-     "meanDiff": 4.1
+     "meanDiff": 3.8
     }
    ]
   },
@@ -2457,18 +2457,18 @@
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 6,
-   "rawTempDiff": -0.9
+   "tempPairs": 7,
+   "rawTempDiff": -0.8
   },
   "high1": {
    "pfactor": 1,
-   "tbias": -0.1,
+   "tbias": 0,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 7,
-   "rawTempDiff": -0.3
+   "tempPairs": 8,
+   "rawTempDiff": 0
   },
   "jisan": {
    "pfactor": 1,
@@ -2477,38 +2477,38 @@
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 7,
-   "rawTempDiff": 0
+   "tempPairs": 8,
+   "rawTempDiff": 0.1
   },
   "o2": {
    "pfactor": 1,
-   "tbias": -0.1,
+   "tbias": 0,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 7,
-   "rawTempDiff": -0.3
+   "tempPairs": 8,
+   "rawTempDiff": -0.1
   },
   "oak": {
    "pfactor": 1,
-   "tbias": 0.3,
+   "tbias": 0.4,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 8,
+   "rawTempDiff": 1
+  },
+  "yongpyong": {
+   "pfactor": 1,
+   "tbias": -0.3,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 7,
-   "rawTempDiff": 0.8
-  },
-  "yongpyong": {
-   "pfactor": 1,
-   "tbias": -0.4,
-   "snowyPairs": 0,
-   "observedCm": 0,
-   "forecastCm": 0,
-   "rawRatio": null,
-   "tempPairs": 6,
-   "rawTempDiff": -1
+   "rawTempDiff": -0.8
   }
  },
  "koreaCheck": {
@@ -2580,10 +2580,11 @@
    },
    {
     "at": "2026-12-17 08:00",
-    "obs": 1.5,
+    "obs": 1.7,
     "fc": 6.5,
     "kind": "kma_depth",
     "wet": true,
+    "temp": 0.1,
     "fell": 1,
     "precipObs": 1.6,
     "precipFc": 12.8
@@ -2673,6 +2674,7 @@
     "fc": 1.5,
     "kind": "kma_depth",
     "wet": true,
+    "temp": 2.3,
     "fell": 2.4,
     "precipObs": 7.2,
     "precipFc": 11.9
@@ -2763,6 +2765,7 @@
     "fc": 0,
     "kind": "kma_depth",
     "wet": true,
+    "temp": 4.6,
     "fell": 0,
     "precipObs": 15,
     "precipFc": 16.8
@@ -2852,6 +2855,7 @@
     "fc": 0.6,
     "kind": "kma_depth",
     "wet": true,
+    "temp": 2.3,
     "fell": 2.4,
     "precipObs": 7.2,
     "precipFc": 13.6
@@ -2942,6 +2946,7 @@
     "fc": 0,
     "kind": "kma_depth",
     "wet": true,
+    "temp": 4.9,
     "fell": 0,
     "precipObs": 8,
     "precipFc": 13.1
@@ -3015,10 +3020,11 @@
    },
    {
     "at": "2026-12-17 08:00",
-    "obs": 1.5,
+    "obs": 1.7,
     "fc": 6.1,
     "kind": "kma_depth",
     "wet": true,
+    "temp": 0.1,
     "fell": 1,
     "precipObs": 1.6,
     "precipFc": 12.9
@@ -4168,16 +4174,18 @@
    {
     "id": "yongpyong",
     "at": "2026-12-17 08:00",
-    "obs": 1.5,
+    "obs": 1.7,
     "fc": 6.1,
-    "kind": "kma_depth"
+    "kind": "kma_depth",
+    "temp": 0.1
    },
    {
     "id": "alpensia",
     "at": "2026-12-17 08:00",
-    "obs": 1.5,
+    "obs": 1.7,
     "fc": 6.5,
-    "kind": "kma_depth"
+    "kind": "kma_depth",
+    "temp": 0.1
    },
    {
     "id": "ng_shiga_kumanoyu",

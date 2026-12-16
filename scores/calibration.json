@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T22:39:50.561Z",
+ "updated": "2026-12-16T23:09:58.101Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -76,11 +76,15 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 0.9
+   "tbias": 0.8
   },
   "kiroro": {
    "pfactor": 1.59,
    "tbias": -0.2
+  },
+  "gt_oze_iwakura": {
+   "pfactor": 1,
+   "tbias": -0.1
   },
   "kokusai": {
    "pfactor": 1.85,
@@ -102,21 +106,13 @@
    "pfactor": 1,
    "tbias": -0.3
   },
-  "high1": {
-   "pfactor": 1,
-   "tbias": -0.1
-  },
-  "o2": {
-   "pfactor": 1,
-   "tbias": -0.1
-  },
   "oak": {
    "pfactor": 1,
-   "tbias": 0.3
+   "tbias": 0.4
   },
   "yongpyong": {
    "pfactor": 1,
-   "tbias": -0.4
+   "tbias": -0.3
   }
  }
 }
