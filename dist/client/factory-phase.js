@@ -6,11 +6,12 @@
   const URL = 'https://raw.githubusercontent.com/starpl7073-create/ski-cam-weather-data/forecast/now.json';
   const PRECIP = c => (c >= 51 && c <= 67) || (c >= 71 && c <= 77) || (c >= 80 && c <= 86);
   const SNOW = c => (c >= 71 && c <= 77) || c === 85 || c === 86;
-  let data = null, loadedAt = 0, loading = null;
+  let data = null, loadedAt = 0, loading = null, retryAt = 0;
   const original = window.drawWeather;
   if (typeof original !== 'function') return;
   function load() {
-    if (loading || (data && Date.now() - loadedAt < 30 * 60000)) return loading;
+    if (loading || Date.now() < retryAt || (data && Date.now() - loadedAt < 30 * 60000)) return loading;
+    retryAt = Date.now() + 60000;
     loading = fetch(URL, { cache: 'no-cache', signal: AbortSignal.timeout(15000) })
       .then(r => (r.ok ? r.json() : null))
       .then(j => { if (j?.resorts && j.start) { data = j; loadedAt = Date.now(); } })
@@ -21,7 +22,8 @@
   function hourOf(id) {
     const r = data?.resorts?.[id]; if (!r) return null;
     const start = Date.parse(data.start + ':00+09:00');
-    const i = Math.ceil((Date.now() - start) / 3600000); // hour ending at start + i h holds now
+    // At exactly 18:00 the applicable interval is [18:00,19:00).
+    const i = Math.floor((Date.now() - start) / 3600000) + 1;
     if (i < 0 || i >= r.t.length || Date.now() - loadedAt > 3 * 3600000) return null;
     return { t: r.t[i], s: r.s[i], p: r.p[i] };
   }
