@@ -346,6 +346,17 @@
    "source": "Hakuba Valley 공식",
    "fetched": "2026-12-16T10:01:31+09:00",
    "tempFetched": "2026-12-16T09:31:22+09:00"
+  },
+  "gt_tambara": {
+   "at": "2026-12-16 08:00",
+   "snow24": null,
+   "temp": null,
+   "depth": 30,
+   "depthAt": "base",
+   "source": "탄바라 스키파크 공식",
+   "assumedTime": true,
+   "tempLate": true,
+   "fetched": "2026-12-16T15:03:35+09:00"
   }
  }
 }
