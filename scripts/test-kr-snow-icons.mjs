@@ -95,3 +95,21 @@ test('every start minute keeps a continuous fresh snow forecast with timely resp
   }
  }
 });
+
+test('one simultaneous field report separates base sleet and snow higher up',()=>{
+ const entry={observedAt:'2026-12-16T18:49:00+09:00',levels:{base:68,mid:71,top:71}};
+ const report={yongpyong:entry},flags={318:false};
+ const sample=(extra={})=>simulate({id:'yongpyong',report,flags,...extra});
+ for(const offset of [0,1799999]){
+  const w=sample({offset});
+  assert.equal(w.weather_code,71);
+  assert.equal(w.krLabel,'중·상단 눈');
+  assert.equal(w.krBase,'하단 진눈깨비');
+  assert.ok(w.krInfo.includes('18:49 KST'));
+ }
+ for(const offset of [-1,1800000])assert.equal(sample({offset}).weather_code,3);
+ assert.equal(sample({id:'alpensia'}).weather_code,3);
+ for(const levels of [null,{}, {base:68,top:71},{base:68,mid:71,top:61},{base:'68',mid:71,top:71}]){
+  assert.equal(sample({report:{yongpyong:{...entry,levels}}}).weather_code,3);
+ }
+});

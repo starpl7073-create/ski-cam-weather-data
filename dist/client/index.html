@@ -671,6 +671,7 @@ body:has(.resort-map-dialog[open]){overflow:hidden}
 .resort-operation-badge[data-operation="scheduled"]{color:#ffcf85}
 .resort-operation-badge[data-operation="closed"]{color:#ffa5a5}
 .resort-summary-name>.resort-operation-badge{display:flex;margin-top:2px}
+.zone-report{display:block;font-size:11px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
 .resort-summary-weather{text-align:center;font-size:13px;line-height:1}
 .weather-snow-desktop{display:none}.weather-symbol-svg{width:1.2em;height:1.2em;vertical-align:middle}
 .resort-summary-snow{color:#7de2fa;white-space:nowrap}
@@ -2192,18 +2193,22 @@ function parseCurrentReports(payload,now){
   if(!payload||typeof payload!=='object'||Array.isArray(payload))throw Error('Invalid reports');
   const reports=new Map();
   for(const [id,entry] of Object.entries(payload)){
-    if(!Object.hasOwn(krDetectors,id)||entry?.weatherCode!==71)continue;
+    if(!Object.hasOwn(krDetectors,id)||!entry)continue;
+    // One observation for all three zones. Never merge partial reports across times.
+    const levels=entry.levels;
+    const mixedBase=levels?.base===68&&levels.mid===71&&levels.top===71;
+    if(levels!==undefined?(!mixedBase||entry.weatherCode!==undefined):entry.weatherCode!==71)continue;
     const time=entry.observedAt;
     if(typeof time!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:00\+09:00$/.test(time))continue;
     const at=Date.parse(time);
     if(!Number.isFinite(at)||at>now||now-at>=reportLifetime||resortHourMinute(at)!==time.slice(0,16))continue;
-    reports.set(id,at);
+    reports.set(id,{at,mixedBase});
   }
   return reports;
 }
 function resortHourMinute(at){return new Date(at+9*3600000).toISOString().slice(0,16)}
 function activeReport(id){
-  const at=currentReports.get(id),age=Date.now()-at;
+  const at=currentReports.get(id)?.at,age=Date.now()-at;
   return age>=0&&age<reportLifetime?at:null;
 }
 function applyCurrentReports(next){
@@ -2212,10 +2217,10 @@ function applyCurrentReports(next){
   const prev=currentReports;
   currentReports=next;
   if(next.size){
-    const until=Math.min(...next.values())+reportLifetime;
+    const until=Math.min(...Array.from(next.values(),r=>r.at))+reportLifetime;
     reportTimer=setTimeout(expireCurrentReports,Math.max(1,until-Date.now()));
   }
-  if(![...changed].some(id=>prev.get(id)!==next.get(id)))return;
+  if(![...changed].some(id=>prev.get(id)?.at!==next.get(id)?.at||prev.get(id)?.mixedBase!==next.get(id)?.mixedBase))return;
   for(const id of changed)drawWeather(id);
   updatePrecipitationCounts(cardCandidates(document.getElementById('search').value.trim().toLowerCase()));
   if(precipFilter)updatePrecipitationList();
@@ -2240,7 +2245,10 @@ function krCurrent(id,item){
   const reported=activeReport(id);
   if(reported!==null){
     const time=resortHourMinute(reported).slice(11)+' KST';
-    return {...item?.data,weather_code:71,krLabel:snowEyeLanguage.isEnglish()?'Snow':'눈',krInfo:time,krNote:time,
+    const en=snowEyeLanguage.isEnglish(),mixed=currentReports.get(id).mixedBase;
+    const krBase=mixed?(en?'Base sleet':'하단 진눈깨비'):'';
+    const krLabel=mixed?(en?'Mid & top snow':'중·상단 눈'):(en?'Snow':'눈');
+    return {...item?.data,weather_code:71,krLabel,krBase,krInfo:mixed?krBase+' · '+time:time,krNote:time,
       _weather_source:undefined,krPartial:false};
   }
   const w=item?.data, ids=krDetectors[id];
@@ -4516,10 +4524,18 @@ function drawWeather(id){
       summaryIcon.innerHTML=weather?.krFallback?'🌡️':Number.isFinite(weather?.weather_code)?weatherIcon(weather.weather_code,weather.is_day):'';
       summaryIcon.title=weather?.krInfo?(weather.krLabel+' · '+weather.krInfo): (weather&&Number.isFinite(weather.weather_code)?weatherLabel(weather.weather_code):'');
     }
+    const name=el.closest('.card')?.querySelector('.resort-summary-name');
+    if(name){
+      let detail=name.querySelector('.zone-report');
+      if(shown?.krBase){
+        if(!detail){detail=document.createElement('small');detail.className='zone-report';name.append(detail)}
+        detail.textContent=shown.krLabel+' · '+shown.krBase;
+      }else detail?.remove();
+    }
     delete el.dataset.weatherScene;
     delete el.dataset.snowWind;
     if(reported&&!Number.isFinite(shown.temperature_2m)){
-      el.dataset.weatherScene='snow';el.textContent=shown.krLabel;el.title=shown.krInfo;return;
+      el.dataset.weatherScene='snow';el.textContent=shown.krLabel+(shown.krBase?' · '+shown.krBase:'');el.title=shown.krInfo;return;
     }
     if(!item){el.textContent='';el.title='';return}
     if(item.error){el.innerHTML='<span class="weather-error">날씨 서버 연결 대기</span>';el.title='날씨 데이터 연결 실패 · 인터넷 또는 예보 서버 상태를 확인해 주세요.';return}
@@ -4537,6 +4553,11 @@ function drawWeather(id){
     if(scene==='snow'&&isStrongWind(w.wind_speed_10m))el.dataset.snowWind='true';
     const appReading=(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)&&!desktopToolbar.matches;
     el.innerHTML='<div class="weather-primary'+(appReading?' app-weather-reading':'')+'"><span class="weather-temp">'+temp+'<span class="weather-degree">°</span></span><span class="weather-detail"'+(label==='비'?' data-rain':'')+'>'+label+'</span></div><div class="weather-wind">'+(isStrongWind(w.wind_speed_10m)?'<span aria-hidden="true">💨 </span>강풍 ':'바람 ')+(wind===null?'자료 없음':wind+' m/s')+'</div>'+(w._weather_source==='MET Norway 대체 예보'?'<div style="font-size:9px;opacity:.75">MET Norway 대체 예보</div>':'')+(w._hirafu&&id==='niseko'?'<small class="weather-wind" style="white-space:normal;font-size:10px;max-width:95px">'+hirafuSource+' 기준</small>':'')+(w.krNote?'<small style="font-size:10px;line-height:1.3;white-space:normal">'+w.krNote+'</small>':'')+(previousLabel?'<small class="weather-wind">'+previousLabel+'</small>':'');
+    if(w.krBase){
+      const base=document.createElement('span');
+      base.className='zone-report';base.textContent=w.krBase;
+      el.querySelector('.weather-detail').append(base);
+    }
     el.title=(w.krInfo?w.krInfo+' · ':'')+(w._weather_source?'현재 날씨 출처: '+w._weather_source+' · ':'')+'눌러서 16일 날씨 보기 · 현재 '+temp+'°C · 풍속 '+(wind===null?'자료 없음':wind+' m/s');
   });
 }
