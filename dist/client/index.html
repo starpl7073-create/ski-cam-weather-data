@@ -2254,6 +2254,17 @@ function krCurrent(id,item){
   const stamp=recent?new Date(krMinute.at+9*3600000).toISOString().slice(11,16)+' KST':'';
   const source=(en?'Nearby KMA AWS ':'인근 기상청 AWS ')+ids.join('/')+' '+stamp;
   // An AWS detector does not distinguish precipitation type.
+  // A fresh AWS table may lack every detector for a mountain. Keep only a
+  // fresh, phase-adjusted snow forecast. Never count a missing gauge as dry.
+  if(recent&&krMinute.stations&&Object.keys(krMinute.stations).length&&
+     flags.length&&flags.every(x=>x==null)&&model==='snow'&&w._factoryNow===true&&
+     !item.failedAt&&!item.error&&Number.isFinite(w.temperature_2m)){
+    const cacheAge=Date.now()-item.at;
+    const modelAge=Date.now()-Date.parse(w.time+':00+09:00');
+    if(cacheAge>=0&&cacheAge<weatherTTL&&modelAge>=0&&modelAge<weatherTTL){
+      return {...w,krLabel:en?'Snow forecast':'눈 예보',krPartial:false};
+    }
+  }
   if(wet&&model&&!item.failedAt&&Date.now()-item.at<weatherTTL){
     const label=w.weather_code===68?(en?'Sleet?':'진눈깨비'):model==='snow'?(en?'Snow?':'눈'):(en?'Rain?':'비');
     return {...w,krLabel:label,krInfo:source+' · '+label};
