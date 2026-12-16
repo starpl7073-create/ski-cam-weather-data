@@ -2184,7 +2184,65 @@ const krDetectors={
   o2:[216],muju:[314,735],oak:[547]
 };
 let krMinute=null,krNext=0,krLoading=false;
+// Operator-supplied resort reports affect the current card and its filters only.
+// Use the observation minute in KST, never the fetch time or the deployment time.
+const reportLifetime=30*60000;
+let currentReports=new Map(),reportTimer,reportPending=false,reportNext=0;
+function parseCurrentReports(payload,now){
+  if(!payload||typeof payload!=='object'||Array.isArray(payload))throw Error('Invalid reports');
+  const reports=new Map();
+  for(const [id,entry] of Object.entries(payload)){
+    if(!Object.hasOwn(krDetectors,id)||entry?.weatherCode!==71)continue;
+    const time=entry.observedAt;
+    if(typeof time!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:00\+09:00$/.test(time))continue;
+    const at=Date.parse(time);
+    if(!Number.isFinite(at)||at>now||now-at>=reportLifetime||resortHourMinute(at)!==time.slice(0,16))continue;
+    reports.set(id,at);
+  }
+  return reports;
+}
+function resortHourMinute(at){return new Date(at+9*3600000).toISOString().slice(0,16)}
+function activeReport(id){
+  const at=currentReports.get(id),age=Date.now()-at;
+  return age>=0&&age<reportLifetime?at:null;
+}
+function applyCurrentReports(next){
+  clearTimeout(reportTimer);
+  const changed=new Set([...currentReports.keys(),...next.keys()]);
+  const prev=currentReports;
+  currentReports=next;
+  if(next.size){
+    const until=Math.min(...next.values())+reportLifetime;
+    reportTimer=setTimeout(expireCurrentReports,Math.max(1,until-Date.now()));
+  }
+  if(![...changed].some(id=>prev.get(id)!==next.get(id)))return;
+  for(const id of changed)drawWeather(id);
+  updatePrecipitationCounts(cardCandidates(document.getElementById('search').value.trim().toLowerCase()));
+  if(precipFilter)updatePrecipitationList();
+}
+function expireCurrentReports(){
+  const next=new Map([...currentReports].filter(([id])=>activeReport(id)!==null));
+  applyCurrentReports(next);
+}
+async function refreshCurrentReports(force=false){
+  if(reportPending||(!force&&Date.now()<reportNext))return;
+  reportPending=true;
+  try{
+    const r=await fetch('/current-reports.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+    if(!r.ok)return;
+    applyCurrentReports(parseCurrentReports(await r.json(),Date.now()));
+  }catch{}finally{
+    reportPending=false;
+    reportNext=Date.now()+55000;
+  }
+}
 function krCurrent(id,item){
+  const reported=activeReport(id);
+  if(reported!==null){
+    const time=resortHourMinute(reported).slice(11)+' KST';
+    return {...item?.data,weather_code:71,krLabel:snowEyeLanguage.isEnglish()?'Snow':'눈',krInfo:time,krNote:time,
+      _weather_source:undefined,krPartial:false};
+  }
   const w=item?.data, ids=krDetectors[id];
   if(!w||!ids)return w;
   const age=Date.now()-krMinute?.at;
@@ -2287,6 +2345,7 @@ function refreshHirafu(force=false){
 }
 function currentPrecipitationWeather(id){
   const item=currentItem(id);
+  if(activeReport(id)!==null)return krCurrent(id,item);
   if(!Number.isFinite(item?.data?.weather_code)||Date.now()-item.at>=weatherTTL)return null;
   return krCurrent(id,item);
 }
@@ -4431,7 +4490,7 @@ function weatherScene(code,isDay,wind){
 }
 function drawWeather(id){
   const item=currentItem(id);
-  const shown=krCurrent(id,item);
+  const shown=krCurrent(id,item),reported=activeReport(id)!==null;
   document.querySelectorAll('[data-weather="'+id+'"]').forEach(el=>{
     const tempLabel=el.closest('.card')?.querySelector('.resort-summary-temp');
     const previousLabel=item?.data&&(item.failedAt||Date.now()-item.at>=weatherTTL)
@@ -4443,13 +4502,16 @@ function drawWeather(id){
     }
     const summaryIcon=el.closest('.card')?.querySelector('.resort-summary-weather');
     if(summaryIcon){
-      const weather=item?.error?null:shown;
+      const weather=item?.error&&!reported?null:shown;
       summaryIcon.innerHTML=weather?.krFallback?'🌡️':Number.isFinite(weather?.weather_code)?weatherIcon(weather.weather_code,weather.is_day):'';
       summaryIcon.title=weather?.krInfo?(weather.krLabel+' · '+weather.krInfo): (weather&&Number.isFinite(weather.weather_code)?weatherLabel(weather.weather_code):'');
     }
     delete el.dataset.weatherScene;
     delete el.dataset.snowWind;
-    if(!item)return;
+    if(reported&&!Number.isFinite(shown.temperature_2m)){
+      el.dataset.weatherScene='snow';el.textContent=shown.krLabel;el.title=shown.krInfo;return;
+    }
+    if(!item){el.textContent='';el.title='';return}
     if(item.error){el.innerHTML='<span class="weather-error">날씨 서버 연결 대기</span>';el.title='날씨 데이터 연결 실패 · 인터넷 또는 예보 서버 상태를 확인해 주세요.';return}
     const w=shown;
     if(!w||!Number.isFinite(w.temperature_2m)){
@@ -4517,7 +4579,10 @@ async function updateWeatherCards(force=false){
       .filter(card=>{const bounds=card.getBoundingClientRect();return bounds.bottom>=-300&&bounds.top<=window.innerHeight+500})
       .map(card=>card.querySelector('[data-weather]').dataset.weather);
   if(precipFilter||document.getElementById('resort-card-hirafu')||document.getElementById('resort-card-niseko')||(forecastDialog.open&&usesHirafu(selectedForecastResort)))void refreshHirafu(force===true);
-  if(precipFilter||Object.keys(krDetectors).some(id=>document.getElementById('resort-card-'+id)))void refreshKrMinute();
+  if(precipFilter||Object.keys(krDetectors).some(id=>document.getElementById('resort-card-'+id))){
+    void refreshKrMinute();
+    void refreshCurrentReports(force===true);
+  }
   const stale=[];
   for(const id of ids){
     const item=weatherCache.get(id);
@@ -5902,6 +5967,7 @@ let weatherBoundaryTimer,weatherClockStamp=resortHourStamp(),forecastRetryAfter=
 function syncWeatherClock(reason){
   clearTimeout(weatherBoundaryTimer);
   if(document.hidden)return;
+  if(currentReports.size)expireCurrentReports();
   const now=Date.now(),stamp=resortHourStamp(now),previous=weatherClockStamp;
   weatherClockStamp=stamp;
   weatherBoundaryTimer=setTimeout(syncWeatherClock,weatherHour-now%weatherHour);
