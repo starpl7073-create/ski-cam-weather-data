@@ -2260,8 +2260,7 @@ function krCurrent(id,item){
   }
   if(!model&&!flags.includes(true))return w;
   // Never substitute a precipitation detector's state for sky conditions.
-  const note=wet?(en?'Precip. nearby':'근처에 눈·비'):dry?'':
-    !recent||flags.includes(null)||flags.includes(undefined)?(en?'No recent report':'인근 관측 대기'):
+  const note=wet?(en?'Precip. nearby':'근처에 눈·비'):dry||!recent||flags.includes(null)||flags.includes(undefined)?'':
     (en?'Reports differ':'주변 관측 다름');
   const c=w.cloud_cover;
   const hasSky=Number.isFinite(c)&&c>=0&&c<=100;
