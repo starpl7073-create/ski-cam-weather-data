@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T23:34:08.893Z",
+ "updated": "2026-12-16T00:02:31.640Z",
  "observedDays": 12,
  "from": "2026-12-03",
  "to": "2026-12-15",
@@ -1622,11 +1622,11 @@
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 1,
-   "rawTempDiff": 1.3,
+   "tempPairs": 2,
+   "rawTempDiff": 1.9,
    "depthRise": {
-    "days": 7,
-    "observedCm": 0,
+    "days": 8,
+    "observedCm": 3,
     "forecastCm": 17
    }
   },
@@ -1838,13 +1838,13 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 0.9,
+   "tbias": 1,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 18,
-   "rawTempDiff": 1.4
+   "rawTempDiff": 1.5
   },
   "kiroro": {
    "pfactor": 1.59,
@@ -1869,7 +1869,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.6
+     "meanDiff": -0.7
     },
     {
      "level": "mid",
