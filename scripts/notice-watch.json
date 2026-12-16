@@ -351,7 +351,8 @@
    "batch": 1,
    "social": [
     "https://www.instagram.com/osorakan",
-    "https://twitter.com/osorakan"
+    "https://twitter.com/osorakan",
+    "https://line.me/R/ti/p/mTOcqjkgUr"
    ]
   },
   {
@@ -375,7 +376,8 @@
    "batch": 1,
    "social": [
     "https://twitter.com/utopiasaioto",
-    "https://www.instagram.com/utopiasaioto"
+    "https://www.instagram.com/utopiasaioto",
+    "https://www.facebook.com/%E3%83%A6%E3%83%BC%E3%83%88%E3%83%94%E3%82%A2%E3%82%B5%E3%82%A4%E3%82%AA%E3%83%88-164993623595581"
    ]
   },
   {
@@ -396,8 +398,13 @@
    "name": "업 칸나베",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://www.up-kannabe.com/",
-   "batch": 1
+   "page": "https://kannabe.co.jp/",
+   "batch": 1,
+   "social": [
+    "https://www.instagram.com/upkannabe",
+    "https://www.facebook.com/upkannabe",
+    "https://line.me/R/ti/p/@447dtzih"
+   ]
   },
   {
    "id": "kc_wakasugi",
@@ -422,7 +429,8 @@
    "batch": 1,
    "social": [
     "https://www.instagram.com/yawa.ta191resort",
-    "https://x.com/neconosacana191"
+    "https://x.com/neconosacana191",
+    "https://www.facebook.com/%E3%82%84%E3%82%8F%E3%81%9F%E3%83%8F%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89191%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88-282797738522958"
    ]
   },
   {
@@ -439,7 +447,10 @@
    "country": "jp",
    "region": "군마·도치기",
    "page": "https://akazawaski.wordpress.com/",
-   "batch": 1
+   "batch": 1,
+   "social": [
+    "https://twitter.com/akasawaski"
+   ]
   },
   {
    "id": "gt_edelwaiss",
@@ -514,7 +525,8 @@
    "social": [
     "https://www.instagram.com/kawabaresort",
     "https://twitter.com/kawabaski",
-    "https://page.line.me/rkv3422y"
+    "https://page.line.me/rkv3422y",
+    "https://www.facebook.com/pages/%E5%B7%9D%E5%A0%B4%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4/214019218619378"
    ]
   },
   {
@@ -686,7 +698,7 @@
    "name": "Mt.T 타니가와다케",
    "country": "jp",
    "region": "군마·도치기",
-   "page": "https://tanigawadake-joch.com/en/mt-t/",
+   "page": "https://tanigawadake-joch.com/mt-t/",
    "batch": 1,
    "social": [
     "https://www.instagram.com/mt.t_by_hoshinoresorts"
@@ -2270,9 +2282,7 @@
    "region": "니가타",
    "page": "https://yakushi-ski.com/",
    "batch": 3,
-   "social": [
-    "https://www.facebook.com/profile.php"
-   ]
+   "social": []
   },
   {
    "id": "ni_yuzawa_kogen",

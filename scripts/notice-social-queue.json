@@ -1,38 +1,8 @@
 [
  {
-  "id": "kc_hirusen",
-  "since": "2026-12-16",
-  "why": "공식 사이트 접속 실패(robots) 2회"
- },
- {
-  "id": "kc_hanamiyama",
-  "since": "2026-12-16",
-  "why": "공식 사이트 접속 실패(robots) 2회"
- },
- {
   "id": "kc_up_kannabe",
   "since": "2026-12-16",
   "why": "공식 사이트 접속 실패(robots) 2회"
- },
- {
-  "id": "gh_gujo_vacances",
-  "since": "2026-12-16",
-  "why": "공식 사이트 접속 실패(robots) 2회"
- },
- {
-  "id": "kc_yogo",
-  "since": "2026-12-16",
-  "why": "공식 사이트 갱신 없음(2020년 이후 내용 없음)"
- },
- {
-  "id": "gh_hida_nagareha",
-  "since": "2026-12-16",
-  "why": "자체 공식 사이트 못 찾음(현 포털만)"
- },
- {
-  "id": "gh_fukui_izumi",
-  "since": "2026-12-16",
-  "why": "공식 사이트 못 찾음"
  },
  {
   "id": "gh_nanto",
@@ -103,5 +73,60 @@
   "id": "ni_snowwood",
   "since": "2026-12-16",
   "why": "스키장 자체 공식 사이트 못 찾음"
+ },
+ {
+  "id": "kc_mizuho",
+  "since": "2026-12-17",
+  "why": "12/24 오픈 연기 공지 본문이 이미지뿐(새 날짜 미확인)"
+ },
+ {
+  "id": "kc_hirusen",
+  "since": "2026-12-17",
+  "why": "공식 사이트 접속 실패(robots) 2회"
+ },
+ {
+  "id": "kc_hanamiyama",
+  "since": "2026-12-17",
+  "why": "공식 사이트 접속 실패(robots) 2회"
+ },
+ {
+  "id": "gh_gujo_vacances",
+  "since": "2026-12-17",
+  "why": "공식 사이트 접속 실패(robots) 2회"
+ },
+ {
+  "id": "kc_rokko",
+  "since": "2026-12-17",
+  "why": "12/12 중요 공지 본문 서버 오류 2회 · 12/18 이후 운영 미확인"
+ },
+ {
+  "id": "kc_kunizakai",
+  "since": "2026-12-17",
+  "why": "운영 캘린더·적설 정보가 이미지뿐"
+ },
+ {
+  "id": "kc_hachi",
+  "since": "2026-12-17",
+  "why": "공식 사이트에 26/27 공지 없음"
+ },
+ {
+  "id": "kc_yogo",
+  "since": "2026-12-17",
+  "why": "공식 사이트 2020년 이후 갱신 없음"
+ },
+ {
+  "id": "kc_dogoyama",
+  "since": "2026-12-17",
+  "why": "공식 사이트에 26/27 정보 없음"
+ },
+ {
+  "id": "gh_hida_nagareha",
+  "since": "2026-12-17",
+  "why": "자체 공식 사이트 못 찾음(지역 포털만)"
+ },
+ {
+  "id": "gh_fukui_izumi",
+  "since": "2026-12-17",
+  "why": "공식 사이트 못 찾음"
  }
 ]
