@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-16T00:26:58.606Z",
+ "updated": "2026-12-16T12:29:25.601Z",
  "model": "JMA MSM 5 km via Open-Meteo (jma_msm)",
- "runs": 18,
+ "runs": 19,
  "note": "Scored only: nothing here changes the published forecast.",
  "headToHead": {
   "rule": "raw models, lead 1, same resort and report window; closer = at least 0.5 cm nearer the observation",
@@ -26,59 +26,75 @@
    "ecmwfCloser": 11
   },
   "depthRises": {
-   "days": 144,
+   "days": 145,
    "observed": 253.4,
-   "ecmwf": 264.7,
+   "ecmwf": 264.9,
    "msm": 296.4,
-   "maeEcmwf": 1.9,
+   "maeEcmwf": 1.8,
    "maeMsm": 2.6,
    "msmCloser": 20,
    "ecmwfCloser": 38
   },
   "rows": [
    {
-    "id": "kokusai",
-    "at": "2026-12-16 09:02",
-    "kind": "report",
-    "obs": 0,
-    "ecmwf": 0,
-    "msm": 0
-   },
-   {
-    "id": "ng_sugadaira",
-    "at": "2026-12-16 09:02",
+    "id": "goryu",
+    "at": "2026-12-16 17:05",
     "kind": "depth_rise",
-    "obs": 0,
-    "ecmwf": 0.1,
-    "msm": 0
-   },
-   {
-    "id": "appi",
-    "at": "2026-12-16 09:00",
-    "kind": "report",
     "obs": 0,
     "ecmwf": 0.1,
     "msm": 0
    },
    {
     "id": "ng_madarao",
-    "at": "2026-12-16 08:50",
+    "at": "2026-12-16 11:50",
     "kind": "report",
     "obs": 0,
     "ecmwf": 0.2,
     "msm": 0
    },
    {
-    "id": "cortina",
-    "at": "2026-12-16 08:09",
+    "id": "kokusai",
+    "at": "2026-12-16 11:32",
+    "kind": "report",
+    "obs": 0,
+    "ecmwf": 0.1,
+    "msm": 0
+   },
+   {
+    "id": "ng_sugadaira",
+    "at": "2026-12-16 11:32",
     "kind": "depth_rise",
     "obs": 0,
     "ecmwf": 0,
     "msm": 0
    },
    {
+    "id": "appi",
+    "at": "2026-12-16 11:32",
+    "kind": "report",
+    "obs": 0,
+    "ecmwf": 0,
+    "msm": 0
+   },
+   {
+    "id": "ng_norikura",
+    "at": "2026-12-16 11:16",
+    "kind": "depth_rise",
+    "obs": 0,
+    "ecmwf": 0.1,
+    "msm": 0
+   },
+   {
+    "id": "cortina",
+    "at": "2026-12-16 11:09",
+    "kind": "depth_rise",
+    "obs": 0,
+    "ecmwf": 0.1,
+    "msm": 0
+   },
+   {
     "id": "tsugaike",
-    "at": "2026-12-16 08:08",
+    "at": "2026-12-16 11:08",
     "kind": "depth_rise",
     "obs": 0,
     "ecmwf": 0.1,
@@ -86,15 +102,15 @@
    },
    {
     "id": "ng_sanosaka",
-    "at": "2026-12-16 08:08",
+    "at": "2026-12-16 11:08",
     "kind": "depth_rise",
     "obs": 0,
     "ecmwf": 0.1,
     "msm": 0
    },
    {
-    "id": "ng_norikura",
-    "at": "2026-12-16 08:08",
+    "id": "asahidake",
+    "at": "2026-12-16 09:00",
     "kind": "depth_rise",
     "obs": 0,
     "ecmwf": 0,
@@ -162,14 +178,6 @@
     "kind": "kma_depth",
     "obs": 0,
     "ecmwf": 0.5,
-    "msm": 0
-   },
-   {
-    "id": "asahidake",
-    "at": "2026-12-16 08:00",
-    "kind": "depth_rise",
-    "obs": 0,
-    "ecmwf": 0,
     "msm": 0
    },
    {
@@ -507,14 +515,6 @@
     "obs": 0,
     "ecmwf": 1.2,
     "msm": 1.5
-   },
-   {
-    "id": "goryu",
-    "at": "2026-12-15 07:03",
-    "kind": "depth_rise",
-    "obs": 0,
-    "ecmwf": 3.6,
-    "msm": 2.9
    }
   ]
  },
@@ -711,15 +711,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 2.8
+     "meanDiff": 1.9
     },
     {
      "level": "mid",
-     "meanDiff": 4.4
+     "meanDiff": 3.9
     },
     {
      "level": "top",
-     "meanDiff": 5.7
+     "meanDiff": 6.6
     }
    ],
    "depthRise": {
@@ -735,10 +735,10 @@
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 1,
-   "rawTempDiff": 6.3,
+   "tempPairs": 2,
+   "rawTempDiff": 2.5,
    "depthRise": {
-    "days": 5,
+    "days": 6,
     "observedCm": 0,
     "forecastCm": 10
    }
@@ -752,6 +752,21 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
+   "unknownHeightReadings": 1,
+   "thermometerFits": [
+    {
+     "level": "base",
+     "meanDiff": 1.3
+    },
+    {
+     "level": "mid",
+     "meanDiff": 4.8
+    },
+    {
+     "level": "top",
+     "meanDiff": 7.3
+    }
+   ],
    "depthRise": {
     "days": 1,
     "observedCm": 0,
@@ -786,15 +801,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.7
+     "meanDiff": 0.5
     },
     {
      "level": "base",
-     "meanDiff": -1.6
+     "meanDiff": -2.5
     },
     {
      "level": "top",
-     "meanDiff": 2.3
+     "meanDiff": 4.2
     }
    ],
    "depthRise": {
@@ -815,16 +830,16 @@
    "unknownHeightReadings": 2,
    "thermometerFits": [
     {
-     "level": "mid",
-     "meanDiff": -0.5
+     "level": "top",
+     "meanDiff": 0.1
     },
     {
-     "level": "top",
-     "meanDiff": 0.6
+     "level": "mid",
+     "meanDiff": -1
     },
     {
      "level": "base",
-     "meanDiff": -1.7
+     "meanDiff": -2.2
     }
    ],
    "depthRise": {
@@ -846,7 +861,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 1.3
+     "meanDiff": 0.4
     },
     {
      "level": "mid",
@@ -854,7 +869,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 5.7
+     "meanDiff": 7.6
     }
    ],
    "depthRise": {
@@ -877,7 +892,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.4
+     "meanDiff": -0.5
     },
     {
      "level": "mid",
@@ -987,7 +1002,7 @@
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 14,
-   "rawTempDiff": 1.5
+   "rawTempDiff": 1.6
   },
   "kiroro": {
    "pfactor": 1.54,
@@ -1017,11 +1032,11 @@
     },
     {
      "level": "mid",
-     "meanDiff": 1.4
+     "meanDiff": 1.6
     },
     {
      "level": "top",
-     "meanDiff": 2.8
+     "meanDiff": 3
     }
    ],
    "depthRise": {
@@ -1231,15 +1246,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 1.6
+     "meanDiff": 1.3
     },
     {
      "level": "mid",
-     "meanDiff": 2.9
+     "meanDiff": 2.6
     },
     {
      "level": "top",
-     "meanDiff": 4
+     "meanDiff": 3.7
     }
    ],
    "depthFrozen": 6
@@ -1301,16 +1316,16 @@
    "unknownHeightReadings": 7,
    "thermometerFits": [
     {
-     "level": "mid",
-     "meanDiff": 0.5
+     "level": "base",
+     "meanDiff": -0.7
     },
     {
-     "level": "base",
-     "meanDiff": -1
+     "level": "mid",
+     "meanDiff": 0.8
     },
     {
      "level": "top",
-     "meanDiff": 1.9
+     "meanDiff": 2.3
     }
    ]
   },
@@ -1547,7 +1562,7 @@
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 2,
-   "rawTempDiff": 0.2,
+   "rawTempDiff": 0.5,
    "depthRise": {
     "days": 2,
     "observedCm": 0,
