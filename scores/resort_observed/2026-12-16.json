@@ -357,6 +357,16 @@
    "assumedTime": true,
    "tempLate": true,
    "fetched": "2026-12-16T15:03:35+09:00"
+  },
+  "goryu": {
+   "at": "2026-12-16 17:05",
+   "snow24": null,
+   "temp": -3,
+   "depth": 50,
+   "depthAt": "base",
+   "height": 1515,
+   "source": "Hakuba Valley 공식",
+   "fetched": "2026-12-16T17:34:12+09:00"
   }
  }
 }
