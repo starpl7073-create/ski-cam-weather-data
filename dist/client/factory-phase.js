@@ -16,17 +16,35 @@
       .then(r => (r.ok ? r.json() : null))
       .then(j => { if (j?.resorts && j.start) { data = j; loadedAt = Date.now(); } })
       .catch(e => console.warn('[SNOW EYE] now.json unavailable', e))
-      .finally(() => { loading = null; if (data && typeof weatherCache !== 'undefined') for (const id of Object.keys(data.resorts)) if (weatherCache.has(id)) window.drawWeather(id); });
+      .finally(() => {
+        loading = null;
+        if (!data || typeof weatherCache === 'undefined') return;
+        for (const id of weatherCache.keys()) window.drawWeather(id);
+        if (typeof updatePrecipitationCounts === 'function') {
+          updatePrecipitationCounts(cardCandidates(document.getElementById('search').value.trim().toLowerCase()));
+          if (precipFilter) updatePrecipitationList();
+        }
+      });
     return loading;
   }
   function hourOf(id) {
-    const r = data?.resorts?.[id]; if (!r) return null;
+    const r = data?.resorts?.[id]; if (!Array.isArray(r?.t)) return null;
     const start = Date.parse(data.start + ':00+09:00');
     // At exactly 18:00 the applicable interval is [18:00,19:00).
     const i = Math.floor((Date.now() - start) / 3600000) + 1;
-    if (i < 0 || i >= r.t.length || Date.now() - loadedAt > 3 * 3600000) return null;
-    return { t: r.t[i], s: r.s[i], p: r.p[i] };
+    if (!Number.isInteger(i) || i < 0 || i >= r.t.length || Date.now() - loadedAt > 3 * 3600000) return null;
+    return { t: r.t[i], s: r.s?.[i], p: r.p?.[i] };
   }
+  // Read through the current hour for AWS-backed cards and filters. Never persist
+  // the sensor decision or reuse the previous hour after the clock rolls over.
+  if (typeof krSnowHour !== 'undefined') krSnowHour = id => {
+    const age = Date.now() - Date.parse(data?.updated);
+    if (!(age >= 0 && age <= 12 * 3600000) || Date.now() < loadedAt) return false;
+    const h = hourOf(id);
+    // p is hundredths of mm, s is a percentage. Require 0.1 mm of snow water.
+    return !!h && Number.isFinite(h.t) && Number.isFinite(h.s) && h.s >= 50 && h.s <= 100 &&
+      Number.isFinite(h.p) && h.p * h.s >= 1000;
+  };
   window.drawWeather = function (id, ...rest) {
     const w = typeof weatherCache !== 'undefined' ? weatherCache.get(id)?.data : null;
     load();

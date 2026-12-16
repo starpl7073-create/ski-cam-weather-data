@@ -2184,6 +2184,9 @@ const krDetectors={
   yongpyong:[318,100],alpensia:[318,100],high1:[674],welli:[338],
   o2:[216],muju:[314,735],oak:[547]
 };
+// Myeonon (AWS 660) supplies positive evidence only. Keep Phoenix's other weather paths intact.
+const krSnowDetectors={...krDetectors,phoenix:[660]};
+let krSnowHour=null;
 let krMinute=null,krNext=0,krLoading=false;
 // Operator-supplied resort reports affect the current card and its filters only.
 // Use the observation minute in KST, never the fetch time or the deployment time.
@@ -2251,7 +2254,7 @@ function krCurrent(id,item){
     return {...item?.data,weather_code:71,krLabel,krBase,krInfo:mixed?krBase+' · '+time:time,krNote:time,
       _weather_source:undefined,krPartial:false};
   }
-  const w=item?.data, ids=krDetectors[id];
+  const w=item?.data, ids=krSnowDetectors[id];
   if(!w||!ids)return w;
   const age=Date.now()-krMinute?.at;
   const recent=age>=0&&age<=600000;
@@ -2261,6 +2264,19 @@ function krCurrent(id,item){
   const en=snowEyeLanguage.isEnglish();
   const stamp=recent?new Date(krMinute.at+9*3600000).toISOString().slice(11,16)+' KST':'';
   const source=(en?'Nearby KMA AWS ':'인근 기상청 AWS ')+ids.join('/')+' '+stamp;
+  // A detector supplies occurrence, the current forecast hour supplies phase.
+  // Return a view only: the next dry sample must immediately remove this correction.
+  if(recent&&age<=300000&&flags.includes(true)&&!flags.includes(false)&&
+     [2,3,45,48].includes(w.weather_code)&&!w._weather_source&&!item.error&&!item.failedAt&&
+     Number.isFinite(w.temperature_2m)&&krSnowHour?.(id)){
+    const cacheAge=Date.now()-item.at;
+    const modelAge=Date.now()-Date.parse(w.time+':00+09:00');
+    if(cacheAge>=0&&cacheAge<weatherTTL&&modelAge>=0&&modelAge<weatherTTL){
+      return {...w,weather_code:71,krLabel:en?'Snow':'눈',krPartial:false,
+        krInfo:source+' · '+(en?'Snow forecast':'눈 예보')};
+    }
+  }
+  if(!krDetectors[id])return w;
   // An AWS detector does not distinguish precipitation type.
   // A fresh AWS table may lack every detector for a mountain. Keep only a
   // fresh, phase-adjusted snow forecast. Never count a missing gauge as dry.
@@ -2299,12 +2315,12 @@ async function refreshKrMinute(){
     const r=await fetch('/api/weather/kma-now',{cache:'no-store',signal:AbortSignal.timeout(9000)});
     if(r.ok){
       const next=await r.json();
-      if(Number.isFinite(next?.at)&&next.at<=Date.now()&&next.stations)krMinute=next;
+      if(Number.isFinite(next?.at)&&next.at<=Date.now()&&next.stations&&(!krMinute||next.at>=krMinute.at))krMinute=next;
     }
   }catch{}finally{
     krNext=Date.now()+55000;
     krLoading=false;
-    for(const id of Object.keys(krDetectors))if(weatherCache.has(id))drawWeather(id);
+    for(const id of Object.keys(krSnowDetectors))if(weatherCache.has(id))drawWeather(id);
     updatePrecipitationCounts(cardCandidates(document.getElementById('search').value.trim().toLowerCase()));
     if(precipFilter)updatePrecipitationList();
   }
@@ -4606,7 +4622,7 @@ function needsCurrentWeather(item,force,id){
   // krCurrent expires the snow forecast by its KST model time, which can
   // precede the fetch by nearly 15 min. Retry a delayed feed at 5 min
   // intervals for one model cycle, then use the normal refresh cadence.
-  if(!krDetectors[id]||age<300000)return false;
+  if(!krSnowDetectors[id]||age<300000)return false;
   const source=Date.parse(item.data?.time+':00+09:00');
   return now-source>=weatherTTL&&item.at-source<weatherTTL+900000;
 }
@@ -4618,7 +4634,7 @@ async function updateWeatherCards(force=false){
       .filter(card=>{const bounds=card.getBoundingClientRect();return bounds.bottom>=-300&&bounds.top<=window.innerHeight+500})
       .map(card=>card.querySelector('[data-weather]').dataset.weather);
   if(precipFilter||document.getElementById('resort-card-hirafu')||document.getElementById('resort-card-niseko')||(forecastDialog.open&&usesHirafu(selectedForecastResort)))void refreshHirafu(force===true);
-  if(precipFilter||Object.keys(krDetectors).some(id=>document.getElementById('resort-card-'+id))){
+  if(precipFilter||Object.keys(krSnowDetectors).some(id=>document.getElementById('resort-card-'+id))){
     void refreshKrMinute();
     void refreshCurrentReports(force===true);
   }
@@ -6535,5 +6551,5 @@ if(snowAlertResort){
   jumpToRankedResort(snowAlertResort.id);
 }
 
-</script><script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js" defer></script><script src="/factory-phase.js?v=5"></script>
+</script><script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js" defer></script><script src="/factory-phase.js?v=6"></script>
 </body></html>
