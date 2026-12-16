@@ -4574,12 +4574,20 @@ const weatherHour=3600000;
 function resortHourStamp(now=Date.now()){
   return new Date(now+9*weatherHour).toISOString().slice(0,13)+':00';
 }
-function needsCurrentWeather(item,force){
+function needsCurrentWeather(item,force,id){
   if(!item||force===true)return true;
   const now=Date.now();
   if(item.error||item.failedAt)return force==='reconnect'||now-(item.failedAt||item.at)>=120000;
-  return Math.floor(item.at/weatherHour)!==Math.floor(now/weatherHour)||
-    now-item.at>=(item.data?._weather_source?300000:weatherTTL);
+  const age=now-item.at;
+  if(Math.floor(item.at/weatherHour)!==Math.floor(now/weatherHour))return true;
+  if(item.data?._weather_source)return age>=300000;
+  if(age>=weatherTTL)return true;
+  // krCurrent expires the snow forecast by its KST model time, which can
+  // precede the fetch by nearly 15 min. Retry a delayed feed at 5 min
+  // intervals for one model cycle, then use the normal refresh cadence.
+  if(!krDetectors[id]||age<300000)return false;
+  const source=Date.parse(item.data?.time+':00+09:00');
+  return now-source>=weatherTTL&&item.at-source<weatherTTL+900000;
 }
 async function updateWeatherCards(force=false){
   if(document.hidden||navigator.onLine===false)return;
@@ -4597,7 +4605,7 @@ async function updateWeatherCards(force=false){
   for(const id of ids){
     const item=weatherCache.get(id);
     if(item)drawWeather(id);
-    if((Date.now()>=currentWeatherRetryAt||precipFilter&&!currentPrecipitationWeather(id))&&needsCurrentWeather(item,force)&&!weatherPending.has(id)&&weatherCoords[id]){
+    if((Date.now()>=currentWeatherRetryAt||precipFilter&&!currentPrecipitationWeather(id))&&needsCurrentWeather(item,force,id)&&!weatherPending.has(id)&&weatherCoords[id]){
       weatherPending.add(id);
       stale.push(id);
     }

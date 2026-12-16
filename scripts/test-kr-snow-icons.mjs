@@ -47,3 +47,51 @@ test('operator reports take precedence only during the original half-hour',()=>{
  for(const offset of [-1,0,1799999,1800000,1860000])
   assert.equal(simulate({report,offset,flags:{216:false}}).weather_code,offset>=0&&offset<1800000?71:3);
 });
+
+const needsRefresh=new Function('id','item','clock','force',`
+ const Date=class extends globalThis.Date {static now(){return clock}};
+ const weatherHour=3600000,weatherTTL=1800000;
+ ${section('const krDetectors=','function applyCurrentReports(')}
+ ${section('function needsCurrentWeather(','async function updateWeatherCards(')}
+ return needsCurrentWeather(item,force,id);
+`);
+const atMinute=m=>Date.parse('2026-12-16T19:00:00+09:00')+60000*m;
+test('refresh when the 15-minute source reaches age 30, even after a late page load',()=>{
+ const item={at:atMinute(14),data:{time:'2026-12-16T19:00'}};
+ for(const id of ['o2','alpensia','yongpyong','high1','welli','oak','muju']){
+  assert.equal(needsRefresh(id,item,atMinute(30)-1),false);
+  assert.equal(needsRefresh(id,item,atMinute(30)),true);
+ }
+ for(const id of ['phoenix','hirafu']){
+  assert.equal(needsRefresh(id,item,atMinute(30)),false);
+  assert.equal(needsRefresh(id,item,atMinute(44)),true);
+ }
+});
+test('stale responses are throttled without overriding hourly, failure or backup policies',()=>{
+ const due=(at,m,extra={},force)=>needsRefresh('o2',{at:atMinute(at),data:{time:'2026-12-16T19:00'},...extra},atMinute(m),force);
+ assert.equal(due(30,34),false);
+ assert.equal(due(30,35),true);
+ assert.equal(due(40,45),true);
+ assert.equal(due(45,50),false);
+ assert.equal(due(59,60),true);
+ assert.equal(due(14,31,{failedAt:atMinute(30)}),false);
+ assert.equal(due(14,32,{failedAt:atMinute(30)}),true);
+ assert.equal(due(30,31,{},true),true);
+ assert.equal(due(30,31,{failedAt:atMinute(30)},'reconnect'),true);
+ assert.equal(due(0,5,{data:{_weather_source:'MET'}}),true);
+ assert.equal(due(14,30,{data:{time:'invalid'}}),false);
+ assert.equal(due(14,30,{data:{time:'2026-12-16T19:45'}}),false);
+});
+test('every start minute keeps a continuous fresh snow forecast with timely responses',()=>{
+ for(let start=0;start<60;start++){
+  let item;
+  for(let m=start;m<start+60;m++){
+   const clock=atMinute(m);
+   if(needsRefresh('o2',item,clock)){
+    const time=new Date(Math.floor(clock/900000)*900000+9*3600000).toISOString().slice(0,16);
+    item={at:clock,data:{time}};
+   }
+   assert.ok(clock-Date.parse(item.data.time+':00+09:00')<1800000,'start '+start+' minute '+m);
+  }
+ }
+});
