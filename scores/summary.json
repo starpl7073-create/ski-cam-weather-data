@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-16T14:37:04.451Z",
- "observedDays": 12,
+ "updated": "2026-12-16T15:07:12.142Z",
+ "observedDays": 13,
  "from": "2026-12-03",
- "to": "2026-12-15",
+ "to": "2026-12-16",
  "note": "Lead 1 = forecast for the next Japan day. Snowfall is AMeDAS 24 h snowfall (from snow-depth increase), so it reads low in settling snow. ratioObsToForecast > 1: forecast too low.",
  "byLead": {
   "1": {
-   "n": 960,
-   "maeCm": 0.8,
-   "totalForecastCm": 723,
-   "totalObservedCm": 844,
-   "ratioObsToForecast": 1.17,
+   "n": 1066,
+   "maeCm": 0.7,
+   "totalForecastCm": 725,
+   "totalObservedCm": 859,
+   "ratioObsToForecast": 1.19,
    "ge5cm": {
     "observed": 73,
     "hit": 26,
@@ -34,11 +34,11 @@
    }
   },
   "2": {
-   "n": 852,
-   "maeCm": 0.9,
-   "totalForecastCm": 709,
-   "totalObservedCm": 834,
-   "ratioObsToForecast": 1.18,
+   "n": 958,
+   "maeCm": 0.8,
+   "totalForecastCm": 713,
+   "totalObservedCm": 849,
+   "ratioObsToForecast": 1.19,
    "ge5cm": {
     "observed": 73,
     "hit": 27,
@@ -62,11 +62,11 @@
    }
   },
   "3": {
-   "n": 852,
-   "maeCm": 0.9,
-   "totalForecastCm": 600,
-   "totalObservedCm": 834,
-   "ratioObsToForecast": 1.39,
+   "n": 958,
+   "maeCm": 0.8,
+   "totalForecastCm": 601,
+   "totalObservedCm": 849,
+   "ratioObsToForecast": 1.41,
    "ge5cm": {
     "observed": 73,
     "hit": 18,
@@ -90,11 +90,11 @@
    }
   },
   "4-5": {
-   "n": 745,
-   "maeCm": 0.9,
-   "totalForecastCm": 501,
-   "totalObservedCm": 688,
-   "ratioObsToForecast": 1.37,
+   "n": 851,
+   "maeCm": 0.8,
+   "totalForecastCm": 502,
+   "totalObservedCm": 703,
+   "ratioObsToForecast": 1.4,
    "ge5cm": {
     "observed": 58,
     "hit": 12,
@@ -118,11 +118,11 @@
    }
   },
   "6-7": {
-   "n": 533,
-   "maeCm": 1,
+   "n": 639,
+   "maeCm": 0.8,
    "totalForecastCm": 201,
-   "totalObservedCm": 519,
-   "ratioObsToForecast": 2.59,
+   "totalObservedCm": 534,
+   "ratioObsToForecast": 2.66,
    "ge5cm": {
     "observed": 42,
     "hit": 3,
@@ -3094,8 +3094,8 @@
     "cmPerMm": 0.33
    },
    ">=3": {
-    "days": 291,
-    "precip": 5137,
+    "days": 292,
+    "precip": 5147,
     "obsSnow": 0,
     "fcSnow": 7,
     "cmPerMm": 0
@@ -3115,26 +3115,10 @@
     "cmPerMm": 0.02
    }
   },
-  "wetDays": 352,
-  "meanTempErrOnWetDays": 0.2,
+  "wetDays": 353,
+  "meanTempErrOnWetDays": 0.3,
   "meanTempErrWhileWet": 0.5,
   "rows": [
-   {
-    "date": "2026-12-12",
-    "sid": "54721",
-    "name": "Nou",
-    "precip": 15,
-    "tWet": 8.1,
-    "rh": 92,
-    "obsSnow": 0,
-    "cmPerMm": 0,
-    "fcSnow": 0,
-    "fcPrecip": 10.9,
-    "fcTemp": 7.1,
-    "tempErr": -1.2,
-    "fcTWet": 8,
-    "wetTempErr": -0.1
-   },
    {
     "date": "2026-12-12",
     "sid": "54816",
@@ -4069,6 +4053,22 @@
     "tempErr": 0.1,
     "fcTWet": 4.6,
     "wetTempErr": 0
+   },
+   {
+    "date": "2026-12-16",
+    "sid": "57317",
+    "name": "Obama",
+    "precip": 10,
+    "tWet": 8,
+    "rh": 96,
+    "obsSnow": 0,
+    "cmPerMm": 0,
+    "fcSnow": 0,
+    "fcPrecip": 3.2,
+    "fcTemp": 9.8,
+    "tempErr": 1.5,
+    "fcTWet": 9.5,
+    "wetTempErr": 1.5
    }
   ]
  },
@@ -4379,9 +4379,65 @@
   ],
   "mountainTemp": {
    "rule": "stations >= 800 m, forecast mean - observed mean, lead 1",
-   "stationDays": 32,
-   "meanErr": -0.4,
+   "stationDays": 40,
+   "meanErr": -0.3,
    "rows": [
+    {
+     "date": "2026-12-16",
+     "name": "Kaida Highlands",
+     "alt": 1130,
+     "obs": 0.7,
+     "fc": 1.8
+    },
+    {
+     "date": "2026-12-16",
+     "name": "Karuizawa",
+     "alt": 999,
+     "obs": 0.9,
+     "fc": 0.5
+    },
+    {
+     "date": "2026-12-16",
+     "name": "Sugadaira",
+     "alt": 1253,
+     "obs": -0.8,
+     "fc": -0.9
+    },
+    {
+     "date": "2026-12-16",
+     "name": "Kusatsu",
+     "alt": 1223,
+     "obs": -0.4,
+     "fc": -0.5
+    },
+    {
+     "date": "2026-12-16",
+     "name": "Oku-Nikko",
+     "alt": 1292,
+     "obs": -0.6,
+     "fc": -0.5
+    },
+    {
+     "date": "2026-12-16",
+     "name": "Dorobu",
+     "alt": 925,
+     "obs": 0.7,
+     "fc": 1.8
+    },
+    {
+     "date": "2026-12-16",
+     "name": "Hinoemata",
+     "alt": 973,
+     "obs": 1.1,
+     "fc": -0.3
+    },
+    {
+     "date": "2026-12-16",
+     "name": "Sukayu",
+     "alt": 890,
+     "obs": -4.9,
+     "fc": -6.5
+    },
     {
      "date": "2026-12-15",
      "name": "Kaida Highlands",
@@ -4535,62 +4591,6 @@
      "alt": 925,
      "obs": 0.6,
      "fc": 2.9
-    },
-    {
-     "date": "2026-12-13",
-     "name": "Hinoemata",
-     "alt": 973,
-     "obs": 1.3,
-     "fc": 0.5
-    },
-    {
-     "date": "2026-12-13",
-     "name": "Sukayu",
-     "alt": 890,
-     "obs": -4.4,
-     "fc": -5.2
-    },
-    {
-     "date": "2026-12-12",
-     "name": "Kaida Highlands",
-     "alt": 1130,
-     "obs": 3,
-     "fc": 3.4
-    },
-    {
-     "date": "2026-12-12",
-     "name": "Karuizawa",
-     "alt": 999,
-     "obs": 4.4,
-     "fc": 3.9
-    },
-    {
-     "date": "2026-12-12",
-     "name": "Sugadaira",
-     "alt": 1253,
-     "obs": 1.6,
-     "fc": 1.1
-    },
-    {
-     "date": "2026-12-12",
-     "name": "Kusatsu",
-     "alt": 1223,
-     "obs": 2.9,
-     "fc": 0.7
-    },
-    {
-     "date": "2026-12-12",
-     "name": "Oku-Nikko",
-     "alt": 1292,
-     "obs": 2.9,
-     "fc": 0.1
-    },
-    {
-     "date": "2026-12-12",
-     "name": "Dorobu",
-     "alt": 925,
-     "obs": 2.7,
-     "fc": 3.4
     }
    ]
   }
