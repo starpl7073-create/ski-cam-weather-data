@@ -992,7 +992,12 @@
    "country": "jp",
    "region": "기후·호쿠리쿠",
    "page": "https://siratori-k.jp/swp/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://x.com/shiratorikogen",
+    "https://www.facebook.com/shiratorikogen.ski",
+    "https://www.instagram.com/shiratorikogenswp"
+   ]
   },
   {
    "id": "gh_takaoka",
@@ -1318,7 +1323,10 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://jibuzaka.co.jp/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/jibuzaka_1111"
+   ]
   },
   {
    "id": "ng_kaidakogen",
@@ -1625,7 +1633,10 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.kumanoyu.co.jp/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/kumanoyu_ski_area"
+   ]
   },
   {
    "id": "ng_shiga_maruiike",

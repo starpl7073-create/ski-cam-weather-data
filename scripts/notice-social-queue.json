@@ -5,59 +5,9 @@
   "why": "공식 사이트 접속 실패(robots) 2회"
  },
  {
-  "id": "gh_nanto",
-  "since": "2026-12-16",
-  "why": "공식 사이트 접속 실패(robots), 홈에 겨울 공지 없음"
- },
- {
-  "id": "gh_unazuki",
-  "since": "2026-12-16",
-  "why": "공식 사이트 접속 실패(robots) 2회"
- },
- {
-  "id": "ng_mt_norikura",
-  "since": "2026-12-16",
-  "why": "공식 사이트 접속 실패(robots) 2회"
- },
- {
-  "id": "ng_nomugitoge",
-  "since": "2026-12-16",
-  "why": "공식 사이트 접속 실패(robots) 2회"
- },
- {
-  "id": "ng_pilatus",
-  "since": "2026-12-16",
-  "why": "공지 페이지 접속 실패(robots), 홈은 상태만"
- },
- {
-  "id": "ng_sanosaka",
-  "since": "2026-12-16",
-  "why": "공식 사이트 접속 실패(robots) 2회"
- },
- {
   "id": "gh_yamabiko",
   "since": "2026-12-16",
   "why": "시설 사이트 접속 실패(robots), 시 페이지에 공지 없음"
- },
- {
-  "id": "ng_kaidakogen",
-  "since": "2026-12-16",
-  "why": "공식 사이트 본문 비어 있음"
- },
- {
-  "id": "gh_iotani",
-  "since": "2026-12-16",
-  "why": "공식 사이트 못 찾음"
- },
- {
-  "id": "gh_snowpark",
-  "since": "2026-12-16",
-  "why": "공식 사이트 못 찾음"
- },
- {
-  "id": "gh_takaoka",
-  "since": "2026-12-16",
-  "why": "공식 사이트 못 찾음"
  },
  {
   "id": "ng_yomase",
@@ -126,6 +76,66 @@
  },
  {
   "id": "gh_fukui_izumi",
+  "since": "2026-12-17",
+  "why": "공식 사이트 못 찾음"
+ },
+ {
+  "id": "gh_nanto",
+  "since": "2026-12-17",
+  "why": "접속 실패(robots.txt)"
+ },
+ {
+  "id": "gh_unazuki",
+  "since": "2026-12-17",
+  "why": "접속 실패(robots.txt)"
+ },
+ {
+  "id": "gh_whitepia",
+  "since": "2026-12-17",
+  "why": "접속 실패(robots.txt)"
+ },
+ {
+  "id": "ng_heavens",
+  "since": "2026-12-17",
+  "why": "자바스크립트 전용, 본문 미확인"
+ },
+ {
+  "id": "ng_pilatus",
+  "since": "2026-12-17",
+  "why": "접속 실패·이번 시즌 공지 없음"
+ },
+ {
+  "id": "ng_sanosaka",
+  "since": "2026-12-17",
+  "why": "접속 실패(robots.txt)"
+ },
+ {
+  "id": "ng_mt_norikura",
+  "since": "2026-12-17",
+  "why": "접속 실패(robots.txt)"
+ },
+ {
+  "id": "ng_nomugitoge",
+  "since": "2026-12-17",
+  "why": "접속 실패(robots.txt)"
+ },
+ {
+  "id": "ng_kaidakogen",
+  "since": "2026-12-17",
+  "why": "공식 사이트 이미지뿐"
+ },
+ {
+  "id": "gh_iotani",
+  "since": "2026-12-17",
+  "why": "공식 사이트 못 찾음"
+ },
+ {
+  "id": "gh_snowpark",
+  "since": "2026-12-17",
+  "why": "공식 사이트 못 찾음"
+ },
+ {
+  "id": "gh_takaoka",
   "since": "2026-12-17",
   "why": "공식 사이트 못 찾음"
  }
