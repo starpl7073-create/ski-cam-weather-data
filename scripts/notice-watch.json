@@ -2545,7 +2545,7 @@
    "name": "오니코베",
    "country": "jp",
    "region": "도호쿠",
-   "page": "https://www.onikoube.com/green/info/",
+   "page": "https://www.onikoube.com/snow/",
    "batch": 4,
    "social": [
     "https://www.facebook.com/onikoubeski",
@@ -2595,7 +2595,8 @@
    "social": [
     "https://www.instagram.com/akita_tazawako_snow_resort",
     "https://twitter.com/tazawakoski",
-    "https://line.me/R/ti/p/@635xdazj"
+    "https://line.me/R/ti/p/@635xdazj",
+    "https://www.facebook.com/%E3%81%9F%E3%81%96%E3%82%8F%E6%B9%96%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4-230192727053953"
    ]
   },
   {
@@ -2624,7 +2625,12 @@
    "country": "jp",
    "region": "도호쿠",
    "page": "https://zaomountainresort.com/ski/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/zao_onsen",
+    "https://www.facebook.com/1673325826237829",
+    "https://twitter.com/jukkiikun"
+   ]
   },
   {
    "id": "annupuri",
@@ -2680,7 +2686,7 @@
    "name": "후라노 스키 리조트",
    "country": "jp",
    "region": "홋카이도",
-   "page": "https://www.princehotels.co.jp/ski/furano/winter/",
+   "page": "https://www.princehotels.co.jp/ski/furano/informations/",
    "batch": 4,
    "social": [
     "https://www.facebook.com/furanoskiarea",
@@ -2819,8 +2825,11 @@
    "name": "기타나가누마 스키장",
    "country": "jp",
    "region": "홋카이도",
-   "page": "https://www.maoi-net.jp/kosodate_kyoiku/sports/sportsshisetsu/northski.html",
-   "batch": 4
+   "page": "https://ski-kitanaganuma.com/",
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/kitanaganuma_ski"
+   ]
   },
   {
    "id": "hk_kokusetsu_miinamifurano_ski_area",
@@ -2911,7 +2920,8 @@
    "batch": 4,
    "social": [
     "https://twitter.com/snowcruiseonze",
-    "https://www.instagram.com/snowcruiseonze"
+    "https://www.instagram.com/snowcruiseonze",
+    "https://www.facebook.com/%E3%82%AA%E3%83%BC%E3%83%B3%E3%82%BA-320711204616898"
    ]
   },
   {
@@ -3099,7 +3109,8 @@
    "batch": 4,
    "social": [
     "https://twitter.com/sahororesort",
-    "https://www.instagram.com/tokachi_sahoro_resort_official"
+    "https://www.instagram.com/tokachi_sahoro_resort_official",
+    "https://www.facebook.com/pages/%E3%82%B5%E3%83%9B%E3%83%AD%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88/127748797337702"
    ]
   },
   {
