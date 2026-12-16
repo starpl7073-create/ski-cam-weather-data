@@ -1644,7 +1644,10 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
-   "batch": 3
+   "batch": 3,
+   "social": [
+    "https://www.facebook.com/ShigaKogen.Ski"
+   ]
   },
   {
    "id": "ng_shiga_nishidate",
@@ -1652,7 +1655,10 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
-   "batch": 3
+   "batch": 3,
+   "social": [
+    "https://www.facebook.com/ShigaKogen.Ski"
+   ]
   },
   {
    "id": "ng_shiga_okushiga",
@@ -1686,7 +1692,10 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
-   "batch": 3
+   "batch": 3,
+   "social": [
+    "https://www.facebook.com/ShigaKogen.Ski"
+   ]
   },
   {
    "id": "ng_shiga_takamagahara",
@@ -1694,7 +1703,10 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
-   "batch": 3
+   "batch": 3,
+   "social": [
+    "https://www.facebook.com/ShigaKogen.Ski"
+   ]
   },
   {
    "id": "ng_shiga_terakoya",
@@ -1702,7 +1714,10 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
-   "batch": 3
+   "batch": 3,
+   "social": [
+    "https://www.facebook.com/ShigaKogen.Ski"
+   ]
   },
   {
    "id": "ng_shiga_yakebitai",
@@ -1796,7 +1811,7 @@
    "name": "토가리 온천",
    "country": "jp",
    "region": "나가노",
-   "page": "https://togari.jp/",
+   "page": "https://togari.jp/winter/",
    "batch": 3,
    "social": [
     "https://www.instagram.com/togarionsen.snow",
@@ -1810,7 +1825,10 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.x-jam.jp/",
-   "batch": 3
+   "batch": 3,
+   "social": [
+    "https://www.instagram.com/xjam_takaifuji"
+   ]
   },
   {
    "id": "ng_yabuhara",
@@ -1829,8 +1847,11 @@
    "name": "요마세 온천",
    "country": "jp",
    "region": "나가노",
-   "page": "https://www.yomase.co.jp/",
-   "batch": 3
+   "page": "https://x-jam.jp/liftpass/",
+   "batch": 3,
+   "social": [
+    "https://www.instagram.com/yomase_takaifuji_official.jp"
+   ]
   },
   {
    "id": "ng_yunomaru",
@@ -1927,7 +1948,8 @@
    "page": "https://www.yukidaruma-kogen.com/winter.html",
    "batch": 3,
    "social": [
-    "https://www.instagram.com/cupidvalley"
+    "https://www.instagram.com/cupidvalley",
+    "https://www.facebook.com/%E3%82%AD%E3%83%A5%E3%83%BC%E3%83%94%E3%83%83%E3%83%88%E3%83%90%E3%83%AC%E3%82%A4-255584614476574"
    ]
   },
   {
@@ -2085,7 +2107,8 @@
    "social": [
     "https://www.instagram.com/maikosnowresort",
     "https://www.facebook.com/maikosnowresort",
-    "https://twitter.com/maiko_snow"
+    "https://twitter.com/maiko_snow",
+    "https://line.me/R/ti/p/%40nyf8261r"
    ]
   },
   {
@@ -2114,7 +2137,10 @@
    "country": "jp",
    "region": "니가타",
    "page": "https://www.town.aga.niigata.jp/kanko_rekishi/mikawa_onsenski/index.html",
-   "batch": 3
+   "batch": 3,
+   "social": [
+    "https://www.facebook.com/%E4%B8%89%E5%B7%9D%E6%B8%A9%E6%B3%89%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4-777303852342116"
+   ]
   },
   {
    "id": "ni_muica",
@@ -2191,7 +2217,7 @@
    "name": "큐카무라 묘코 룬룬",
    "country": "jp",
    "region": "니가타",
-   "page": "https://qkamura.or.jp/myoukou/ski/index.asp",
+   "page": "https://www.qkamura.or.jp/myoukou/ski/",
    "batch": 3
   },
   {
@@ -2292,8 +2318,7 @@
    "country": "jp",
    "region": "니가타",
    "page": "https://yakushi-ski.com/",
-   "batch": 3,
-   "social": []
+   "batch": 3
   },
   {
    "id": "ni_yuzawa_kogen",
@@ -2304,7 +2329,8 @@
    "batch": 3,
    "social": [
     "https://www.instagram.com/yuzawakogen",
-    "https://twitter.com/yuzawakogen"
+    "https://twitter.com/yuzawakogen",
+    "https://www.facebook.com/%E6%B9%AF%E6%B2%A2%E9%AB%98%E5%8E%9F%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4-255210167826453"
    ]
   },
   {
@@ -2316,7 +2342,8 @@
    "batch": 3,
    "social": [
     "https://www.facebook.com/yuzawanakazato",
-    "https://twitter.com/yuzawa_nakazato"
+    "https://twitter.com/yuzawa_nakazato",
+    "https://line.me/R/ti/p/kRQsOszscd"
    ]
   },
   {
@@ -2324,7 +2351,7 @@
    "name": "유자와 파크",
    "country": "jp",
    "region": "니가타",
-   "page": "https://www.park-resort.com/ski/",
+   "page": "https://park-resort.com/ski/",
    "batch": 3,
    "social": [
     "https://www.instagram.com/yuzawapark_ski",
@@ -2336,8 +2363,11 @@
    "name": "아미하리 온천",
    "country": "jp",
    "region": "도호쿠",
-   "page": "https://qkamura.or.jp/iwate/ski/",
-   "batch": 3
+   "page": "https://www.qkamura.or.jp/iwate/ski/",
+   "batch": 3,
+   "social": [
+    "https://www.instagram.com/shizukuishi.3ski"
+   ]
   },
   {
    "id": "aomori_spring",
@@ -2361,7 +2391,9 @@
    "batch": 3,
    "social": [
     "https://www.facebook.com/AppiResort",
-    "https://www.instagram.com/appi_resort"
+    "https://www.instagram.com/appi_resort",
+    "https://www.instagram.com/appi_snow",
+    "https://twitter.com/appi__snow"
    ]
   },
   {
@@ -2373,7 +2405,8 @@
    "batch": 3,
    "social": [
     "https://www.instagram.com/eboshiresort",
-    "https://x.com/eboshiresort"
+    "https://x.com/eboshiresort",
+    "https://www.facebook.com/people/%E3%81%BF%E3%82%84%E3%81%8E%E8%94%B5%E7%8E%8B%E3%81%88%E3%81%BC%E3%81%97%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88/100047632945133"
    ]
   },
   {
@@ -2406,7 +2439,8 @@
    "batch": 3,
    "social": [
     "https://x.com/grandeco",
-    "https://www.instagram.com/enresort.grandeco"
+    "https://www.instagram.com/enresort.grandeco",
+    "https://www.facebook.com/En-Resort-Grandeco-125932050405440"
    ]
   },
   {
@@ -2419,7 +2453,8 @@
    "social": [
     "https://x.com/hachiresort",
     "https://www.instagram.com/hachimantai_resort",
-    "https://page.line.me/862lzton"
+    "https://page.line.me/862lzton",
+    "https://www.facebook.com/people/%E5%85%AB%E5%B9%A1%E5%B9%B3%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88/100059522389378"
    ]
   },
   {
@@ -2451,11 +2486,12 @@
    "name": "주네스 구리코마",
    "country": "jp",
    "region": "도호쿠",
-   "page": "https://jeunesse-ski.com/",
+   "page": "https://www.jeunesse-ski.com/",
    "batch": 3,
    "social": [
     "https://x.com/jeunesse_resort",
-    "https://www.instagram.com/ak_resort_jeunesse"
+    "https://www.instagram.com/ak_resort_jeunesse",
+    "https://www.facebook.com/%E3%82%B8%E3%83%A5%E3%83%8D%E3%82%B9%E6%A0%97%E9%A7%92%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4-545411225603158"
    ]
   },
   {
