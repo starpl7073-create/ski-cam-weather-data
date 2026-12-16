@@ -649,6 +649,8 @@ body:has(.resort-map-dialog[open]){overflow:hidden}
 #grid .resort-summary{display:none}
 #grid.resort-list-mode{grid-template-columns:minmax(0,1fr);gap:6px}
 #grid.resort-list-mode .resort-summary{display:grid;grid-template-columns:minmax(0,1fr) 16px 3.5ch 7.5ch 12px;align-items:center;gap:8px;min-height:44px;width:100%;padding:6px 11px;border:0;border-radius:0;background:#0c2a47;color:#e8f5ff;font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+#grid.resort-list-mode :is(#resort-card-hirafu,#resort-card-niseko) .resort-summary{grid-template-columns:minmax(0,1fr) 16px minmax(3.5ch,max-content) 7.5ch 12px}
+#grid.resort-list-mode :is(#resort-card-hirafu,#resort-card-niseko) .resort-summary-temp{white-space:nowrap}
 .resort-summary-name{text-align:left;font-weight:700;overflow-wrap:anywhere}
 .resort-operation{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;padding:4px 8px;font-size:11px}
 @container (max-width:319px){
@@ -2231,8 +2233,60 @@ async function refreshKrMinute(){
     if(precipFilter)updatePrecipitationList();
   }
 }
-function currentPrecipitationWeather(id){
+// Niseko's overview already uses Grand Hirafu for its official resort report.
+// Other resorts on the mountain have separate observations.
+const usesHirafu=id=>id==='hirafu'||id==='niseko';
+const hirafuSource='니세코 그랑 히라후 공식';
+let hirafuSample=null,hirafuPending=null,hirafuNext=0,hirafuTimer=0;
+function hirafuLive(){
+  const age=Date.now()-hirafuSample?.fetchedAt;
+  return age>=0&&age<300000?hirafuSample.live:null;
+}
+function currentItem(id){
   const item=weatherCache.get(id);
+  const live=usesHirafu(id)&&hirafuLive();
+  if(!live)return item;
+  // Read through the official base report without writing it into the model cache.
+  const h=new Date(Date.now()+9*3600000).getUTCHours();
+  return {at:hirafuSample.fetchedAt,data:{...live.base,is_day:item?.data?.is_day??Number(h>=7&&h<16),
+    _hirafu:true,_weather_source:hirafuSource}};
+}
+function redrawHirafu(){
+  for(const id of ['hirafu','niseko'])drawWeather(id);
+  updatePrecipitationCounts(cardCandidates(document.getElementById('search').value.trim().toLowerCase()));
+  if(precipFilter)updatePrecipitationList();
+  if(forecastDialog.open&&usesHirafu(selectedForecastResort))void showResortWeather(selectedForecastResort);
+}
+function refreshHirafu(force=false){
+  if(hirafuPending)return hirafuPending;
+  if(!force&&Date.now()<hirafuNext)return;
+  hirafuPending=(async()=>{
+    let next=null;
+    try{
+      const r=await fetch('/api/weather/hirafu-now',{cache:'no-store',signal:AbortSignal.timeout(9000)});
+      if(!r.ok)throw Error();
+      const data=await r.json();
+      const valid=p=>p&&Number.isFinite(p.temperature_2m)&&[0,2,3,61,68,71].includes(p.weather_code)
+        &&(p.wind_speed_10m===null||Number.isFinite(p.wind_speed_10m));
+      if(valid(data?.live?.base)&&valid(data.live.top)&&Number.isFinite(data.firstSeen)
+        &&Number.isFinite(data.fetchedAt)&&data.firstSeen<=data.fetchedAt)next=data;
+    }catch{}
+    clearTimeout(hirafuTimer);
+    hirafuSample=next;
+    const live=hirafuLive();
+    hirafuNext=Date.now()+(live?115000:45000);
+    if(live){
+      const end=next.fetchedAt+300000;
+      hirafuNext=Math.min(hirafuNext,end);
+      hirafuTimer=setTimeout(()=>{hirafuSample=null;hirafuNext=0;redrawHirafu()},end-Date.now());
+    }
+    hirafuPending=null;
+    redrawHirafu();
+  })();
+  return hirafuPending;
+}
+function currentPrecipitationWeather(id){
+  const item=currentItem(id);
   if(!Number.isFinite(item?.data?.weather_code)||Date.now()-item.at>=weatherTTL)return null;
   return krCurrent(id,item);
 }
@@ -4376,7 +4430,7 @@ function weatherScene(code,isDay,wind){
   return '';
 }
 function drawWeather(id){
-  const item=weatherCache.get(id);
+  const item=currentItem(id);
   const shown=krCurrent(id,item);
   document.querySelectorAll('[data-weather="'+id+'"]').forEach(el=>{
     const tempLabel=el.closest('.card')?.querySelector('.resort-summary-temp');
@@ -4385,7 +4439,7 @@ function drawWeather(id){
     if(tempLabel){
       tempLabel.title=previousLabel;
       const temperature=item?.data?.temperature_2m;
-      tempLabel.textContent=Number.isFinite(temperature)?Math.round(temperature)+'°':'—';
+      tempLabel.textContent=Number.isFinite(temperature)?(item.data._hirafu?temperature:Math.round(temperature))+'°':'—';
     }
     const summaryIcon=el.closest('.card')?.querySelector('.resort-summary-weather');
     if(summaryIcon){
@@ -4403,14 +4457,14 @@ function drawWeather(id){
       el.title='현재 기온 자료가 없어 16일 예보로 이동할 수 있습니다';
       return;
     }
-    const temp=Math.round(w.temperature_2m);
+    const temp=w._hirafu?w.temperature_2m:Math.round(w.temperature_2m);
     const wind=Number.isFinite(w.wind_speed_10m)?Math.round(w.wind_speed_10m):null;
     const label=w.krLabel||(Number.isFinite(w.weather_code)?weatherLabel(w.weather_code):'자료 부족');
     const scene=weatherScene(w.weather_code,w.is_day,w.wind_speed_10m);
     if(scene)el.dataset.weatherScene=scene;
     if(scene==='snow'&&isStrongWind(w.wind_speed_10m))el.dataset.snowWind='true';
     const appReading=(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)&&!desktopToolbar.matches;
-    el.innerHTML='<div class="weather-primary'+(appReading?' app-weather-reading':'')+'"><span class="weather-temp">'+temp+'<span class="weather-degree">°</span></span><span class="weather-detail"'+(label==='비'?' data-rain':'')+'>'+label+'</span></div><div class="weather-wind">'+(isStrongWind(w.wind_speed_10m)?'<span aria-hidden="true">💨 </span>강풍 ':'바람 ')+(wind===null?'자료 없음':wind+' m/s')+'</div>'+(w._weather_source==='MET Norway 대체 예보'?'<div style="font-size:9px;opacity:.75">MET Norway 대체 예보</div>':'')+(w.krNote?'<small style="font-size:10px;line-height:1.3;white-space:normal">'+w.krNote+'</small>':'')+(previousLabel?'<small class="weather-wind">'+previousLabel+'</small>':'');
+    el.innerHTML='<div class="weather-primary'+(appReading?' app-weather-reading':'')+'"><span class="weather-temp">'+temp+'<span class="weather-degree">°</span></span><span class="weather-detail"'+(label==='비'?' data-rain':'')+'>'+label+'</span></div><div class="weather-wind">'+(isStrongWind(w.wind_speed_10m)?'<span aria-hidden="true">💨 </span>강풍 ':'바람 ')+(wind===null?'자료 없음':wind+' m/s')+'</div>'+(w._weather_source==='MET Norway 대체 예보'?'<div style="font-size:9px;opacity:.75">MET Norway 대체 예보</div>':'')+(w._hirafu&&id==='niseko'?'<small class="weather-wind" style="white-space:normal;font-size:10px;max-width:95px">'+hirafuSource+' 기준</small>':'')+(w.krNote?'<small style="font-size:10px;line-height:1.3;white-space:normal">'+w.krNote+'</small>':'')+(previousLabel?'<small class="weather-wind">'+previousLabel+'</small>':'');
     el.title=(w.krInfo?w.krInfo+' · ':'')+(w._weather_source?'현재 날씨 출처: '+w._weather_source+' · ':'')+'눌러서 16일 날씨 보기 · 현재 '+temp+'°C · 풍속 '+(wind===null?'자료 없음':wind+' m/s');
   });
 }
@@ -4451,6 +4505,7 @@ async function updateWeatherCards(force=false){
     :Array.from(document.querySelectorAll('[data-weather]'),el=>el.closest('.card'))
       .filter(card=>{const bounds=card.getBoundingClientRect();return bounds.bottom>=-300&&bounds.top<=window.innerHeight+500})
       .map(card=>card.querySelector('[data-weather]').dataset.weather);
+  if(precipFilter||document.getElementById('resort-card-hirafu')||document.getElementById('resort-card-niseko')||(forecastDialog.open&&usesHirafu(selectedForecastResort)))void refreshHirafu(force===true);
   if(precipFilter||Object.keys(krDetectors).some(id=>document.getElementById('resort-card-'+id)))void refreshKrMinute();
   const stale=[];
   for(const id of ids){
@@ -5479,7 +5534,8 @@ function renderResortWeather(entry){
     +'<div class="obs-meta">'+obsEscape(entry.name)+' 공식 홈페이지 기준</div>'
     +'<div class="obs-links"><a href="'+obsEscape(entry.source_url)+'" target="_blank" rel="noopener noreferrer">'+obsEscape(entry.name)+' 공식 홈페이지 ↗</a></div>';
 }
-function renderJpResortWeather(entry){
+function renderJpResortWeather(entry,snowOnly=false){
+  if(snowOnly)entry={...entry,weather:null,temperature_c:null,top_temperature_c:null,wind:null};
   const reported=Date.parse((entry.reported_at||'').replace(' ','T')+':00+09:00');
   const fetched=Date.parse(entry.fetched_at_jst);
   const stale=entry.status==='stale'||!Number.isFinite(fetched)||Date.now()-fetched>6*3600000;
@@ -5495,25 +5551,43 @@ function renderJpResortWeather(entry){
   if(entry.wind)cell('바람',obsEscape(entry.wind));
   const head=hasTemp?obsNumber(entry.temperature_c,'°C',1):obsEscape(entry.weather||'—');
   const sub=hasTemp?(typeof entry.top_temperature_c==='number'?'하단 기온':'기온'):'날씨';
-  return '<div class="obs-depth"><b>'+head+'</b><span>'+sub+'</span></div>'
+  if(snowOnly&&!cells.length)return '';
+  return (snowOnly?'':'<div class="obs-depth"><b>'+head+'</b><span>'+sub+'</span></div>')
     +(cells.length?'<div class="obs-grid">'+cells.join('')+'</div>':'')
     +'<div class="obs-meta">'+(entry.reported_at?obsEscape(entry.reported_at.slice(5).replace('-','/'))+' JST 게시':'')+'</div>'
     +(old?'<div class="obs-warn">⚠ 스키장이 하루 넘게 갱신하지 않은 값이에요.</div>':stale?'<div class="obs-warn">⚠ 최근 갱신에 실패해 이전 값을 보여 주고 있어요.</div>':'')
     +'<div class="obs-meta">'+obsEscape(entry.source_name||'스키장 공식')+' 기준</div>'
     +'<div class="obs-links"><a href="'+obsEscape(entry.source_url)+'" target="_blank" rel="noopener noreferrer">공식 날씨 페이지 ↗</a></div>';
 }
+function renderHirafuLive(live){
+  const {base,top}=live;
+  const point=(label,p)=>'<div><small>'+label+'</small><strong>'+obsNumber(p.temperature_2m,'°C',1)+' · '+weatherLabel(p.weather_code)+'</strong></div>';
+  return '<div class="obs-grid">'+point('하단 기온',base)+point('정상 기온',top)+'</div>'
+    +'<div class="obs-links"><a href="https://en.grand-hirafu.jp/snow/" target="_blank" rel="noopener noreferrer">'+hirafuSource+' ↗</a></div>';
+}
 async function showResortWeather(id){
   resortWeatherPanel.hidden=true;resortWeatherBody.innerHTML='';
   const resort=resorts.find(item=>item.id===id);
   if(!resort||!['kr','jp'].includes(resort.country))return;
   const jp=resort.country==='jp';
+  const hirafu=usesHirafu(id);
+  if(hirafu)void refreshHirafu();
+  const paint=entry=>{
+    if(selectedForecastResort!==id||!forecastDialog.open)return;
+    const live=hirafu&&hirafuLive();
+    // Keep the timestamp and freshness warnings inside the separate snow report.
+    let html=live?renderHirafuLive(live):'';
+    if(entry&&['ok','stale'].includes(entry.status)){
+      html+=jp?renderJpResortWeather(entry,!!live):renderResortWeather(entry);
+    }
+    resortWeatherBody.innerHTML=html;
+    resortWeatherPanel.hidden=!html;
+    if(html)snowEyeLanguage.translateTree(resortWeatherPanel);
+  };
+  if(hirafu)paint();
   try{
     const data=await loadSnow(jp?'jpWeather':'resortWeather');
-    const entry=data.resorts?.[id];
-    if(selectedForecastResort!==id||!forecastDialog.open||!entry||!['ok','stale'].includes(entry.status))return;
-    resortWeatherBody.innerHTML=jp?renderJpResortWeather(entry):renderResortWeather(entry);
-    resortWeatherPanel.hidden=false;
-    snowEyeLanguage.translateTree(resortWeatherPanel);
+    paint(data.resorts?.[id]);
   }catch{}
 }
 
