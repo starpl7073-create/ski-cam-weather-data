@@ -2985,6 +2985,14 @@ const locationWebcams={
   ].map(([ko,en,channel])=>[ko,en,'http://www.mdysresort.com/guide/webcam_popup_jh.asp?cam_num='+channel])
 };
 const youtubeWebcams={alpensia:'mNElgJ0XYTU'}; // Dec 14: kE62d_yM-t8 deleted; the official page's live (4 slope cameras)
+// Keep High1 reachable in mobile webviews that ignore new-window links.
+function high1SameTab(id){
+  return id==='high1' && matchMedia('(pointer: coarse), (max-width: 767px)').matches;
+}
+function rememberHigh1Menu(event){
+  if(event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+  if(!location.hash)history.replaceState(history.state,'','#high1-webcams');
+}
 function showLocationCameras(id,entries=locationWebcams[id],domestic=false){
   const english=snowEyeLanguage.isEnglish();
   const panel=document.getElementById('locationCameras');
@@ -2995,7 +3003,8 @@ function showLocationCameras(id,entries=locationWebcams[id],domestic=false){
     const link=document.createElement('a');
     link.textContent=english?en:ko;
     link.href=url;
-    link.target='_blank';
+    link.target=high1SameTab(id)?'_self':'_blank';
+    if(link.target==='_self')link.addEventListener('click',rememberHigh1Menu);
     link.rel='noopener noreferrer';
     return link;
   });
@@ -3067,6 +3076,9 @@ function showWebcamGallery(r,cameras,official=webcamLink(r)){
 // YouTube cameras share the current gallery UI and official source link.
 function openYoutubeCams(r,cams){showWebcamGallery(r,cams,webcamLink(r))}
 function openViewer(id, fromHash=false){const r=resorts.find(x=>x.id===id);if(!r||!webcamLink(r))return;
+const officialLink=document.getElementById('viewerExternal');
+officialLink.target=high1SameTab(id)?'_self':'_blank';
+officialLink.onclick=high1SameTab(id)?rememberHigh1Menu:null;
 const lang=snowEyeLanguage.isEnglish()?'en':'ko';
 const official=webcamLink(r);
 const gallery=resortCameraGallery[id]||[];
@@ -3114,6 +3126,10 @@ if(r.country==='kr' && id!=='yongpyong' && Object.hasOwn(domesticCameras,id)){
     return;
   }
   showLocationCameras(id, entries, true);
+  if (id==='high1') {
+    officialLink.href=resort.official;
+    officialLink.hidden=false;
+  }
   if (external) {
     const hint = document.getElementById('locationCameraHint');
     hint.textContent = resort.hint[lang];
@@ -6536,6 +6552,11 @@ const snowAlertResortId=new URLSearchParams(location.search).get('snowAlertResor
 import('/snow-alert-settings.js?v=2').then(({connectSnowAlertSettings})=>{
   connectSnowAlertSettings(favorites,document.querySelector('.weather-refresh-info'));
 }).catch(()=>{});
+// A history restore may reuse the open dialog without running DOMContentLoaded.
+window.addEventListener('pageshow',event=>{
+  if(event.persisted && viewer.open && location.hash==='#high1-webcams')
+    history.replaceState(history.state,'',location.pathname+location.search);
+});
 const cameraMenuResort=/^#([a-z0-9_]+)-webcams$/.exec(location.hash)?.[1];
 if(cameraMenuResort){
   document.addEventListener('DOMContentLoaded',async()=>{
