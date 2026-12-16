@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T15:36:41.560Z",
+ "updated": "2026-12-16T16:06:50.317Z",
  "observedDays": 13,
  "from": "2026-12-03",
  "to": "2026-12-16",
@@ -2577,6 +2577,13 @@
     "fell": 27.2,
     "precipObs": 25,
     "precipFc": 17
+   },
+   {
+    "at": "2026-12-17 08:00",
+    "obs": 0,
+    "fc": 6.5,
+    "kind": "kma_depth",
+    "wet": true
    }
   ],
   "high1": [
@@ -2656,6 +2663,13 @@
     "fell": 0,
     "precipObs": 0,
     "precipFc": 0.5
+   },
+   {
+    "at": "2026-12-17 08:00",
+    "obs": 0.9,
+    "fc": 1.5,
+    "kind": "kma_depth",
+    "wet": true
    }
   ],
   "jisan": [
@@ -2736,6 +2750,13 @@
     "fell": 0,
     "precipObs": 0.1,
     "precipFc": 0.5
+   },
+   {
+    "at": "2026-12-17 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth",
+    "wet": true
    }
   ],
   "o2": [
@@ -2815,6 +2836,13 @@
     "fell": 0,
     "precipObs": 0,
     "precipFc": 0.8
+   },
+   {
+    "at": "2026-12-17 08:00",
+    "obs": 0.9,
+    "fc": 0.6,
+    "kind": "kma_depth",
+    "wet": true
    }
   ],
   "oak": [
@@ -2895,6 +2923,13 @@
     "fell": 0,
     "precipObs": 0,
     "precipFc": 0.3
+   },
+   {
+    "at": "2026-12-17 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth",
+    "wet": true
    }
   ],
   "yongpyong": [
@@ -2962,6 +2997,13 @@
     "fell": 27.2,
     "precipObs": 25,
     "precipFc": 16.6
+   },
+   {
+    "at": "2026-12-17 08:00",
+    "obs": 0,
+    "fc": 6.1,
+    "kind": "kma_depth",
+    "wet": true
    }
   ]
  },
@@ -4105,6 +4147,20 @@
    }
   ],
   "misses": [
+   {
+    "id": "yongpyong",
+    "at": "2026-12-17 08:00",
+    "obs": 0,
+    "fc": 6.1,
+    "kind": "kma_depth"
+   },
+   {
+    "id": "alpensia",
+    "at": "2026-12-17 08:00",
+    "obs": 0,
+    "fc": 6.5,
+    "kind": "kma_depth"
+   },
    {
     "id": "ng_shiga_kumanoyu",
     "at": "2026-12-16 08:00",
