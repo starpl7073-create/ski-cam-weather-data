@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T17:37:33.995Z",
+ "updated": "2026-12-16T18:07:54.096Z",
  "observedDays": 13,
  "from": "2026-12-03",
  "to": "2026-12-16",
@@ -2673,8 +2673,8 @@
     "fc": 1.5,
     "kind": "kma_depth",
     "wet": true,
-    "fell": 1.7,
-    "precipObs": 5.6,
+    "fell": 2.3,
+    "precipObs": 6.9,
     "precipFc": 11.9
    }
   ],
@@ -2764,7 +2764,7 @@
     "kind": "kma_depth",
     "wet": true,
     "fell": 0,
-    "precipObs": 10.5,
+    "precipObs": 13.1,
     "precipFc": 16.8
    }
   ],
@@ -2852,8 +2852,8 @@
     "fc": 0.6,
     "kind": "kma_depth",
     "wet": true,
-    "fell": 1.7,
-    "precipObs": 5.6,
+    "fell": 2.3,
+    "precipObs": 6.9,
     "precipFc": 13.6
    }
   ],
@@ -2943,7 +2943,7 @@
     "kind": "kma_depth",
     "wet": true,
     "fell": 0,
-    "precipObs": 3.6,
+    "precipObs": 4.8,
     "precipFc": 13.1
    }
   ],
