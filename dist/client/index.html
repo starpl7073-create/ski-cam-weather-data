@@ -4664,6 +4664,7 @@ window.snowEyeDialogScroll.bind(forecastDialog);
 /* Detailed forecast cache */
 const detailedForecastMaxAge=6*60*60*1000;
 const detailedForecastPending=new Map();
+const skyRefreshAttempted=new WeakSet();
 function validDetailedForecastData(data){
   const daily=data?.daily,times=daily?.time;
   return Array.isArray(times)&&times.length>0&&times.length<=16&&times[0]===snowForecastDate()&&
@@ -4690,7 +4691,7 @@ function restoreDetailedForecasts(source){
 }
 function saveDetailedForecast(source,cache,key,data){
   if(!validDetailedForecastData(data))throw Error('invalid daily forecast');
-  cache.set(key,{data,at:Date.now(),coord:weatherCoords[key.split(':')[0]]});
+  cache.set(key,{data,at:Date.now(),coord:weatherCoords[key.split(':')[0]],skyVersion:2});
   for(const [entryKey] of cache)detailedForecastEntry(cache,entryKey);
   const entries=[...cache].sort((a,b)=>a[1].at-b[1].at).slice(-24);
   try{localStorage.setItem('snow-eye-detailed-'+source+'-v1',JSON.stringify(entries))}catch{}
@@ -4791,19 +4792,19 @@ function inlineHourlyRender(){
   }else{
     const cfg=elevGridConfig(id),lv=cfg.levels.find(l=>l.key===activeLocalElevation);
     info.textContent=({base:'하단',mid:'중단',top:'상단'}[activeLocalElevation]||'')+' · 해발 '+lv.m+'m · 왼쪽 하단·중단·상단과 같이 바뀌어요';
-    const h=own.hourly,nowH=date===today?new Date(Date.now()+9*3600e3).getUTCHours():-1;
+    const h=own.hourly,complete=completeHourlyAmounts(h),nowH=date===today?new Date(Date.now()+9*3600e3).getUTCHours():-1;
     let snowSum=0,rainSum=0;
     const rows=h.time.map((t,i)=>{
-      const hr=Number(t.slice(11,13)),sn=h.snowfall[i]||0,rn=h.rain[i]||0,code=h.weather_code[i];snowSum+=sn;rainSum+=rn;
+      const hr=Number(t.slice(11,13)),sn=h.snowfall[i],rn=h.rain[i],code=h.weather_code[i];if(complete){snowSum+=sn;rainSum+=rn}
       const kind=hourlySymbol(code,h.is_day[i]);
       return '<tr data-hour="'+t.slice(11,16)+'"'+(hr===nowH?' class="now"':'')+'><td>'+String(hr).padStart(2,'0')+'시 '+kind+'</td><td>'+(Number.isFinite(h.temperature_2m[i])?h.temperature_2m[i].toFixed(1)+'°':'—')+'</td>'+
-        '<td class="ih-snow'+(sn<0.05?' zero':'')+'">'+sn.toFixed(1)+'</td><td class="ih-rain'+(code===68?' sleet':'')+(rn<0.05?' zero':'')+'">'+rn.toFixed(1)+'</td>'+
+        '<td class="ih-snow'+(sn<0.05?' zero':'')+'">'+(Number.isFinite(sn)?sn.toFixed(1):'—')+'</td><td class="ih-rain'+(code===68?' sleet':'')+(rn<0.05?' zero':'')+'">'+(Number.isFinite(rn)?rn.toFixed(1):'—')+'</td>'+
         '<td>'+(Number.isFinite(h.wind_speed_10m[i])?Math.round(h.wind_speed_10m[i]):'—')+'</td></tr>';
     }).join('');
     const model=hourlyByTime(own,date),hours=[...model.times.keys()].sort();
-    inlineHourlyLast={date,hours:h.time.map(t=>t.slice(11,13)),snow:h.snowfall.map(v=>v||0),rain:h.rain.map(v=>v||0),code:h.weather_code,temp:h.temperature_2m,nowH};
+    inlineHourlyLast={date,complete,hours:h.time.map(t=>t.slice(11,13)),snow:h.snowfall.map(v=>v||0),rain:h.rain.map(v=>v||0),code:h.weather_code,temp:h.temperature_2m,nowH};
     body.innerHTML=hourlyChart(model,hours,date)+'<table class="inline-hourly-table"><thead><tr><th>시간</th><th>기온</th><th>눈<small> cm</small></th><th>비<small> mm</small></th><th>바람<small> m/s</small></th></tr></thead><tbody>'+rows+'</tbody></table>'+
-      '<div class="inline-hourly-total">하루 합계 · 눈 '+snowSum.toFixed(1)+' cm · 비·진눈깨비 '+rainSum.toFixed(1)+' mm (0시~24시)</div><button type="button" class="inline-hourly-more">시간별 창으로 크게 보기</button>';
+      (complete?'<div class="inline-hourly-total">하루 합계 · 눈 '+snowSum.toFixed(1)+' cm · 비·진눈깨비 '+rainSum.toFixed(1)+' mm (0시~24시)</div>':'')+'<button type="button" class="inline-hourly-more">시간별 창으로 크게 보기</button>';
   }
   body.querySelector('.inline-hourly-more').onclick=()=>openHourly(id,date,'default',activeLocalElevation);
   body.querySelector('.hourly-chart')?.addEventListener('click',e=>{if(!window.matchMedia('(max-width:680px)').matches)return;e.stopImmediatePropagation();chartZoomOpen()},true);
@@ -4820,7 +4821,7 @@ function chartZoomOpen(){
   const f=formatForecastDate(L.date),max=Math.max(1,...L.snow,...L.rain.map(v=>v*0.8));
   const total=L.snow.reduce((a,v)=>a+v,0),rain=L.rain.reduce((a,v)=>a+v,0);
   d.querySelector('.cz-title').textContent='시간대별 강설량 · '+f.date+' '+f.day.slice(0,1);
-  d.querySelector('.cz-body').innerHTML='<div class="cz-sum">합계 <b>'+total.toFixed(1)+' cm</b>'+(rain>=0.1?' · 비·진눈깨비 '+rain.toFixed(1)+' mm':'')+'</div>'+
+  d.querySelector('.cz-body').innerHTML=(L.complete?'<div class="cz-sum">합계 <b>'+total.toFixed(1)+' cm</b>'+(rain>=0.1?' · 비·진눈깨비 '+rain.toFixed(1)+' mm':'')+'</div>':'')+
     L.hours.map((hh,i)=>{const sn=L.snow[i],rn=L.rain[i],sl=L.code[i]===68;
       return '<div class="cz-row'+(Number(hh)===L.nowH?' now':'')+'"><span class="cz-h">'+hh+'시</span><span class="cz-t">'+(Number.isFinite(L.temp[i])?L.temp[i].toFixed(1)+'°':'')+'</span>'+
         '<span class="cz-bars"><i class="cz-snow" style="width:'+(sn/max*100)+'%"></i>'+(rn>=0.05?'<i class="cz-rain'+(sl?' sleet':'')+'" style="width:'+(Math.min(100,rn*0.8/max*100))+'%"></i>':'')+'</span>'+
@@ -4880,9 +4881,11 @@ function renderForecast(data){
   forecastDays.innerHTML=indices.map(i=>{
     const iso=d.time[i];
     const liveHour=iso===today?now:null;
+    const source=fx.used&&!fx.sourceDates.has(iso)&&!data.backupSource?
+      '<small class="forecast-detail-row">Open-Meteo'+(Number.isFinite(data.elevation)?' · '+Math.round(data.elevation)+'m':'')+'</small>':'';
     const date=formatForecastDate(iso),code=iso===today?liveHour?.code:d.weather_code?.[i];
     const hi=d.temperature_2m_max?.[i],lo=d.temperature_2m_min?.[i],wind=d.wind_speed_10m_max?.[i],snow=d.snowfall_sum?.[i];
-    return '<button type="button" class="forecast-day" data-forecast-date="'+iso+'" aria-label="'+date.date+' 시간별 날씨 보기"><div class="forecast-date"><b>'+date.date+'</b> <span>'+date.day+'</span></div><span class="forecast-symbol" aria-hidden="true">'+weatherIcon(code,liveHour?.day!==0)+'</span><div class="forecast-figures"><b>'+gfsVal(hi,'°')+' / '+gfsVal(lo,'°')+'</b>'+forecastDetailRows(code,gfsVal(wind,' m/s'),gfsVal(snow,' cm'))+'</div></button>'
+    return '<button type="button" class="forecast-day" data-forecast-date="'+iso+'" aria-label="'+date.date+' 시간별 날씨 보기"><div class="forecast-date"><b>'+date.date+'</b> <span>'+date.day+'</span></div><span class="forecast-symbol" aria-hidden="true">'+weatherIcon(code,liveHour?.day!==0)+'</span><div class="forecast-figures"><b>'+gfsVal(hi,'°')+' / '+gfsVal(lo,'°')+'</b>'+forecastDetailRows(code,gfsVal(wind,' m/s'),gfsVal(snow,' cm'))+source+'</div></button>'
   }).join('');
   forecastDays.querySelectorAll('[data-forecast-date]').forEach(btn=>{btn.classList.toggle('selected',btn.dataset.forecastDate===inlineHourlyDate);btn.onclick=()=>inlineHourlyShow(btn.dataset.forecastDate,true)});
   inlineHourlyRender();
@@ -4920,7 +4923,9 @@ async function loadLocalForecast(id){
   const cached=detailedForecastEntry(forecastCache,key);
   if(cached){
     updateLocalElevationInfo(id,cached.data);renderForecast(cached.data);
-    if(Date.now()-cached.at<forecastTTL&&cached.data.hourly?.time?.length)return;
+    // Upgrade the old 72-hour cache once, retaining it if the network fails.
+    if(Date.now()-cached.at<forecastTTL&&(cached.skyVersion===2||skyRefreshAttempted.has(cached)))return;
+    skyRefreshAttempted.add(cached);
     savedForecastStatus('local',cached);
   }else{
     forecastDays.innerHTML='';forecastStatus.textContent='Open-Meteo '+elevationLabels[level]+' 예보 조회 중…';
@@ -5018,10 +5023,10 @@ async function fetchLocalForecast(coord,elevation){
     (elevation===null?'':'&elevation='+elevation);
   const json=await forecastJsonRequest(url);
   if(!validDetailedForecastData(json))throw Error('empty forecast');
-  // Keep only the three local dates needed by the short-range view in storage.
+  // Keep sky, daylight and timestamps aligned for every date in the 16-day view.
   if(Array.isArray(json.hourly?.time)){
     for(const key of ['time','weather_code','is_day','cloud_cover']){
-      if(Array.isArray(json.hourly[key]))json.hourly[key]=json.hourly[key].slice(0,72);
+      if(Array.isArray(json.hourly[key]))json.hourly[key]=json.hourly[key].slice(0,16*24);
     }
   }
   return json;
@@ -5081,32 +5086,42 @@ function elevHourlyFromGrid(id,date,level){
 /* SNOW EYE own daily values for the lower 16-day list (Dec 14): temperature, wind, snow, rain and sleet from the
    factory (ECMWF with MSM, the same numbers as the height grid above, 00-24 local). Open-Meteo stays only for the sky
    on dry days (clear or cloudy: the factory has no cloud cover) and for days past the factory's last hour. */
+function fullForecastDay(times){
+  return times.length===24&&new Set(times).size===24&&times.every(t=>/^(?:[01]\d|2[0-3]):00$/.test(t));
+}
+function completeHourlyAmounts(h){
+  return fullForecastDay(h.time.map(t=>t.slice(11,16)))&&
+    h.time.every((_,i)=>Number.isFinite(h.snowfall?.[i])&&Number.isFinite((h.rain??h.precipitation)?.[i]));
+}
 function factoryDailyFor(id,level){
   const m=elevGridState.model;if(!m||elevGridState.id!==id||m.source!=='ecmwf')return null;
   const cfg=elevGridConfig(id),li=cfg?.levels.findIndex(l=>l.key===level);if(!cfg||li<0)return null;
   const row=m.rows[li],elev=cfg.levels[li].m;if(!row?.time?.length)return null;
   const days=new Map();
   row.time.forEach((t,i)=>{
-    const date=hourStart(t).slice(0,10),d=days.get(date)??{hi:-Infinity,lo:Infinity,wind:0,snow:0,rain:0,sleet:0,n:0};
+    const start=hourStart(t),date=start.slice(0,10),d=days.get(date)??{hi:-Infinity,lo:Infinity,wind:0,snow:0,rain:0,sleet:0,hours:[],n:0};
+    d.hours.push(start.slice(11,16));days.set(date,d);
     const T=row.temperature_2m?.[i],P=row.precipitation?.[i];if(!Number.isFinite(T)||!Number.isFinite(P))return;
     const split=elevSelfSplit(P,T,row.relative_humidity_2m?.[i],row.freezing_level_height?.[i],elev);
-    d.hi=Math.max(d.hi,T);d.lo=Math.min(d.lo,T);const w=row.wind_speed_10m?.[i];if(Number.isFinite(w))d.wind=Math.max(d.wind,w);
-    if(split){d.snow+=split.snow;d.rain+=split.rain;d.sleet+=split.sleet||0}d.n++;days.set(date,d);
+    d.hi=Math.max(d.hi,T);d.lo=Math.min(d.lo,T);const w=row.wind_speed_10m?.[i];if(!Number.isFinite(w))return;d.wind=Math.max(d.wind,w);
+    if(split){d.snow+=split.snow;d.rain+=split.rain;d.sleet+=split.sleet||0}d.n++;
   });
   return {days,elev};
 }
 function factoryDailyOverlay(data,id,level){
   const f=id&&factoryDailyFor(id,level),d=data?.daily;if(!f||!d?.time)return {data,used:false};
   const out={...data,daily:{...d,weather_code:[...(d.weather_code||[])],temperature_2m_max:[...(d.temperature_2m_max||[])],temperature_2m_min:[...(d.temperature_2m_min||[])],wind_speed_10m_max:[...(d.wind_speed_10m_max||[])],snowfall_sum:[...(d.snowfall_sum||[])]}};
-  let used=0;
+  // Each accumulation ends at its stamp. Only replace a complete local day.
+  const sourceDates=new Set();
   d.time.forEach((date,i)=>{
-    const x=f.days.get(date);if(!x||x.n<20)return;used++;
+    const x=f.days.get(date);if(!x||x.n!==24||!fullForecastDay(x.hours))return;
+    sourceDates.add(date);
     const o=out.daily,om=d.weather_code?.[i];
     o.temperature_2m_max[i]=Math.round(x.hi*10)/10;o.temperature_2m_min[i]=Math.round(x.lo*10)/10;o.wind_speed_10m_max[i]=Math.round(x.wind*10)/10;
     o.snowfall_sum[i]=Math.round(x.snow*10)/10;
     o.weather_code[i]=x.snow>=0.5?(x.snow>=5?75:x.snow>=2?73:71):x.rain>=0.5?(x.sleet*2>=x.rain?68:x.rain>=10?65:x.rain>=3?63:61):(Number.isFinite(om)&&om<=48?om:3);
   });
-  return {data:out,used:used>0,elev:f.elev};
+  return {data:out,used:sourceDates.size>0,elev:f.elev,sourceDates};
 }
 /* Hour-by-hour snowfall chart above the hourly table: snow (pink) and rain (blue) bars, total, peak hour, now line. */
 function hourlyChart(model,hours,date){
@@ -5128,8 +5143,9 @@ function hourlyChart(model,hours,date){
   const todayKey=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
   const nowIdx=date===todayKey?hours.indexOf(String(new Date(Date.now()+9*3600e3).getUTCHours()).padStart(2,'0')+':00'):-1;
   const nowLine=nowIdx>=0?'<line x1="'+(nowIdx*24+12)+'" x2="'+(nowIdx*24+12)+'" y1="4" y2="'+base+'" stroke="#ffe08a" stroke-dasharray="3 3"/><text x="'+(nowIdx*24+14)+'" y="12" font-size="9" fill="#ffe08a">지금</text>':'';
-  const summary=total>=0.1?'합계 <b>'+safeNumber(total,1)+' cm</b> · 가장 많이 <b>'+hours[peak].slice(0,2)+'시 '+safeNumber(snow[peak],1)+' cm</b>':'눈 예보 없음';
-  return '<section class="hourly-chart" aria-label="시간대별 강설량 그래프"><div class="hourly-chart-head"><b>❄ 시간대별 강설량</b><span>'+summary+(rainTotal>=0.1?' · 비 '+safeNumber(rainTotal,1)+' mm':'')+'</span></div>'
+  const complete=completeHourlyAmounts(h);
+  const summary=!complete?'':total>=0.1?'합계 <b>'+safeNumber(total,1)+' cm</b> · 가장 많이 <b>'+hours[peak].slice(0,2)+'시 '+safeNumber(snow[peak],1)+' cm</b>':'눈 예보 없음';
+  return '<section class="hourly-chart" aria-label="시간대별 강설량 그래프"><div class="hourly-chart-head"><b>❄ 시간대별 강설량</b><span>'+summary+(complete&&rainTotal>=0.1?' · 비 '+safeNumber(rainTotal,1)+' mm':'')+'</span></div>'
     +'<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img"><line x1="0" x2="'+W+'" y1="'+base+'" y2="'+base+'" stroke="#2e5677"/>'+nowLine+bars+'</svg>'
     +'<div class="hourly-chart-legend"><span><i style="background:#f07c93"></i>눈 cm</span><span><i style="background:#5aa9e6"></i>비 mm</span><span>막대를 누르면 아래 표로 이동</span></div></section>';
 }
