@@ -1968,7 +1968,7 @@
    "name": "갈라 유자와",
    "country": "jp",
    "region": "니가타",
-   "page": "https://gala.co.jp/en/winter/",
+   "page": "https://gala.co.jp/winter/news/64209/",
    "batch": 3,
    "social": [
     "https://www.instagram.com/galayuzawa_official",
@@ -1986,7 +1986,8 @@
    "social": [
     "https://www.facebook.com/newgreenpiatunan",
     "https://twitter.com/greenpiatsunan",
-    "https://www.instagram.com/ngptsunan_official"
+    "https://www.instagram.com/ngptsunan_official",
+    "https://x.com/ngptsunan"
    ]
   },
   {
@@ -2055,7 +2056,7 @@
    "name": "조에츠 국제",
    "country": "jp",
    "region": "니가타",
-   "page": "https://www.jkokusai.co.jp/",
+   "page": "https://jkokusai.co.jp/ski/news/",
    "batch": 3,
    "social": [
     "https://www.instagram.com/jokoku_ig",
@@ -2080,7 +2081,7 @@
    "name": "칸다츠 스노우 리조트",
    "country": "jp",
    "region": "니가타",
-   "page": "https://www.kandatsu.com/",
+   "page": "https://www.kandatsu.com/NEWS/",
    "batch": 3,
    "social": [
     "https://www.instagram.com/insta.kandatsu",
@@ -2093,7 +2094,7 @@
    "name": "코이데",
    "country": "jp",
    "region": "니가타",
-   "page": "https://www.sp-koide.org/",
+   "page": "https://www.sp-koide.org/ski/guide",
    "batch": 3,
    "social": [
     "https://www.facebook.com/koide.ski",
@@ -2113,7 +2114,7 @@
    "name": "마이코 스노우 리조트",
    "country": "jp",
    "region": "니가타",
-   "page": "https://www.maiko-resort.com/winter/",
+   "page": "https://www.maiko-resort.com/winter.html",
    "batch": 3,
    "social": [
     "https://www.instagram.com/maikosnowresort",
@@ -2139,7 +2140,8 @@
    "batch": 3,
    "social": [
     "https://www.instagram.com/daigonji_matsu_snowpark",
-    "https://x.com/matsunoyamaski"
+    "https://x.com/matsunoyamaski",
+    "https://www.facebook.com/松之山温泉スキー場-1529092894039213"
    ]
   },
   {
@@ -2190,7 +2192,7 @@
    "name": "나스파 스키가든",
    "country": "jp",
    "region": "니가타",
-   "page": "https://www.naspa.co.jp/ski/",
+   "page": "https://www.naspa.co.jp/ski/news/news/",
    "batch": 3,
    "social": [
     "https://www.instagram.com/naspa_ski_official",
@@ -2236,7 +2238,7 @@
    "name": "이토이가와 시사이드 밸리",
    "country": "jp",
    "region": "니가타",
-   "page": null,
+   "page": "https://seasidevalley.com/",
    "batch": 3,
    "social": [
     "https://www.facebook.com/seasidevalley",
@@ -2280,7 +2282,8 @@
    "batch": 3,
    "social": [
     "https://www.facebook.com/suginohara.fans",
-    "https://www.instagram.com/suginohara_official"
+    "https://www.instagram.com/suginohara_official",
+    "https://x.com/myokosuginohara"
    ]
   },
   {
@@ -2320,7 +2323,7 @@
    "name": "토치오 패밀리",
    "country": "jp",
    "region": "니가타",
-   "page": null,
+   "page": "https://www.city.nagaoka.niigata.jp/kankou/asobu/camp/ski-open.html",
    "batch": 3
   },
   {
@@ -2366,7 +2369,8 @@
    "batch": 3,
    "social": [
     "https://www.instagram.com/yuzawapark_ski",
-    "https://www.facebook.com/yuzawaparkresort.ski"
+    "https://www.facebook.com/yuzawaparkresort.ski",
+    "https://www.facebook.com/yuzawaparkresort"
    ]
   },
   {
