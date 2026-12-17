@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-17T02:29:52.483Z",
+ "updated": "2026-12-17T11:00:30.719Z",
  "model": "JMA MSM 5 km via Open-Meteo (jma_msm)",
- "runs": 21,
+ "runs": 22,
  "note": "Scored only: nothing here changes the published forecast.",
  "headToHead": {
   "rule": "raw models, lead 1, same resort and report window; closer = at least 0.5 cm nearer the observation",
@@ -38,7 +38,7 @@
   "rows": [
    {
     "id": "kokusai",
-    "at": "2026-12-17 11:10",
+    "at": "2026-12-17 11:42",
     "kind": "report",
     "obs": 0,
     "ecmwf": 0,
@@ -46,7 +46,7 @@
    },
    {
     "id": "ng_sugadaira",
-    "at": "2026-12-17 11:10",
+    "at": "2026-12-17 11:42",
     "kind": "depth_rise",
     "obs": 0,
     "ecmwf": 0.1,
@@ -54,7 +54,7 @@
    },
    {
     "id": "appi",
-    "at": "2026-12-17 11:10",
+    "at": "2026-12-17 11:42",
     "kind": "report",
     "obs": 0,
     "ecmwf": 0.3,
@@ -62,11 +62,43 @@
    },
    {
     "id": "ng_madarao",
-    "at": "2026-12-17 11:00",
+    "at": "2026-12-17 11:30",
     "kind": "report",
     "obs": 0,
     "ecmwf": 0,
     "msm": 0
+   },
+   {
+    "id": "ng_sanosaka",
+    "at": "2026-12-17 11:26",
+    "kind": "depth_rise",
+    "obs": 0,
+    "ecmwf": 0.3,
+    "msm": 0.4
+   },
+   {
+    "id": "cortina",
+    "at": "2026-12-17 11:09",
+    "kind": "depth_rise",
+    "obs": 0,
+    "ecmwf": 0.4,
+    "msm": 5.2
+   },
+   {
+    "id": "tsugaike",
+    "at": "2026-12-17 11:08",
+    "kind": "depth_rise",
+    "obs": 0,
+    "ecmwf": 1.3,
+    "msm": 5.6
+   },
+   {
+    "id": "ng_norikura",
+    "at": "2026-12-17 11:08",
+    "kind": "depth_rise",
+    "obs": 0,
+    "ecmwf": 0.8,
+    "msm": 5.5
    },
    {
     "id": "asahidake",
@@ -75,38 +107,6 @@
     "obs": 0,
     "ecmwf": 0,
     "msm": 0
-   },
-   {
-    "id": "cortina",
-    "at": "2026-12-17 10:09",
-    "kind": "depth_rise",
-    "obs": 0,
-    "ecmwf": 0.4,
-    "msm": 5.2
-   },
-   {
-    "id": "tsugaike",
-    "at": "2026-12-17 10:08",
-    "kind": "depth_rise",
-    "obs": 0,
-    "ecmwf": 1.3,
-    "msm": 5.6
-   },
-   {
-    "id": "ng_sanosaka",
-    "at": "2026-12-17 10:08",
-    "kind": "depth_rise",
-    "obs": 0,
-    "ecmwf": 0.3,
-    "msm": 0.4
-   },
-   {
-    "id": "ng_norikura",
-    "at": "2026-12-17 10:08",
-    "kind": "depth_rise",
-    "obs": 0,
-    "ecmwf": 0.8,
-    "msm": 5.5
    },
    {
     "id": "kamui",
@@ -711,15 +711,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0.7
+     "meanDiff": 0.4
     },
     {
      "level": "mid",
-     "meanDiff": 2.5
+     "meanDiff": 2.1
     },
     {
      "level": "top",
-     "meanDiff": 4
+     "meanDiff": 3.7
     }
    ],
    "depthRise": {
@@ -801,15 +801,15 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": 0.8
+     "meanDiff": 0.5
     },
     {
      "level": "mid",
-     "meanDiff": -1.1
+     "meanDiff": -1.5
     },
     {
      "level": "base",
-     "meanDiff": -3.7
+     "meanDiff": -4
     }
    ],
    "depthRise": {
@@ -831,15 +831,15 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -1.4
+     "meanDiff": -1.9
     },
     {
      "level": "mid",
-     "meanDiff": -2.5
+     "meanDiff": -3
     },
     {
      "level": "base",
-     "meanDiff": -3.7
+     "meanDiff": -4.2
     }
    ],
    "depthRise": {
@@ -861,15 +861,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.8
+     "meanDiff": -1.1
     },
     {
      "level": "mid",
-     "meanDiff": 2.2
+     "meanDiff": 1.8
     },
     {
      "level": "top",
-     "meanDiff": 4.3
+     "meanDiff": 4
     }
    ],
    "depthRise": {
@@ -892,15 +892,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.7
+     "meanDiff": -0.8
     },
     {
      "level": "mid",
-     "meanDiff": 1.6
+     "meanDiff": 1.5
     },
     {
      "level": "top",
-     "meanDiff": 3.7
+     "meanDiff": 3.6
     }
    ]
   },
@@ -1028,11 +1028,11 @@
     },
     {
      "level": "mid",
-     "meanDiff": 0.8
+     "meanDiff": 0.9
     },
     {
      "level": "top",
-     "meanDiff": 2.1
+     "meanDiff": 2.3
     }
    ],
    "depthRise": {
@@ -1238,7 +1238,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0.9
+     "meanDiff": 0.8
     },
     {
      "level": "mid",
@@ -1309,11 +1309,11 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.7
+     "meanDiff": 0.6
     },
     {
      "level": "base",
-     "meanDiff": -0.8
+     "meanDiff": -0.9
     },
     {
      "level": "top",
