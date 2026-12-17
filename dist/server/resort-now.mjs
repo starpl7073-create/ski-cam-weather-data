@@ -1,0 +1,73 @@
+import { recall, remember } from './edge-cache.mjs';
+
+// Public, fixed sources only. Never derive freshness from a page download time.
+const sources = {
+  yongpyong:'https://hosts.weatheri.co.kr/yongpyong/weatherInfo_if.html',
+  high1:'https://bn.weatheri.co.kr/kangwonland/weather3.php',
+  appi:'https://www.appi.co.jp/',
+  hakuba:'https://www.hakubavalley.com/en/weather_en/'
+};
+const names = new Map([
+  ['Jigatake Snow Resort','ng_jiigatake'], ['Kashimayari Ski Resort Family Park','ng_kashimayari'],
+  ['White Resort HAKUBA SANOSAKA','ng_sanosaka'], ['ABLE Hakuba GORYU','goryu'],
+  ['Hakuba47 Mountain Resort','ng_hakuba47'], ['Hakuba Happo-One Snow Resort','happo'],
+  ['Hakuba Iwatake Snow Field','ng_iwatake'], ['Tsugaike Mountain Resort','tsugaike'],
+  ['Hakuba Norikura Onsen Snow Resort','ng_norikura'], ['Hakuba Cortina Snow Resort','cortina']
+]);
+const jp = new Map([['Snow',71],['Light Snow',71],['雪',71],['小雪',71],
+  ['Rain',61],['Light Rain',61],['雨',61],['小雨',61],['Cloudy',3],['曇',3],['曇り',3]]);
+const kr = new Map([['구름많음',2],['흐림',3]]);
+function stamp(ms){return new Date(ms+32400000).toISOString().slice(0,16)}
+export function parseResortNow(source,text,now=Date.now()){
+  const result={}, today=stamp(now).slice(0,10),seen=new Set();
+  function put(id,time,code){
+    if(!id)return;
+    if(seen.has(id)){delete result[id];return}
+    seen.add(id);
+    const at=Date.parse(time+':00+09:00');
+    if(!Number.isFinite(code)||!Number.isFinite(at)||stamp(at)!==time||time.slice(0,10)!==today)return;
+    const maxAge=['high1','yongpyong'].includes(source)?65:30;
+    if(now<at||now-at>=maxAge*60000)return;
+    result[id]={at,code};
+  }
+  if(source==='hakuba'){
+    for(const [,row] of text.split('<!-- //report-item -->').map(part=>part.split('<div class="report-item">'))){
+      if(!row)continue;
+      const name=row.match(/class="gelande_name">\s*([^<]+)<\/h3>/)?.[1].trim();
+      const time=row.match(/class="date">\s*(\d{4}\/\d\d\/\d\d)\s+(\d\d:\d\d)\s+update/);
+      const weather=row.match(/weather_status">[^]*?class="status-label">([^<]*)<\/span>/)?.[1].trim();
+      if(time)put(names.get(name),time[1].replaceAll('/','-')+'T'+time[2],jp.get(weather));
+    }
+  }else if(source==='appi'){
+    const widget=text.split('id="weather-widget"')[1]?.split('toggle-weather-widget')[0];
+    const t=widget?.match(/class="updatetime">更新:\s*(\d{1,2})\/(\d{1,2})\s+(\d{1,2}:\d\d)</);
+    const w=widget?.match(/class="weather_txt">([^<]+)</)?.[1].trim();
+    if(t)put(source,today.slice(0,5)+t[1].padStart(2,'0')+'-'+t[2].padStart(2,'0')+'T'+t[3].padStart(5,'0'),jp.get(w));
+  }else if(source==='high1'){
+    const t=text.match(/<now>(\d{4}-\d\d-\d\d) (\d\d:\d\d):00<\/now>/);
+    if(t)put(source,t[1]+'T'+t[2],kr.get(text.match(/<weather>([^<]+)<\/weather>/)?.[1].replace(/\s/g,'')));
+  }else if(source==='yongpyong'){
+    const t=text.match(/관측시간\s+(\d\d)\/(\d\d) (\d\d):00/);
+    const current=text.split('관측시간')[0];
+    const hour=current.match(/class="nowTime">\s*(\d{1,2})시 현재</);
+    if(t&&hour&&Number(hour[1])===Number(t[3])){
+      put(source,today.slice(0,5)+t[1]+'-'+t[2]+'T'+t[3]+':00',kr.get(current.match(/class="nowWt">([^<]+)</)?.[1].replace(/\s/g,'')));
+    }
+  }
+  return result;
+}
+export async function resortNow(){
+  const key='resort-now-v1';
+  let data=await recall(key);
+  if(!data){
+    const results=await Promise.all(Object.entries(sources).map(async ([name,url])=>{
+      try{
+        const response=await fetch(url,{signal:AbortSignal.timeout(5000),redirect:'error',cf:{cacheTtl:0}});
+        return response.ok?parseResortNow(name,await response.text()):{};
+      }catch{return {}}
+    }));
+    data=Object.assign({},...results);
+    await remember(key,data,180);
+  }
+  return Response.json(data,{headers:{'Cache-Control':'public, max-age=45'}});
+}

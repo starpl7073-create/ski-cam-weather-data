@@ -2292,13 +2292,93 @@ async function refreshCurrentReports(force=false){
   try{
     const r=await fetch('/current-reports.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});
     if(!r.ok)return;
-    applyCurrentReports(parseCurrentReports(await r.json(),Date.now()));
+    const payload=await r.json();
+    applyCurrentReports(parseCurrentReports(payload,Date.now()));
+    syncCardWeather(parseCardWeather(payload?.reviewedSky,true,Date.now()),true);
   }catch{}finally{
     reportPending=false;
     reportNext=Date.now()+55000;
   }
 }
+// Current summary and its precipitation filters share this read-only overlay.
+// Never persist an override in the forecast, or transfer one resort's sky to another.
+const jpNowIds=new Set(['appi','ng_jiigatake','ng_kashimayari','ng_sanosaka','goryu',
+  'ng_hakuba47','happo','ng_iwatake','tsugaike','ng_norikura','cortina']);
+let resortNowData=new Map(),reviewedSky=new Map(),resortNowNext=0,resortNowPending=false;
+let resortNowTimer;
+function validCardTime(at,minutes,now){
+  return Number.isSafeInteger(at)&&at<=now&&now-at<minutes*60000&&
+    resortHourMinute(now).slice(0,10)===resortHourMinute(at).slice(0,10);
+}
+function parseCardWeather(payload,review,now){
+  const result=new Map();
+  for(const [id,row] of Object.entries(payload||{})){
+    const jp=!review&&jpNowIds.has(id);
+    if(review?!Object.hasOwn(krSnowDetectors,id):!jp&&!['yongpyong','high1'].includes(id))continue;
+    const minutes=review?15:jp?30:65;
+    const at=row?.at,code=row?.code;
+    if(!(jp?[3,61,71]:[2,3]).includes(code)||!validCardTime(at,minutes,now))continue;
+    result.set(id,{at,code,minutes});
+  }
+  return result;
+}
+function syncCardWeather(next,review){
+  const old=review?reviewedSky:resortNowData;
+  if(review)reviewedSky=next;else resortNowData=next;
+  const ids=new Set([...old.keys(),...next.keys()]);
+  clearTimeout(resortNowTimer);
+  const now=Date.now();
+  const expiry=Array.from([...reviewedSky.values(),...resortNowData.values()],v=>v.at+v.minutes*60000);
+  if(expiry.length){
+    const midnight=86400000-(now+32400000)%86400000;
+    resortNowTimer=setTimeout(()=>{
+      const fresh=m=>new Map([...m].filter(([,v])=>validCardTime(v.at,v.minutes,Date.now())));
+      syncCardWeather(fresh(reviewedSky),true);
+      syncCardWeather(fresh(resortNowData),false);
+    },Math.max(1,Math.min(midnight,Math.min(...expiry)-now)));
+  }
+  if(![...ids].some(id=>old.get(id)?.at!==next.get(id)?.at||old.get(id)?.code!==next.get(id)?.code))return;
+  for(const id of ids)if(weatherCache.has(id))drawWeather(id);
+  updatePrecipitationCounts(cardCandidates(document.getElementById('search').value.trim().toLowerCase()));
+  if(precipFilter)updatePrecipitationList();
+}
+async function refreshResortNow(force){
+  if(resortNowPending||(!force&&Date.now()<resortNowNext))return;
+  resortNowPending=true;
+  try{
+    const res=await fetch('/api/weather/resort-now',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+    if(!res.ok)return;
+    const next=parseCardWeather(await res.json(),false,Date.now());
+    for(const [id,v] of resortNowData){
+      if(next.has(id)&&next.get(id).at<v.at&&validCardTime(v.at,v.minutes,Date.now()))next.set(id,v);
+    }
+    syncCardWeather(next,false);
+    resortNowNext=Date.now()+180000;
+  }catch{}finally{
+    resortNowNext=Math.max(resortNowNext,Date.now()+55000);
+    resortNowPending=false;
+  }
+}
 function krCurrent(id,item){
+  const w=baseCurrent(id,item),now=Date.now();
+  if(!w||!Number.isFinite(w.weather_code)||item.error||item.failedAt||activeReport(id)!==null||
+     w._hirafu||[45,48,65,66,67,68,75,77,82,85,86,95,96,99].includes(w.weather_code))return w;
+  const review=reviewedSky.get(id),official=resortNowData.get(id);
+  const v=review&&validCardTime(review.at,review.minutes,now)&&(!official||review.at>=official.at)?review:official;
+  if(!v||!validCardTime(v.at,v.minutes,now))return w;
+  const jp=jpNowIds.has(id);
+  if(!jp){
+    // Sky evidence cannot negate precipitation or a fresh positive detector.
+    if(![0,1,2].includes(w.weather_code)||![0,1,2].includes(item.data?.weather_code))return w;
+    if(now>=krMinute?.at&&now-krMinute.at<=600000&&krSnowDetectors[id]?.some(n=>krMinute.stations?.[n]===true))return w;
+  }else if(v.code===3&&![0,1,2,51,53].includes(w.weather_code))return w;
+  const en=snowEyeLanguage.isEnglish();
+  const krLabel=v.code===2?(en?'Mostly cloudy':'구름 많음'):weatherLabel(v.code);
+  const name=v===review?(en?'Webcam':'웹캠'):jp?(id==='appi'?'APPI':'Hakuba Valley'):'Weatheri';
+  return {...w,weather_code:v.code===2?3:v.code,krLabel,
+    krInfo:name+' · '+resortHourMinute(v.at).slice(11)+(jp?' JST':' KST')};
+}
+function baseCurrent(id,item){
   const reported=activeReport(id);
   if(reported!==null){
     const time=resortHourMinute(reported).slice(11)+' KST';
@@ -4698,6 +4778,7 @@ function needsCurrentWeather(item,force,id){
 }
 async function updateWeatherCards(force=false){
   if(document.hidden||navigator.onLine===false)return;
+  void refreshResortNow(force===true);
   const ids=precipFilter
     ?cardCandidates(document.getElementById('search').value).map(r=>r.id)
     :Array.from(document.querySelectorAll('[data-weather]'),el=>el.closest('.card'))

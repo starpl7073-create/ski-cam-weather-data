@@ -1,3 +1,4 @@
+import { resortNow } from './resort-now.mjs';
 import { hirafuNow } from './hirafu-now.mjs';
 import { kmaNow } from './kma-now.mjs';
 import { webcamMedia } from './webcam-media.mjs';
@@ -85,6 +86,7 @@ export function createSnowAlertWorker(resorts, coordinates, targets = {}, archiv
       if (path === '/api/weather/open-meteo/v1/forecast' || path === '/api/weather/open-meteo/v1/gfs') {
         return fetchOpenMeteo(request, env);
       }
+      if (path === '/api/weather/resort-now' && request.method === 'GET') return resortNow();
       if (path === '/api/weather/kma-now' && request.method === 'GET') return kmaNow();
       if (path === '/api/weather/hirafu-now' && request.method === 'GET') return hirafuNow();
       if (path === '/api/weather/current-backup') {

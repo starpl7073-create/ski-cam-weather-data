@@ -1,5 +1,19 @@
 {
   "yongpyong": {"observedAt":"2026-12-16T19:14:00+09:00","levels":{"base":68,"mid":71,"top":71}},
   "welli": {"observedAt":"2026-12-16T19:18:00+09:00","levels":{"base":68,"mid":71,"top":71}},
-  "o2": {"observedAt":"2026-12-16T18:42:00+09:00","weatherCode":71}
+  "o2": {"observedAt":"2026-12-16T18:42:00+09:00","weatherCode":71},
+  "reviewedSky": {
+    "high1": {
+      "at": 1797491880000,
+      "code": 3
+    },
+    "o2": {
+      "at": 1797491880000,
+      "code": 2
+    },
+    "phoenix": {
+      "at": 1797491880000,
+      "code": 2
+    }
+  }
 }
