@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T23:19:03.622Z",
+ "updated": "2026-12-17T23:49:48.597Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -105,6 +105,10 @@
   "kamui": {
    "pfactor": 1.18,
    "tbias": -0.7
+  },
+  "asahidake": {
+   "pfactor": 1,
+   "tbias": 0.3
   },
   "alpensia": {
    "pfactor": 1,
