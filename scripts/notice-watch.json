@@ -27,12 +27,13 @@
    "name": "비와코 밸리",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://www.biwako-valley.com/",
+   "page": "https://www.biwako-valley.com/winter/",
    "batch": 1,
    "social": [
     "https://www.instagram.com/biwakovalley_biwakoterrace",
     "https://x.com/biwako801",
-    "https://page.line.me/hsi6631k"
+    "https://page.line.me/hsi6631k",
+    "https://www.facebook.com/people/%E3%81%B3%E3%82%8F%E6%B9%96%E3%83%90%E3%83%AC%E3%82%A4%E3%81%B3%E3%82%8F%E6%B9%96%E3%83%86%E3%83%A9%E3%82%B9/100064747326773"
    ]
   },
   {
@@ -40,7 +41,7 @@
    "name": "치쿠사 고원",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://www.chikusakogen.com/",
+   "page": "https://www.chikusakogen.com/news/",
    "batch": 1,
    "social": [
     "https://www.facebook.com/chikusakogen",
@@ -134,7 +135,7 @@
    "name": "하코다테야마",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://www.hakodateyama.com/",
+   "page": "https://www.hakodateyama.com/winter/",
    "batch": 1,
    "social": [
     "https://www.instagram.com/hakodateyama1962",
@@ -176,10 +177,12 @@
    "name": "와카사 효노센",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://www.hyounosen.co.jp/",
+   "page": "https://hyounosen-ski.jp/",
    "batch": 1,
    "social": [
-    "https://www.instagram.com/wakasa.hyonosen_alpainhutte"
+    "https://www.instagram.com/wakasa.hyonosen_alpainhutte",
+    "https://www.instagram.com/hyounosenski_tottori",
+    "https://www.facebook.com/p/%E3%82%8F%E3%81%8B%E3%81%95%E6%B0%B7%E3%83%8E%E5%B1%B1%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4-61554956667845"
    ]
   },
   {
@@ -214,7 +217,7 @@
    "name": "칸나베 고원",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://hidaka.kannabe.info/ski/",
+   "page": "https://hidaka.kannabe.info/category/information/",
    "batch": 1
   },
   {
@@ -223,14 +226,17 @@
    "country": "jp",
    "region": "간사이·주고쿠",
    "page": "https://ohana-shiga.com/status/",
-   "batch": 1
+   "batch": 1,
+   "social": [
+    "https://www.instagram.com/ohana_resort_shiga"
+   ]
   },
   {
    "id": "kc_makino",
    "name": "마키노 고원",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://makinokougen.co.jp/",
+   "page": "https://makinokougen.co.jp/pages/275/",
    "batch": 1,
    "social": [
     "https://www.instagram.com/makinokougen_official",
@@ -339,7 +345,8 @@
    "batch": 1,
    "social": [
     "https://www.instagram.com/ombara.ski",
-    "https://twitter.com/ombarakogen"
+    "https://twitter.com/ombarakogen",
+    "https://www.facebook.com/people/%E6%81%A9%E5%8E%9F%E9%AB%98%E5%8E%9F%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4/100054502448018"
    ]
   },
   {
@@ -644,7 +651,7 @@
    "name": "오제 이와쿠라",
    "country": "jp",
    "region": "군마·도치기",
-   "page": "https://www.oze-iwakura.co.jp/ski/",
+   "page": "https://www.oze-iwakura.co.jp/ski/slopeguide/today/",
    "batch": 1,
    "social": [
     "https://x.com/ozeiwakura_2011",
@@ -779,7 +786,7 @@
    "name": "하쿠산 이치리노 온천 스키장",
    "country": "jp",
    "region": "기후·호쿠리쿠",
-   "page": "https://www.sam-hakusan.com/",
+   "page": "https://www.sam-hakusan.com/ichirino/",
    "batch": 1,
    "social": [
     "https://www.facebook.com/ichirino.onsen.ski",
