@@ -5,11 +5,6 @@
   "why": "공식 사이트 접속 실패(robots) 2회"
  },
  {
-  "id": "gh_yamabiko",
-  "since": "2026-12-16",
-  "why": "시설 사이트 접속 실패(robots), 시 페이지에 공지 없음"
- },
- {
   "id": "kc_kunizakai",
   "since": "2026-12-17",
   "why": "운영 캘린더·적설 정보가 이미지뿐"
@@ -20,42 +15,7 @@
   "why": "공식 사이트에 26/27 정보 없음"
  },
  {
-  "id": "gh_nanto",
-  "since": "2026-12-17",
-  "why": "접속 실패(robots.txt)"
- },
- {
-  "id": "gh_unazuki",
-  "since": "2026-12-17",
-  "why": "접속 실패(robots.txt)"
- },
- {
   "id": "gh_whitepia",
-  "since": "2026-12-17",
-  "why": "접속 실패(robots.txt)"
- },
- {
-  "id": "ng_heavens",
-  "since": "2026-12-17",
-  "why": "자바스크립트 전용, 본문 미확인"
- },
- {
-  "id": "ng_pilatus",
-  "since": "2026-12-17",
-  "why": "접속 실패·이번 시즌 공지 없음"
- },
- {
-  "id": "ng_sanosaka",
-  "since": "2026-12-17",
-  "why": "접속 실패(robots.txt)"
- },
- {
-  "id": "ng_mt_norikura",
-  "since": "2026-12-17",
-  "why": "접속 실패(robots.txt)"
- },
- {
-  "id": "ng_nomugitoge",
   "since": "2026-12-17",
   "why": "접속 실패(robots.txt)"
  },
@@ -63,21 +23,6 @@
   "id": "ng_kaidakogen",
   "since": "2026-12-17",
   "why": "공식 사이트 이미지뿐"
- },
- {
-  "id": "gh_iotani",
-  "since": "2026-12-17",
-  "why": "공식 사이트 못 찾음"
- },
- {
-  "id": "gh_snowpark",
-  "since": "2026-12-17",
-  "why": "공식 사이트 못 찾음"
- },
- {
-  "id": "gh_takaoka",
-  "since": "2026-12-17",
-  "why": "공식 사이트 못 찾음"
  },
  {
   "id": "ng_yomase",
@@ -248,5 +193,100 @@
   "id": "kc_hanamiyama",
   "since": "2026-12-18",
   "why": "리다이렉트 반복으로 접속 실패"
+ },
+ {
+  "id": "goryu",
+  "since": "2026-12-18",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "ng_nozawa",
+  "since": "2026-12-18",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "ng_jiro",
+  "since": "2026-12-18",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "gh_yamabiko",
+  "since": "2026-12-18",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "gh_tonami",
+  "since": "2026-12-18",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "ng_makinoiri",
+  "since": "2026-12-18",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "gh_unazuki",
+  "since": "2026-12-18",
+  "why": "접속 실패(robots.txt)"
+ },
+ {
+  "id": "ng_sanosaka",
+  "since": "2026-12-18",
+  "why": "접속 실패(robots.txt)"
+ },
+ {
+  "id": "gh_nanto",
+  "since": "2026-12-18",
+  "why": "접속 실패(robots.txt)"
+ },
+ {
+  "id": "ng_heavens",
+  "since": "2026-12-18",
+  "why": "자바스크립트 전용 페이지 본문 미확인"
+ },
+ {
+  "id": "ng_nomugitoge",
+  "since": "2026-12-18",
+  "why": "접속 실패(리다이렉트 반복)"
+ },
+ {
+  "id": "ng_pilatus",
+  "since": "2026-12-18",
+  "why": "이번 시즌 공지 미게시(지난 시즌 페이지)"
+ },
+ {
+  "id": "ng_shiga_kumanoyu",
+  "since": "2026-12-18",
+  "why": "공지 이미지뿐"
+ },
+ {
+  "id": "ng_mt_norikura",
+  "since": "2026-12-18",
+  "why": "공식 사이트 못 찾음"
+ },
+ {
+  "id": "ng_echo_valley",
+  "since": "2026-12-18",
+  "why": "공식 사이트 못 찾음"
+ },
+ {
+  "id": "gh_iotani",
+  "since": "2026-12-18",
+  "why": "공식 사이트 못 찾음"
+ },
+ {
+  "id": "gh_snowpark",
+  "since": "2026-12-18",
+  "why": "공식 사이트 못 찾음"
+ },
+ {
+  "id": "gh_takaoka",
+  "since": "2026-12-18",
+  "why": "공식 사이트 못 찾음"
+ },
+ {
+  "id": "cortina",
+  "since": "2026-12-18",
+  "why": "12/18 12시 추가 안내 미확인(유지보수 페이지)"
  }
 ]

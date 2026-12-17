@@ -957,7 +957,7 @@
    "name": "하쿠산 세이모어 스키장",
    "country": "jp",
    "region": "기후·호쿠리쿠",
-   "page": "https://www.sam-hakusan.com/",
+   "page": "https://www.sam-hakusan.com/area_info/area_info_category/seymour/",
    "batch": 2,
    "social": [
     "https://www.facebook.com/samhakusan.seymour",
@@ -1148,7 +1148,11 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.hakubavalley.jp/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/hakubavalley",
+    "https://www.facebook.com/pages/Hakuba-Valley/153074104785322"
+   ]
   },
   {
    "id": "happo",
