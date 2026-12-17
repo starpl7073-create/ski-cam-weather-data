@@ -57,17 +57,17 @@ export function parseResortNow(source,text,now=Date.now()){
   return result;
 }
 export async function resortNow(){
-  const key='resort-now-v1';
+  const key='resort-now-v2';
   let data=await recall(key);
   if(!data){
     const results=await Promise.all(Object.entries(sources).map(async ([name,url])=>{
       try{
-        const response=await fetch(url,{signal:AbortSignal.timeout(5000),redirect:'error',cf:{cacheTtl:0}});
+        const response=await fetch(url,{signal:AbortSignal.timeout(5000),redirect:'manual',cf:{cacheTtl:0}});
         return response.ok?parseResortNow(name,await response.text()):{};
       }catch{return {}}
     }));
     data=Object.assign({},...results);
-    await remember(key,data,180);
+    await remember(key,data,Object.keys(data).length?180:60);
   }
   return Response.json(data,{headers:{'Cache-Control':'public, max-age=45'}});
 }
