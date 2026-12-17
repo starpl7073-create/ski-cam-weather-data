@@ -9,9 +9,9 @@ function simulate({flags={},id='o2',age=0,cacheAge=0,report,offset=0,data={},fai
  const item={at:clock-cacheAge,failedAt:failed?clock:undefined,data:{weather_code:71,_factoryNow:true,temperature_2m:0,cloud_cover:100,time:'2026-12-16T18:45',...data}};
  const run=new Function('id','item','flags','age','report','clock',`
  const Date=class extends globalThis.Date {static now(){return clock}};
- const snowEyeLanguage={isEnglish:()=>false},weatherTTL=1800000;
+ const snowEyeLanguage={isEnglish:()=>false},weatherTTL=1800000,resorts=[];
  ${section('const krDetectors=','function applyCurrentReports(')}
- ${section('function krCurrent(','async function refreshKrMinute(')}
+ ${section('let krCloudAt=','async function refreshKrMinute(')}
  ${section('function precipitationKind(','function matchesPrecipitation(')}
  ${section('function weatherLabel(','function drawWeather(')}
  krMinute={at:clock-age,stations:{42:true,...flags}};
@@ -122,9 +122,9 @@ async function replaySky({id='yongpyong',p=52,s=100,code=3,updated=base-4*360000
  const run=new Function('id','item','payload','report','base',`
  let clock=base;
  const Date=class extends globalThis.Date {static now(){return clock}};
- const snowEyeLanguage={isEnglish:()=>false},weatherTTL=1800000;
+ const snowEyeLanguage={isEnglish:()=>false},weatherTTL=1800000,resorts=[];
  ${section('const krDetectors=','function applyCurrentReports(')}
- ${section('function krCurrent(','async function refreshKrMinute(')}
+ ${section('let krCloudAt=','async function refreshKrMinute(')}
  ${section('function precipitationKind(','function matchesPrecipitation(')}
  ${section('function weatherLabel(','function drawWeather(')}
  const weatherCache=new Map([[id,item]]),window={drawWeather(){}};

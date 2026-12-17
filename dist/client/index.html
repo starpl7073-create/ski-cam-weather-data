@@ -2302,6 +2302,41 @@ async function refreshCurrentReports(force=false){
 }
 // Current summary and its precipitation filters share this read-only overlay.
 // Never persist an override in the forecast, or transfer one resort's sky to another.
+// Apply cloud consensus only to dry Korean summary icons, never to forecast data.
+let krCloudAt=0,krCloudNext=0,krCloudPending=false,krCloudIds=new Set();
+const krCloudResorts=new Set(resorts.filter(r=>r.country==='kr').map(r=>r.id));
+function krCloudCandidate(id,w,item,now){
+  if(!krCloudIds.has(id)||!krCloudResorts.has(id)||now<krCloudAt||now-krCloudAt>=3600000||
+     ![0,1,2].includes(w.weather_code)||![0,1,2].includes(item?.data?.weather_code)||
+     !Number.isFinite(item.at)||now<item.at||now-item.at>=weatherTTL||w._weather_source||
+     w.precipitation>0||w.snowfall>0)return w;
+  if(now>=krMinute?.at&&now-krMinute.at<=600000&&krSnowDetectors[id]?.some(n=>krMinute.stations?.[n]===true))return w;
+  return {...w,weather_code:3,krLabel:snowEyeLanguage.isEnglish()?'Mostly cloudy':'구름 많음',
+    krInfo:'ECMWF · GFS · ICON · UKMO · '+resortHourMinute(krCloudAt).slice(11)+' KST'};
+}
+function setKrCloud(at,ids){
+  const changed=new Set([...krCloudIds,...ids]);
+  krCloudAt=at;
+  krCloudIds=new Set(ids.filter(id=>krCloudResorts.has(id)));
+  for(const id of changed)if(weatherCache.has(id))drawWeather(id);
+}
+async function refreshKrCloud(force){
+  const now=Date.now();
+  if(krCloudAt&&(now<krCloudAt||now-krCloudAt>=3600000)){
+    setKrCloud(0,[]);krCloudNext=0;
+  }
+  if(krCloudPending||(!force&&now<krCloudNext))return;
+  krCloudPending=true;
+  krCloudNext=now+60000;
+  try{
+    const r=await fetch('/api/weather/kr-cloud',{cache:'no-store',signal:AbortSignal.timeout(8500)});
+    if(!r.ok)return;
+    const data=await r.json();
+    if(data?.at!==Math.floor(Date.now()/3600000)*3600000||!Array.isArray(data.ids))return;
+    setKrCloud(data.at,data.ids);
+    krCloudNext=Math.min(data.at+3600000,Date.now()+900000);
+  }catch{}finally{krCloudPending=false}
+}
 const jpNowIds=new Set(['appi','ng_jiigatake','ng_kashimayari','ng_sanosaka','goryu',
   'ng_hakuba47','happo','ng_iwatake','tsugaike','ng_norikura','cortina']);
 let resortNowData=new Map(),reviewedSky=new Map(),resortNowNext=0,resortNowPending=false;
@@ -2365,7 +2400,7 @@ function krCurrent(id,item){
      w._hirafu||[45,48,65,66,67,68,75,77,82,85,86,95,96,99].includes(w.weather_code))return w;
   const review=reviewedSky.get(id),official=resortNowData.get(id);
   const v=review&&validCardTime(review.at,review.minutes,now)&&(!official||review.at>=official.at)?review:official;
-  if(!v||!validCardTime(v.at,v.minutes,now))return w;
+  if(!v||!validCardTime(v.at,v.minutes,now))return krCloudCandidate(id,w,item,now);
   const jp=jpNowIds.has(id);
   if(!jp){
     // Sky evidence cannot negate precipitation or a fresh positive detector.
@@ -4779,6 +4814,7 @@ function needsCurrentWeather(item,force,id){
 async function updateWeatherCards(force=false){
   if(document.hidden||navigator.onLine===false)return;
   void refreshResortNow(force===true);
+  if(krCloudAt||precipFilter||Array.from(krCloudResorts).some(id=>document.getElementById("resort-card-"+id)))void refreshKrCloud(force===true);
   const ids=precipFilter
     ?cardCandidates(document.getElementById('search').value).map(r=>r.id)
     :Array.from(document.querySelectorAll('[data-weather]'),el=>el.closest('.card'))
