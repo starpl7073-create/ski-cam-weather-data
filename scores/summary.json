@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T00:10:20.499Z",
+ "updated": "2026-12-17T00:40:32.298Z",
  "observedDays": 13,
  "from": "2026-12-03",
  "to": "2026-12-16",
@@ -1568,11 +1568,11 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.3
+     "meanDiff": 0.2
     },
     {
      "level": "base",
-     "meanDiff": -1.4
+     "meanDiff": -1.5
     },
     {
      "level": "top",
@@ -1662,11 +1662,11 @@
     },
     {
      "level": "mid",
-     "meanDiff": -3.3
+     "meanDiff": -3.4
     },
     {
      "level": "base",
-     "meanDiff": -5.8
+     "meanDiff": -5.9
     }
    ],
    "depthRise": {
@@ -1692,7 +1692,7 @@
     },
     {
      "level": "mid",
-     "meanDiff": -4.3
+     "meanDiff": -4.4
     },
     {
      "level": "base",
@@ -1718,7 +1718,7 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0
+     "meanDiff": -0.1
     },
     {
      "level": "top",
@@ -1726,7 +1726,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -2.9
+     "meanDiff": -3
     }
    ],
    "depthRise": {
@@ -1753,11 +1753,11 @@
     },
     {
      "level": "base",
-     "meanDiff": -1.5
+     "meanDiff": -1.6
     },
     {
      "level": "top",
-     "meanDiff": 3.6
+     "meanDiff": 3.5
     }
    ]
   },
@@ -1804,15 +1804,15 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -0.2
+     "meanDiff": -0.1
     },
     {
      "level": "mid",
-     "meanDiff": -0.8
+     "meanDiff": -0.9
     },
     {
      "level": "base",
-     "meanDiff": -2.3
+     "meanDiff": -2.4
     }
    ],
    "depthRise": {
@@ -1888,7 +1888,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -0.8
+     "meanDiff": -0.9
     },
     {
      "level": "top",
@@ -2110,7 +2110,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 1.9
+     "meanDiff": 1.8
     }
    ],
    "depthRise": {
@@ -2181,7 +2181,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -1.1
+     "meanDiff": -1.2
     },
     {
      "level": "top",
@@ -2316,7 +2316,7 @@
   },
   "kamui": {
    "pfactor": 1,
-   "tbias": -0.5,
+   "tbias": -0.6,
    "snowyPairs": 2,
    "observedCm": 15,
    "forecastCm": 7,
