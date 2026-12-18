@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T23:49:48.597Z",
+ "updated": "2026-12-18T00:21:23.686Z",
  "observedDays": 14,
  "from": "2026-12-03",
  "to": "2026-12-17",
@@ -1595,15 +1595,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0
+     "meanDiff": 0.2
     },
     {
      "level": "base",
-     "meanDiff": -1.7
+     "meanDiff": -1.5
     },
     {
      "level": "top",
-     "meanDiff": 1.9
+     "meanDiff": 2.1
     }
    ],
    "depthRise": {
@@ -1664,12 +1664,12 @@
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 3,
-   "rawTempDiff": 0.8,
+   "tempPairs": 4,
+   "rawTempDiff": 1.3,
    "depthRise": {
-    "days": 9,
+    "days": 10,
     "observedCm": 3,
-    "forecastCm": 21
+    "forecastCm": 30
    }
   },
   "ng_norikura": {
@@ -1685,21 +1685,21 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -1
+     "meanDiff": -0.7
     },
     {
      "level": "mid",
-     "meanDiff": -3.6
+     "meanDiff": -3.3
     },
     {
      "level": "base",
-     "meanDiff": -6.1
+     "meanDiff": -5.8
     }
    ],
    "depthRise": {
     "days": 10,
     "observedCm": 1,
-    "forecastCm": 7
+    "forecastCm": 8
    }
   },
   "ng_sanosaka": {
@@ -1715,21 +1715,21 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -3.1
+     "meanDiff": -2.9
     },
     {
      "level": "mid",
-     "meanDiff": -4.3
+     "meanDiff": -4.1
     },
     {
      "level": "base",
-     "meanDiff": -5.5
+     "meanDiff": -5.3
     }
    ],
    "depthRise": {
     "days": 10,
     "observedCm": 0,
-    "forecastCm": 3
+    "forecastCm": 4
    }
   },
   "tsugaike": {
@@ -1745,21 +1745,21 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": -0.2
+     "meanDiff": 0
     },
     {
      "level": "top",
-     "meanDiff": 2.5
+     "meanDiff": 2.7
     },
     {
      "level": "base",
-     "meanDiff": -3.1
+     "meanDiff": -2.9
     }
    ],
    "depthRise": {
     "days": 10,
     "observedCm": 58,
-    "forecastCm": 9
+    "forecastCm": 10
    }
   },
   "appi": {
@@ -1768,8 +1768,8 @@
    "snowyPairs": 2,
    "aboveFreezingDays": 1,
    "observedCm": 2,
-   "forecastCm": 13,
-   "rawRatio": 0.15,
+   "forecastCm": 14,
+   "rawRatio": 0.14,
    "tempPairs": 0,
    "rawTempDiff": null,
    "unknownHeightReadings": 11,
@@ -1911,7 +1911,7 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.7
+     "meanDiff": 0.8
     },
     {
      "level": "base",
@@ -1919,7 +1919,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 2
+     "meanDiff": 2.1
     }
    ],
    "depthRise": {
@@ -2192,12 +2192,12 @@
    }
   },
   "kokusai": {
-   "pfactor": 1.74,
+   "pfactor": 1.72,
    "tbias": 0,
    "snowyPairs": 9,
    "observedCm": 140,
    "forecastCm": 59,
-   "rawRatio": 2.39,
+   "rawRatio": 2.36,
    "tempPairs": 0,
    "rawTempDiff": null,
    "unknownHeightReadings": 11,
@@ -2443,17 +2443,17 @@
   },
   "asahidake": {
    "pfactor": 1,
-   "tbias": 0.3,
+   "tbias": 0.4,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 5,
-   "rawTempDiff": 1,
+   "rawTempDiff": 1.2,
    "depthRise": {
     "days": 5,
     "observedCm": 20,
-    "forecastCm": 22
+    "forecastCm": 23
    }
   },
   "ng_kashimayari": {
@@ -3138,20 +3138,20 @@
  },
  "regionsFromResorts": {
   "hokkaido": {
-   "factor": 1.8,
-   "raw": 2.14,
+   "factor": 1.79,
+   "raw": 2.13,
    "pairs": 35,
    "resorts": 6,
    "observedCm": 390,
-   "forecastCm": 182
+   "forecastCm": 183
   },
   "tohoku": {
    "factor": 1,
-   "raw": 0.48,
+   "raw": 0.47,
    "pairs": 3,
    "resorts": 1,
    "observedCm": 12,
-   "forecastCm": 25
+   "forecastCm": 26
   },
   "central": {
    "factor": 1,
@@ -4271,9 +4271,9 @@
   "misses": [
    {
     "id": "appi",
-    "at": "2026-12-18 08:49",
+    "at": "2026-12-18 09:20",
     "obs": 0,
-    "fc": 8.3,
+    "fc": 9,
     "temp": -1
    },
    {
@@ -4808,12 +4808,12 @@
   "snowyDays": 39,
   "observed": 402,
   "raw": {
-   "total": 212.3,
-   "mae": 6.57
+   "total": 213.9,
+   "mae": 6.61
   },
   "learned": {
-   "total": 266.8,
-   "mae": 6.3
+   "total": 269.1,
+   "mae": 6.36
   }
  }
 }
