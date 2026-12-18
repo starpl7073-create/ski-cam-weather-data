@@ -67,7 +67,7 @@
    "name": "다이센 마스미즈 고원",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://www.masumizu.net/",
+   "page": "https://www.masumizu.net/ski/",
    "batch": 1,
    "social": [
     "https://www.facebook.com/masumizutenkuu",
@@ -122,7 +122,7 @@
    "name": "하치키타 고원",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://hachikita.jp/",
+   "page": "https://hachikita.jp/blog/",
    "batch": 1,
    "social": [
     "https://www.instagram.com/hachikita.view",
@@ -177,7 +177,7 @@
    "name": "와카사 효노센",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://hyounosen-ski.jp/",
+   "page": "https://hyounosen-ski.jp/archives/category/news",
    "batch": 1,
    "social": [
     "https://www.instagram.com/wakasa.hyonosen_alpainhutte",
@@ -341,7 +341,7 @@
    "name": "온바라 고원",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://www.ombara-kogen.com/ski/",
+   "page": "https://www.ombara-kogen.com/ski/category/info/",
    "batch": 1,
    "social": [
     "https://www.instagram.com/ombara.ski",
@@ -798,8 +798,13 @@
    "name": "히다 나가레하",
    "country": "jp",
    "region": "기후·호쿠리쿠",
-   "page": "https://ski-gifu.gr.jp/",
-   "batch": 1
+   "page": "https://hida-nagareha.com/",
+   "batch": 1,
+   "social": [
+    "https://www.instagram.com/nagareha_newflow",
+    "https://x.com/nagarehaski",
+    "https://www.facebook.com/people/%E6%A0%AAnewflow/100049241749540"
+   ]
   },
   {
    "id": "gh_hidasugikogen",
