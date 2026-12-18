@@ -883,7 +883,10 @@
    "country": "jp",
    "region": "기후·호쿠리쿠",
    "page": "https://www.kanazawa-sports.jp/use/search/546/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://x.com/iouzen_ski"
+   ]
   },
   {
    "id": "gh_karigahara",
@@ -1066,7 +1069,10 @@
    "country": "jp",
    "region": "기후·호쿠리쿠",
    "page": "https://www.unazuki-snowpark.com/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/unazukisnowpark"
+   ]
   },
   {
    "id": "gh_ushidake",
@@ -1100,10 +1106,13 @@
    "name": "화이트피아 다카스",
    "country": "jp",
    "region": "기후·호쿠리쿠",
-   "page": "https://whitepia.jp/news/",
+   "page": "https://whitepia.jp/",
    "batch": 2,
    "social": [
-    "https://www.instagram.com/whitepiatakasu"
+    "https://www.instagram.com/whitepiatakasu",
+    "https://www.facebook.com/whitepia",
+    "https://twitter.com/whitepia_takasu",
+    "https://page.line.me/851uxgqo"
    ]
   },
   {
@@ -1133,14 +1142,17 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.hgp.co.jp/cortina/ski/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/hakubacortina"
+   ]
   },
   {
    "id": "goryu",
    "name": "하쿠바 고류 / 47",
    "country": "jp",
    "region": "나가노",
-   "page": "https://www.hakubagoryu.jp/information/news/12514/",
+   "page": "https://www.hakubagoryu.jp/?season=winter",
    "batch": 2,
    "social": [
     "https://www.instagram.com/hakubagoryuofficial",
@@ -1237,7 +1249,7 @@
    "name": "후지미 고원",
    "country": "jp",
    "region": "나가노",
-   "page": "https://fujimikogen-ski.jp/",
+   "page": "https://fujimikogen-ski.jp/blog.html",
    "batch": 2,
    "social": [
     "https://www.facebook.com/fujimikogen",
@@ -1585,7 +1597,7 @@
    "name": "시가고원 부나히라",
    "country": "jp",
    "region": "나가노",
-   "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
+   "page": "https://shigakogen-ski.or.jp/lift/",
    "batch": 2,
    "social": [
     "https://www.facebook.com/ShigaKogen.Ski"
@@ -1596,7 +1608,7 @@
    "name": "시가고원 자이언트",
    "country": "jp",
    "region": "나가노",
-   "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
+   "page": "https://shigakogen-ski.or.jp/lift/",
    "batch": 2,
    "social": [
     "https://www.facebook.com/ShigaKogen.Ski"
@@ -1607,7 +1619,7 @@
    "name": "시가고원 하스이케",
    "country": "jp",
    "region": "나가노",
-   "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
+   "page": "https://shigakogen-ski.or.jp/lift/",
    "batch": 2,
    "social": [
     "https://www.facebook.com/ShigaKogen.Ski"
@@ -1618,7 +1630,7 @@
    "name": "시가고원 히가시다테야마",
    "country": "jp",
    "region": "나가노",
-   "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
+   "page": "https://shigakogen-ski.or.jp/lift/",
    "batch": 2,
    "social": [
     "https://www.facebook.com/ShigaKogen.Ski"
@@ -1629,7 +1641,7 @@
    "name": "시가고원 이치노세 패밀리",
    "country": "jp",
    "region": "나가노",
-   "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
+   "page": "https://shigakogen-ski.or.jp/lift/",
    "batch": 2,
    "social": [
     "https://www.facebook.com/ShigaKogen.Ski"
