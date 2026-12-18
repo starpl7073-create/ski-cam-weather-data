@@ -2,23 +2,22 @@
  "date": "2026-12-18",
  "resorts": {
   "appi": {
-   "at": "2026-12-18 09:49",
+   "at": "2026-12-18 10:19",
    "snow24": 0,
-   "temp": -1,
+   "temp": 0,
    "depth": 20,
    "depthAt": "base",
    "source": "앗피고원 공식",
-   "fetched": "2026-12-18T09:49:51+09:00"
+   "fetched": "2026-12-18T10:19:34+09:00"
   },
   "cortina": {
-   "at": "2026-12-18 09:09",
+   "at": "2026-12-18 10:09",
    "snow24": null,
-   "temp": 2,
+   "temp": 4,
    "depth": 0,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-18T09:49:51+09:00",
-   "tempFetched": "2026-12-18T09:20:53+09:00"
+   "fetched": "2026-12-18T10:19:34+09:00"
   },
   "gt_katashina": {
    "at": "2026-12-18 08:00",
@@ -43,14 +42,14 @@
    "tempFetched": "2026-12-18T07:17:48+09:00"
   },
   "hakkoda": {
-   "at": "2026-12-18 09:49",
+   "at": "2026-12-18 10:19",
    "snow24": null,
-   "temp": 1,
-   "tempTop": -2,
+   "temp": 2,
+   "tempTop": -4,
    "tempLevel": "base",
    "source": "핫코다 로프웨이 공식 (산정역)",
    "assumedTime": true,
-   "fetched": "2026-12-18T09:49:51+09:00"
+   "fetched": "2026-12-18T10:19:34+09:00"
   },
   "inawashiro": {
    "at": "2026-12-18 08:00",
@@ -74,53 +73,50 @@
    "tempFetched": "2026-12-18T07:17:48+09:00"
   },
   "kokusai": {
-   "at": "2026-12-18 09:49",
+   "at": "2026-12-18 10:19",
    "snow24": 10,
-   "temp": -3.9,
+   "temp": -2.5,
    "depth": 180,
    "depthAt": "top",
    "source": "삿포로 국제 스키장 공식 (신설=전날 밤부터)",
    "assumedTime": true,
-   "fetched": "2026-12-18T09:49:51+09:00"
+   "fetched": "2026-12-18T10:19:34+09:00"
   },
   "ng_jiigatake": {
-   "at": "2026-12-18 09:08",
+   "at": "2026-12-18 10:08",
+   "snow24": null,
+   "temp": 3,
+   "depth": 0,
+   "depthAt": "base",
+   "source": "Hakuba Valley 공식",
+   "fetched": "2026-12-18T10:19:34+09:00"
+  },
+  "ng_madarao": {
+   "at": "2026-12-18 10:00",
+   "snow24": 0,
+   "temp": 6.3,
+   "depth": 0,
+   "depthAt": "base",
+   "source": "마다라오 공식 (이이야마시 마다라오 관측소)",
+   "fetched": "2026-12-18T10:19:34+09:00"
+  },
+  "ng_norikura": {
+   "at": "2026-12-18 10:08",
+   "snow24": null,
+   "temp": 0,
+   "depth": 0,
+   "depthAt": "base",
+   "source": "Hakuba Valley 공식",
+   "fetched": "2026-12-18T10:19:34+09:00"
+  },
+  "ng_sanosaka": {
+   "at": "2026-12-18 10:08",
    "snow24": null,
    "temp": 1,
    "depth": 0,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-18T09:49:51+09:00",
-   "tempFetched": "2026-12-18T09:20:53+09:00"
-  },
-  "ng_madarao": {
-   "at": "2026-12-18 09:30",
-   "snow24": 0,
-   "temp": 5.7,
-   "depth": 0,
-   "depthAt": "base",
-   "source": "마다라오 공식 (이이야마시 마다라오 관측소)",
-   "fetched": "2026-12-18T09:49:51+09:00"
-  },
-  "ng_norikura": {
-   "at": "2026-12-18 09:08",
-   "snow24": null,
-   "temp": -2,
-   "depth": 0,
-   "depthAt": "base",
-   "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-18T09:49:51+09:00",
-   "tempFetched": "2026-12-18T09:20:53+09:00"
-  },
-  "ng_sanosaka": {
-   "at": "2026-12-18 09:08",
-   "snow24": null,
-   "temp": -1,
-   "depth": 0,
-   "depthAt": "base",
-   "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-18T09:49:51+09:00",
-   "tempFetched": "2026-12-18T09:20:53+09:00"
+   "fetched": "2026-12-18T10:19:34+09:00"
   },
   "ng_shiga_ichinose": {
    "at": "2026-12-18 08:00",
@@ -189,24 +185,23 @@
    "tempFetched": "2026-12-18T07:17:48+09:00"
   },
   "ng_sugadaira": {
-   "at": "2026-12-18 09:49",
+   "at": "2026-12-18 10:19",
    "snow24": null,
    "temp": 1.8,
    "depth": 30,
    "depthAt": "base",
    "source": "스가다이라 고원 공식",
    "assumedTime": true,
-   "fetched": "2026-12-18T09:49:51+09:00"
+   "fetched": "2026-12-18T10:19:34+09:00"
   },
   "tsugaike": {
-   "at": "2026-12-18 09:08",
+   "at": "2026-12-18 10:08",
    "snow24": null,
-   "temp": 1,
+   "temp": 3,
    "depth": 121,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-18T09:49:51+09:00",
-   "tempFetched": "2026-12-18T09:20:53+09:00"
+   "fetched": "2026-12-18T10:19:34+09:00"
   },
   "kc_grand_snow": {
    "at": "2026-12-18 06:30",
