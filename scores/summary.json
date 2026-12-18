@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T21:30:53.349Z",
+ "updated": "2026-12-18T21:59:28.035Z",
  "observedDays": 15,
  "from": "2026-12-03",
  "to": "2026-12-18",
@@ -1614,17 +1614,17 @@
   },
   "goryu": {
    "pfactor": 1,
-   "tbias": 0.4,
+   "tbias": 0.5,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 5,
-   "rawTempDiff": 1.1,
+   "tempPairs": 6,
+   "rawTempDiff": 1.3,
    "depthRise": {
-    "days": 10,
+    "days": 11,
     "observedCm": 0,
-    "forecastCm": 24
+    "forecastCm": 38
    }
   },
   "happo": {
@@ -1775,12 +1775,12 @@
    "unknownHeightReadings": 12,
    "thermometerFits": [
     {
-     "level": "base",
-     "meanDiff": -1.3
+     "level": "mid",
+     "meanDiff": 1.3
     },
     {
-     "level": "mid",
-     "meanDiff": 1.4
+     "level": "base",
+     "meanDiff": -1.3
     },
     {
      "level": "top",
@@ -1889,14 +1889,14 @@
    "rawTempDiff": 1.8
   },
   "kiroro": {
-   "pfactor": 1.49,
-   "tbias": 0.5,
+   "pfactor": 1.48,
+   "tbias": -0.2,
    "snowyPairs": 10,
-   "observedCm": 126,
+   "observedCm": 124,
    "forecastCm": 67,
-   "rawRatio": 1.89,
+   "rawRatio": 1.86,
    "tempPairs": 22,
-   "rawTempDiff": 0.7
+   "rawTempDiff": -0.2
   },
   "ng_madarao": {
    "pfactor": 1,
@@ -3168,11 +3168,11 @@
  },
  "regionsFromResorts": {
   "hokkaido": {
-   "factor": 1.73,
-   "raw": 2.03,
+   "factor": 1.72,
+   "raw": 2.02,
    "pairs": 37,
    "resorts": 6,
-   "observedCm": 412,
+   "observedCm": 410,
    "forecastCm": 203
   },
   "tohoku": {
@@ -4302,10 +4302,20 @@
   "misses": [
    {
     "id": "appi",
-    "at": "2026-12-19 06:21",
+    "at": "2026-12-19 06:59",
     "obs": 0,
     "fc": 10.3,
     "temp": -6
+   },
+   {
+    "id": "goryu",
+    "at": "2026-12-19 06:45",
+    "obs": 0,
+    "fc": 13.1,
+    "fcTop": 13.7,
+    "fcBase": 4.8,
+    "kind": "depth_rise",
+    "temp": -1
    },
    {
     "id": "appi",
@@ -4844,14 +4854,14 @@
   "days": 12,
   "reportDays": 84,
   "snowyDays": 43,
-  "observed": 424,
+  "observed": 422,
   "raw": {
    "total": 247.8,
-   "mae": 6.38
+   "mae": 6.35
   },
   "learned": {
    "total": 315.4,
-   "mae": 6.33
+   "mae": 6.38
   }
  }
 }
