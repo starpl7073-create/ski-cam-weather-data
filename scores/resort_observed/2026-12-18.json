@@ -354,10 +354,11 @@
    "temp": 3,
    "depth": 0,
    "depthAt": "base",
+   "source": "메이호 스키장 공식",
+   "fetched": "2026-12-18T12:51:10+09:00",
    "tempTop": 1.4,
    "tempLevel": "base",
-   "source": "메이호 스키장 공식",
-   "fetched": "2026-12-18T12:20:46+09:00"
+   "tempFetched": "2026-12-18T12:20:46+09:00"
   }
  }
 }
