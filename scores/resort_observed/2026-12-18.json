@@ -347,6 +347,17 @@
    "source": "Hakuba Valley 공식",
    "fetched": "2026-12-18T09:49:51+09:00",
    "tempFetched": "2026-12-18T09:20:53+09:00"
+  },
+  "gh_meihou": {
+   "at": "2026-12-18 11:58",
+   "snow24": null,
+   "temp": 3,
+   "depth": 0,
+   "depthAt": "base",
+   "tempTop": 1.4,
+   "tempLevel": "base",
+   "source": "메이호 스키장 공식",
+   "fetched": "2026-12-18T12:20:46+09:00"
   }
  }
 }
