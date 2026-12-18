@@ -56,14 +56,51 @@ export function parseResortNow(source,text,now=Date.now()){
   }
   return result;
 }
+// Nearest JMA AMeDAS precipitation gauge for each Hakuba Valley resort.
+const hakubaGauge = {
+  goryu:'48141', tsugaike:'48141', happo:'48141', ng_sanosaka:'48141', ng_hakuba47:'48141', ng_iwatake:'48141',
+  ng_norikura:'48097', cortina:'48097', ng_jiigatake:'48191', ng_kashimayari:'48191'
+};
+// Hakuba Valley re-stamps its page every hour even when the weather cell is not re-entered.
+// Keep its rain/snow/cloudy word only when the nearest gauge does not contradict it:
+// rain or snow needs some precipitation in the last hour, cloudy needs none.
+// A missing gauge value contradicts nothing, so the official word is kept.
+export function confirmHakuba(data,obs){
+  const out={};
+  for(const [id,v] of Object.entries(data)){
+    const st=hakubaGauge[id];
+    const r=st&&obs?.[st];
+    const ok=a=>Array.isArray(a)&&Number.isFinite(a[0])&&a[1]===0;
+    if(r&&ok(r.precipitation1h)&&ok(r.precipitation10m)){
+      const wet=r.precipitation1h[0]>0||r.precipitation10m[0]>0;
+      if((v.code===61||v.code===71)&&!wet)continue;
+      if(v.code===3&&wet)continue;
+    }
+    out[id]=v;
+  }
+  return out;
+}
+async function amedasLatest(){
+  try{
+    const base='https://www.jma.go.jp/bosai/amedas/data/';
+    const t=await fetch(base+'latest_time.txt',{signal:AbortSignal.timeout(4000),cf:{cacheTtl:60}});
+    if(!t.ok)return null;
+    const at=new Date((await t.text()).trim());
+    if(!Number.isFinite(at.getTime())||Date.now()-at.getTime()>40*60000)return null;
+    const name=new Date(at.getTime()+32400000).toISOString().slice(0,16).replace(/[-T:]/g,'')+'00';
+    const m=await fetch(base+'map/'+name+'.json',{signal:AbortSignal.timeout(5000),cf:{cacheTtl:300}});
+    return m.ok?await m.json():null;
+  }catch{return null}
+}
 export async function resortNow(){
-  const key='resort-now-v2';
+  const key='resort-now-v3';
   let data=await recall(key);
   if(!data){
     const results=await Promise.all(Object.entries(sources).map(async ([name,url])=>{
       try{
         const response=await fetch(url,{signal:AbortSignal.timeout(5000),redirect:'manual',cf:{cacheTtl:0}});
-        return response.ok?parseResortNow(name,await response.text()):{};
+        const parsed=response.ok?parseResortNow(name,await response.text()):{};
+        return name==='hakuba'&&Object.keys(parsed).length?confirmHakuba(parsed,await amedasLatest()):parsed;
       }catch{return {}}
     }));
     data=Object.assign({},...results);
