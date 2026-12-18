@@ -359,6 +359,17 @@
    "tempTop": 1.4,
    "tempLevel": "base",
    "tempFetched": "2026-12-18T12:20:46+09:00"
+  },
+  "gt_oze_iwakura": {
+   "at": "2026-12-18 16:44",
+   "snow24": null,
+   "temp": 2.6,
+   "depth": 0,
+   "depthAt": "base",
+   "tempTop": -2.4,
+   "tempLevel": "base",
+   "source": "오제 이와쿠라 공식",
+   "fetched": "2026-12-18T16:52:27+09:00"
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T07:22:21.208Z",
+ "updated": "2026-12-18T07:52:42.041Z",
  "observedDays": 14,
  "from": "2026-12-03",
  "to": "2026-12-17",
@@ -2178,17 +2178,17 @@
   },
   "gt_oze_iwakura": {
    "pfactor": 1,
-   "tbias": -0.1,
+   "tbias": 0,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 18,
-   "rawTempDiff": -0.1,
+   "tempPairs": 20,
+   "rawTempDiff": 0,
    "depthRise": {
-    "days": 9,
+    "days": 10,
     "observedCm": 0,
-    "forecastCm": 4
+    "forecastCm": 5
    }
   },
   "kokusai": {
