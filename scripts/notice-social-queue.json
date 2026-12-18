@@ -5,16 +5,6 @@
   "why": "공식 사이트 접속 실패(robots) 2회"
  },
  {
-  "id": "ng_yomase",
-  "since": "2026-12-17",
-  "why": "공식 사이트 접속 실패(robots) 2회"
- },
- {
-  "id": "ni_naeba",
-  "since": "2026-12-17",
-  "why": "12/16 공지 본문 미확인(봇 차단)·새 개장일 미확인"
- },
- {
   "id": "ni_seaside",
   "since": "2026-12-17",
   "why": "공식 사이트 못 찾음"
@@ -23,16 +13,6 @@
   "id": "ni_tochio",
   "since": "2026-12-17",
   "why": "공식 사이트 못 찾음"
- },
- {
-  "id": "ng_shiga_shibutoge",
-  "since": "2026-12-17",
-  "why": "시부토게 개별 운영 현황 공식 사이트에 없음"
- },
- {
-  "id": "ni_akakura_onsen",
-  "since": "2026-12-17",
-  "why": "공식 사이트 공지 날짜 불일치(12/19 프리오픈 예정 vs 연기·미정)"
  },
  {
   "id": "hk_mashike_choei_shokanbetsudake_ski_area",
@@ -85,27 +65,7 @@
   "why": "12/18 12시 추가 안내 미확인(유지보수 페이지)"
  },
  {
-  "id": "ng_shiga_maruiike",
-  "since": "2026-12-18",
-  "why": "리프트 현황 자바스크립트 전용, 본문 미확인"
- },
- {
-  "id": "ng_shiga_nishidate",
-  "since": "2026-12-18",
-  "why": "리프트 현황 자바스크립트 전용, 본문 미확인"
- },
- {
-  "id": "ng_shiga_sunvalley",
-  "since": "2026-12-18",
-  "why": "리프트 현황 자바스크립트 전용, 본문 미확인"
- },
- {
   "id": "ng_shiga_takamagahara",
-  "since": "2026-12-18",
-  "why": "리프트 현황 자바스크립트 전용, 본문 미확인"
- },
- {
-  "id": "ng_shiga_terakoya",
   "since": "2026-12-18",
   "why": "리프트 현황 자바스크립트 전용, 본문 미확인"
  },
@@ -115,54 +75,14 @@
   "why": "12/17 영업 안내 PDF 2건 본문 미확인(봇 차단)"
  },
  {
-  "id": "ng_shirakaba_2in1",
-  "since": "2026-12-18",
-  "why": "검색에 공식 사이트 안 나옴(2회)"
- },
- {
   "id": "ni_hakkaisan",
   "since": "2026-12-18",
   "why": "접속 실패(봇 차단) 2회"
  },
  {
-  "id": "ni_kagura",
-  "since": "2026-12-18",
-  "why": "12/7 영업 중지·12/16 향후 영업 공지 제목만 확인(봇 차단)"
- },
- {
-  "id": "ni_budoh",
-  "since": "2026-12-18",
-  "why": "페이지 열기 승인 필요"
- },
- {
   "id": "inawashiro",
   "since": "2026-12-18",
   "why": "페이지 열기 승인 필요"
- },
- {
-  "id": "ni_matsunoyama",
-  "since": "2026-12-18",
-  "why": "페이지 열기 승인 필요"
- },
- {
-  "id": "ni_tainai",
-  "since": "2026-12-18",
-  "why": "공지 목록 페이지 열기 승인 필요"
- },
- {
-  "id": "ni_okutadami",
-  "since": "2026-12-18",
-  "why": "접속 실패(robots·리다이렉트) 2회"
- },
- {
-  "id": "gassan",
-  "since": "2026-12-18",
-  "why": "접속 실패(robots), 이번 시즌 공지 못 찾음"
- },
- {
-  "id": "ni_snowwood",
-  "since": "2026-12-18",
-  "why": "공식 사이트 못 찾음"
  },
  {
   "id": "hk_mt_kamoi_kokusai_ski_resort",
@@ -613,5 +533,155 @@
   "id": "hk_snow_cruise_onze",
   "since": "2026-12-19",
   "why": "날짜 없는 악천후 종일 휴업 배너 · 실제 영업 여부 미확인"
+ },
+ {
+  "id": "ng_shirakaba_2in1",
+  "since": "2026-12-19",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "ng_shirakaba_royal",
+  "since": "2026-12-19",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "ng_sugadaira",
+  "since": "2026-12-19",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "ng_tateshina",
+  "since": "2026-12-19",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "ng_togakushi",
+  "since": "2026-12-19",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "ng_xjam",
+  "since": "2026-12-19",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "ng_yomase",
+  "since": "2026-12-19",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "ni_akakura_onsen",
+  "since": "2026-12-19",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "ni_cupid",
+  "since": "2026-12-19",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "ni_naeba",
+  "since": "2026-12-19",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "ni_hakkai_sanroku",
+  "since": "2026-12-19",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "ni_muica",
+  "since": "2026-12-19",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "ni_tainai",
+  "since": "2026-12-19",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "hachimantai",
+  "since": "2026-12-19",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "ni_kagura",
+  "since": "2026-12-19",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "ni_matsunoyama",
+  "since": "2026-12-19",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "ng_shiga_maruiike",
+  "since": "2026-12-19",
+  "why": "12/17 공식 안내에 리프트 현황 없음(본문 미확인)"
+ },
+ {
+  "id": "ng_shiga_nishidate",
+  "since": "2026-12-19",
+  "why": "12/17 공식 안내에 리프트 현황 없음(본문 미확인)"
+ },
+ {
+  "id": "ng_shiga_sunvalley",
+  "since": "2026-12-19",
+  "why": "12/17 공식 안내에 리프트 현황 없음(본문 미확인)"
+ },
+ {
+  "id": "ng_shiga_terakoya",
+  "since": "2026-12-19",
+  "why": "12/17 공식 안내에 리프트 현황 없음(본문 미확인)"
+ },
+ {
+  "id": "ng_shiga_shibutoge",
+  "since": "2026-12-19",
+  "why": "시부토게 개별 운영 현황 본문 미확인"
+ },
+ {
+  "id": "ni_yakushi",
+  "since": "2026-12-19",
+  "why": "접속 실패(robots)"
+ },
+ {
+  "id": "jeunesse_kurikoma",
+  "since": "2026-12-19",
+  "why": "접속 실패(리다이렉트 반복)"
+ },
+ {
+  "id": "ni_budoh",
+  "since": "2026-12-19",
+  "why": "검색에 공식 사이트 안 나옴(2회)"
+ },
+ {
+  "id": "ni_seki",
+  "since": "2026-12-19",
+  "why": "검색에 공식 사이트 안 나옴(2회)"
+ },
+ {
+  "id": "hakkoda",
+  "since": "2026-12-19",
+  "why": "검색에 공식 사이트 안 나옴(2회)"
+ },
+ {
+  "id": "ni_snowwood",
+  "since": "2026-12-19",
+  "why": "공식 사이트 못 찾음"
+ },
+ {
+  "id": "gassan",
+  "since": "2026-12-19",
+  "why": "운행 현황·공지 자바스크립트 전용, 본문 미확인"
+ },
+ {
+  "id": "ni_okutadami",
+  "since": "2026-12-19",
+  "why": "공지 목록 자바스크립트 전용, 본문 미확인"
+ },
+ {
+  "id": "ni_ikenotaira",
+  "since": "2026-12-19",
+  "why": "12/18 이후 매일 개장 여부 공지 미확인"
  }
 ]

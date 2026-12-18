@@ -1674,7 +1674,8 @@
    "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
    "batch": 3,
    "social": [
-    "https://www.facebook.com/ShigaKogen.Ski"
+    "https://www.facebook.com/ShigaKogen.Ski",
+    "https://www.instagram.com/shigakogen_mountainresort"
    ]
   },
   {
@@ -1685,7 +1686,8 @@
    "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
    "batch": 3,
    "social": [
-    "https://www.facebook.com/ShigaKogen.Ski"
+    "https://www.facebook.com/ShigaKogen.Ski",
+    "https://www.instagram.com/shigakogen_mountainresort"
    ]
   },
   {
@@ -1722,7 +1724,8 @@
    "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
    "batch": 3,
    "social": [
-    "https://www.facebook.com/ShigaKogen.Ski"
+    "https://www.facebook.com/ShigaKogen.Ski",
+    "https://www.instagram.com/shigakogen_mountainresort"
    ]
   },
   {
@@ -1733,7 +1736,8 @@
    "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
    "batch": 3,
    "social": [
-    "https://www.facebook.com/ShigaKogen.Ski"
+    "https://www.facebook.com/ShigaKogen.Ski",
+    "https://www.instagram.com/shigakogen_mountainresort"
    ]
   },
   {
@@ -1744,7 +1748,8 @@
    "page": "https://www.shigakogen-ski.or.jp/lift/index.php",
    "batch": 3,
    "social": [
-    "https://www.facebook.com/ShigaKogen.Ski"
+    "https://www.facebook.com/ShigaKogen.Ski",
+    "https://www.instagram.com/shigakogen_mountainresort"
    ]
   },
   {
@@ -1936,7 +1941,7 @@
    "name": "롯데 아라이 리조트",
    "country": "jp",
    "region": "니가타",
-   "page": "https://app.lottehotel.com/arai-resort/ja/snow-season",
+   "page": "https://www.lottehotel.com/arai-resort/ja/snow-season",
    "batch": 3,
    "social": [
     "https://www.instagram.com/lottearairesort",
@@ -1965,7 +1970,8 @@
    "batch": 3,
    "social": [
     "https://www.instagram.com/insidercharmant",
-    "https://www.facebook.com/charmant.hiuchi"
+    "https://www.facebook.com/charmant.hiuchi",
+    "https://twitter.com/chsrskipatrol"
    ]
   },
   {
@@ -2046,7 +2052,7 @@
    "name": "이시우치 마루야마",
    "country": "jp",
    "region": "니가타",
-   "page": "https://ishiuchi.or.jp/en/winter/",
+   "page": "https://ishiuchi.or.jp/winter",
    "batch": 3,
    "social": [
     "https://www.instagram.com/ishiuchimaruyama",
@@ -2279,7 +2285,8 @@
    "batch": 3,
    "social": [
     "https://www.instagram.com/chateau.shiozawa",
-    "https://www.facebook.com/shiozawa.ski"
+    "https://www.facebook.com/shiozawa.ski",
+    "https://www.facebook.com/people/%E3%82%B7%E3%83%A3%E3%83%88%E3%83%BC%E3%83%86%E3%83%AB%E5%A1%A9%E6%B2%A2-%E4%B8%80%E6%9C%AC%E6%9D%89/100063581768991"
    ]
   },
   {
@@ -2382,7 +2389,7 @@
    "name": "유자와 파크",
    "country": "jp",
    "region": "니가타",
-   "page": "https://park-resort.com/ski/",
+   "page": "https://www.park-resort.com/notice/",
    "batch": 3,
    "social": [
     "https://www.instagram.com/yuzawapark_ski",
@@ -2446,8 +2453,12 @@
    "name": "갓산",
    "country": "jp",
    "region": "도호쿠",
-   "page": "https://company.gassankk.co.jp/",
-   "batch": 3
+   "page": "https://mt-gassan.com/",
+   "batch": 3,
+   "social": [
+    "https://www.facebook.com/mountgassan",
+    "https://www.instagram.com/mount_gassan"
+   ]
   },
   {
    "id": "geto",
@@ -2467,7 +2478,7 @@
    "name": "그란데코",
    "country": "jp",
    "region": "도호쿠",
-   "page": "https://resort.en-hotel.com/grandeco/",
+   "page": "https://grandecoresort.co.jp/snow/information/",
    "batch": 3,
    "social": [
     "https://x.com/grandeco",
