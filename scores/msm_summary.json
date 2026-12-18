@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-18T06:41:15.269Z",
+ "updated": "2026-12-18T13:57:32.727Z",
  "model": "JMA MSM 5 km via Open-Meteo (jma_msm)",
- "runs": 25,
+ "runs": 26,
  "note": "Scored only: nothing here changes the published forecast.",
  "headToHead": {
   "rule": "raw models, lead 1, same resort and report window; closer = at least 0.5 cm nearer the observation",
@@ -26,16 +26,24 @@
    "ecmwfCloser": 16
   },
   "depthRises": {
-   "days": 195,
+   "days": 196,
    "observed": 291.2,
-   "ecmwf": 357.8,
-   "msm": 423.6,
+   "ecmwf": 358.5,
+   "msm": 425.8,
    "maeEcmwf": 1.8,
    "maeMsm": 2.5,
    "msmCloser": 33,
-   "ecmwfCloser": 57
+   "ecmwfCloser": 58
   },
   "rows": [
+   {
+    "id": "gt_oze_iwakura",
+    "at": "2026-12-18 16:44",
+    "kind": "depth_rise",
+    "obs": 0,
+    "ecmwf": 0.7,
+    "msm": 2.2
+   },
    {
     "id": "kokusai",
     "at": "2026-12-18 11:50",
@@ -507,14 +515,6 @@
     "obs": 0,
     "ecmwf": 1.6,
     "msm": 2.4
-   },
-   {
-    "id": "kiroro",
-    "at": "2026-12-17 08:00",
-    "kind": "report",
-    "obs": 0,
-    "ecmwf": 0,
-    "msm": 0
    }
   ]
  },
@@ -1283,17 +1283,17 @@
   },
   "gt_oze_iwakura": {
    "pfactor": 1,
-   "tbias": 1.1,
+   "tbias": 1.2,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 14,
+   "tempPairs": 16,
    "rawTempDiff": 1.9,
    "depthRise": {
-    "days": 7,
+    "days": 8,
     "observedCm": 0,
-    "forecastCm": 9
+    "forecastCm": 11
    }
   },
   "kokusai": {
