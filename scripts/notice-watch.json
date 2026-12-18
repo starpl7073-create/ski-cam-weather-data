@@ -2710,7 +2710,8 @@
    "batch": 4,
    "social": [
     "https://www.instagram.com/sapporo_bankei_skiarea",
-    "https://twitter.com/sapporo_bankei"
+    "https://twitter.com/sapporo_bankei",
+    "https://www.facebook.com/BanK_%E3%81%95%E3%81%A3%E3%81%BD%E3%82%8D%E3%81%B0%E3%82%93%E3%81%91%E3%81%84%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4-103624774518096"
    ]
   },
   {
@@ -2768,7 +2769,10 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://www.dynasty-resort.jp/",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://page.line.me/xat.0000191433.m4e"
+   ]
   },
   {
    "id": "hk_f_village_snow_park",
@@ -2900,7 +2904,7 @@
    "name": "가모이다케 국제 스키장",
    "country": "jp",
    "region": "홋카이도",
-   "page": "https://kamoidake.co.jp/",
+   "page": "https://www.kamoidake.co.jp/",
    "batch": 4,
    "social": [
     "https://www.instagram.com/kamoidake_ski_unkai"
@@ -2941,7 +2945,10 @@
    "country": "jp",
    "region": "홋카이도",
    "page": "https://www.city.shibetsu.lg.jp/soshikikarasagasu/gasshukunosato_supotsusuishinka/shiminsupotsukakari/1351.html",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://twitter.com/hinata_ski"
+   ]
   },
   {
    "id": "hk_snow_cruise_onze",
