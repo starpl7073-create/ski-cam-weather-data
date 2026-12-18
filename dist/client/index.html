@@ -6212,8 +6212,9 @@ function renderRanking(){
       options.className='snow-period-buttons';
       options.setAttribute('role','group');
       options.setAttribute('aria-label',english?'Model elevation':'모델 고도');
-      options.style.cssText='align-self:flex-start;margin-bottom:8px;flex-shrink:0';
-      seasonLabels.forEach((label,l)=>{
+      options.style.cssText='flex-shrink:0';
+      // Dec 19: shown on the title line, base · mid · top (same order as the 16-day view)
+      [2,1,0].map(l=>[seasonLabels[l],l]).forEach(([label,l])=>{
         const b=document.createElement('button');
         b.type='button';b.textContent=label;b.dataset.seasonLevel=l;
         b.classList.toggle('selected',l===seasonLevel);
@@ -6227,7 +6228,7 @@ function renderRanking(){
         };
         options.appendChild(b);
       });
-      panel.querySelector('.rank-header').after(options);
+      panel.querySelector('.rank-header').appendChild(options);
     }
     panels.appendChild(panel);
   });
