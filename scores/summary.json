@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T01:20:03.209Z",
+ "updated": "2026-12-18T01:50:04.739Z",
  "observedDays": 14,
  "from": "2026-12-03",
  "to": "2026-12-17",
@@ -1911,15 +1911,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.8
+     "meanDiff": 0.7
     },
     {
      "level": "base",
-     "meanDiff": -0.8
+     "meanDiff": -0.9
     },
     {
      "level": "top",
-     "meanDiff": 2.1
+     "meanDiff": 2
     }
    ],
    "depthRise": {
@@ -2137,7 +2137,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 1.7
+     "meanDiff": 1.6
     }
    ],
    "depthRise": {
@@ -2212,7 +2212,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 2.8
+     "meanDiff": 2.9
     }
    ]
   },
@@ -4271,7 +4271,7 @@
   "misses": [
    {
     "id": "appi",
-    "at": "2026-12-18 10:19",
+    "at": "2026-12-18 10:49",
     "obs": 0,
     "fc": 7.6,
     "temp": 0
