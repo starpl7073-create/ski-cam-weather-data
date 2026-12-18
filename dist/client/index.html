@@ -719,14 +719,9 @@ body:has(.resort-map-dialog[open]){overflow:hidden}
 @supports (grid-template-rows:subgrid){
   @media(max-width:900px){
     .forecast-dialog .forecast-compare{row-gap:0;align-items:stretch}
-    .forecast-dialog .forecast-panel{display:grid;grid-row:1 / span 22;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid}
-    .forecast-dialog .forecast-panel-title{grid-row:1}
-    .forecast-dialog .elevation-picker{grid-row:2}
-    .forecast-dialog .elevation-info{grid-row:3}
-    .forecast-dialog .forecast-status{grid-row:4}
-    .forecast-dialog #snowSortButton{grid-row:5}
-    .forecast-dialog .snow-summary{grid-row:6}
-    .forecast-dialog .forecast-days{display:grid;grid-row:7 / span 16;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;row-gap:0}
+    /* Dec 18: the left column stacks its own content; sharing rows with the taller right column left a big gap above the first day. */
+    .forecast-dialog .forecast-panel{display:flex;flex-direction:column;grid-row:1 / span 22;align-self:start}
+    .forecast-dialog .forecast-days{display:flex;flex-direction:column;row-gap:0}
     .forecast-dialog .forecast-day{margin-bottom:6px}
   }
 }
