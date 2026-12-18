@@ -26,7 +26,7 @@ export function parseResortNow(source,text,now=Date.now()){
     seen.add(id);
     const at=Date.parse(time+':00+09:00');
     if(!Number.isFinite(code)||!Number.isFinite(at)||stamp(at)!==time||time.slice(0,10)!==today)return;
-    const maxAge=['high1','yongpyong'].includes(source)?65:30;
+    const maxAge=['high1','yongpyong'].includes(source)?65:source==='hakuba'?70:30;
     if(now<at||now-at>=maxAge*60000)return;
     result[id]={at,code};
   }

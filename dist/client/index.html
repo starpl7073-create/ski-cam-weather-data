@@ -2387,7 +2387,8 @@ function parseCardWeather(payload,review,now){
   for(const [id,row] of Object.entries(payload||{})){
     const jp=!review&&jpNowIds.has(id);
     if(review?!Object.hasOwn(krSnowDetectors,id):!jp&&!['yongpyong','high1'].includes(id))continue;
-    const minutes=review?15:jp?30:65;
+    // Hakuba Valley re-posts every hour (:08), so its report stays valid for 70 min to avoid a 30-min gap each hour; APPI keeps 30.
+    const minutes=review?15:jp?(id==='appi'?30:70):65;
     const at=row?.at,code=row?.code;
     if(!(jp?[3,61,71]:[2,3]).includes(code)||!validCardTime(at,minutes,now))continue;
     result.set(id,{at,code,minutes});
