@@ -2,13 +2,13 @@
  "date": "2026-12-19",
  "resorts": {
   "appi": {
-   "at": "2026-12-19 05:25",
+   "at": "2026-12-19 06:00",
    "snow24": 0,
    "temp": -5,
    "depth": 20,
    "depthAt": "base",
    "source": "앗피고원 공식",
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00"
   },
   "cortina": {
    "at": "2026-12-19 05:09",
@@ -17,58 +17,58 @@
    "depth": 0,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00",
+   "tempFetched": "2026-12-19T05:29:27+09:00"
   },
   "gh_dynaland": {
-   "at": "2026-12-19 05:29",
+   "at": "2026-12-19 07:00",
    "snow24": null,
    "temp": 0,
    "depth": 60,
    "depthAt": "base",
    "source": "다이나랜드 공식",
-   "assumedTime": true,
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00"
   },
   "gt_katashina": {
-   "at": "2026-12-19 05:29",
+   "at": "2026-12-19 06:00",
    "snow24": null,
    "temp": 0,
    "depth": 0,
    "depthAt": "base",
    "source": "가타시나 고원 공식",
    "assumedTime": true,
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00"
   },
   "gt_tambara": {
-   "at": "2026-12-19 05:29",
+   "at": "2026-12-19 06:00",
    "snow24": null,
    "temp": 1,
    "depth": 30,
    "depthAt": "base",
    "source": "탄바라 스키파크 공식",
    "assumedTime": true,
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00"
   },
   "hakkoda": {
-   "at": "2026-12-19 05:29",
+   "at": "2026-12-19 06:00",
    "snow24": null,
    "temp": 0,
    "tempTop": -5,
    "tempLevel": "base",
    "source": "핫코다 로프웨이 공식 (산정역)",
    "assumedTime": true,
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00"
   },
   "inawashiro": {
-   "at": "2026-12-19 05:29",
+   "at": "2026-12-19 06:00",
    "snow24": null,
-   "temp": -0.2,
+   "temp": -0.6,
    "source": "이나와시로 스키장 공식",
    "assumedTime": true,
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00"
   },
   "kiroro": {
-   "at": "2026-12-19 05:29",
+   "at": "2026-12-19 06:00",
    "snow24": 12,
    "temp": -1,
    "depth": 90,
@@ -77,17 +77,17 @@
    "tempLevel": "base",
    "source": "키로로 공식",
    "assumedTime": true,
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00"
   },
   "kokusai": {
-   "at": "2026-12-19 05:29",
+   "at": "2026-12-19 06:00",
    "snow24": 10,
    "temp": -5.4,
    "depth": 180,
    "depthAt": "top",
    "source": "삿포로 국제 스키장 공식 (신설=전날 밤부터)",
    "assumedTime": true,
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00"
   },
   "ng_jiigatake": {
    "at": "2026-12-19 05:08",
@@ -96,16 +96,17 @@
    "depth": 0,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00",
+   "tempFetched": "2026-12-19T05:29:27+09:00"
   },
   "ng_madarao": {
-   "at": "2026-12-19 05:10",
+   "at": "2026-12-19 05:50",
    "snow24": 0,
-   "temp": 0,
+   "temp": -0.3,
    "depth": 0,
    "depthAt": "base",
    "source": "마다라오 공식 (이이야마시 마다라오 관측소)",
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00"
   },
   "ng_norikura": {
    "at": "2026-12-19 05:08",
@@ -114,7 +115,8 @@
    "depth": 0,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00",
+   "tempFetched": "2026-12-19T05:29:27+09:00"
   },
   "ng_sanosaka": {
    "at": "2026-12-19 05:08",
@@ -123,77 +125,78 @@
    "depth": 0,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00",
+   "tempFetched": "2026-12-19T05:29:27+09:00"
   },
   "ng_shiga_ichinose": {
-   "at": "2026-12-19 05:29",
+   "at": "2026-12-19 06:00",
    "snow24": null,
    "temp": -3,
    "depth": 15,
    "depthAt": "base",
    "source": "시가고원 공식",
    "assumedTime": true,
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00"
   },
   "ng_shiga_kumanoyu": {
-   "at": "2026-12-19 05:29",
+   "at": "2026-12-19 06:00",
    "snow24": null,
    "temp": 3,
    "depth": 10,
    "depthAt": "base",
    "source": "시가고원 공식",
    "assumedTime": true,
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00"
   },
   "ng_shiga_shibutoge": {
-   "at": "2026-12-19 05:29",
+   "at": "2026-12-19 06:00",
    "snow24": null,
    "temp": 4,
    "depth": 0,
    "depthAt": "base",
    "source": "시가고원 공식",
    "assumedTime": true,
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00"
   },
   "ng_shiga_takamagahara": {
-   "at": "2026-12-19 05:29",
+   "at": "2026-12-19 06:00",
    "snow24": null,
    "temp": -2,
    "depth": 30,
    "depthAt": "base",
    "source": "시가고원 공식",
    "assumedTime": true,
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00"
   },
   "ng_shiga_yakebitai": {
-   "at": "2026-12-19 05:29",
+   "at": "2026-12-19 06:00",
    "snow24": null,
    "temp": -1,
    "depth": 30,
    "depthAt": "base",
    "source": "시가고원 공식",
    "assumedTime": true,
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00"
   },
   "ng_shiga_yokoteyama": {
-   "at": "2026-12-19 05:29",
+   "at": "2026-12-19 06:00",
    "snow24": null,
    "temp": 5,
    "depth": 15,
    "depthAt": "base",
    "source": "시가고원 공식",
    "assumedTime": true,
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00"
   },
   "ng_sugadaira": {
-   "at": "2026-12-19 05:29",
+   "at": "2026-12-19 06:00",
    "snow24": null,
    "temp": 1.8,
    "depth": 30,
    "depthAt": "base",
    "source": "스가다이라 고원 공식",
    "assumedTime": true,
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00"
   },
   "tsugaike": {
    "at": "2026-12-19 05:08",
@@ -202,7 +205,8 @@
    "depth": 121,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-19T05:29:27+09:00"
+   "fetched": "2026-12-19T06:00:24+09:00",
+   "tempFetched": "2026-12-19T05:29:27+09:00"
   }
  }
 }
