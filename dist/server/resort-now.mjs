@@ -67,16 +67,18 @@ const hakubaGauge = {
 // A missing gauge value contradicts nothing, so the official word is kept.
 export function confirmHakuba(data,obs){
   const out={};
+  const ok=a=>Array.isArray(a)&&Number.isFinite(a[0])&&a[1]===0;
   for(const [id,v] of Object.entries(data)){
     const st=hakubaGauge[id];
     const r=st&&obs?.[st];
-    const ok=a=>Array.isArray(a)&&Number.isFinite(a[0])&&a[1]===0;
-    if(r&&ok(r.precipitation1h)&&ok(r.precipitation10m)){
-      const wet=r.precipitation1h[0]>0||r.precipitation10m[0]>0;
-      if((v.code===61||v.code===71)&&!wet)continue;
-      if(v.code===3&&wet)continue;
-    }
-    out[id]=v;
+    if(!(r&&ok(r.precipitation1h)&&ok(r.precipitation10m))){out[id]=v;continue}
+    const wet=r.precipitation1h[0]>0||r.precipitation10m[0]>0;
+    const agree=wet?(v.code===61||v.code===71):v.code===3;
+    if(agree){out[id]=v;continue}
+    // The official word contradicts the gauge: show what the gauge says instead of falling back to the model.
+    const temp=ok(r.temp)?r.temp[0]:ok(obs['48141']?.temp)?obs['48141'].temp[0]:null;
+    if(!wet)out[id]={...v,code:3,src:'amedas'};
+    else if(Number.isFinite(temp))out[id]={...v,code:temp>=1.5?61:71,src:'amedas'};
   }
   return out;
 }

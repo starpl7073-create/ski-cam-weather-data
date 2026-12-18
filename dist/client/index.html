@@ -2391,7 +2391,7 @@ function parseCardWeather(payload,review,now){
     const minutes=review?15:jp?(id==='appi'?30:70):65;
     const at=row?.at,code=row?.code;
     if(!(jp?[3,61,71]:[2,3]).includes(code)||!validCardTime(at,minutes,now))continue;
-    result.set(id,{at,code,minutes});
+    result.set(id,{at,code,minutes,src:row?.src});
   }
   return result;
 }
@@ -2444,10 +2444,10 @@ function krCurrent(id,item){
     // Sky evidence cannot negate precipitation or a fresh positive detector.
     if(![0,1,2].includes(w.weather_code)||![0,1,2].includes(item.data?.weather_code))return w;
     if(now>=krMinute?.at&&now-krMinute.at<=600000&&krSnowDetectors[id]?.some(n=>krMinute.stations?.[n]===true))return w;
-  }else if(v.code===3&&![0,1,2,51,53].includes(w.weather_code))return w;
+  }else if(v.code===3&&v.src!=='amedas'&&![0,1,2,51,53].includes(w.weather_code))return w;
   const en=snowEyeLanguage.isEnglish();
   const krLabel=v.code===2?(en?'Mostly cloudy':'구름 많음'):weatherLabel(v.code);
-  const name=v===review?(en?'Webcam':'웹캠'):jp?(id==='appi'?'APPI':'Hakuba Valley'):'Weatheri';
+  const name=v===review?(en?'Webcam':'웹캠'):v.src==='amedas'?(en?'JMA gauge':'기상청 관측'):jp?(id==='appi'?'APPI':'Hakuba Valley'):'Weatheri';
   return {...w,weather_code:v.code===2?3:v.code,krLabel,
     krInfo:name+' · '+resortHourMinute(v.at).slice(11)+(jp?' JST':' KST')};
 }
