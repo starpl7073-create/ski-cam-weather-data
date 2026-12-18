@@ -5370,10 +5370,28 @@ function hourlyModelCell(model,time){
       +(Number.isFinite(h.visibility_class?.[index])?'<span aria-label="시야(추정)">시야 '+['좋음','보통','나쁨'][h.visibility_class[index]]+'</span>':'')+'</div>':'')+'</td>';
 }
 /* SNOW EYE own forecast for one height and date, shaped like the Open-Meteo hourly answer. */
+/* Dec 19: Korean resorts. The model runs 2-3.5 C too cold on clear, calm mornings (12/18-19: 13 of 13 resorts).
+   Shift its temperature by the latest KMA ASOS reading (moved to the forecast height at 6.5 C/km):
+   the whole difference at the observed hour, fading to nothing over the next 6 hours. Readings older than 3 h are not used. */
+function krNowcastRow(id,row,elev){
+  try{
+    if(resorts.find(x=>x.id===id)?.country!=='kr'||!Array.isArray(row?.temperature_2m))return row;
+    const k=snowState.kr.data||storedSnow('kr'),o=k?.resorts?.[id],at=Date.parse(k?.observed_at_kst);
+    if(!o||o.status!=='ok'||!Number.isFinite(o.temperature_c)||!Number.isFinite(o.station_alt_m)||!Number.isFinite(at)||Date.now()-at>3*3600000)return row;
+    const key=new Date(at+9*3600e3).toISOString().slice(0,13)+':00';
+    const i0=row.time.indexOf(key),m0=row.temperature_2m[i0];
+    if(i0<0||!Number.isFinite(m0))return row;
+    const delta=Math.max(-6,Math.min(6,o.temperature_c-0.0065*(elev-o.station_alt_m)-m0));
+    if(Math.abs(delta)<0.1)return row;
+    const t=row.temperature_2m.slice();
+    for(let i=i0;i<Math.min(t.length,i0+6);i++)if(Number.isFinite(t[i]))t[i]=Math.round((t[i]+delta*(1-(i-i0)/6))*10)/10;
+    return {...row,temperature_2m:t,krNowcast:{delta:Math.round(delta*10)/10,station:o.station_name,at:key}};
+  }catch{return row}
+}
 function elevHourlyFromGrid(id,date,level){
   const m=elevGridState.model;if(!m||elevGridState.id!==id||m.source!=='ecmwf')return null;
   const cfg=elevGridConfig(id),li=cfg?.levels.findIndex(l=>l.key===level);if(!cfg||li<0)return null;
-  const row=m.rows[li],elev=cfg.levels[li].m;if(!row?.time?.length)return null;
+  const elev=cfg.levels[li].m,row=krNowcastRow(id,m.rows[li],elev);if(!row?.time?.length)return null;
   const sky=(id===selectedForecastResort&&level===activeLocalElevation&&lastForecastData?lastForecastData:
     detailedForecastEntry(forecastCache,id+':'+level)?.data)?.hourly;
   const h={time:[],temperature_2m:[],snowfall:[],rain:[],precipitation:[],wind_speed_10m:[],wind_gusts_10m:[],visibility_class:[],weather_code:[],is_day:[]};
@@ -5404,7 +5422,7 @@ function completeHourlyAmounts(h){
 function factoryDailyFor(id,level){
   const m=elevGridState.model;if(!m||elevGridState.id!==id||m.source!=='ecmwf')return null;
   const cfg=elevGridConfig(id),li=cfg?.levels.findIndex(l=>l.key===level);if(!cfg||li<0)return null;
-  const row=m.rows[li],elev=cfg.levels[li].m;if(!row?.time?.length)return null;
+  const elev=cfg.levels[li].m,row=krNowcastRow(id,m.rows[li],elev);if(!row?.time?.length)return null;
   const days=new Map();
   row.time.forEach((t,i)=>{
     const start=hourStart(t),date=start.slice(0,10),d=days.get(date)??{hi:-Infinity,lo:Infinity,wind:0,snow:0,rain:0,sleet:0,hours:[],n:0};
@@ -5902,6 +5920,8 @@ function loadSnow(country,force=false){
           if(state.data&&snowObservedAt(country,state.data)>snowObservedAt(country,json)){state.at=Date.now();return state.data}
           state.data=json;state.at=Date.now();
           try{localStorage.setItem(snowSources[country].store,JSON.stringify(json))}catch{}
+          // a fresh Korean reading re-anchors the open forecast's first hours (krNowcastRow)
+          try{if(country==='kr'&&forecastDialog?.open&&lastForecastData&&resorts.find(x=>x.id===selectedForecastResort)?.country==='kr')setTimeout(()=>renderForecast(lastForecastData),0)}catch{}
           return json;
         }catch(error){lastError=error;if(/HTTP 404/.test(String(error)))break;await new Promise(resolve=>setTimeout(resolve,1500*(attempt+1)))}
       }
