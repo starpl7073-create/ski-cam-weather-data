@@ -108,7 +108,7 @@ const snowEyeLanguage = (() => {
     ['조건에 맞는 스키장이 없습니다.','No resorts match your filters.'],
     ['필터 초기화','Reset filters'], ['즐겨찾기 추가','Add to favorites'], ['즐겨찾기 해제','Remove from favorites'],
     ['즐겨찾기 저장 실패 · 브라우저 저장소 확인','Could not save favorites. Check browser storage.'],
-    ['예상 강설량 상위 30곳','Top 30 Snowfall Forecasts'], ['시즌 누적 강설량 상위 30곳','Top 30 Season Snowfall Totals'],
+    ['예상 강설량 상위 30곳','Top 30 Snowfall Forecasts'], ['시즌 누적 강설량 상위 30곳','Season Snowfall Top 30'],
     ['인터넷 연결이 끊겼습니다. 연결되면 자동으로 다시 조회합니다.', 'Offline. Weather will refresh when you reconnect.'],
     ['날씨를 받아오지 못했습니다. 잠시 후 자동으로 다시 조회합니다.', 'Weather is temporarily unavailable. Retrying shortly.'],
     ['아직 기록된 강설량이 없습니다.','No snowfall recorded yet.'],
