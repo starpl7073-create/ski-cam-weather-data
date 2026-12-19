@@ -190,7 +190,7 @@
    "name": "하이퍼볼 도하쿠",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://tohachi.jp/",
+   "page": "https://tohachi.jp/news",
    "batch": 1,
    "social": [
     "https://www.facebook.com/%E3%83%8F%E3%82%A4%E3%83%91%E3%83%BC%E3%83%9C%E3%82%A6%E3%83%AB%E6%9D%B1%E9%89%A2%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4-902364869773903"
@@ -218,7 +218,12 @@
    "country": "jp",
    "region": "간사이·주고쿠",
    "page": "https://hidaka.kannabe.info/category/information/",
-   "batch": 1
+   "batch": 1,
+   "social": [
+    "https://www.instagram.com/kannabetourism_official",
+    "https://www.facebook.com/kannabekankou",
+    "https://x.com/kannabe"
+   ]
   },
   {
    "id": "kc_kunizakai",
@@ -248,7 +253,7 @@
    "name": "만바",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://www.manba-ski.jp/",
+   "page": "https://www.manba-ski.jp/information/",
    "batch": 1,
    "social": [
     "https://www.facebook.com/manba.ski",
@@ -367,7 +372,7 @@
    "name": "롯코산 스노우 파크",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://www.rokkosan.com/ski/",
+   "page": "https://www.rokkosan.com/top/news/important/27166/",
    "batch": 1,
    "social": [
     "https://x.com/rokkosan_snow_",
@@ -589,7 +594,7 @@
    "name": "미나카미 고원 스키 리조트",
    "country": "jp",
    "region": "군마·도치기",
-   "page": "https://www.minakami-ski.jp/",
+   "page": "https://www.minakami-ski.jp/news/",
    "batch": 1,
    "social": [
     "https://www.instagram.com/minakamikogenresort200",
