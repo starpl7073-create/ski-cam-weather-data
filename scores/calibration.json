@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T22:41:19.856Z",
+ "updated": "2026-12-19T23:11:37.838Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -15,11 +15,11 @@
  },
  "regions": {
   "hokkaido": {
-   "factor": 1.89,
-   "raw": 2.17,
+   "factor": 1.93,
+   "raw": 2.23,
    "pairs": 47,
    "resorts": 6,
-   "observedCm": 574,
+   "observedCm": 588,
    "forecastCm": 264
   },
   "tohoku": {
@@ -91,12 +91,12 @@
    "tbias": 1
   },
   "kiroro": {
-   "pfactor": 1.57,
+   "pfactor": 1.69,
    "tbias": -0.2
   },
   "gt_oze_iwakura": {
    "pfactor": 1,
-   "tbias": 0.1
+   "tbias": 0.3
   },
   "kokusai": {
    "pfactor": 1.76,
@@ -120,11 +120,11 @@
   },
   "alpensia": {
    "pfactor": 1,
-   "tbias": 0.2
+   "tbias": 0.1
   },
   "high1": {
    "pfactor": 1,
-   "tbias": 0.5
+   "tbias": 0.4
   },
   "jisan": {
    "pfactor": 1,
@@ -132,11 +132,11 @@
   },
   "o2": {
    "pfactor": 1,
-   "tbias": 0.4
+   "tbias": 0.5
   },
   "oak": {
    "pfactor": 1,
-   "tbias": 0.7
+   "tbias": 0.6
   },
   "yongpyong": {
    "pfactor": 1,
