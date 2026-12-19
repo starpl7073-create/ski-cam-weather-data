@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T20:40:20.755Z",
+ "updated": "2026-12-19T21:12:30.834Z",
  "observedDays": 16,
  "from": "2026-12-03",
  "to": "2026-12-19",
@@ -1776,15 +1776,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.9
+     "meanDiff": -1
     },
     {
      "level": "mid",
-     "meanDiff": 1.8
+     "meanDiff": 1.7
     },
     {
      "level": "top",
-     "meanDiff": 4.3
+     "meanDiff": 4.2
     }
    ]
   },
@@ -1986,7 +1986,7 @@
    "depthRise": {
     "days": 12,
     "observedCm": 15,
-    "forecastCm": 30
+    "forecastCm": 31
    }
   },
   "ng_shiga_shibutoge": {
@@ -4321,17 +4321,17 @@
   "misses": [
    {
     "id": "appi",
-    "at": "2026-12-20 05:40",
+    "at": "2026-12-20 06:12",
     "obs": 12,
     "fc": 2.9,
-    "temp": -6
+    "temp": -7
    },
    {
     "id": "ng_madarao",
-    "at": "2026-12-20 05:20",
+    "at": "2026-12-20 05:50",
     "obs": 0,
     "fc": 8.5,
-    "temp": -2.1
+    "temp": -2.2
    },
    {
     "id": "ng_madarao",
