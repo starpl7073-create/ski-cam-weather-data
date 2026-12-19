@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T00:32:23.596Z",
+ "updated": "2026-12-19T01:00:52.300Z",
  "observedDays": 15,
  "from": "2026-12-03",
  "to": "2026-12-18",
@@ -1763,13 +1763,13 @@
    }
   },
   "appi": {
-   "pfactor": 0.91,
+   "pfactor": 0.93,
    "tbias": 0,
    "snowyPairs": 3,
    "aboveFreezingDays": 1,
    "observedCm": 14,
-   "forecastCm": 21,
-   "rawRatio": 0.68,
+   "forecastCm": 19,
+   "rawRatio": 0.74,
    "tempPairs": 0,
    "rawTempDiff": null,
    "unknownHeightReadings": 12,
@@ -1880,7 +1880,7 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 1,
+   "tbias": 0.9,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
@@ -2193,12 +2193,12 @@
    }
   },
   "kokusai": {
-   "pfactor": 1.68,
+   "pfactor": 1.66,
    "tbias": 0,
    "snowyPairs": 10,
    "observedCm": 145,
-   "forecastCm": 65,
-   "rawRatio": 2.22,
+   "forecastCm": 66,
+   "rawRatio": 2.2,
    "tempPairs": 0,
    "rawTempDiff": null,
    "unknownHeightReadings": 12,
@@ -3175,7 +3175,7 @@
  },
  "regionsFromResorts": {
   "hokkaido": {
-   "factor": 1.81,
+   "factor": 1.8,
    "raw": 2.1,
    "pairs": 41,
    "resorts": 6,
@@ -3184,11 +3184,11 @@
   },
   "tohoku": {
    "factor": 1,
-   "raw": 0.75,
+   "raw": 0.78,
    "pairs": 4,
    "resorts": 1,
    "observedCm": 24,
-   "forecastCm": 32
+   "forecastCm": 31
   },
   "central": {
    "factor": 1,
@@ -4309,10 +4309,10 @@
   "misses": [
    {
     "id": "ng_madarao",
-    "at": "2026-12-19 09:20",
+    "at": "2026-12-19 09:50",
     "obs": 0,
     "fc": 6.2,
-    "temp": 0.5
+    "temp": 1.1
    },
    {
     "id": "asahidake",
@@ -4863,12 +4863,12 @@
   "snowyDays": 47,
   "observed": 514,
   "raw": {
-   "total": 276.3,
-   "mae": 6.94
+   "total": 275.3,
+   "mae": 6.99
   },
   "learned": {
-   "total": 354.2,
-   "mae": 6.54
+   "total": 353.6,
+   "mae": 6.6
   }
  }
 }
