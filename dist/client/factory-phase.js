@@ -35,6 +35,13 @@
     if (!Number.isInteger(i) || i < 0 || i >= r.t.length || Date.now() - loadedAt > 3 * 3600000) return null;
     return { t: r.t[i], s: r.s?.[i], p: r.p?.[i] };
   }
+  // Temperature is instantaneous: the value stamped at a local hour ("2026-12-19T09:00"); the index page anchors it
+  // to the latest observation the same way as its hourly table (unifiedNowTemp).
+  window.snowEyeFactoryT = (id, stamp) => {
+    const r = data?.resorts?.[id]; if (!Array.isArray(r?.t) || Date.now() - loadedAt > 3 * 3600000) return null;
+    const k = Math.round((Date.parse(stamp + ':00+09:00') - Date.parse(data.start + ':00+09:00')) / 3600000);
+    return Number.isInteger(k) && k >= 0 && k < r.t.length && Number.isFinite(r.t[k]) ? r.t[k] / 10 : null;
+  };
   // Read through the current hour for AWS-backed cards and filters. Never persist
   // the sensor decision or reuse the previous hour after the clock rolls over.
   if (typeof krSnowHour !== 'undefined') krSnowHour = id => {
@@ -51,7 +58,9 @@
     const h = w ? hourOf(id) : null;
     if (w && h) {
       if (w._omTemp === undefined) { w._omTemp = w.temperature_2m; w._omCode = w.weather_code; }
-      if (Number.isFinite(h.t)) w.temperature_2m = h.t / 10;
+      const start = Date.parse(data.start + ':00+09:00'), k = Math.floor((Date.now() - start) / 3600000);
+      const tNow = k >= 0 ? data.resorts[id].t[k] : null; // the current hour's own (instantaneous) value
+      if (Number.isFinite(tNow)) w.temperature_2m = tNow / 10;
       w.weather_code = w._omCode;
       const mm = Number.isFinite(h.p) ? h.p / 100 : 0;
       if (Number.isFinite(w._omCode) && PRECIP(w._omCode) && Number.isFinite(h.s)) {
