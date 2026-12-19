@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T23:11:37.838Z",
+ "updated": "2026-12-19T23:41:46.633Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -36,7 +36,7 @@
    "pairs": 3,
    "resorts": 1,
    "observedCm": 0,
-   "forecastCm": 19
+   "forecastCm": 20
   },
   "hokuriku_gifu": {
    "factor": 1,
@@ -111,12 +111,12 @@
    "tbias": 0
   },
   "kamui": {
-   "pfactor": 1.75,
+   "pfactor": 1.76,
    "tbias": -0.6
   },
   "asahidake": {
    "pfactor": 1,
-   "tbias": 0.4
+   "tbias": 0.5
   },
   "alpensia": {
    "pfactor": 1,
