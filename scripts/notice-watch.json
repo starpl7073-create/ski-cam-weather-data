@@ -1762,7 +1762,7 @@
    "name": "시가고원 야케비타이야마",
    "country": "jp",
    "region": "나가노",
-   "page": "https://www.princehotels.co.jp/ski/shiga/informations/",
+   "page": "https://shigakogen-ski.or.jp/winter/news/2026/12/open.html",
    "batch": 3,
    "social": [
     "https://www.facebook.com/yakebitaiyama",
@@ -1787,7 +1787,7 @@
    "name": "시라카바 2in1",
    "country": "jp",
    "region": "나가노",
-   "page": "https://whitebirch.co.jp/shirakaba2in1/",
+   "page": "https://whitebirch.co.jp/winter-season/shirakaba2in1/",
    "batch": 3
   },
   {
@@ -1807,7 +1807,7 @@
    "name": "스가다이라 고원",
    "country": "jp",
    "region": "나가노",
-   "page": "https://sugadaira-snowresort.com/",
+   "page": "https://sugadaira-snowresort.com/condition/",
    "batch": 3,
    "social": [
     "https://www.facebook.com/sugadairasnowresort",
@@ -1833,7 +1833,7 @@
    "name": "다테시나 도큐 스키장",
    "country": "jp",
    "region": "나가노",
-   "page": "https://www.tateshina-tokyu.com/activity/ski/",
+   "page": "https://www.tateshina-tokyu.com/ski/",
    "batch": 3
   },
   {
@@ -1862,7 +1862,7 @@
    "name": "X-JAM 타카이후지",
    "country": "jp",
    "region": "나가노",
-   "page": "https://www.x-jam.jp/",
+   "page": "https://x-jam.jp/infomation_list/",
    "batch": 3,
    "social": [
     "https://www.instagram.com/xjam_takaifuji"
@@ -1885,7 +1885,7 @@
    "name": "요마세 온천",
    "country": "jp",
    "region": "나가노",
-   "page": "https://x-jam.jp/liftpass/",
+   "page": "https://x-jam.jp/infomation_list/",
    "batch": 3,
    "social": [
     "https://www.instagram.com/yomase_takaifuji_official.jp"
@@ -2212,7 +2212,7 @@
    "name": "나가오카 시영",
    "country": "jp",
    "region": "니가타",
-   "page": "https://www.shiei-ski.com/ski/",
+   "page": "https://www.shiei-ski.com/ski/info.html",
    "batch": 3
   },
   {
@@ -2232,7 +2232,7 @@
    "name": "니녹스 스노우 파크",
    "country": "jp",
    "region": "니가타",
-   "page": "https://www.ninox.co.jp/",
+   "page": "https://www.ninox.co.jp/information/",
    "batch": 3,
    "social": [
     "https://www.instagram.com/ninoxsnow",
@@ -2250,7 +2250,8 @@
    "batch": 3,
    "social": [
     "https://twitter.com/OkutaShipski",
-    "https://www.instagram.com/okutadami_shipski"
+    "https://www.instagram.com/okutadami_shipski",
+    "https://www.facebook.com/%E5%A5%A5%E5%8F%AA%E8%A6%8B%E6%B9%96%E9%81%8A%E8%A6%A7%E8%88%B9-352959748084520"
    ]
   },
   {
@@ -2266,7 +2267,7 @@
    "name": "이토이가와 시사이드 밸리",
    "country": "jp",
    "region": "니가타",
-   "page": "https://seasidevalley.com/",
+   "page": "https://seasidevalley.com/topics/",
    "batch": 3,
    "social": [
     "https://www.facebook.com/seasidevalley",
@@ -2286,7 +2287,7 @@
    "name": "샤토 시오자와",
    "country": "jp",
    "region": "니가타",
-   "page": "https://chateau-shiozawa.jp/winter/",
+   "page": "https://chateau-shiozawa.jp/category/news/",
    "batch": 3,
    "social": [
     "https://www.instagram.com/chateau.shiozawa",
@@ -2345,7 +2346,10 @@
    "country": "jp",
    "region": "니가타",
    "page": "https://www.garuru-kururu.jp/ski/",
-   "batch": 3
+   "batch": 3,
+   "social": [
+    "https://www.facebook.com/%E6%96%B0%E6%BD%9F%E7%9C%8C%E7%AB%8B%E3%81%93%E3%81%A9%E3%82%82%E8%87%AA%E7%84%B6%E7%8E%8B%E5%9B%BD-610338398980720"
+   ]
   },
   {
    "id": "ni_tochio",
