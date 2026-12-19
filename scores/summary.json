@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:12:30.834Z",
+ "updated": "2026-12-19T21:41:40.241Z",
  "observedDays": 16,
  "from": "2026-12-03",
  "to": "2026-12-19",
@@ -1595,15 +1595,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.7
+     "meanDiff": -0.6
     },
     {
      "level": "mid",
-     "meanDiff": 1
+     "meanDiff": 1.1
     },
     {
      "level": "top",
-     "meanDiff": 2.9
+     "meanDiff": 3
     }
    ],
    "depthRise": {
@@ -1619,12 +1619,12 @@
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 6,
+   "tempPairs": 7,
    "rawTempDiff": 1.3,
    "depthRise": {
-    "days": 11,
+    "days": 12,
     "observedCm": 0,
-    "forecastCm": 38
+    "forecastCm": 41
    }
   },
   "happo": {
@@ -1689,11 +1689,11 @@
     },
     {
      "level": "mid",
-     "meanDiff": -2.5
+     "meanDiff": -2.4
     },
     {
      "level": "base",
-     "meanDiff": -5
+     "meanDiff": -4.9
     }
    ],
    "depthRise": {
@@ -1745,15 +1745,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.9
+     "meanDiff": 1
     },
     {
      "level": "base",
-     "meanDiff": -2
+     "meanDiff": -1.9
     },
     {
      "level": "top",
-     "meanDiff": 3.8
+     "meanDiff": 3.9
     }
    ],
    "depthRise": {
@@ -1946,7 +1946,7 @@
     },
     {
      "level": "mid",
-     "meanDiff": 2.5
+     "meanDiff": 2.6
     },
     {
      "level": "top",
@@ -2052,7 +2052,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 1.6
+     "meanDiff": 1.7
     }
    ],
    "depthFrozen": 12
@@ -2074,7 +2074,7 @@
     },
     {
      "level": "mid",
-     "meanDiff": 7.8
+     "meanDiff": 7.9
     },
     {
      "level": "top",
@@ -2104,11 +2104,11 @@
     },
     {
      "level": "mid",
-     "meanDiff": 1.7
+     "meanDiff": 1.8
     },
     {
      "level": "top",
-     "meanDiff": 2.4
+     "meanDiff": 2.5
     }
    ],
    "depthFrozen": 6
@@ -2205,7 +2205,7 @@
     },
     {
      "level": "mid",
-     "meanDiff": 1.2
+     "meanDiff": 1.1
     },
     {
      "level": "top",
@@ -4321,17 +4321,17 @@
   "misses": [
    {
     "id": "appi",
-    "at": "2026-12-20 06:12",
+    "at": "2026-12-20 06:41",
     "obs": 12,
     "fc": 2.9,
     "temp": -7
    },
    {
     "id": "ng_madarao",
-    "at": "2026-12-20 05:50",
+    "at": "2026-12-20 06:20",
     "obs": 0,
-    "fc": 8.5,
-    "temp": -2.2
+    "fc": 8.6,
+    "temp": -2.3
    },
    {
     "id": "ng_madarao",
@@ -4875,11 +4875,11 @@
   "snowyDays": 51,
   "observed": 541,
   "raw": {
-   "total": 293,
+   "total": 293.1,
    "mae": 6.89
   },
   "learned": {
-   "total": 375.8,
+   "total": 375.9,
    "mae": 6.49
   }
  }
