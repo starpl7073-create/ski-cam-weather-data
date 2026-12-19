@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T02:31:40.208Z",
+ "updated": "2026-12-19T03:01:49.769Z",
  "observedDays": 15,
  "from": "2026-12-03",
  "to": "2026-12-18",
@@ -1912,11 +1912,11 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.7
+     "meanDiff": 0.8
     },
     {
      "level": "base",
-     "meanDiff": -0.9
+     "meanDiff": -0.8
     },
     {
      "level": "top",
@@ -4309,10 +4309,10 @@
   "misses": [
    {
     "id": "ng_madarao",
-    "at": "2026-12-19 11:20",
+    "at": "2026-12-19 11:50",
     "obs": 0,
     "fc": 5.2,
-    "temp": 1.7
+    "temp": 2.3
    },
    {
     "id": "asahidake",
