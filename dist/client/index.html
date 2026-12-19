@@ -4773,9 +4773,26 @@ function weatherScene(code,isDay,wind){
   if([3,45,48].includes(code))return 'clouds';
   return '';
 }
+/* Dec 19: Korean cards. The current temperature came from the Open-Meteo model at the resort point, which ran 2-3.5 C
+   too cold on clear mornings (High1 card -5 C while the valley house read -2 C). When a KMA ASOS reading from the last
+   100 minutes exists, the card shows that reading moved to the resort's base height at 6.5 C/km instead. */
+let krObsRequested=false;
+function krObsTemp(id){
+  try{
+    const r=resorts.find(x=>x.id===id);if(r?.country!=='kr')return null;
+    const k=snowState.kr.data||storedSnow('kr');
+    if(!k&&!krObsRequested){krObsRequested=true;loadSnow('kr').then(()=>resorts.filter(x=>x.country==='kr').forEach(x=>drawWeather(x.id))).catch(()=>{})}
+    const o=k?.resorts?.[id],at=Date.parse(k?.observed_at_kst),base=ESTIMATED_RESORT_ELEVATIONS[id]?.[0];
+    if(!o||o.status!=='ok'||!Number.isFinite(o.temperature_c)||!Number.isFinite(o.station_alt_m)||!Number.isFinite(base)||!Number.isFinite(at)||Date.now()-at>100*60000)return null;
+    return {t:Math.round((o.temperature_c-0.0065*(base-o.station_alt_m))*10)/10,station:o.station_name,at};
+  }catch{return null}
+}
 function drawWeather(id){
-  const item=currentItem(id);
-  const shown=krCurrent(id,item),reported=activeReport(id)!==null;
+  const item0=currentItem(id),obsT=krObsTemp(id);
+  const item=obsT&&item0?.data?{...item0,data:{...item0.data,temperature_2m:obsT.t}}:item0;
+  const shown0=krCurrent(id,item);
+  const shown=obsT&&shown0&&Number.isFinite(shown0.temperature_2m)?{...shown0,temperature_2m:obsT.t,_weather_source:shown0._weather_source||('기상청 '+obsT.station+' 관측(하단 고도 환산)')}:shown0;
+  const reported=activeReport(id)!==null;
   document.querySelectorAll('[data-weather="'+id+'"]').forEach(el=>{
     const tempLabel=el.closest('.card')?.querySelector('.resort-summary-temp');
     const previousLabel=item?.data&&(item.failedAt||Date.now()-item.at>=weatherTTL)
