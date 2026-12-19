@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T00:01:14.339Z",
+ "updated": "2026-12-19T00:32:23.596Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -74,6 +74,10 @@
    "pfactor": 1,
    "tbias": 0.5
   },
+  "ng_hakuba47": {
+   "pfactor": 1,
+   "tbias": 0.6
+  },
   "appi": {
    "pfactor": 0.91,
    "tbias": 0
@@ -112,7 +116,7 @@
   },
   "asahidake": {
    "pfactor": 1,
-   "tbias": 0.5
+   "tbias": 0.4
   },
   "alpensia": {
    "pfactor": 1,
