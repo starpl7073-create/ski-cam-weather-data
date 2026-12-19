@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-19T15:29:36.217Z",
+ "updated": "2026-12-19T19:51:59.830Z",
  "model": "JMA MSM 5 km via Open-Meteo (jma_msm)",
- "runs": 30,
+ "runs": 31,
  "note": "Scored only: nothing here changes the published forecast.",
  "headToHead": {
   "rule": "raw models, lead 1, same resort and report window; closer = at least 0.5 cm nearer the observation",
@@ -26,16 +26,64 @@
    "ecmwfCloser": 19
   },
   "depthRises": {
-   "days": 221,
-   "observed": 357.8,
-   "ecmwf": 438.9,
+   "days": 227,
+   "observed": 358.8,
+   "ecmwf": 445.8,
    "msm": 536.4,
    "maeEcmwf": 2.1,
-   "maeMsm": 2.8,
-   "msmCloser": 46,
+   "maeMsm": 2.7,
+   "msmCloser": 49,
    "ecmwfCloser": 61
   },
   "rows": [
+   {
+    "id": "yongpyong",
+    "at": "2026-12-20 08:00",
+    "kind": "kma_depth",
+    "obs": 0,
+    "ecmwf": 2.1,
+    "msm": 0
+   },
+   {
+    "id": "oak",
+    "at": "2026-12-20 08:00",
+    "kind": "kma_depth",
+    "obs": 0,
+    "ecmwf": 0,
+    "msm": 0
+   },
+   {
+    "id": "o2",
+    "at": "2026-12-20 08:00",
+    "kind": "kma_depth",
+    "obs": 0.5,
+    "ecmwf": 1.8,
+    "msm": 0
+   },
+   {
+    "id": "jisan",
+    "at": "2026-12-20 08:00",
+    "kind": "kma_depth",
+    "obs": 0,
+    "ecmwf": 0,
+    "msm": 0
+   },
+   {
+    "id": "high1",
+    "at": "2026-12-20 08:00",
+    "kind": "kma_depth",
+    "obs": 0.5,
+    "ecmwf": 0.7,
+    "msm": 0
+   },
+   {
+    "id": "alpensia",
+    "at": "2026-12-20 08:00",
+    "kind": "kma_depth",
+    "obs": 0,
+    "ecmwf": 2.3,
+    "msm": 0
+   },
    {
     "id": "ng_madarao",
     "at": "2026-12-19 11:50",
@@ -467,54 +515,6 @@
     "obs": 0,
     "ecmwf": 1.7,
     "msm": 0.1
-   },
-   {
-    "id": "ng_shiga_yakebitai",
-    "at": "2026-12-18 08:00",
-    "kind": "depth_rise",
-    "obs": 0,
-    "ecmwf": 0.1,
-    "msm": 0
-   },
-   {
-    "id": "ng_shiga_takamagahara",
-    "at": "2026-12-18 08:00",
-    "kind": "depth_rise",
-    "obs": 0,
-    "ecmwf": 0,
-    "msm": 0
-   },
-   {
-    "id": "ng_shiga_shibutoge",
-    "at": "2026-12-18 08:00",
-    "kind": "depth_rise",
-    "obs": 0,
-    "ecmwf": 2,
-    "msm": 0.2
-   },
-   {
-    "id": "ng_shiga_kumanoyu",
-    "at": "2026-12-18 08:00",
-    "kind": "depth_rise",
-    "obs": 0,
-    "ecmwf": 0.5,
-    "msm": 0
-   },
-   {
-    "id": "ng_shiga_ichinose",
-    "at": "2026-12-18 08:00",
-    "kind": "depth_rise",
-    "obs": 0,
-    "ecmwf": 0.2,
-    "msm": 0
-   },
-   {
-    "id": "kiroro",
-    "at": "2026-12-18 08:00",
-    "kind": "report",
-    "obs": 12,
-    "ecmwf": 9.7,
-    "msm": 15.5
    }
   ]
  },
