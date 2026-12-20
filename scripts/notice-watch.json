@@ -3245,7 +3245,10 @@
    "country": "kr",
    "region": "강원",
    "page": "https://www.elysian.co.kr/home",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/elysianresort"
+   ]
   },
   {
    "id": "high1",
@@ -3359,7 +3362,9 @@
    "country": "kr",
    "region": "경남",
    "page": "https://www.edenvalley.co.kr/Inc_board/inc_list.asp?BoardPID=12942&ConfigPID=1",
-   "batch": 4
+   "batch": 4,
+   "social": [],
+   "socialNote": "공식 인스타그램 계정 삭제됨(사용자 확인 2026-12-20)"
   },
   {
    "id": "muju",
@@ -3367,7 +3372,10 @@
    "country": "kr",
    "region": "전북",
    "page": "https://www.mdysresort.com/guide/notice_list.asp",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/mdysresort_official"
+   ]
   }
  ]
 }
