@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T01:44:22.747Z",
+ "updated": "2026-12-20T02:12:58.856Z",
  "observedDays": 16,
  "from": "2026-12-03",
  "to": "2026-12-19",
@@ -3195,7 +3195,7 @@
    "pairs": 47,
    "resorts": 6,
    "observedCm": 588,
-   "forecastCm": 264
+   "forecastCm": 263
   },
   "tohoku": {
    "factor": 1,
@@ -4332,17 +4332,17 @@
   "misses": [
    {
     "id": "kokusai",
-    "at": "2026-12-20 10:44",
+    "at": "2026-12-20 11:12",
     "obs": 15,
-    "fc": 3.5,
+    "fc": 3.3,
     "temp": -15.1
    },
    {
     "id": "ng_madarao",
-    "at": "2026-12-20 10:20",
+    "at": "2026-12-20 10:50",
     "obs": 0,
     "fc": 10.5,
-    "temp": -3
+    "temp": -2.9
    },
    {
     "id": "asahidake",
@@ -4882,11 +4882,11 @@
   "snowyDays": 54,
   "observed": 612,
   "raw": {
-   "total": 314.1,
-   "mae": 7.5
+   "total": 313.9,
+   "mae": 7.51
   },
   "learned": {
-   "total": 407,
+   "total": 406.7,
    "mae": 6.88
   }
  }
