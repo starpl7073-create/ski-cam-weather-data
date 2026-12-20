@@ -4987,6 +4987,8 @@ function drawWeather(id){
   if(!reported)shown=krObsSky(id,shown);
   // 2026-12-20 19:39 user: do not show the depth-based "눈 예보" outlook text on cards (kept in code for verification).
   const outlook='';
+  // 2026-12-20 20:35 user: no "눈 예보" wording on cards. Forecast-only snow still stays out of the live snow count (krForecastOnly).
+  if(shown&&(shown.krLabel==='눈 예보'||shown.krLabel==='Snow forecast'))shown={...shown,krLabel:snowEyeLanguage.isEnglish()?'Snow':'눈'};
   document.querySelectorAll('[data-weather="'+id+'"]').forEach(el=>{
     const tempLabel=el.closest('.card')?.querySelector('.resort-summary-temp');
     const previousLabel=item?.data&&(item.failedAt||Date.now()-item.at>=weatherTTL)
@@ -5005,7 +5007,7 @@ function drawWeather(id){
     const name=el.closest('.card')?.querySelector('.resort-summary-name');
     if(name){
       let detail=name.querySelector('.zone-report');
-      if(shown?.krBase||outlook||shown?.krForecastOnly){
+      if(shown?.krBase||outlook){
         if(!detail){detail=document.createElement('small');detail.className='zone-report';name.append(detail)}
         detail.textContent=outlook?'❄️ '+outlook:shown.krForecastOnly?shown.krLabel:shown.krLabel+' · '+shown.krBase;
       }else detail?.remove();
