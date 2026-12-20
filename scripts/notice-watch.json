@@ -2227,7 +2227,7 @@
    "name": "나가오카 시영",
    "country": "jp",
    "region": "니가타",
-   "page": "https://www.shiei-ski.com/ski/info.html",
+   "page": "https://www.shiei-ski.com/ski/",
    "batch": 3
   },
   {
@@ -2546,7 +2546,7 @@
    "name": "이나와시로",
    "country": "jp",
    "region": "도호쿠",
-   "page": "https://www.inawashiro-ski.com/information/?locale=ja",
+   "page": "https://www.inawashiro-ski.com/",
    "batch": 3,
    "social": [
     "https://twitter.com/inawashiro_ski",
