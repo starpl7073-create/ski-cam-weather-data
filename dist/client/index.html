@@ -4984,7 +4984,8 @@ function drawWeather(id){
   let shown=u&&shown0&&Number.isFinite(shown0.temperature_2m)?{...shown0,temperature_2m:u.t,_weather_source:shown0._weather_source||(u.a?u.a.label+' 기준 보정 · 하단 '+(elevGridConfig(id)?.levels.find(l=>l.key==='base')?.m)+'m':undefined)}:shown0;
   const reported=activeReport(id)!==null;
   if(!reported)shown=krObsSky(id,shown);
-  const outlook=reported?'':krSnowOutlook(id,item,shown,Date.now());
+  // 2026-12-20 19:39 user: do not show the depth-based "눈 예보" outlook text on cards (kept in code for verification).
+  const outlook='';
   document.querySelectorAll('[data-weather="'+id+'"]').forEach(el=>{
     const tempLabel=el.closest('.card')?.querySelector('.resort-summary-temp');
     const previousLabel=item?.data&&(item.failedAt||Date.now()-item.at>=weatherTTL)
