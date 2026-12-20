@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T23:41:46.633Z",
+ "updated": "2026-12-20T00:12:32.550Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -99,7 +99,7 @@
    "tbias": 0.3
   },
   "kokusai": {
-   "pfactor": 1.76,
+   "pfactor": 1.77,
    "tbias": 0
   },
   "hirafu": {
@@ -116,7 +116,7 @@
   },
   "asahidake": {
    "pfactor": 1,
-   "tbias": 0.5
+   "tbias": 0.4
   },
   "alpensia": {
    "pfactor": 1,

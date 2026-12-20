@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T23:41:46.633Z",
+ "updated": "2026-12-20T00:12:32.550Z",
  "observedDays": 16,
  "from": "2026-12-03",
  "to": "2026-12-19",
@@ -1698,7 +1698,7 @@
    ],
    "depthRise": {
     "days": 12,
-    "observedCm": 1,
+    "observedCm": 3,
     "forecastCm": 17
    }
   },
@@ -2137,11 +2137,7 @@
      "meanDiff": 1.4
     }
    ],
-   "depthRise": {
-    "days": 12,
-    "observedCm": 0,
-    "forecastCm": 5
-   }
+   "depthFrozen": 12
   },
   "gt_katashina": {
    "pfactor": 1,
@@ -2189,7 +2185,7 @@
    }
   },
   "kokusai": {
-   "pfactor": 1.76,
+   "pfactor": 1.77,
    "tbias": 0,
    "snowyPairs": 11,
    "observedCm": 160,
@@ -2445,7 +2441,7 @@
   },
   "asahidake": {
    "pfactor": 1,
-   "tbias": 0.5,
+   "tbias": 0.4,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
@@ -4327,15 +4323,35 @@
    {
     "id": "gt_tambara",
     "depthFrozen": true
+   },
+   {
+    "id": "ng_sugadaira",
+    "depthFrozen": true
    }
   ],
   "misses": [
    {
     "id": "kokusai",
-    "at": "2026-12-20 08:41",
+    "at": "2026-12-20 09:12",
     "obs": 15,
-    "fc": 3.8,
+    "fc": 3.6,
     "temp": -14
+   },
+   {
+    "id": "asahidake",
+    "at": "2026-12-20 09:00",
+    "obs": 0,
+    "fc": 11.2,
+    "fcTop": 11.2,
+    "fcBase": 11.2,
+    "kind": "depth_rise"
+   },
+   {
+    "id": "ng_madarao",
+    "at": "2026-12-20 08:40",
+    "obs": 0,
+    "fc": 9.6,
+    "temp": -2.5
    },
    {
     "id": "ng_tangram",
@@ -4346,22 +4362,6 @@
     "fcBase": 6.2,
     "kind": "depth_rise",
     "temp": 0
-   },
-   {
-    "id": "ng_madarao",
-    "at": "2026-12-20 08:10",
-    "obs": 0,
-    "fc": 9.6,
-    "temp": -2.5
-   },
-   {
-    "id": "asahidake",
-    "at": "2026-12-20 08:00",
-    "obs": 0,
-    "fc": 11.5,
-    "fcTop": 11.5,
-    "fcBase": 11.5,
-    "kind": "depth_rise"
    },
    {
     "id": "kiroro",
@@ -4882,12 +4882,12 @@
   "snowyDays": 55,
   "observed": 614,
   "raw": {
-   "total": 316.7,
-   "mae": 7.36
+   "total": 316.6,
+   "mae": 7.37
   },
   "learned": {
-   "total": 409.7,
-   "mae": 6.74
+   "total": 409.5,
+   "mae": 6.75
   }
  }
 }
