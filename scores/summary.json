@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T00:12:32.550Z",
+ "updated": "2026-12-20T00:42:22.535Z",
  "observedDays": 16,
  "from": "2026-12-03",
  "to": "2026-12-19",
@@ -1599,7 +1599,7 @@
     },
     {
      "level": "mid",
-     "meanDiff": 1.1
+     "meanDiff": 1
     },
     {
      "level": "top",
@@ -1715,21 +1715,21 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -1.9
+     "meanDiff": -2.1
     },
     {
      "level": "mid",
-     "meanDiff": -3.1
+     "meanDiff": -3.3
     },
     {
      "level": "base",
-     "meanDiff": -4.3
+     "meanDiff": -4.5
     }
    ],
    "depthRise": {
     "days": 12,
     "observedCm": 0,
-    "forecastCm": 6
+    "forecastCm": 7
    }
   },
   "tsugaike": {
@@ -1753,7 +1753,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 3.9
+     "meanDiff": 4
     }
    ],
    "depthRise": {
@@ -2134,7 +2134,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 1.4
+     "meanDiff": 1.5
     }
    ],
    "depthFrozen": 12
@@ -2205,7 +2205,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 2.9
+     "meanDiff": 2.8
     }
    ]
   },
@@ -2447,7 +2447,7 @@
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 7,
-   "rawTempDiff": 1.1,
+   "rawTempDiff": 1,
    "depthRise": {
     "days": 7,
     "observedCm": 20,
@@ -3211,7 +3211,7 @@
    "pairs": 3,
    "resorts": 1,
    "observedCm": 0,
-   "forecastCm": 20
+   "forecastCm": 21
   },
   "hokuriku_gifu": {
    "factor": 1,
@@ -4332,14 +4332,14 @@
   "misses": [
    {
     "id": "kokusai",
-    "at": "2026-12-20 09:12",
+    "at": "2026-12-20 09:42",
     "obs": 15,
     "fc": 3.6,
     "temp": -14
    },
    {
     "id": "asahidake",
-    "at": "2026-12-20 09:00",
+    "at": "2026-12-20 09:30",
     "obs": 0,
     "fc": 11.2,
     "fcTop": 11.2,
@@ -4348,10 +4348,10 @@
    },
    {
     "id": "ng_madarao",
-    "at": "2026-12-20 08:40",
+    "at": "2026-12-20 09:20",
     "obs": 0,
-    "fc": 9.6,
-    "temp": -2.5
+    "fc": 10.2,
+    "temp": -2.7
    },
    {
     "id": "ng_tangram",
@@ -4882,12 +4882,12 @@
   "snowyDays": 55,
   "observed": 614,
   "raw": {
-   "total": 316.6,
-   "mae": 7.37
+   "total": 317.2,
+   "mae": 7.38
   },
   "learned": {
-   "total": 409.5,
-   "mae": 6.75
+   "total": 410.1,
+   "mae": 6.76
   }
  }
 }
