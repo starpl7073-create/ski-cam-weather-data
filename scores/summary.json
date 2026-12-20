@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T01:13:07.564Z",
+ "updated": "2026-12-20T01:44:22.747Z",
  "observedDays": 16,
  "from": "2026-12-03",
  "to": "2026-12-19",
@@ -1595,15 +1595,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.7
+     "meanDiff": -0.6
     },
     {
      "level": "mid",
-     "meanDiff": 1
+     "meanDiff": 1.1
     },
     {
      "level": "top",
-     "meanDiff": 3
+     "meanDiff": 3.1
     }
    ],
    "depthRise": {
@@ -1685,7 +1685,7 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": 0.3
+     "meanDiff": 0.4
     },
     {
      "level": "mid",
@@ -1715,21 +1715,21 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -2.1
+     "meanDiff": -2
     },
     {
      "level": "mid",
-     "meanDiff": -3.3
+     "meanDiff": -3.2
     },
     {
      "level": "base",
-     "meanDiff": -4.5
+     "meanDiff": -4.4
     }
    ],
    "depthRise": {
     "days": 12,
     "observedCm": 0,
-    "forecastCm": 7
+    "forecastCm": 8
    }
   },
   "tsugaike": {
@@ -1745,15 +1745,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 1
+     "meanDiff": 1.1
     },
     {
      "level": "base",
-     "meanDiff": -1.9
+     "meanDiff": -1.8
     },
     {
      "level": "top",
-     "meanDiff": 4
+     "meanDiff": 4.1
     }
    ],
    "depthRise": {
@@ -1904,7 +1904,7 @@
    "snowyPairs": 2,
    "aboveFreezingDays": 1,
    "observedCm": 0,
-   "forecastCm": 15,
+   "forecastCm": 16,
    "rawRatio": 0,
    "tempPairs": 0,
    "rawTempDiff": null,
@@ -2130,7 +2130,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -0.9
+     "meanDiff": -1
     },
     {
      "level": "top",
@@ -2197,15 +2197,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.8
+     "meanDiff": 0.7
     },
     {
      "level": "base",
-     "meanDiff": -1.3
+     "meanDiff": -1.4
     },
     {
      "level": "top",
-     "meanDiff": 2.8
+     "meanDiff": 2.7
     }
    ]
   },
@@ -4332,17 +4332,17 @@
   "misses": [
    {
     "id": "kokusai",
-    "at": "2026-12-20 10:12",
+    "at": "2026-12-20 10:44",
     "obs": 15,
     "fc": 3.5,
     "temp": -15.1
    },
    {
     "id": "ng_madarao",
-    "at": "2026-12-20 09:50",
+    "at": "2026-12-20 10:20",
     "obs": 0,
-    "fc": 10.2,
-    "temp": -2.8
+    "fc": 10.5,
+    "temp": -3
    },
    {
     "id": "asahidake",
@@ -4882,12 +4882,12 @@
   "snowyDays": 54,
   "observed": 612,
   "raw": {
-   "total": 313.8,
+   "total": 314.1,
    "mae": 7.5
   },
   "learned": {
-   "total": 406.7,
-   "mae": 6.87
+   "total": 407,
+   "mae": 6.88
   }
  }
 }
