@@ -4886,6 +4886,16 @@ function refreshKrObservation(){
     for(const r of resorts)if(r.country==='kr'&&weatherCache.has(r.id))drawWeather(r.id);
   }).catch(()=>{});
 }
+const HAKUBA_AMEDAS='48141';
+let jpObsRetryAt=0;
+function refreshJpObservation(){
+  const now=Date.now(),state=snowState.jp;
+  if(now<jpObsRetryAt||state.pending||(state.data&&now-state.at<snowTTL))return;
+  jpObsRetryAt=now+120000;
+  loadSnow('jp').then(()=>{
+    for(const r of resorts)if(r.country==='jp'&&weatherCache.has(r.id))drawWeather(r.id);
+  }).catch(()=>{});
+}
 const localStamp=ms=>new Date(Math.floor(ms/3600e3)*3600e3+9*3600e3).toISOString().slice(0,13)+':00';
 function nowAnchor(id){
   try{
@@ -4896,6 +4906,15 @@ function nowAnchor(id){
       const o=k?.resorts?.[id],at=Date.parse(k?.observed_at_kst);
       if(!o||o.status!=='ok'||!Number.isFinite(o.temperature_c)||!Number.isFinite(o.station_alt_m)||!Number.isFinite(at)||at>Date.now()||Date.now()-at>3*3600000)return null;
       return {t:o.temperature_c,alt:o.station_alt_m,at,label:'기상청 '+o.station_name+' 관측'};
+    }
+    // Hakuba valley: model ran 1-2 °C warm vs AMeDAS Hakuba (48141, 701 m) on 2026-12-20 (13h +2, 21h +1.1~1.3).
+    // Anchor resorts mapped to that station within 8 km, same way as Korea (6.5 °C/km, faded over 12 h).
+    if(r?.country==='jp'){
+      const j=snowState.jp.data||storedSnow('jp');
+      refreshJpObservation();
+      const o=j?.resorts?.[id],at=Date.parse(j?.observed_at_jst);
+      if(!o||o.status!=='ok'||String(o.station_id)!==HAKUBA_AMEDAS||!(o.distance_km<=8)||!Number.isFinite(o.temperature_c)||!Number.isFinite(o.station_alt_m)||!Number.isFinite(at)||at>Date.now()||Date.now()-at>3*3600000)return null;
+      return {t:o.temperature_c,alt:o.station_alt_m,at,label:snowEyeLanguage.isEnglish()?'AMeDAS Hakuba obs.':'AMeDAS 白馬 관측'};
     }
     if(usesHirafu(id)){
       const live=hirafuLive(),cfg=elevGridConfig(id),base=cfg?.levels.find(l=>l.key==='base')?.m;
