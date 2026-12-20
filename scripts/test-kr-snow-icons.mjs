@@ -173,3 +173,82 @@ test('Phoenix detection is local, rain, operator reports and other regions keep 
  const report={yongpyong:{observedAt:'2026-12-16T18:49:00+09:00',levels:{base:68,mid:71,top:71}}};
  assert.equal((await replaySky({report})).w.krBase,'하단 진눈깨비');
 });
+
+import {parseResortNow} from '../dist/server/resort-now.mjs';
+const hour=Date.parse('2026-12-20T19:00:00+09:00');
+const hi=word=>'<now>2026-12-20 19:00:00</now><weather>'+word+'</weather><weather1>눈</weather1>';
+const yp=word=>'<em class="nowTime">19시 현재</em><span class="nowWt">'+word+'</span>관측시간 12/20 19:00';
+test('Weatheri parses only present snow at the indicated resort and observation hour',()=>{
+ for(const [id,make] of [['high1',hi],['yongpyong',yp]]){
+  for(const word of [' 눈 ','약한 눈','소낙눈'])
+   assert.deepEqual(parseResortNow(id,make(word),hour+1799999),{[id]:{code:71,at:hour}});
+  for(const delta of [-1,1800000,86400000])assert.deepEqual(parseResortNow(id,make('눈'),hour+delta),{});
+  for(const word of ['진눈깨비','눈비','흐리고 한때 눈',''])assert.deepEqual(parseResortNow(id,make(word),hour),{});
+  assert.equal(parseResortNow(id,make('흐 림'),hour+3600000)[id].code,3);
+ }
+ assert.deepEqual(parseResortNow('yongpyong',yp('눈').replace('19시','18시'),hour),{});
+});
+
+function fixture(){
+ const obs={station_id:'100',distance_km:4.8,temperature_c:-2.8,humidity_pct:93,cloud_total:10,wind_ms:0.1,status:'ok'};
+ const row=(d,i)=>({observed_at_kst:new Date(hour-i*3600000).toISOString(),resorts:{yongpyong:{...obs,snow_depth_cm:d}}});
+ return {...row(34,0),recent_hours:[row(33.9,1),row(33.9,2),row(33.7,3)]};
+}
+const view=new Function('data','clock','official','report','flags','code','phase','id',`
+ const Date=class extends globalThis.Date{static now(){return clock}};
+ const snowEyeLanguage={isEnglish:()=>false},weatherTTL=1800000,resorts=[{id,country:'kr'}],snowState={kr:{data}};
+ ${section('const krDetectors=','function applyCurrentReports(')}
+ ${section('let krCloudAt=','async function refreshKrMinute(')}
+ ${section('function precipitationKind(','function matchesPrecipitation(')}
+ ${section('function weatherLabel(','function drawWeather(')}
+ krMinute={at:clock,stations:flags};krHourlySnowForecast=()=>phase;
+ currentReports=parseCurrentReports(report,clock);
+ resortNowData=parseCardWeather(official,false,clock);
+ const item={at:clock,data:{weather_code:code,time:resortHourMinute(clock),temperature_2m:-3,_factoryNow:true}};
+ const w=krCurrent(id,item);
+ return [w.weather_code,precipitationKind(w),krSnowOutlook(id,item,w,clock),w.krLabel];
+`);
+function check({data=fixture(),age=1,official={},report={},flags={100:false,318:false},code=3,phase=true,id='yongpyong'}={}){
+ return view(data,hour+age,official,report,flags,code,phase,id);
+}
+test('weak hourly snow is a separate outlook, including with a cloudy widget; never current snow',()=>{
+ assert.deepEqual(check({official:{yongpyong:{at:hour,code:3}},code:2}),[3,'','눈 예보','흐림']);
+ assert.equal(check({phase:false})[2],'');
+ for(const age of [-1,4200000])assert.equal(check({age})[2],'');
+ for(const code of [61,68,71,95])assert.equal(check({code})[2],'');
+ for(const id of ['jisan','hirafu','o2'])assert.equal(check({id})[2],'');
+});
+test('decline missing, duplicate, nonmonotone, stale or distant station observations and a flat last hour',()=>{
+ for(const edit of [
+  d=>d.recent_hours.pop(), d=>d.recent_hours.push(d.recent_hours[0]),
+  d=>d.recent_hours[1].resorts.yongpyong.station_id='216',
+  d=>d.recent_hours[0].resorts.yongpyong.snow_depth_cm=34,
+  d=>d.recent_hours[1].resorts.yongpyong.snow_depth_cm=34,
+  d=>d.recent_hours[2].resorts.yongpyong.snow_depth_cm=33.8,
+  d=>d.recent_hours[2].resorts.yongpyong.snow_depth_cm=null,
+  d=>d.recent_hours[2].resorts.yongpyong.snow_depth_cm=-1]){
+  const data=fixture();edit(data);assert.equal(check({data})[2],'');
+ }
+ for(const bad of [{distance_km:5.1},{wind_ms:5},{humidity_pct:89},{temperature_c:0.1},{temperature_c:null},{cloud_total:8},{wind_ms:null},{status:'error'}]){
+  const data=fixture();Object.assign(data.resorts.yongpyong,bad);assert.equal(check({data})[2],'');
+ }
+});
+test('reported snow reaches cards and filter together, expires, respects mixed reports and competing rain',()=>{
+ for(const id of ['high1','yongpyong']){
+  const official={[id]:{at:hour,code:71}};
+  assert.deepEqual(check({official,id}),[71,'snow','','눈']);
+  assert.equal(check({official,id,age:1800000})[1],'');
+  for(const code of [61,68,95])assert.notEqual(check({official,id,code})[1],'snow');
+  const report={[id]:{observedAt:'2026-12-20T19:00:00+09:00',levels:{base:68,mid:71,top:71}}};
+  assert.equal(check({official,id,report})[3],'중·상단 눈');
+ }
+ assert.deepEqual(check({flags:{42:true},code:71}),[71,'','','눈 예보']);
+});
+test('Korean model-only snow stays visible but cannot populate the live snow list',()=>{
+ for(const id of ['eden','konjiam','elysian','jisan','vivaldi','phoenix']){
+  assert.deepEqual(check({id,code:71}),[71,'','','눈 예보']);
+ }
+ assert.equal(check({id:'phoenix',code:71,flags:{660:true}})[1],'snow');
+ assert.equal(check({id:'eden',code:61})[1],'rain');
+ assert.equal(simulate({id:'hirafu',data:{weather_code:71}}).krLabel,undefined);
+});

@@ -2389,7 +2389,7 @@ const krDetectors={
 };
 // Myeonon (AWS 660) supplies positive evidence only. Keep Phoenix's other weather paths intact.
 const krSnowDetectors={...krDetectors,phoenix:[660]};
-let krSnowHour=null;
+let krSnowHour=null,krHourlySnowForecast=null;
 let krMinute=null,krNext=0,krLoading=false;
 // Operator-supplied resort reports affect the current card and its filters only.
 // Use the observation minute in KST, never the fetch time or the deployment time.
@@ -2500,9 +2500,9 @@ function parseCardWeather(payload,review,now){
     const jp=!review&&jpNowIds.has(id);
     if(review?!Object.hasOwn(krSnowDetectors,id):!jp&&!['yongpyong','high1'].includes(id))continue;
     // Hakuba Valley re-posts every hour (:08), so its report stays valid for 70 min to avoid a 30-min gap each hour; APPI keeps 30.
-    const minutes=review?15:jp?(id==='appi'?30:70):65;
+    const minutes=review?15:jp?(id==='appi'?30:70):row?.code===71?30:65;
     const at=row?.at,code=row?.code;
-    if(!(jp?[3,61,71]:[2,3]).includes(code)||!validCardTime(at,minutes,now))continue;
+    if(!(jp?[3,61,71]:review?[2,3]:[2,3,71]).includes(code)||!validCardTime(at,minutes,now))continue;
     result.set(id,{at,code,minutes,src:row?.src});
   }
   return result;
@@ -2553,6 +2553,14 @@ function krCurrent(id,item){
   if(!v||!validCardTime(v.at,v.minutes,now))return krCloudCandidate(id,w,item,now);
   const jp=jpNowIds.has(id);
   if(!jp){
+    // A current resort snow report can resolve a sky-only card, including a dry AWS fallback.
+    // Keep active field reports, mixed precipitation, storms and conflicting rain intact.
+    if(v.code===71&&[0,1,2,3,71,73].includes(w.weather_code)&&
+       [0,1,2,3,71,73].includes(item.data?.weather_code)){
+      return {...w,weather_code:71,krLabel:snowEyeLanguage.isEnglish()?'Snow':'눈',
+        krInfo:'Weatheri · '+resortHourMinute(v.at).slice(11)+' KST',krNote:'',krFallback:false,krPartial:false,krForecastOnly:false};
+    }
+    if(v.code===71)return w;
     // Sky evidence cannot negate precipitation or a fresh positive detector.
     if(![0,1,2].includes(w.weather_code)||![0,1,2].includes(item.data?.weather_code))return w;
     if(now>=krMinute?.at&&now-krMinute.at<=600000&&krSnowDetectors[id]?.some(n=>krMinute.stations?.[n]===true))return w;
@@ -2574,7 +2582,11 @@ function baseCurrent(id,item){
       _weather_source:undefined,krPartial:false};
   }
   const w=item?.data, ids=krSnowDetectors[id];
-  if(!w||!ids)return w;
+  if(!w)return w;
+  // Do not count a model-only snow icon as a current detection in Korea.
+  const forecast=()=>({...w,krLabel:snowEyeLanguage.isEnglish()?'Snow forecast':'눈 예보',
+    krPartial:false,krForecastOnly:true});
+  if(!ids)return krCloudResorts.has(id)&&precipitationKind(w)==='snow'?forecast():w;
   const age=Date.now()-krMinute?.at;
   const recent=age>=0&&age<=600000;
   const flags=ids.map(n=>recent?krMinute.stations?.[n]:null);
@@ -2595,7 +2607,7 @@ function baseCurrent(id,item){
         krInfo:source+' · '+(en?'Snow forecast':'눈 예보')};
     }
   }
-  if(!krDetectors[id])return w;
+  if(!krDetectors[id])return model==='snow'&&!wet?forecast():w;
   // An AWS detector does not distinguish precipitation type.
   // A fresh AWS table may lack every detector for a mountain. Keep only a
   // fresh, phase-adjusted snow forecast. Never count a missing gauge as dry.
@@ -2605,7 +2617,7 @@ function baseCurrent(id,item){
     const cacheAge=Date.now()-item.at;
     const modelAge=Date.now()-Date.parse(w.time+':00+09:00');
     if(cacheAge>=0&&cacheAge<weatherTTL&&modelAge>=0&&modelAge<weatherTTL){
-      return {...w,krLabel:en?'Snow forecast':'눈 예보',krPartial:false};
+      return forecast();
     }
   }
   if(wet&&model&&!item.failedAt&&Date.now()-item.at<weatherTTL){
@@ -2712,7 +2724,7 @@ function precipitationEmptyMessage(candidates){
   return precipFilter==='snow'?'현재 확인된 눈 오는 스키장이 없어요.':'현재 확인된 비 오는 스키장이 없어요.';
 }
 function precipitationKind(weather){
-  if(!weather)return '';
+  if(!weather||weather.krForecastOnly)return '';
   const scene=weatherScene(weather.weather_code,weather.is_day,weather.wind_speed_10m);
   if(scene==='snow')return 'snow';
   return scene==='rain'||scene==='storm'?'rain':'';
@@ -4864,14 +4876,22 @@ function weatherScene(code,isDay,wind){
    same base-height series: the factory forecast (now.json = the grid's base row), anchored to the latest observation
    (Korea: KMA ASOS moved to the height at 6.5 °C/km; Niseko: Grand Hirafu official base) at its hour and faded out
    over 12 hours. Temperatures are instantaneous: "09시" is 09:00, and the card shows the current hour's row. */
-let krObsRequested=false;
+let krObsRetryAt=0;
+function refreshKrObservation(){
+  const now=Date.now(),state=snowState.kr;
+  if(now<krObsRetryAt||state.pending||(state.data&&now-state.at<snowTTL))return;
+  krObsRetryAt=now+120000;
+  loadSnow('kr').then(()=>{
+    for(const r of resorts)if(r.country==='kr'&&weatherCache.has(r.id))drawWeather(r.id);
+  }).catch(()=>{});
+}
 const localStamp=ms=>new Date(Math.floor(ms/3600e3)*3600e3+9*3600e3).toISOString().slice(0,13)+':00';
 function nowAnchor(id){
   try{
     const r=resorts.find(x=>x.id===id);
     if(r?.country==='kr'){
       const k=snowState.kr.data||storedSnow('kr');
-      if(!k&&!krObsRequested){krObsRequested=true;loadSnow('kr').then(()=>resorts.filter(x=>x.country==='kr').forEach(x=>drawWeather(x.id))).catch(()=>{})}
+      refreshKrObservation();
       const o=k?.resorts?.[id],at=Date.parse(k?.observed_at_kst);
       if(!o||o.status!=='ok'||!Number.isFinite(o.temperature_c)||!Number.isFinite(o.station_alt_m)||!Number.isFinite(at)||at>Date.now()||Date.now()-at>3*3600000)return null;
       return {t:o.temperature_c,alt:o.station_alt_m,at,label:'기상청 '+o.station_name+' 관측'};
@@ -4932,6 +4952,31 @@ function krObsSky(id,w){
       krInfo:(en?'KMA ':'기상청 ')+o.station_name+(en?' cloud ':' 관측 운량 ')+ca+'/10 · '+hm+' KST'};
   }catch{return w}
 }
+// Additional forecast only. Snow depth is not a snowfall gauge and cannot set current weather.
+function krSnowOutlook(id,item,w,now){
+  if(!krSnowDetectors[id]||!w||![2,3].includes(w.weather_code)||item?.error||item?.failedAt||
+     ![0,1,2,3].includes(item?.data?.weather_code)||!Number.isFinite(w.temperature_2m)||w.temperature_2m>0||
+     !(now>=item.at&&now-item.at<weatherTTL)||!krHourlySnowForecast?.(id))return '';
+  const data=snowState.kr.data||storedSnow('kr'),at=Date.parse(data?.observed_at_kst),obs=data?.resorts?.[id];
+  if(!(now>=at&&now-at<70*60000)||!Array.isArray(data.recent_hours)||!obs||
+     ![obs.distance_km,obs.temperature_c,obs.humidity_pct,obs.cloud_total,obs.wind_ms].every(Number.isFinite)||
+     obs.distance_km<0||obs.distance_km>5||obs.temperature_c>0||obs.humidity_pct<90||obs.humidity_pct>100||
+     obs.cloud_total<9||obs.cloud_total>10||obs.wind_ms<0||obs.wind_ms>=5||
+     !krSnowDetectors[id].includes(Number(obs.station_id)))return '';
+  const depths=[];
+  for(let i=0;i<=3;i++){
+    const rows=i?data.recent_hours.filter(row=>Date.parse(row?.observed_at_kst)===at-i*3600000):[data];
+    const o=rows[0]?.resorts?.[id];
+    if(rows.length!==1||o?.status!=='ok'||o.station_id!==obs.station_id||
+       !Number.isFinite(o.snow_depth_cm)||o.snow_depth_cm<0)return '';
+    // Compare integer tenths of cm to avoid rounding a 0.3 cm rise below the threshold.
+    const d=Math.round(o.snow_depth_cm*10);
+    if(i&&d>depths[i-1])return '';
+    depths.push(d);
+  }
+  if(depths[0]<=depths[1]||depths[0]-depths[3]<3)return '';
+  return snowEyeLanguage.isEnglish()?'Snow forecast':'눈 예보';
+}
 function drawWeather(id){
   const item0=currentItem(id),u=item0?.data&&!item0.error?unifiedNowTemp(id):null;
   const item=u&&item0?.data?{...item0,data:{...item0.data,temperature_2m:u.t}}:item0;
@@ -4939,6 +4984,7 @@ function drawWeather(id){
   let shown=u&&shown0&&Number.isFinite(shown0.temperature_2m)?{...shown0,temperature_2m:u.t,_weather_source:shown0._weather_source||(u.a?u.a.label+' 기준 보정 · 하단 '+(elevGridConfig(id)?.levels.find(l=>l.key==='base')?.m)+'m':undefined)}:shown0;
   const reported=activeReport(id)!==null;
   if(!reported)shown=krObsSky(id,shown);
+  const outlook=reported?'':krSnowOutlook(id,item,shown,Date.now());
   document.querySelectorAll('[data-weather="'+id+'"]').forEach(el=>{
     const tempLabel=el.closest('.card')?.querySelector('.resort-summary-temp');
     const previousLabel=item?.data&&(item.failedAt||Date.now()-item.at>=weatherTTL)
@@ -4957,9 +5003,9 @@ function drawWeather(id){
     const name=el.closest('.card')?.querySelector('.resort-summary-name');
     if(name){
       let detail=name.querySelector('.zone-report');
-      if(shown?.krBase){
+      if(shown?.krBase||outlook||shown?.krForecastOnly){
         if(!detail){detail=document.createElement('small');detail.className='zone-report';name.append(detail)}
-        detail.textContent=shown.krLabel+' · '+shown.krBase;
+        detail.textContent=outlook?'❄️ '+outlook:shown.krForecastOnly?shown.krLabel:shown.krLabel+' · '+shown.krBase;
       }else detail?.remove();
     }
     delete el.dataset.weatherScene;
@@ -4983,9 +5029,9 @@ function drawWeather(id){
     if(scene==='snow'&&isStrongWind(w.wind_speed_10m))el.dataset.snowWind='true';
     const appReading=(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)&&!desktopToolbar.matches;
     el.innerHTML='<div class="weather-primary'+(appReading?' app-weather-reading':'')+'"><span class="weather-temp">'+temp+'<span class="weather-degree">°</span></span><span class="weather-detail"'+(label==='비'?' data-rain':'')+'>'+label+'</span></div><div class="weather-wind">'+(isStrongWind(w.wind_speed_10m)?'<span aria-hidden="true">💨 </span>강풍 ':'바람 ')+(wind===null?'자료 없음':wind+' m/s')+'</div>'+(w._weather_source==='MET Norway 대체 예보'?'<div style="font-size:9px;opacity:.75">MET Norway 대체 예보</div>':'')+(w.krNote?'<small style="font-size:10px;line-height:1.3;white-space:normal">'+w.krNote+'</small>':'')+(previousLabel?'<small class="weather-wind">'+previousLabel+'</small>':'');
-    if(w.krBase){
+    if(w.krBase||outlook){
       const base=document.createElement('span');
-      base.className='zone-report';base.textContent=w.krBase;
+      base.className='zone-report';base.textContent=outlook?'❄️ '+outlook:w.krBase;
       el.querySelector('.weather-detail').append(base);
     }
     el.title=(w.krInfo?w.krInfo+' · ':'')+(w._weather_source?'현재 날씨 출처: '+w._weather_source+' · ':'')+'눌러서 16일 날씨 보기 · 현재 '+temp+'°C · 풍속 '+(wind===null?'자료 없음':wind+' m/s');
@@ -6987,5 +7033,5 @@ if(snowAlertResort){
   jumpToRankedResort(snowAlertResort.id);
 }
 
-</script><script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js" defer></script><script src="/factory-phase.js?v=7"></script>
+</script><script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js" defer></script><script src="/factory-phase.js?v=8"></script>
 </body></html>

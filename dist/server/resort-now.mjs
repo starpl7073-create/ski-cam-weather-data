@@ -16,7 +16,8 @@ const names = new Map([
 ]);
 const jp = new Map([['Snow',71],['Light Snow',71],['雪',71],['小雪',71],
   ['Rain',61],['Light Rain',61],['雨',61],['小雨',61],['Cloudy',3],['曇',3],['曇り',3]]);
-const kr = new Map([['구름많음',2],['흐림',3]]);
+// Exact present-condition tokens only. Never substring-match a daily forecast or sleet.
+const kr = new Map([['구름많음',2],['흐림',3],['눈',71],['약한눈',71],['소낙눈',71]]);
 function stamp(ms){return new Date(ms+32400000).toISOString().slice(0,16)}
 export function parseResortNow(source,text,now=Date.now()){
   const result={}, today=stamp(now).slice(0,10),seen=new Set();
@@ -26,7 +27,7 @@ export function parseResortNow(source,text,now=Date.now()){
     seen.add(id);
     const at=Date.parse(time+':00+09:00');
     if(!Number.isFinite(code)||!Number.isFinite(at)||stamp(at)!==time||time.slice(0,10)!==today)return;
-    const maxAge=['high1','yongpyong'].includes(source)?65:source==='hakuba'?70:30;
+    const maxAge=['high1','yongpyong'].includes(source)?(code===71?30:65):source==='hakuba'?70:30;
     if(now<at||now-at>=maxAge*60000)return;
     result[id]={at,code};
   }
@@ -95,7 +96,7 @@ async function amedasLatest(){
   }catch{return null}
 }
 export async function resortNow(){
-  const key='resort-now-v3';
+  const key='resort-now-v4';
   let data=await recall(key);
   if(!data){
     const results=await Promise.all(Object.entries(sources).map(async ([name,url])=>{

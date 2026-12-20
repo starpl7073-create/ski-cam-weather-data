@@ -44,14 +44,18 @@
   };
   // Read through the current hour for AWS-backed cards and filters. Never persist
   // the sensor decision or reuse the previous hour after the clock rolls over.
-  if (typeof krSnowHour !== 'undefined') krSnowHour = id => {
+  function snowWater(id) {
     const age = Date.now() - Date.parse(data?.updated);
-    if (!(age >= 0 && age <= 12 * 3600000) || Date.now() < loadedAt) return false;
+    if (!(age >= 0 && age <= 12 * 3600000) || Date.now() < loadedAt) return 0;
     const h = hourOf(id);
-    // p is hundredths of mm, s is a percentage. Require 0.1 mm of snow water.
-    return !!h && Number.isFinite(h.t) && Number.isFinite(h.s) && h.s >= 50 && h.s <= 100 &&
-      Number.isFinite(h.p) && h.p * h.s >= 1000;
-  };
+    // p is hundredths of mm, s is a percentage. The live detector path requires 0.1 mm of snow water.
+    if (!h || !Number.isFinite(h.t) || !Number.isFinite(h.s) || h.s < 50 || h.s > 100 ||
+        !Number.isFinite(h.p) || h.p <= 0) return 0;
+    return h.p * h.s;
+  }
+  if (typeof krSnowHour !== 'undefined') krSnowHour = id => snowWater(id) >= 1000;
+  // Trace amounts may accompany the sky label as a forecast, never a live detection.
+  if (typeof krHourlySnowForecast !== 'undefined') krHourlySnowForecast = id => snowWater(id) > 0;
   window.drawWeather = function (id, ...rest) {
     const w = typeof weatherCache !== 'undefined' ? weatherCache.get(id)?.data : null;
     load();
