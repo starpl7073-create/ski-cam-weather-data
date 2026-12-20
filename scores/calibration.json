@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T23:03:45.576Z",
+ "updated": "2026-12-20T23:34:17.485Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -32,7 +32,7 @@
   },
   "central": {
    "factor": 1,
-   "raw": 0.5,
+   "raw": 0.51,
    "pairs": 4,
    "resorts": 1,
    "observedCm": 18,
@@ -120,7 +120,7 @@
   },
   "asahidake": {
    "pfactor": 1,
-   "tbias": 0.4
+   "tbias": 0.5
   },
   "alpensia": {
    "pfactor": 1,
