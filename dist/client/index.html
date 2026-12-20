@@ -4774,7 +4774,7 @@ slopePanArea.addEventListener('pointermove',e=>{if(!slopeDrag)return;slopeOffset
 slopePanArea.addEventListener('pointerup',()=>{slopeDrag=null});
 slopePanArea.addEventListener('wheel',e=>{if(slopeImage.hidden)return;e.preventDefault();slopeSetScale(slopeScale*(e.deltaY<0?1.15:1/1.15))},{passive:false});
 slopePanArea.addEventListener('dblclick',e=>{if(slopeImage.hidden)return;slopeScale>1?slopeReset():slopeSetScale(2)});
-document.getElementById('webcamOnly').textContent='📹 웹캠 있는 곳만';document.querySelectorAll('[data-country]').forEach(b=>b.onclick=()=>{country=b.dataset.country;document.getElementById('webcamOnly').textContent='📹 웹캠 있는 곳만';document.querySelectorAll('[data-country]').forEach(x=>x.classList.toggle('active',x===b));activeRegion='all';renderRegions();render();loadHomeSnow();loadSeasonSnow()});document.getElementById('favFilter').onclick=e=>{favOnly=!favOnly;e.currentTarget.classList.toggle('active',favOnly);render()};document.getElementById('webcamOnly').onclick=e=>{webcamOnly=!webcamOnly;e.currentTarget.classList.toggle('active',webcamOnly);e.currentTarget.setAttribute('aria-pressed',String(webcamOnly));render()};document.getElementById('layout').onchange=e=>{grid.className='grid '+e.target.value};// Search updates are slightly delayed while typing to avoid reloading webcam stills on every keystroke.
+document.getElementById('webcamOnly').textContent='📹 웹캠 있는 곳만';document.querySelectorAll('[data-country]').forEach(b=>b.onclick=()=>{/* Pressing the selected country again clears it back to All (user 2026-12-20). */country=b.dataset.country!=='all'&&country===b.dataset.country?'all':b.dataset.country;document.getElementById('webcamOnly').textContent='📹 웹캠 있는 곳만';document.querySelectorAll('[data-country]').forEach(x=>x.classList.toggle('active',x.dataset.country===country));activeRegion='all';renderRegions();render();loadHomeSnow();loadSeasonSnow()});document.getElementById('favFilter').onclick=e=>{favOnly=!favOnly;e.currentTarget.classList.toggle('active',favOnly);render()};document.getElementById('webcamOnly').onclick=e=>{webcamOnly=!webcamOnly;e.currentTarget.classList.toggle('active',webcamOnly);e.currentTarget.setAttribute('aria-pressed',String(webcamOnly));render()};document.getElementById('layout').onchange=e=>{grid.className='grid '+e.target.value};// Search updates are slightly delayed while typing to avoid reloading webcam stills on every keystroke.
 let searchRenderTimer=0;
 let searchComposing=false;
 const searchField=document.getElementById('search');
@@ -7033,7 +7033,7 @@ if(cameraMenuResort){
 }
 const snowAlertResort=snowAlertResortId&&resorts.find(resort=>resort.id===snowAlertResortId);
 if(snowAlertResort){
-  document.querySelector('[data-country="'+snowAlertResort.country+'"]')?.click();
+  if(country!==snowAlertResort.country)document.querySelector('[data-country="'+snowAlertResort.country+'"]')?.click();
   jumpToRankedResort(snowAlertResort.id);
 }
 
