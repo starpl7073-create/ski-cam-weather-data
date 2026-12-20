@@ -35,11 +35,11 @@
    "at": "2026-12-20 08:00",
    "snow24": null,
    "temp": -2,
-   "depth": 30,
+   "depth": 40,
    "depthAt": "base",
    "source": "탄바라 스키파크 공식",
    "assumedTime": true,
-   "fetched": "2026-12-20T08:41:34+09:00",
+   "fetched": "2026-12-20T14:45:00+09:00",
    "tempFetched": "2026-12-20T07:41:07+09:00"
   },
   "hakkoda": {

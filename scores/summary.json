@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T05:16:44.816Z",
+ "updated": "2026-12-20T05:45:13.818Z",
  "observedDays": 16,
  "from": "2026-12-03",
  "to": "2026-12-19",
@@ -2111,7 +2111,11 @@
      "meanDiff": 2.2
     }
    ],
-   "depthFrozen": 6
+   "depthRise": {
+    "days": 6,
+    "observedCm": 10,
+    "forecastCm": 6
+   }
   },
   "ng_sugadaira": {
    "pfactor": 1,
@@ -4321,10 +4325,6 @@
     "depthFrozen": true
    },
    {
-    "id": "gt_tambara",
-    "depthFrozen": true
-   },
-   {
     "id": "ng_sugadaira",
     "depthFrozen": true
    }
@@ -4372,6 +4372,16 @@
     "fcBase": 6.2,
     "kind": "depth_rise",
     "temp": 0
+   },
+   {
+    "id": "gt_tambara",
+    "at": "2026-12-20 08:00",
+    "obs": 10,
+    "fc": 1.6,
+    "fcTop": 1.7,
+    "fcBase": 1.6,
+    "kind": "depth_rise",
+    "temp": -2
    },
    {
     "id": "kiroro",
@@ -4645,16 +4655,6 @@
     "obs": 10,
     "fc": 0.8,
     "temp": -0.8
-   },
-   {
-    "id": "tomamu",
-    "at": "2026-12-11 10:33",
-    "obs": 8,
-    "fc": 0.4,
-    "fcTop": 0.4,
-    "fcBase": 0.4,
-    "kind": "depth_rise",
-    "temp": -8.4
    }
   ],
   "mountainTemp": {
