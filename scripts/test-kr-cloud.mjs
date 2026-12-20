@@ -57,3 +57,13 @@ test('operator report, reviewed webcam and dated widget have priority',()=>{
   assert.equal(card({reviewed:{o2:{at,code:3}}}).krLabel,'흐림');
   assert.equal(card({id:'high1',official:{high1:{at,code:3}}}).krLabel,'흐림');
 });
+test('snow reviewed on webcam expires in 15 minutes, stays local and yields to a newer report',()=>{
+  const reviewed={yongpyong:{at,code:71}},args={id:'yongpyong',reviewed,stations:{318:false,100:false}};
+  const w=card({...args,delta:899999});
+  assert.equal(w.weather_code,71);
+  assert.match(w.krInfo,/웹캠/);
+  assert.notEqual(card({...args,delta:900000}).weather_code,71);
+  assert.notEqual(card({...args,id:'alpensia'}).weather_code,71);
+  assert.notEqual(card({...args,delta:2000,official:{yongpyong:{at:at+1000,code:3}}}).weather_code,71);
+  assert.notEqual(card({...args,code:68}).weather_code,71);
+});

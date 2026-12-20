@@ -2502,7 +2502,7 @@ function parseCardWeather(payload,review,now){
     // Hakuba Valley re-posts every hour (:08), so its report stays valid for 70 min to avoid a 30-min gap each hour; APPI keeps 30.
     const minutes=review?15:jp?(id==='appi'?30:70):row?.code===71?30:65;
     const at=row?.at,code=row?.code;
-    if(!(jp?[3,61,71]:review?[2,3]:[2,3,71]).includes(code)||!validCardTime(at,minutes,now))continue;
+    if(!(jp?[3,61,71]:[2,3,71]).includes(code)||!validCardTime(at,minutes,now))continue;
     result.set(id,{at,code,minutes,src:row?.src});
   }
   return result;
@@ -2558,7 +2558,7 @@ function krCurrent(id,item){
     if(v.code===71&&[0,1,2,3,71,73].includes(w.weather_code)&&
        [0,1,2,3,71,73].includes(item.data?.weather_code)){
       return {...w,weather_code:71,krLabel:snowEyeLanguage.isEnglish()?'Snow':'눈',
-        krInfo:'Weatheri · '+resortHourMinute(v.at).slice(11)+' KST',krNote:'',krFallback:false,krPartial:false,krForecastOnly:false};
+        krInfo:(v===review?(snowEyeLanguage.isEnglish()?'Webcam':'웹캠'):'Weatheri')+' · '+resortHourMinute(v.at).slice(11)+' KST',krNote:'',krFallback:false,krPartial:false,krForecastOnly:false};
     }
     if(v.code===71)return w;
     // Sky evidence cannot negate precipitation or a fresh positive detector.
