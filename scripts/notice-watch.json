@@ -3259,7 +3259,10 @@
    "country": "kr",
    "region": "강원",
    "page": "https://oakvalley.co.kr/customer-service/notice",
-   "batch": 4
+   "batch": 4,
+   "social": [
+    "https://www.instagram.com/oakvalleyresort"
+   ]
   },
   {
    "id": "phoenix",
