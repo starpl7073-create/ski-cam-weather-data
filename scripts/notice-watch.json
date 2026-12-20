@@ -951,7 +951,10 @@
    "country": "jp",
    "region": "기후·호쿠리쿠",
    "page": "https://gokayama-taira.com/ski",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/tairaskiresort"
+   ]
   },
   {
    "id": "gh_raicho",
@@ -984,7 +987,10 @@
    "country": "jp",
    "region": "기후·호쿠리쿠",
    "page": "https://city-hakusan.com/shishiku/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.facebook.com/%E7%8D%85%E5%AD%90%E5%90%BC%E9%AB%98%E5%8E%9F-1586586258327883"
+   ]
   },
   {
    "id": "gh_ski_jam",
@@ -1595,7 +1601,10 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://sanosaka.jp/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/wrh_sanosaka"
+   ]
   },
   {
    "id": "ng_shiga_bunadaira",
@@ -2024,7 +2033,10 @@
    "country": "jp",
    "region": "니가타",
    "page": "https://hakkai36.com/calendar/",
-   "batch": 3
+   "batch": 3,
+   "social": [
+    "https://www.facebook.com/hakkai36"
+   ]
   },
   {
    "id": "ni_hakkaisan",
@@ -2280,7 +2292,10 @@
    "country": "jp",
    "region": "니가타",
    "page": "https://sekionsen.jp/",
-   "batch": 3
+   "batch": 3,
+   "social": [
+    "https://www.facebook.com/192795464130014"
+   ]
   },
   {
    "id": "ni_shiozawa",
@@ -2365,7 +2380,10 @@
    "country": "jp",
    "region": "니가타",
    "page": "https://yakushi-ski.com/",
-   "batch": 3
+   "batch": 3,
+   "social": [
+    "https://www.instagram.com/yakushi.ski_school"
+   ]
   },
   {
    "id": "ni_yuzawa_kogen",
