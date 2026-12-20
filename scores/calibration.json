@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T22:35:16.923Z",
+ "updated": "2026-12-20T23:03:45.576Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -17,10 +17,10 @@
   "hokkaido": {
    "factor": 2,
    "raw": 2.33,
-   "pairs": 50,
+   "pairs": 51,
    "resorts": 6,
-   "observedCm": 623,
-   "forecastCm": 268
+   "observedCm": 626,
+   "forecastCm": 269
   },
   "tohoku": {
    "factor": 1,
@@ -83,7 +83,7 @@
    "tbias": 0
   },
   "rusutsu": {
-   "pfactor": 0.99,
+   "pfactor": 1.02,
    "tbias": 0
   },
   "hakkoda": {
@@ -128,15 +128,11 @@
   },
   "eden": {
    "pfactor": 1,
-   "tbias": 0.3
+   "tbias": 0.4
   },
   "high1": {
    "pfactor": 1,
-   "tbias": 0.4
-  },
-  "jisan": {
-   "pfactor": 1,
-   "tbias": 0.2
+   "tbias": 0.5
   },
   "o2": {
    "pfactor": 1,
@@ -145,10 +141,6 @@
   "oak": {
    "pfactor": 1,
    "tbias": 0.6
-  },
-  "yongpyong": {
-   "pfactor": 1,
-   "tbias": 0.1
   }
  }
 }
