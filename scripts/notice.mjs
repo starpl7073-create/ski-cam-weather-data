@@ -11,6 +11,8 @@
 //                                                SNS check (done in the owner's signed-in Chrome; cloud runs can't log in)
 //   node scripts/notice.mjs socialqueue         the queue (scripts/notice-social-queue.json) + every Korean resort
 //   node scripts/notice.mjs socialdone <id>     take a resort off the queue after its SNS was checked
+//   node scripts/notice.mjs newposts <id>       browser script that returns only Instagram posts not read yet
+//   node scripts/notice.mjs seen <acct> <codes> record post codes as read (scripts/notice-social-seen.json)
 // A notice: {"id","noticeLabel","source","checkedAt"} (+ optional season, openingDate, closingDate, openedDate).
 // noticeLabel: Korean, short, " · " between parts, starting with the date it is about (e.g. "12/14 ...").
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -129,6 +131,32 @@ if (cmd === 'ids') {
     for (const id of ids) { const r = byId[id] || {}; const x = q.find(y => y.id === id);
       console.log(`${id}\t${r.name || ''}\t${(r.social || []).join(' ') || '(SNS unknown)'}\t${r.page || ''}${x ? '\tqueued ' + x.since + ' ' + x.why : '\t(korea: every day)'}`); }
   }
+} else if (['newposts', 'seen'].includes(cmd)) {
+  // New-posts-only SNS check (Dec 20). notice-social-seen.json keeps, per Instagram/Facebook account, the post codes
+  // already read. `newposts <id>` prints the browser script for that resort's account(s) with the seen list baked in:
+  // run it on the account's profile page (javascript_tool) and it returns only posts not seen yet, with date and caption.
+  // `seen <account> <code...>` records codes after reading (also call it with the codes the script listed as old).
+  const sf = new URL('./notice-social-seen.json', import.meta.url);
+  let seen = {}; try { seen = JSON.parse(readFileSync(sf, 'utf8')); } catch {}
+  if (cmd === 'seen') {
+    const acct = String(arg || '').replace(/^@/, '').toLowerCase(), codes = process.argv.slice(4).map(c => c.replace(/^.*\/(p|reel)\//, '').replace(/\/$/, ''));
+    if (!/^[a-z0-9_.]+$/.test(acct) || !codes.length) throw new Error('seen <account> <code...>');
+    seen[acct] = [...new Set([...codes, ...(seen[acct] || [])])].slice(0, 60);
+    writeFileSync(sf, JSON.stringify(seen, null, 1)); console.log(acct + ': ' + seen[acct].length + ' seen');
+  } else {
+    const w = JSON.parse(readFileSync(new URL('./notice-watch.json', import.meta.url), 'utf8'));
+    const r = w.resorts.find(x => x.id === arg); if (!r) throw new Error('unknown id ' + arg);
+    for (const u of (r.social || []).filter(u => /instagram\.com\//.test(u))) {
+      const acct = u.replace(/^.*instagram\.com\//, '').split('/')[0].toLowerCase();
+      console.log('# ' + arg + ' @' + acct + '  open https://www.instagram.com/' + acct + '/ then run:');
+      console.log(`const SEEN=${JSON.stringify(seen[acct] || [])};await new Promise(r=>setTimeout(r,3500));` +
+        `const all=[...new Set([...document.querySelectorAll('a[href*="/p/"],a[href*="/reel/"]')].map(a=>a.getAttribute('href')))].filter(h=>h.toLowerCase().startsWith('/${acct}/')).slice(0,9);` +
+        `const codes=all.map(h=>h.split('/')[3]);const fresh=all.filter((h,i)=>!SEEN.includes(codes[i]));const out=[];` +
+        `for(const c of fresh){const t=new DOMParser().parseFromString(await (await fetch(c,{credentials:'include'})).text(),'text/html').querySelector('meta[property="og:description"]')?.content||'';` +
+        `const m=t.match(/ - ([A-Za-z]+ \\d+, \\d{4}): "([\\s\\S]*)/);out.push({url:'https://www.instagram.com'+c,date:m?m[1]:'?',text:(m?m[2]:t).slice(0,900)})}` +
+        `({account:'${acct}',checked:codes,new:out,login:!!document.querySelector('input[name="password"]')})`);
+    }
+  }
 } else if (cmd === 'setpage') {
   const url = process.argv[4];
   if (!/^https:\/\/[^\s"'<>]+$/.test(url || '')) throw new Error('https url needed');
@@ -137,5 +165,5 @@ if (cmd === 'ids') {
   const r = w.resorts.find(x => x.id === arg); if (!r) throw new Error('unknown id ' + arg);
   r.page = url; writeFileSync(f, JSON.stringify(w, null, 1)); console.log('page of ' + arg + ' = ' + url);
 } else {
-  console.log('ids | last <id> | add <json> | check | batch <n> | setpage <id> <url> | setsocial <id> <url> | needsocial <id> <why> | socialqueue | socialdone <id>');
+  console.log('ids | last <id> | add <json> | check | batch <n> | setpage <id> <url> | setsocial <id> <url> | needsocial <id> <why> | socialqueue | socialdone <id> | newposts <id> | seen <account> <code...>');
 }
