@@ -1,5 +1,8 @@
 // Public cameras published by resorts and their tourism offices.
 const resortCameraGallery = {
+  kamui: [
+    ["라이브 카메라", "Live camera", "image", "https://www.kamui-skilinks.com/api/live-camera/"]
+  ],
   furano: [
     ["로프웨이 정상", "Ropeway summit", "frame", "https://skiday.app/qjjomrGpZ2icbbkYBQxh/865036042048031/embed"],
     ["정상 적설계", "Summit snow gauge", "frame", "https://skiday.app/qjjomrGpZ2icbbkYBQxh/869223047442841/embed"]
