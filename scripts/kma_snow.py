@@ -28,8 +28,8 @@ KST = timezone(timedelta(hours=9))
 RECENT_HOURS = int(os.environ.get("KMA_RECENT_HOURS", "3"))
 ATTRIBUTION = "출처: 기상청 API허브 (종관기상관측 ASOS)"
 # kma_sfctm2.php column positions (whitespace separated)
-# (TM STN WD WS GST_WD GST_WS GST_TM PA PS PT PR TA TD HM PV RN RN_DAY RN_JUN RN_INT SD_HR3 SD_DAY SD_TOT WC WP WW ...)
-COL = {"tm": 0, "stn": 1, "ws": 3, "ta": 11, "hm": 13, "rn": 15, "rn_day": 16, "sd_hr3": 19, "sd_day": 20, "sd_tot": 21, "ww": 24}
+# (TM STN WD WS GST_WD GST_WS GST_TM PA PS PT PR TA TD HM PV RN RN_DAY RN_JUN RN_INT SD_HR3 SD_DAY SD_TOT WC WP WW CA_TOT ...)
+COL = {"tm": 0, "stn": 1, "ws": 3, "ta": 11, "hm": 13, "rn": 15, "rn_day": 16, "sd_hr3": 19, "sd_day": 20, "sd_tot": 21, "ww": 24, "ca_tot": 25}
 
 
 def fetch(endpoint, params, key, retries=3):
@@ -154,6 +154,8 @@ def read_hour(text, stations):
             "precip_1h_mm": precip(parts[COL["rn"]]),
             "precip_day_mm": precip(parts[COL["rn_day"]]),
             "weather_code": parts[COL["ww"]] if len(parts) > COL["ww"] else None,
+            # total cloud amount in tenths (0-10); stations without a cloud observation write -9 (kept as None)
+            "cloud_total": number(parts[COL["ca_tot"]]) if len(parts) > COL["ca_tot"] else None,
         }
     return observed, observations
 
