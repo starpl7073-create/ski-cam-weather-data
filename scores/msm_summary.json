@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-20T06:27:53.467Z",
+ "updated": "2026-12-20T13:27:07.910Z",
  "model": "JMA MSM 5 km via Open-Meteo (jma_msm)",
- "runs": 33,
+ "runs": 34,
  "note": "Scored only: nothing here changes the published forecast.",
  "headToHead": {
   "rule": "raw models, lead 1, same resort and report window; closer = at least 0.5 cm nearer the observation",
