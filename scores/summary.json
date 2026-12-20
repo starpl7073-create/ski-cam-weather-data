@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T05:45:13.818Z",
+ "updated": "2026-12-20T06:17:48.739Z",
  "observedDays": 16,
  "from": "2026-12-03",
  "to": "2026-12-19",
@@ -2493,6 +2493,16 @@
    "tempPairs": 10,
    "rawTempDiff": 0.2
   },
+  "eden": {
+   "pfactor": 1,
+   "tbias": 0.3,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 11,
+   "rawTempDiff": 0.6
+  },
   "high1": {
    "pfactor": 1,
    "tbias": 0.4,
@@ -2644,6 +2654,115 @@
     "fell": 0,
     "precipObs": 0,
     "precipFc": 1.8
+   }
+  ],
+  "eden": [
+   {
+    "at": "2026-12-11 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth",
+    "wet": true,
+    "temp": 4.8
+   },
+   {
+    "at": "2026-12-12 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth",
+    "wet": true,
+    "temp": 4.5,
+    "fell": 0,
+    "precipObs": 0,
+    "precipFc": 0
+   },
+   {
+    "at": "2026-12-13 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth",
+    "wet": true,
+    "temp": 8,
+    "fell": 0,
+    "precipObs": 0,
+    "precipFc": 0
+   },
+   {
+    "at": "2026-12-14 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth",
+    "wet": true,
+    "temp": 9.6,
+    "fell": 0,
+    "precipObs": 5,
+    "precipFc": 4.6
+   },
+   {
+    "at": "2026-12-15 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth",
+    "wet": true,
+    "temp": 7.2,
+    "fell": 0,
+    "precipObs": 0,
+    "precipFc": 2.6
+   },
+   {
+    "at": "2026-12-16 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth",
+    "wet": true,
+    "temp": 8.8,
+    "fell": 0,
+    "precipObs": 0,
+    "precipFc": 0.4
+   },
+   {
+    "at": "2026-12-17 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth",
+    "wet": true,
+    "temp": 8.3,
+    "fell": 0,
+    "precipObs": 9.8,
+    "precipFc": 6.1
+   },
+   {
+    "at": "2026-12-18 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth",
+    "wet": true,
+    "temp": 2.6,
+    "fell": 0,
+    "precipObs": 0,
+    "precipFc": 0
+   },
+   {
+    "at": "2026-12-19 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth",
+    "wet": true,
+    "temp": 4.4,
+    "fell": 0,
+    "precipObs": 0,
+    "precipFc": 0
+   },
+   {
+    "at": "2026-12-20 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth",
+    "wet": true,
+    "temp": 5.1,
+    "fell": 0,
+    "precipObs": 0,
+    "precipFc": 0
    }
   ],
   "high1": [
@@ -4310,7 +4429,7 @@
  "audit": {
   "rule": "misses: obs or forecast >= 5 cm and one at least 3x the other",
   "resortsWithoutData": 200,
-  "resortsWithData": 50,
+  "resortsWithData": 51,
   "flagged": [
    {
     "id": "ng_shiga_shibutoge",
