@@ -78,6 +78,14 @@ if (cmd === 'ids') {
     if (v !== undefined) out[k] = v;
   }
   out.season = out.season || '2026';
+  // A notice that says the resort is running, from a day on or after its announced opening, means it has opened.
+  // Morning runs often forgot openedDate, so the card kept saying "공지된 개장일" for open resorts (Dec 20).
+  if (!out.openedDate && out.openingDate && n.checkedAt && out.openingDate <= n.checkedAt
+      && /영업 중|운영 중|운행 중|오픈 결정|영업 개시|운행 개시|정상 영업|정상 운영|OPEN/.test(n.noticeLabel || '')
+      && !/연기|보류|중지|휴장|휴업|휴지|미정|예정/.test(n.noticeLabel || '')) {
+    out.openedDate = out.openingDate;
+    console.log('openedDate set to ' + out.openingDate + ' (notice says it is running)');
+  }
   for (const k of ['openingDate', 'openedDate', 'closingDate']) if (out[k] != null && !/^\d{4}-\d{2}-\d{2}$/.test(out[k])) throw new Error(k + ' YYYY-MM-DD');
   Object.assign(out, { source: n.source, noticeLabel: n.noticeLabel, checkedAt: n.checkedAt });
   const next = s.slice(0, j) + '\n  ' + JSON.stringify(out) + ',' + s.slice(j);
