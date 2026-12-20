@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T02:12:58.856Z",
+ "updated": "2026-12-20T02:43:34.746Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -32,10 +32,10 @@
   },
   "central": {
    "factor": 1,
-   "raw": 0,
+   "raw": 0.05,
    "pairs": 3,
    "resorts": 1,
-   "observedCm": 0,
+   "observedCm": 1,
    "forecastCm": 21
   },
   "hokuriku_gifu": {
