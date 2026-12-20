@@ -2500,8 +2500,9 @@ function parseCardWeather(payload,review,now){
     const jp=!review&&jpNowIds.has(id);
     if(review?!Object.hasOwn(krSnowDetectors,id):!jp&&!['yongpyong','high1'].includes(id))continue;
     // Hakuba Valley re-posts every hour (:08), so its report stays valid for 70 min to avoid a 30-min gap each hour; APPI keeps 30.
-    const minutes=review?15:jp?(id==='appi'?30:70):row?.code===71?30:65;
     const at=row?.at,code=row?.code;
+    // A webcam snow review may carry its own validity (max 35 min) for 30-minute re-checks; otherwise 15 min.
+    const minutes=review?(code===71&&Number.isInteger(row?.minutes)&&row.minutes>0&&row.minutes<=35?row.minutes:15):jp?(id==='appi'?30:70):row?.code===71?30:65;
     if(!(jp?[3,61,71]:[2,3,71]).includes(code)||!validCardTime(at,minutes,now))continue;
     result.set(id,{at,code,minutes,src:row?.src});
   }
