@@ -6046,7 +6046,8 @@ function elevGridRender(){
   else if(elevGridState.failed)notes.push('<span class="warn">최신 예보 연결 실패 · 마지막으로 받은 자료를 보여드려요 · 자동 재시도 중</span>');
   if(m.commonPrecip)notes.push('강수량은 세 고도 공통 예보(같은 모델 격자)');
   if(!useSelf&&m.commonSnow)notes.push('<span class="warn">Open-Meteo 적설값이 세 고도에서 같아요 → 고도 차이는 「SNOW EYE 계산」에서 확인</span>');
-  let maxSnow=1,maxRain=1;
+  // Bars use a fixed floor (20 cm snow / 20 mm rain = full height) so 1-2 cm days stay short instead of filling the cell (2026-12-21 user).
+  let maxSnow=20,maxRain=20;
   const grid=cfg.levels.map((l,li)=>m.dates.map(date=>{const d=m.day(m.levels[li],date,useSelf);if(d){maxSnow=Math.max(maxSnow,d.snow);maxRain=Math.max(maxRain,d.rain)}return d}));
   const head='<div class="elev-grid-corner"></div>'+m.dates.map(date=>{const f=formatForecastDate(date),wd=new Date(date+'T12:00:00').getDay();
     const tier=elevTier(date),isToday=elevLeadDays(date)===0;
