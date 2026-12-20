@@ -1,5 +1,11 @@
 // Public cameras published by resorts and their tourism offices.
 const resortCameraGallery = {
+  grandeco: [
+    ["게렌데 카메라", "Slope camera", "image", "https://camera.en-hotel.com/img/cam4.jpg"]
+  ],
+  ni_greenpia: [
+    ["게렌데 카메라", "Slope camera", "image", "https://new-greenpia.com/tunan/livecam/05ki.jpg"]
+  ],
   kamui: [
     ["라이브 카메라", "Live camera", "image", "https://www.kamui-skilinks.com/api/live-camera/"]
   ],
