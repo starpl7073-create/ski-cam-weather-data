@@ -75,6 +75,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         run: node scripts/forecast/season.mjs compare --out out
+      - name: Weekly caution candidates (shown on the site only with an agreeing official forecast)
+        if: steps.build.outputs.result == 'built'
+        continue-on-error: true
+        run: node scripts/forecast/cautions.mjs --out out
       - name: Publish to the forecast branch
         if: steps.build.outputs.result == 'built'
         env:
