@@ -45,19 +45,9 @@
   "why": "접속 실패(리다이렉트 반복)"
  },
  {
-  "id": "kc_hirusen",
-  "since": "2026-12-21",
-  "why": "공식 사이트 못 찾음"
- },
- {
   "id": "kc_neko",
   "since": "2026-12-21",
   "why": "본문 미확인(삽입 프레임)"
- },
- {
-  "id": "kc_yogo",
-  "since": "2026-12-21",
-  "why": "접속 실패(리다이렉트 반복)"
  },
  {
   "id": "gh_gujo_vacances",
@@ -138,5 +128,100 @@
   "id": "hk_dynasty_ski_resort",
   "since": "2026-12-21",
   "why": "12/18 오픈 예정일 공지 본문 미확인"
+ },
+ {
+  "id": "kc_banshu_tokura",
+  "since": "2026-12-22",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "kc_biwako_valley",
+  "since": "2026-12-22",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "kc_chikusa",
+  "since": "2026-12-22",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "kc_daisen",
+  "since": "2026-12-22",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "kc_daisen_masu",
+  "since": "2026-12-22",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "kc_dogoyama",
+  "since": "2026-12-22",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "kc_grand_snow",
+  "since": "2026-12-22",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "kc_hachi",
+  "since": "2026-12-22",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "kc_hachikita",
+  "since": "2026-12-22",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "kc_hakodateyama",
+  "since": "2026-12-22",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "kc_hyogomine",
+  "since": "2026-12-22",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "kc_hyonosen_tottori",
+  "since": "2026-12-22",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "kc_kunizakai",
+  "since": "2026-12-22",
+  "why": "접속 실패(robots.txt 확인 불가)"
+ },
+ {
+  "id": "gt_manza",
+  "since": "2026-12-22",
+  "why": "접속 실패(봇 차단) · 12/19 이후 운행 현황 미확인"
+ },
+ {
+  "id": "gt_edelwaiss",
+  "since": "2026-12-22",
+  "why": "12/19 개장 여부 미확인(운행 현황 페이지 열기 승인 필요)"
+ },
+ {
+  "id": "kc_hirusen",
+  "since": "2026-12-22",
+  "why": "공식 사이트 못 찾음"
+ },
+ {
+  "id": "kc_yogo",
+  "since": "2026-12-22",
+  "why": "접속 실패(리다이렉트 반복)"
+ },
+ {
+  "id": "gt_kawaba",
+  "since": "2026-12-22",
+  "why": "12/22 영업 재개 확정 공지 미확인"
+ },
+ {
+  "id": "gh_gokurakuzaka",
+  "since": "2026-12-22",
+  "why": "26/27 연기 공지 목록에서 미확인"
  }
 ]
