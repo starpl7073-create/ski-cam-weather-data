@@ -5040,6 +5040,22 @@ function unifiedNowTemp(id){
 }
 // Korean sky from the KMA station's observed total cloud (tenths, KMA bands: 0-5 맑음, 6-8 구름 많음, 9-10 흐림).
 // Used only when the card shows no precipitation and no fresher resort report (Weatheri, webcam) gave the sky.
+// 2026-12-21 21:34: Rusutsu showed no snow while AMeDAS 喜茂別 (6.4 km) recorded +2 cm in the last hour.
+// Observed snowfall wins over the forecast: station <= 8 km, data <= 100 min old, 1 h snowfall >= 1 cm, temp <= 1 C.
+// (1 h = 0 cm does NOT mean no snow: the gauge counts whole cm, so this only adds snow, never removes it.)
+function jpObsSnow(id,w){
+  try{
+    if(!w||resorts.find(x=>x.id===id)?.country!=='jp')return w;
+    if([71,73,75,77,85,86].includes(w.weather_code)&&!w.krForecastOnly)return w;
+    const j=snowState.jp.data||storedSnow('jp');refreshJpObservation();
+    const o=j?.resorts?.[id],at=Date.parse(j?.observed_at_jst);
+    if(o?.status!=='ok'||!(o.distance_km<=8)||!(o.snowfall_1h_cm>=1)||!Number.isFinite(at)||at>Date.now()||Date.now()-at>100*60000)return w;
+    if(Number.isFinite(o.temperature_c)&&o.temperature_c>1)return w;
+    const en=snowEyeLanguage.isEnglish(),hm=new Date(at+9*3600e3).toISOString().slice(11,16);
+    return {...w,weather_code:o.snowfall_1h_cm>=3?73:71,krLabel:en?'Snow':'눈',krFallback:false,krPartial:false,krForecastOnly:false,
+      krInfo:(en?'AMeDAS ':'AMeDAS ')+o.station_name_ja+(en?' obs. 1 h +':' 관측 1시간 +')+o.snowfall_1h_cm+'cm · '+hm+' JST'};
+  }catch{return w}
+}
 function krObsSky(id,w){
   try{
     if(!w||resorts.find(x=>x.id===id)?.country!=='kr')return w;
@@ -5085,7 +5101,7 @@ function drawWeather(id){
   const shown0=krCurrent(id,item);
   let shown=u&&shown0&&Number.isFinite(shown0.temperature_2m)?{...shown0,temperature_2m:u.t,_weather_source:shown0._weather_source||(u.a?u.a.label+' 기준 보정 · 하단 '+(elevGridConfig(id)?.levels.find(l=>l.key==='base')?.m)+'m':undefined)}:shown0;
   const reported=activeReport(id)!==null;
-  if(!reported)shown=krObsSky(id,shown);
+  if(!reported)shown=jpObsSnow(id,krObsSky(id,shown));
   // 2026-12-20 19:39 user: do not show the depth-based "눈 예보" outlook text on cards (kept in code for verification).
   const outlook='';
   // 2026-12-20 20:35 user: no "눈 예보" wording on cards. Forecast-only snow still stays out of the live snow count (krForecastOnly).
