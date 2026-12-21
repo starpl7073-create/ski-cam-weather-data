@@ -2063,6 +2063,7 @@ const archivedSeasonNotices=[
   {"id":"santa_present","season":"2026","openingDate":null,"closingDate":null,"source":"https://x.com/asahikawa_santa/status/2133165535533933007","noticeLabel":"12/16 적설 부족으로 아직 개장 전 · 많은 눈이 내리기를 기다리는 중 · 개장일 미정","checkedAt":"2026-12-21"},
   {"id":"gh_whitepia","season":"2026","openingDate":"2026-11-28","closingDate":null,"source":"https://whitepia.jp/post-1709/","noticeLabel":"12/25까지 오프닝 기간 연장 · 리프트 08:00~16:00 운행 · 12/26 07:00 조기 영업 예정","checkedAt":"2026-12-21"},
   {"id":"kc_hyperbowl","season":"2026","openingDate":null,"closingDate":"2027-03-25","source":"https://tohachi.jp/news/2867","noticeLabel":"26/27 시즌 오픈 연기 · 12/21 적설 0cm 활주 불가 · 새 개장일 미정","checkedAt":"2026-12-21"},
+  {"id":"asahidake","season":"2026","openingDate":null,"openedDate":"2026-12-18","closingDate":null,"source":"https://asahidake.hokkaido.jp/","noticeLabel":"12/21 로프웨이 운행 중 · 상행 첫차 9:00 · 하행 막차 15:40 · 압설 코스 B~C 이용","checkedAt":"2026-12-21"},
 ];
 const officialResortSeasons=new Map(archivedSeasonNotices.map(row=>[row.id,row]));
 function resortOperation(resort,today=snowForecastDate()){
@@ -2123,7 +2124,9 @@ const resortHoursPages={
   jisan:'https://jisanresort.co.kr/w2/ski/slopes/info.asp',
   vivaldi:'https://www.sonohotelsresorts.com/skiboard/info',
   // 2026-12-21: official 本日のゲレンデ lists lift hours (gondola 9:00-15:00, lifts 9:00-16:00)
-  kamui:'https://www.kamui-skilinks.com/today/'
+  kamui:'https://www.kamui-skilinks.com/today/',
+  // 2026-12-21: official top page shows today's ropeway hours (上り始発 9:00, 下り最終 15:40)
+  asahidake:'https://asahidake.hokkaido.jp/'
 };
 function renderResortHours(resort){
   const url=resortHoursPages[resort.id];
