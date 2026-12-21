@@ -5027,14 +5027,18 @@ function nowAnchor(id){
       if(!o||o.status!=='ok'||!Number.isFinite(o.temperature_c)||!Number.isFinite(o.station_alt_m)||!Number.isFinite(at)||at>Date.now()||Date.now()-at>3*3600000)return null;
       return {t:o.temperature_c,alt:o.station_alt_m,at,label:'기상청 '+o.station_name+' 관측'};
     }
-    // Hakuba valley: model ran 1-2 °C warm vs AMeDAS Hakuba (48141, 701 m) on 2026-12-20 (13h +2, 21h +1.1~1.3).
-    // Anchor resorts mapped to that station within 8 km, same way as Korea (6.5 °C/km, faded over 12 h).
-    if(r?.country==='jp'){
+    // Japan: anchor to the nearest AMeDAS station (first Hakuba only, 2026-12-20).
+    // 2026-12-22 08:00 check of the live cards: unanchored Japanese cards ran +2.9 °C warm on average
+    // (99 resorts, 40 off by >= 4 °C, e.g. Sugadaira -2 vs AMeDAS 菅平 -12.9) after a clear, cold night.
+    // Same method as Korea (6.5 °C/km, faded over 12 h), limited to stations <= 10 km away and within 300 m
+    // of the resort base, so valley inversions are not extrapolated far up the slope. Hirafu keeps its own live data.
+    if(r?.country==='jp'&&!usesHirafu(id)){
       const j=snowState.jp.data||storedSnow('jp');
       refreshJpObservation();
       const o=j?.resorts?.[id],at=Date.parse(j?.observed_at_jst);
-      if(!o||o.status!=='ok'||String(o.station_id)!==HAKUBA_AMEDAS||!(o.distance_km<=8)||!Number.isFinite(o.temperature_c)||!Number.isFinite(o.station_alt_m)||!Number.isFinite(at)||at>Date.now()||Date.now()-at>3*3600000)return null;
-      return {t:o.temperature_c,alt:o.station_alt_m,at,label:snowEyeLanguage.isEnglish()?'AMeDAS Hakuba obs.':'AMeDAS 白馬 관측'};
+      const base=elevGridConfig(id)?.levels.find(l=>l.key==='base')?.m;
+      if(!o||o.status!=='ok'||!(o.distance_km<=10)||!Number.isFinite(o.temperature_c)||!Number.isFinite(o.station_alt_m)||!Number.isFinite(base)||Math.abs(base-o.station_alt_m)>300||!Number.isFinite(at)||at>Date.now()||Date.now()-at>3*3600000)return null;
+      return {t:o.temperature_c,alt:o.station_alt_m,at,label:'AMeDAS '+o.station_name_ja+(snowEyeLanguage.isEnglish()?' obs.':' 관측')};
     }
     if(usesHirafu(id)){
       const live=hirafuLive(),cfg=elevGridConfig(id),base=cfg?.levels.find(l=>l.key==='base')?.m;
