@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T22:45:21.643Z",
+ "updated": "2026-12-21T23:15:34.363Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -124,23 +124,27 @@
   },
   "alpensia": {
    "pfactor": 1,
-   "tbias": 0.1
+   "tbias": 0.2
   },
   "eden": {
    "pfactor": 1,
-   "tbias": 0.4
+   "tbias": 0.2
   },
   "high1": {
    "pfactor": 1,
-   "tbias": 0.5
+   "tbias": 0.3
   },
   "o2": {
    "pfactor": 1,
-   "tbias": 0.5
+   "tbias": 0.3
   },
   "oak": {
    "pfactor": 1,
-   "tbias": 0.6
+   "tbias": 0.5
+  },
+  "yongpyong": {
+   "pfactor": 1,
+   "tbias": 0.2
   }
  }
 }
