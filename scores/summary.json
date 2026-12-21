@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T23:15:34.363Z",
+ "updated": "2026-12-21T23:48:01.473Z",
  "observedDays": 18,
  "from": "2026-12-03",
  "to": "2026-12-21",
@@ -1776,11 +1776,11 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.9
+     "meanDiff": -1.1
     },
     {
      "level": "mid",
-     "meanDiff": 1.7
+     "meanDiff": 1.6
     },
     {
      "level": "top",
@@ -1907,16 +1907,16 @@
    "unknownHeightReadings": 15,
    "thermometerFits": [
     {
-     "level": "base",
-     "meanDiff": -0.7
+     "level": "mid",
+     "meanDiff": 0.7
     },
     {
-     "level": "mid",
-     "meanDiff": 0.8
+     "level": "base",
+     "meanDiff": -0.8
     },
     {
      "level": "top",
-     "meanDiff": 2.1
+     "meanDiff": 2
     }
    ],
    "depthRise": {
@@ -2142,7 +2142,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -1.6
+     "meanDiff": -1.7
     }
    ],
    "depthRise": {
@@ -2463,12 +2463,12 @@
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 8,
+   "tempPairs": 9,
    "rawTempDiff": 1.1,
    "depthRise": {
-    "days": 8,
+    "days": 9,
     "observedCm": 20,
-    "forecastCm": 54
+    "forecastCm": 57
    }
   },
   "ng_kashimayari": {
@@ -2550,6 +2550,21 @@
      "meanDiff": -4.8
     }
    ]
+  },
+  "ng_nozawa": {
+   "pfactor": 1,
+   "tbias": 0,
+   "snowyPairs": 0,
+   "observedCm": 0,
+   "forecastCm": 0,
+   "rawRatio": null,
+   "tempPairs": 2,
+   "rawTempDiff": 2.5,
+   "depthRise": {
+    "days": 1,
+    "observedCm": 0,
+    "forecastCm": 0
+   }
   },
   "alpensia": {
    "pfactor": 1,
@@ -4516,8 +4531,8 @@
  },
  "audit": {
   "rule": "misses: obs or forecast >= 5 cm and one at least 3x the other",
-  "resortsWithoutData": 198,
-  "resortsWithData": 53,
+  "resortsWithoutData": 197,
+  "resortsWithData": 54,
   "flagged": [
    {
     "id": "gh_dynaland",
