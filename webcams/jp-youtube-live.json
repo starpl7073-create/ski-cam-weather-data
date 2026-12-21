@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T00:40:19.765Z",
+ "updated": "2026-12-21T11:06:41.126Z",
  "source": "YouTube live streams of the resorts (checked: embeddable; live state unknown)",
  "liveChecked": false,
  "resorts": {
@@ -225,14 +225,6 @@
     "live": null
    }
   ],
-  "ng_iwatake": [
-   {
-    "youtube": "ocZ1JFpZuaE",
-    "ko": "이와타케",
-    "en": "Iwatake",
-    "live": null
-   }
-  ],
   "goryu": [
    {
     "youtube": "SOUN3HgDiSU",
@@ -264,14 +256,6 @@
     "youtube": "hMY3VnL4Pyk",
     "ko": "카메라 2",
     "en": "Camera 2",
-    "live": null
-   }
-  ],
-  "ng_hakuba47": [
-   {
-    "youtube": "Qhwsztk9vVM",
-    "ko": "하쿠바47",
-    "en": "Hakuba47",
     "live": null
    }
   ],
