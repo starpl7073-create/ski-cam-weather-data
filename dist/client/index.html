@@ -2105,10 +2105,8 @@ function resortOperation(resort,today=snowForecastDate()){
 // area, date and phenomenon agree. No probability, no snow depth, no "snow forecast" wording. Sources kept apart.
 const WEEKLY_CAUTION_URL='https://raw.githubusercontent.com/starpl7073-create/ski-cam-weather-data/forecast/cautions.json';
 const HAKUBA_VALLEY_IDS=['hakuba','happo','goryu','tsugaike','cortina','ng_hakuba47','ng_iwatake','ng_norikura','ng_sanosaka','ng_jiigatake','ng_kashimayari'];
-const officialWeeklyChecks=[
-  {type:'cold',dates:['2026-12-26','2026-12-27'],country:'kr',source:'기상청 중기예보(언론 보도 인용)',sourceEn:'KMA mid-range forecast (as reported)',issued:'12/21',url:'https://www.gukjenews.com/news/articleView.html?idxno=3787353'},
-  {type:'heavy',dates:['2026-12-26'],ids:HAKUBA_VALLEY_IDS,source:'tenki.jp(일본기상협회) 하쿠바촌',sourceEn:'tenki.jp (JWA) Hakuba village',issued:'12/21 08:00',url:'https://tenki.jp/forecast/3/23/4810/20485/10days.html'}
-];
+// 2026-12-21 12:42: user asked to remove all weekly cautions from the cards. Empty = nothing is shown.
+const officialWeeklyChecks=[];
 let weeklyCautions=null;
 function weeklyCautionItems(r){
   if(!weeklyCautions||!weeklyCautions.items)return [];
@@ -2136,7 +2134,7 @@ function weeklyCautionHtml(r){
 function refreshWeeklyCautions(){
   document.querySelectorAll('[data-weekly-caution]').forEach(el=>{const r=resorts.find(x=>x.id===el.dataset.weeklyCaution);if(r)el.outerHTML=weeklyCautionHtml(r);});
 }
-fetch(WEEKLY_CAUTION_URL,{cache:'no-store'}).then(res=>res.ok?res.json():null).then(j=>{if(j){weeklyCautions=j;refreshWeeklyCautions();}}).catch(()=>{});
+if(officialWeeklyChecks.length)fetch(WEEKLY_CAUTION_URL,{cache:'no-store'}).then(res=>res.ok?res.json():null).then(j=>{if(j){weeklyCautions=j;refreshWeeklyCautions();}}).catch(()=>{});
 function renderResortOperation(resort,compact){
   const operation=resortOperation(resort);
   const label=operation.label;
