@@ -1975,7 +1975,8 @@
    "social": [
     "https://www.instagram.com/budoh_snow_resorts",
     "https://x.com/budoh_resorts",
-    "https://line.me/R/ti/p/@966bbfkm"
+    "https://line.me/R/ti/p/@966bbfkm",
+    "https://www.facebook.com/share/17vZMHGGyU"
    ]
   },
   {
@@ -2008,7 +2009,7 @@
    "name": "갈라 유자와",
    "country": "jp",
    "region": "니가타",
-   "page": "https://gala.co.jp/winter/news/64209/",
+   "page": "https://gala.co.jp/winter/news",
    "batch": 3,
    "social": [
     "https://www.instagram.com/galayuzawa_official",
@@ -2021,7 +2022,7 @@
    "name": "뉴 그린피아 츠난",
    "country": "jp",
    "region": "니가타",
-   "page": "https://new-greenpia.com/category/ski/",
+   "page": "https://new-greenpia.com/news/",
    "batch": 3,
    "social": [
     "https://www.facebook.com/newgreenpiatunan",
@@ -2099,7 +2100,7 @@
    "name": "조에츠 국제",
    "country": "jp",
    "region": "니가타",
-   "page": "https://jkokusai.co.jp/ski/news/",
+   "page": "https://jkokusai.co.jp/ski/gelande/",
    "batch": 3,
    "social": [
     "https://www.instagram.com/jokoku_ig",
@@ -2124,7 +2125,7 @@
    "name": "칸다츠 스노우 리조트",
    "country": "jp",
    "region": "니가타",
-   "page": "https://www.kandatsu.com/NEWS/",
+   "page": "https://www.kandatsu.com/news/",
    "batch": 3,
    "social": [
     "https://www.instagram.com/insta.kandatsu",
@@ -2203,7 +2204,7 @@
    "name": "무이카 스노우 리조트",
    "country": "jp",
    "region": "니가타",
-   "page": "https://www.muikamachi.com/ski/course.php",
+   "page": "https://www.muikamachi.com/ski/",
    "batch": 3,
    "social": [
     "https://www.facebook.com/muicasnowresort"
@@ -2214,7 +2215,7 @@
    "name": "나에바",
    "country": "jp",
    "region": "니가타",
-   "page": "https://www.princehotels.co.jp/ski/naeba/informations/",
+   "page": "https://www.princehotels.co.jp/naeba/",
    "batch": 3,
    "social": [
     "https://www.facebook.com/SnowNaeba",
@@ -2274,7 +2275,7 @@
    "name": "큐카무라 묘코 룬룬",
    "country": "jp",
    "region": "니가타",
-   "page": "https://www.qkamura.or.jp/myoukou/ski/",
+   "page": "https://www.qkamura.or.jp/myoukou/ski/index.asp",
    "batch": 3
   },
   {
@@ -2483,7 +2484,7 @@
    "name": "갓산",
    "country": "jp",
    "region": "도호쿠",
-   "page": "https://mt-gassan.com/",
+   "page": "https://mt-gassan.com/snow/info/",
    "batch": 3,
    "social": [
     "https://www.facebook.com/mountgassan",
@@ -2508,7 +2509,7 @@
    "name": "그란데코",
    "country": "jp",
    "region": "도호쿠",
-   "page": "https://grandecoresort.co.jp/snow/information/",
+   "page": "https://grandecoresort.co.jp/snow/",
    "batch": 3,
    "social": [
     "https://x.com/grandeco",
@@ -2521,7 +2522,7 @@
    "name": "하치만타이 리조트",
    "country": "jp",
    "region": "도호쿠",
-   "page": "https://www.hachimantai.co.jp/",
+   "page": "https://www.hachimantai.co.jp/information/",
    "batch": 3,
    "social": [
     "https://x.com/hachiresort",
