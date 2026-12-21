@@ -2,13 +2,13 @@
  "date": "2026-12-21",
  "resorts": {
   "appi": {
-   "at": "2026-12-21 10:05",
+   "at": "2026-12-21 10:34",
    "snow24": 0,
    "temp": -4,
    "depth": 30,
    "depthAt": "base",
    "source": "앗피고원 공식",
-   "fetched": "2026-12-21T10:05:00+09:00"
+   "fetched": "2026-12-21T10:34:37+09:00"
   },
   "gt_katashina": {
    "at": "2026-12-21 08:00",
@@ -33,14 +33,14 @@
    "tempFetched": "2026-12-21T08:03:32+09:00"
   },
   "hakkoda": {
-   "at": "2026-12-21 10:05",
+   "at": "2026-12-21 10:34",
    "snow24": null,
    "temp": -5,
    "tempTop": -11,
    "tempLevel": "base",
    "source": "핫코다 로프웨이 공식 (산정역)",
    "assumedTime": true,
-   "fetched": "2026-12-21T10:05:00+09:00"
+   "fetched": "2026-12-21T10:34:37+09:00"
   },
   "inawashiro": {
    "at": "2026-12-21 08:00",
@@ -64,14 +64,14 @@
    "tempFetched": "2026-12-21T07:34:47+09:00"
   },
   "kokusai": {
-   "at": "2026-12-21 10:05",
+   "at": "2026-12-21 10:34",
    "snow24": 0,
    "temp": -8.5,
    "depth": 180,
    "depthAt": "top",
    "source": "삿포로 국제 스키장 공식 (신설=전날 밤부터)",
    "assumedTime": true,
-   "fetched": "2026-12-21T10:05:00+09:00"
+   "fetched": "2026-12-21T10:34:37+09:00"
   },
   "ng_shiga_higashidate": {
    "at": "2026-12-21 08:00",
@@ -151,73 +151,68 @@
    "tempFetched": "2026-12-21T08:03:32+09:00"
   },
   "ng_sugadaira": {
-   "at": "2026-12-21 10:05",
+   "at": "2026-12-21 10:34",
    "snow24": null,
    "temp": -3.8,
    "depth": 60,
    "depthAt": "base",
    "source": "스가다이라 고원 공식",
    "assumedTime": true,
-   "fetched": "2026-12-21T10:05:00+09:00"
+   "fetched": "2026-12-21T10:34:37+09:00"
   },
   "cortina": {
-   "at": "2026-12-21 09:09",
+   "at": "2026-12-21 10:09",
    "snow24": null,
-   "temp": -3,
+   "temp": -2,
    "depth": 0,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-21T10:05:00+09:00",
-   "tempFetched": "2026-12-21T09:34:11+09:00"
+   "fetched": "2026-12-21T10:34:37+09:00"
   },
   "ng_jiigatake": {
-   "at": "2026-12-21 09:08",
+   "at": "2026-12-21 10:08",
    "snow24": null,
-   "temp": -5,
+   "temp": -4,
    "depth": 30,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-21T10:05:00+09:00",
-   "tempFetched": "2026-12-21T09:34:11+09:00"
+   "fetched": "2026-12-21T10:34:37+09:00"
   },
   "ng_madarao": {
-   "at": "2026-12-21 09:50",
+   "at": "2026-12-21 10:20",
    "snow24": 17,
-   "temp": -2.1,
+   "temp": -1.2,
    "depth": 12,
    "depthAt": "base",
    "source": "마다라오 공식 (이이야마시 마다라오 관측소)",
-   "fetched": "2026-12-21T10:05:00+09:00"
+   "fetched": "2026-12-21T10:34:37+09:00"
   },
   "ng_norikura": {
-   "at": "2026-12-21 09:08",
+   "at": "2026-12-21 10:08",
    "snow24": null,
-   "temp": -7,
+   "temp": -6,
    "depth": 15,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-21T10:05:00+09:00",
-   "tempFetched": "2026-12-21T09:34:11+09:00"
+   "fetched": "2026-12-21T10:34:37+09:00"
   },
   "ng_sanosaka": {
-   "at": "2026-12-21 09:08",
+   "at": "2026-12-21 10:08",
    "snow24": null,
-   "temp": -6,
+   "temp": -5,
    "depth": 0,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-21T10:05:00+09:00",
-   "tempFetched": "2026-12-21T09:34:11+09:00"
+   "fetched": "2026-12-21T10:34:37+09:00"
   },
   "tsugaike": {
-   "at": "2026-12-21 09:08",
+   "at": "2026-12-21 10:08",
    "snow24": null,
-   "temp": -4,
+   "temp": -3,
    "depth": 97,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-21T10:05:00+09:00",
-   "tempFetched": "2026-12-21T09:34:11+09:00"
+   "fetched": "2026-12-21T10:34:37+09:00"
   },
   "goryu": {
    "at": "2026-12-21 06:49",
@@ -394,7 +389,8 @@
    "depth": 60,
    "depthAt": "base",
    "source": "호시노 리조트 토마무 공식",
-   "fetched": "2026-12-21T10:05:00+09:00"
+   "fetched": "2026-12-21T10:34:37+09:00",
+   "tempFetched": "2026-12-21T10:05:00+09:00"
   },
   "gt_kawaba": {
    "at": "2026-12-21 08:47",
@@ -415,6 +411,15 @@
    "source": "탄그램 스키서커스 공식",
    "fetched": "2026-12-21T09:34:11+09:00",
    "tempFetched": "2026-12-21T09:04:07+09:00"
+  },
+  "gh_takasu": {
+   "at": "2026-12-21 10:30",
+   "snow24": null,
+   "temp": -1,
+   "depth": 15,
+   "depthAt": "base",
+   "source": "다카스 스노파크 공식",
+   "fetched": "2026-12-21T10:34:37+09:00"
   }
  }
 }
