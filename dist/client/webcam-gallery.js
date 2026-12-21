@@ -90,7 +90,8 @@ const resortCameraGallery = {
     ["하쿠바47", "Hakuba47", "frame", "https://www.youtube.com/embed/nzJj0EZxMqg"],
     ["쓰가이케", "Tsugaike", "frame", "https://www.youtube.com/embed/2yuXHxRIBBY"],
     ["핫포오네 알펜 쿼드", "Happo Alpen Quad", "frame", "https://www.youtube.com/embed/21HCv58C99o"],
-    ["고류 파노라마", "Goryu panorama", "frame", "https://goryu.panomax.com/"]
+    ["고류 파노라마", "Goryu panorama", "frame", "https://goryu.panomax.com/"],
+    ["이와타케", "Iwatake", "frame", "https://www.youtube.com/embed/e3EliJKC6z8"]
   ],
   hanazono: [
     ["하나조노", "Hanazono", "frame", "https://www.youtube.com/embed/1ksmiy6EsDo"]
@@ -146,7 +147,8 @@ const resortCameraGallery = {
     ["하쿠바47", "Hakuba47", "frame", "https://www.youtube.com/embed/nzJj0EZxMqg"]
   ],
   ng_iwatake: [
-    ["360° 파노라마", "360° panorama", "frame", "https://iwatake.panomax.com/"]
+    ["360° 파노라마", "360° panorama", "frame", "https://iwatake.panomax.com/"],
+    ["이와타케", "Iwatake", "frame", "https://www.youtube.com/embed/e3EliJKC6z8"]
   ],
   ng_kashimayari: [
     ["중앙 슬로프", "Central slope", "frame", "https://www.youtube.com/embed/4F0Y_9SO3-0"]
@@ -155,7 +157,9 @@ const resortCameraGallery = {
     ["슬로프", "Slopes", "frame", "https://skiday.app/hBTENOfbwkNxaLoxrXAH/869223040348649/embed"]
   ],
   ng_norikura: [
-    ["슬로프", "Slopes", "image", "https://livecam-web.vill.otari.nagano.jp/pics/recent/norikuraL.jpg"]
+    ["슬로프", "Slopes", "image", "https://livecam-web.vill.otari.nagano.jp/pics/recent/norikuraL.jpg"],
+    ["파라다이스 코스", "Paradise course", "image", "https://www.mountainwatch.com/Resort/Norikura-paradise-course/LiveStill.jpg"],
+    ["카모시카 코스", "Kamoshika course", "image", "https://www.mountainwatch.com/Resort/norikura-4/LiveStill.jpg"]
   ],
   ng_nozawa: [
     ["야마비코", "Yamabiko", "image", "https://nozawaski.sakura.ne.jp/livecam/yamabiko.jpg"],
@@ -274,8 +278,9 @@ const resortCameraGallery = {
     ["쓰가이케", "Tsugaike", "frame", "https://www.youtube.com/embed/2yuXHxRIBBY"],
     ["곤돌라 정상", "Gondola summit", "frame", "https://skiday.app/Y2oE7beX4q7UrkXyQIx9/ie9KVgBJ5G9R1jlmtfxp/embed"],
     ["로프웨이 정상", "Ropeway summit", "frame", "https://skiday.app/Y2oE7beX4q7UrkXyQIx9/865036042041226/embed"],
-    ["가네노나루오카", "Kanenaruoka slope", "frame", "https://skiday.app/emHjDgWUUgt0bg1H7v0z/865036047347206/embed"],
-    ["중앙 주차장", "Central parking", "frame", "https://skiday.app/Y2oE7beX4q7UrkXyQIx9/ZOnFf6zRy8AEphO7dA1q/embed"]
+    ["자연원·하쿠바 삼산", "Nature park · Hakuba Sanzan", "frame", "https://skiday.app/emHjDgWUUgt0bg1H7v0z/865036047347206/embed"],
+    ["가네노나루오카 슬로프", "Kane-no-Naru-Oka slope", "frame", "https://skiday.app/Y2oE7beX4q7UrkXyQIx9/ZOnFf6zRy8AEphO7dA1q/embed"],
+    ["360° 파노라마", "360° panorama", "frame", "https://tsugaike.panomax.com/"]
   ],
   zao_onsen: [
     ["중앙 슬로프", "Chuo slope", "frame", "https://www.youtube.com/embed/416KwGEjTK4"],
