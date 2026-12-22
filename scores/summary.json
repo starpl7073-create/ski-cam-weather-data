@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T23:48:01.473Z",
+ "updated": "2026-12-22T00:16:22.947Z",
  "observedDays": 18,
  "from": "2026-12-03",
  "to": "2026-12-21",
@@ -1595,11 +1595,11 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.8
+     "meanDiff": 0.6
     },
     {
      "level": "base",
-     "meanDiff": -0.9
+     "meanDiff": -1.1
     },
     {
      "level": "top",
@@ -1689,11 +1689,11 @@
     },
     {
      "level": "mid",
-     "meanDiff": -2.7
+     "meanDiff": -2.9
     },
     {
      "level": "base",
-     "meanDiff": -5.2
+     "meanDiff": -5.4
     }
    ],
    "depthRise": {
@@ -1745,11 +1745,11 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.7
+     "meanDiff": 0.6
     },
     {
      "level": "base",
-     "meanDiff": -2.2
+     "meanDiff": -2.3
     },
     {
      "level": "top",
@@ -1908,7 +1908,7 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.7
+     "meanDiff": 0.8
     },
     {
      "level": "base",
@@ -1916,7 +1916,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 2
+     "meanDiff": 2.1
     }
    ],
    "depthRise": {
@@ -2464,7 +2464,7 @@
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 9,
-   "rawTempDiff": 1.1,
+   "rawTempDiff": 1.2,
    "depthRise": {
     "days": 9,
     "observedCm": 20,
@@ -4546,13 +4546,13 @@
   "misses": [
    {
     "id": "tsugaike",
-    "at": "2026-12-22 08:08",
+    "at": "2026-12-22 09:08",
     "obs": 18,
     "fc": 0.1,
     "fcTop": 0.1,
     "fcBase": 0.1,
     "kind": "depth_rise",
-    "temp": -5
+    "temp": -4
    },
    {
     "id": "niseko",
@@ -5124,11 +5124,11 @@
   "snowyDays": 65,
   "observed": 714,
   "raw": {
-   "total": 362.3,
+   "total": 362.4,
    "mae": 7.18
   },
   "learned": {
-   "total": 479.8,
+   "total": 480,
    "mae": 6.4
   }
  }
