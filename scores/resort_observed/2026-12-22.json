@@ -410,10 +410,11 @@
    "temp": -0.5,
    "depth": 5,
    "depthAt": "base",
+   "source": "메이호 스키장 공식",
+   "fetched": "2026-12-22T12:17:52+09:00",
    "tempTop": -2.3,
    "tempLevel": "base",
-   "source": "메이호 스키장 공식",
-   "fetched": "2026-12-22T11:48:52+09:00"
+   "tempFetched": "2026-12-22T11:48:52+09:00"
   },
   "ng_hakuba47": {
    "at": "2026-12-22 06:58",
