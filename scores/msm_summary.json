@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-22T11:42:02.110Z",
+ "updated": "2026-12-22T19:56:15.546Z",
  "model": "JMA MSM 5 km via Open-Meteo (jma_msm)",
- "runs": 40,
+ "runs": 41,
  "note": "Scored only: nothing here changes the published forecast.",
  "headToHead": {
   "rule": "raw models, lead 1, same resort and report window; closer = at least 0.5 cm nearer the observation",
@@ -26,16 +26,72 @@
    "ecmwfCloser": 24
   },
   "depthRises": {
-   "days": 321,
-   "observed": 656.4,
+   "days": 328,
+   "observed": 737,
    "ecmwf": 878.6,
    "msm": 1008.4,
-   "maeEcmwf": 2.6,
-   "maeMsm": 3.2,
+   "maeEcmwf": 2.8,
+   "maeMsm": 3.4,
    "msmCloser": 67,
    "ecmwfCloser": 89
   },
   "rows": [
+   {
+    "id": "yongpyong",
+    "at": "2026-12-23 08:00",
+    "kind": "kma_depth",
+    "obs": 32.9,
+    "ecmwf": 0,
+    "msm": 0
+   },
+   {
+    "id": "oak",
+    "at": "2026-12-23 08:00",
+    "kind": "kma_depth",
+    "obs": 0,
+    "ecmwf": 0,
+    "msm": 0
+   },
+   {
+    "id": "o2",
+    "at": "2026-12-23 08:00",
+    "kind": "kma_depth",
+    "obs": 7.4,
+    "ecmwf": 0,
+    "msm": 0
+   },
+   {
+    "id": "jisan",
+    "at": "2026-12-23 08:00",
+    "kind": "kma_depth",
+    "obs": 0,
+    "ecmwf": 0,
+    "msm": 0
+   },
+   {
+    "id": "high1",
+    "at": "2026-12-23 08:00",
+    "kind": "kma_depth",
+    "obs": 7.4,
+    "ecmwf": 0,
+    "msm": 0
+   },
+   {
+    "id": "eden",
+    "at": "2026-12-23 08:00",
+    "kind": "kma_depth",
+    "obs": 0,
+    "ecmwf": 0,
+    "msm": 0
+   },
+   {
+    "id": "alpensia",
+    "at": "2026-12-23 08:00",
+    "kind": "kma_depth",
+    "obs": 32.9,
+    "ecmwf": 0,
+    "msm": 0
+   },
    {
     "id": "kokusai",
     "at": "2026-12-22 11:48",
@@ -459,62 +515,6 @@
     "obs": 14,
     "ecmwf": 14.9,
     "msm": 15.2
-   },
-   {
-    "id": "happo",
-    "at": "2026-12-21 08:06",
-    "kind": "depth_rise",
-    "obs": 10,
-    "ecmwf": 14.6,
-    "msm": 16
-   },
-   {
-    "id": "yongpyong",
-    "at": "2026-12-21 08:00",
-    "kind": "kma_depth",
-    "obs": 0.5,
-    "ecmwf": 2.5,
-    "msm": 3.9
-   },
-   {
-    "id": "oak",
-    "at": "2026-12-21 08:00",
-    "kind": "kma_depth",
-    "obs": 0,
-    "ecmwf": 0,
-    "msm": 0
-   },
-   {
-    "id": "o2",
-    "at": "2026-12-21 08:00",
-    "kind": "kma_depth",
-    "obs": 0.6,
-    "ecmwf": 3,
-    "msm": 6.9
-   },
-   {
-    "id": "jisan",
-    "at": "2026-12-21 08:00",
-    "kind": "kma_depth",
-    "obs": 0,
-    "ecmwf": 0,
-    "msm": 0
-   },
-   {
-    "id": "high1",
-    "at": "2026-12-21 08:00",
-    "kind": "kma_depth",
-    "obs": 0.6,
-    "ecmwf": 0.5,
-    "msm": 2.8
-   },
-   {
-    "id": "eden",
-    "at": "2026-12-21 08:00",
-    "kind": "kma_depth",
-    "obs": 0,
-    "ecmwf": 0,
-    "msm": 0
    }
   ]
  },
@@ -552,28 +552,28 @@
  },
  "amedas": {
   "headToHead": {
-   "stationDays": 1494,
-   "snowyStationDays": 275,
-   "observed": 1723,
-   "ecmwf": 1373,
-   "msm": 1503,
+   "stationDays": 1601,
+   "snowyStationDays": 284,
+   "observed": 1754,
+   "ecmwf": 1392,
+   "msm": 1533,
    "maeEcmwf": 4.3,
-   "maeMsm": 4.4,
-   "msmCloser": 119,
-   "ecmwfCloser": 116
+   "maeMsm": 4.3,
+   "msmCloser": 123,
+   "ecmwfCloser": 119
   },
   "byLead": {
    "1": {
-    "n": 1705,
+    "n": 1812,
     "maeCm": 0.9,
-    "totalForecastCm": 2229,
-    "totalObservedCm": 2509,
+    "totalForecastCm": 2265,
+    "totalObservedCm": 2561,
     "ratioObsToForecast": 1.13,
     "ge5cm": {
-     "observed": 197,
+     "observed": 199,
      "hit": 107,
-     "miss": 90,
-     "falseAlarm": 39,
+     "miss": 92,
+     "falseAlarm": 40,
      "hitRate": 54
     },
     "ge10cm": {
@@ -592,16 +592,16 @@
     }
    },
    "2": {
-    "n": 1704,
+    "n": 1811,
     "maeCm": 1,
-    "totalForecastCm": 2021,
-    "totalObservedCm": 2440,
-    "ratioObsToForecast": 1.21,
+    "totalForecastCm": 2078,
+    "totalObservedCm": 2492,
+    "ratioObsToForecast": 1.2,
     "ge5cm": {
-     "observed": 193,
-     "hit": 92,
-     "miss": 101,
-     "falseAlarm": 32,
+     "observed": 195,
+     "hit": 93,
+     "miss": 102,
+     "falseAlarm": 34,
      "hitRate": 48
     },
     "ge10cm": {
@@ -625,16 +625,16 @@
    "8+": null
   },
   "snowyDaysLead1to3": {
-   "n": 461,
+   "n": 468,
    "maeCm": 5.6,
-   "totalForecastCm": 3571,
-   "totalObservedCm": 4308,
-   "ratioObsToForecast": 1.21,
+   "totalForecastCm": 3605,
+   "totalObservedCm": 4342,
+   "ratioObsToForecast": 1.2,
    "ge5cm": {
-    "observed": 390,
-    "hit": 199,
-    "miss": 191,
-    "falseAlarm": 71,
+    "observed": 394,
+    "hit": 200,
+    "miss": 194,
+    "falseAlarm": 74,
     "hitRate": 51
    },
    "ge10cm": {
@@ -654,11 +654,11 @@
   },
   "learnedFactors": {
    "hokkaido": {
-    "factor": 1.13,
+    "factor": 1.12,
     "raw": 1.13,
-    "pairs": 482,
-    "observedCm": 3628,
-    "forecastCm": 3198
+    "pairs": 498,
+    "observedCm": 3688,
+    "forecastCm": 3263
    },
    "tohoku": {
     "factor": 1.05,
@@ -1764,11 +1764,11 @@
     "cmPerMm": 1.19
    },
    "<-2": {
-    "days": 40,
-    "precip": 339,
-    "obsSnow": 593,
-    "fcSnow": 347,
-    "cmPerMm": 1.75
+    "days": 41,
+    "precip": 344,
+    "obsSnow": 599,
+    "fcSnow": 350,
+    "cmPerMm": 1.74
    },
    "0..1": {
     "days": 30,
@@ -1799,26 +1799,10 @@
     "cmPerMm": 0.01
    }
   },
-  "wetDays": 524,
+  "wetDays": 525,
   "meanTempErrOnWetDays": 0.2,
-  "meanTempErrWhileWet": 0.6,
+  "meanTempErrWhileWet": 0.5,
   "rows": [
-   {
-    "date": "2026-12-19",
-    "sid": "15356",
-    "name": "Iwamizawa",
-    "precip": 9.5,
-    "tWet": -5,
-    "rh": 80,
-    "obsSnow": 14,
-    "cmPerMm": 1.47,
-    "fcSnow": 32.9,
-    "fcPrecip": 25.5,
-    "fcTemp": -5.3,
-    "tempErr": -0.5,
-    "fcTWet": -5.8,
-    "wetTempErr": -0.8
-   },
    {
     "date": "2026-12-19",
     "sid": "16217",
@@ -2760,6 +2744,22 @@
     "tempErr": 0.1,
     "fcTWet": 2.1,
     "wetTempErr": -0.1
+   },
+   {
+    "date": "2026-12-22",
+    "sid": "15041",
+    "name": "Shumarinai",
+    "precip": 5.5,
+    "tWet": -4.6,
+    "rh": 93,
+    "obsSnow": 6,
+    "cmPerMm": 1.09,
+    "fcSnow": 3.3,
+    "fcPrecip": 2.6,
+    "fcTemp": -3.6,
+    "tempErr": -0.2,
+    "fcTWet": -5.7,
+    "wetTempErr": -1.1
    }
   ]
  }
