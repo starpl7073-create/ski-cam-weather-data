@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T18:58:25.576Z",
+ "updated": "2026-12-22T19:26:35.120Z",
  "observedDays": 19,
  "from": "2026-12-03",
  "to": "2026-12-22",
@@ -2734,7 +2734,7 @@
    },
    {
     "at": "2026-12-23 08:00",
-    "obs": 0,
+    "obs": 32.9,
     "fc": 0,
     "kind": "kma_depth",
     "fell": 0,
@@ -2952,7 +2952,7 @@
    },
    {
     "at": "2026-12-23 08:00",
-    "obs": 0.5,
+    "obs": 7.4,
     "fc": 0,
     "kind": "kma_depth",
     "wet": true,
@@ -3171,7 +3171,7 @@
    },
    {
     "at": "2026-12-23 08:00",
-    "obs": 0.5,
+    "obs": 7.4,
     "fc": 0,
     "kind": "kma_depth",
     "wet": true,
@@ -3387,7 +3387,7 @@
    },
    {
     "at": "2026-12-23 08:00",
-    "obs": 0,
+    "obs": 32.9,
     "fc": 0,
     "kind": "kma_depth",
     "fell": 0,
@@ -4536,6 +4536,34 @@
   ],
   "misses": [
    {
+    "id": "yongpyong",
+    "at": "2026-12-23 08:00",
+    "obs": 32.9,
+    "fc": 0,
+    "kind": "kma_depth"
+   },
+   {
+    "id": "o2",
+    "at": "2026-12-23 08:00",
+    "obs": 7.4,
+    "fc": 0,
+    "kind": "kma_depth"
+   },
+   {
+    "id": "high1",
+    "at": "2026-12-23 08:00",
+    "obs": 7.4,
+    "fc": 0,
+    "kind": "kma_depth"
+   },
+   {
+    "id": "alpensia",
+    "at": "2026-12-23 08:00",
+    "obs": 32.9,
+    "fc": 0,
+    "kind": "kma_depth"
+   },
+   {
     "id": "tsugaike",
     "at": "2026-12-22 11:08",
     "obs": 18,
@@ -4855,41 +4883,6 @@
     "fc": 6.1,
     "kind": "kma_depth",
     "temp": 0.1
-   },
-   {
-    "id": "alpensia",
-    "at": "2026-12-17 08:00",
-    "obs": 1.7,
-    "fc": 6.5,
-    "kind": "kma_depth",
-    "temp": 0.1
-   },
-   {
-    "id": "ng_shiga_kumanoyu",
-    "at": "2026-12-16 08:00",
-    "obs": 5,
-    "fc": 0.1,
-    "fcTop": 0.1,
-    "fcBase": 0.1,
-    "kind": "depth_rise",
-    "temp": -3
-   },
-   {
-    "id": "ng_madarao",
-    "at": "2026-12-15 11:40",
-    "obs": 0,
-    "fc": 5.1,
-    "temp": -0.7
-   },
-   {
-    "id": "tsugaike",
-    "at": "2026-12-15 11:08",
-    "obs": 43,
-    "fc": 2,
-    "fcTop": 4.4,
-    "fcBase": 0,
-    "kind": "depth_rise",
-    "temp": 2
    }
   ],
   "mountainTemp": {
