@@ -210,7 +210,10 @@
    "country": "jp",
    "region": "간사이·주고쿠",
    "page": "https://www.qkamura.or.jp/daisen/ski/",
-   "batch": 1
+   "batch": 1,
+   "social": [
+    "https://www.facebook.com/%E4%BC%91%E6%9A%87%E6%9D%91%E5%A5%A5%E5%A4%A7%E5%B1%B1-730878107099616"
+   ]
   },
   {
    "id": "kc_kannabe",
@@ -763,8 +766,13 @@
    "name": "후쿠이 이즈미",
    "country": "jp",
    "region": "기후·호쿠리쿠",
-   "page": null,
-   "batch": 1
+   "page": "https://fukuiizumi.com/",
+   "batch": 1,
+   "social": [
+    "https://www.facebook.com/fukuiizumi001",
+    "https://www.instagram.com/fukuiizumiski",
+    "https://twitter.com/fukuiizumi"
+   ]
   },
   {
    "id": "gh_gokurakuzaka",
