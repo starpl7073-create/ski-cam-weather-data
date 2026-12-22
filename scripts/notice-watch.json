@@ -1006,7 +1006,7 @@
    "name": "스키잼 가쓰야마",
    "country": "jp",
    "region": "기후·호쿠리쿠",
-   "page": "https://jamresort.jp/",
+   "page": "https://jamresort.jp/activity-white/condition/",
    "batch": 2,
    "social": [
     "https://www.instagram.com/jamresort_official",
@@ -1153,7 +1153,7 @@
    "name": "나나오 코로사 스키장",
    "country": "jp",
    "region": "기후·호쿠리쿠",
-   "page": "https://www.city.nanao.lg.jp/sportsbunka/kanko/shisetsu/sports/index.html",
+   "page": "https://www.city.nanao.lg.jp/syougai/shisetsu/korosa.html",
    "batch": 2
   },
   {
@@ -1428,7 +1428,7 @@
    "name": "기소후쿠시마",
    "country": "jp",
    "region": "나가노",
-   "page": "https://kisofukushima-ski.com/event-news/",
+   "page": "https://kisofukushima-ski.com/category/important/",
    "batch": 2,
    "social": [
     "https://www.facebook.com/kisofukushimaski",
@@ -1455,7 +1455,7 @@
    "name": "쿠로히메 고원",
    "country": "jp",
    "region": "나가노",
-   "page": "https://kurohime-kogen.co.jp/",
+   "page": "https://kurohime-kogen.co.jp/news/",
    "batch": 2,
    "social": [
     "https://www.instagram.com/kurohime_kogen_snowpark",
@@ -1493,7 +1493,7 @@
    "name": "더 기지마 스노파크",
    "country": "jp",
    "region": "나가노",
-   "page": "https://kijimadaira.org/article/detail/news/26-27season-ski-open/",
+   "page": "https://kijima.snowpark.jp/snow/",
    "batch": 2
   },
   {
@@ -1514,7 +1514,8 @@
    "social": [
     "https://www.instagram.com/minenoharakogen",
     "https://x.com/NinjaSnowLand",
-    "https://page.line.me/782eiytk"
+    "https://page.line.me/782eiytk",
+    "https://www.facebook.com/share/1EREWB36d5"
    ]
   },
   {
@@ -1568,7 +1569,7 @@
    "name": "필라투스 다테시나",
    "country": "jp",
    "region": "나가노",
-   "page": "https://www.pilatus.jp/",
+   "page": "https://www.pilatus.jp/information/",
    "batch": 2
   },
   {
