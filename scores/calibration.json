@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T22:58:25.665Z",
+ "updated": "2026-12-22T23:28:53.892Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -128,19 +128,23 @@
   },
   "eden": {
    "pfactor": 1,
-   "tbias": 0.2
+   "tbias": 0.1
   },
   "high1": {
    "pfactor": 1,
-   "tbias": 0.3
+   "tbias": 0.4
+  },
+  "jisan": {
+   "pfactor": 1,
+   "tbias": -0.1
   },
   "o2": {
    "pfactor": 1,
-   "tbias": 0.3
+   "tbias": 0.4
   },
   "oak": {
    "pfactor": 1,
-   "tbias": 0.5
+   "tbias": 0.4
   },
   "yongpyong": {
    "pfactor": 1,
