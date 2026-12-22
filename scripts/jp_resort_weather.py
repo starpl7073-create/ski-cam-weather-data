@@ -239,6 +239,11 @@ def parse_kiroro(html):
     table = re.search(r'(?s)<table class="weather-table">(.*?)</table>', html)
     if not table:
         raise RuntimeError("weather table not found")
+    headers = [clean(x).lower() for x in re.findall(r"(?s)<th>(.*?)</th>", table.group(1))]
+    if headers[:3] != ["location", "mountain peak", "mountain base"]:
+        raise RuntimeError("unexpected Kiroro peak/base columns")
+    widget = re.search(r'class="snow-name">Snowfall\(cm\)<br>\s*(\d{4}/\d\d/\d\d \d\d:\d\d)', html)
+    updated = widget.group(1).replace("/", "-") if widget else None
     rows = {}
     for head, cells in re.findall(r"(?s)<tr>\s*<th>(.*?)</th>(.*?)</tr>", table.group(1)):
         rows[clean(head).lower()] = [clean(c) for c in re.findall(r"(?s)<td>(.*?)</td>", cells)]
@@ -253,6 +258,13 @@ def parse_kiroro(html):
             reported = datetime.strptime(date.group(1).strip(), "%B %d, %Y").strftime("%Y-%m-%d") + " 08:00"
         except ValueError:
             pass
+    def new_snow(i):
+        values = rows.get("snowfall in last 24 hours", [])
+        if len(values) != 2:
+            return None
+        match = re.fullmatch(r"(\d+(?:\.\d+)?)\s*cm", values[i], re.I)
+        return float(match[1]) if match and float(match[1]) <= 200 else None
+
     return {"kiroro": {
         "weather": weather_ko(cell("weather", 1)),
         "weather_raw": cell("weather", 1),
@@ -260,11 +272,43 @@ def parse_kiroro(html):
         "top_temperature_c": num(cell("temperature", 0)),
         "snow_depth_cm": num(cell("snow depth", 1)),
         "top_snow_depth_cm": num(cell("snow depth", 0)),
-        "snowfall_24h_cm": num(cell("24 hours", 1)),
+        "snowfall_24h_cm": new_snow(1),
+        "top_snowfall_24h_cm": new_snow(0),
+        "snow_widget_updated_jst": updated,
+        "reported_time_assumed": True,
         "reported_at": reported,
         "source_name": "키로로 공식",
         "source_url": KIRORO_URL,
     }}
+
+
+def archive_kiroro(entry, fetched):
+    # Keep revisions separate from calibration. Widget time is not a verified interval end.
+    date = (entry.get("reported_at") or "")[:10]
+    updated = entry.get("snow_widget_updated_jst")
+    if not date or date != fetched[:10] or (updated and updated[:10] != date):
+        print("::warning::Kiroro stale or inconsistent report date")
+        return
+    record = dict(date=date, source_url=KIRORO_URL, widget_updated_jst=updated,
+                  interval_end_jst=None, peak_24h_cm=entry["top_snowfall_24h_cm"],
+                  base_24h_cm=entry["snowfall_24h_cm"], peak_depth_cm=entry["top_snow_depth_cm"],
+                  base_depth_cm=entry["snow_depth_cm"])
+    if None in (record["peak_24h_cm"], record["base_24h_cm"]):
+        print("::warning::Kiroro incomplete 24h snow report")
+    folder = os.path.join(os.path.dirname(OUTPUT), "scores", "kiroro_reports")
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, date + ".json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            reports = json.load(fh)
+    except FileNotFoundError:
+        reports = []
+    if any(all(old.get(k) == v for k, v in record.items()) for old in reports):
+        return
+    reports.append(dict(record, fetched_at_jst=fetched))
+    with open(path + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(reports, fh, ensure_ascii=False, indent=2)
+    os.replace(path + ".tmp", path)
 
 
 # --- Tomamu: today's conditions block on the official winter top page ----------------------
@@ -1037,6 +1081,8 @@ def main():
                 print(f"{name}: ERROR {type(error).__name__}: {error}", file=sys.stderr)
                 continue
             for rid, entry in parsed.items():
+                if rid == "kiroro":
+                    archive_kiroro(entry, datetime.now(JST).isoformat(timespec="seconds"))
                 out[rid] = {"status": "ok", "fetched_at_jst": now, **entry}
             ok_sources += 1
             print(f"{name}: {len(parsed)} resorts")
