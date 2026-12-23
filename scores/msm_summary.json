@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-23T02:28:25.405Z",
+ "updated": "2026-12-23T11:33:13.785Z",
  "model": "JMA MSM 5 km via Open-Meteo (jma_msm)",
- "runs": 42,
+ "runs": 43,
  "note": "Scored only: nothing here changes the published forecast.",
  "headToHead": {
   "rule": "raw models, lead 1, same resort and report window; closer = at least 0.5 cm nearer the observation",
@@ -38,7 +38,7 @@
   "rows": [
    {
     "id": "kokusai",
-    "at": "2026-12-23 10:59",
+    "at": "2026-12-23 11:59",
     "kind": "report",
     "obs": 0,
     "ecmwf": 0.1,
@@ -46,7 +46,7 @@
    },
    {
     "id": "ng_sugadaira",
-    "at": "2026-12-23 10:59",
+    "at": "2026-12-23 11:59",
     "kind": "depth_rise",
     "obs": 0,
     "ecmwf": 0,
@@ -54,7 +54,7 @@
    },
    {
     "id": "appi",
-    "at": "2026-12-23 10:59",
+    "at": "2026-12-23 11:59",
     "kind": "report",
     "obs": 0,
     "ecmwf": 0.4,
@@ -62,7 +62,7 @@
    },
    {
     "id": "ng_madarao",
-    "at": "2026-12-23 10:50",
+    "at": "2026-12-23 11:50",
     "kind": "report",
     "obs": 0,
     "ecmwf": 0,
@@ -70,7 +70,7 @@
    },
    {
     "id": "cortina",
-    "at": "2026-12-23 10:09",
+    "at": "2026-12-23 11:09",
     "kind": "depth_rise",
     "obs": 0,
     "ecmwf": 0,
@@ -78,7 +78,7 @@
    },
    {
     "id": "tsugaike",
-    "at": "2026-12-23 10:08",
+    "at": "2026-12-23 11:08",
     "kind": "depth_rise",
     "obs": 0,
     "ecmwf": 0,
@@ -86,7 +86,7 @@
    },
    {
     "id": "ng_sanosaka",
-    "at": "2026-12-23 10:08",
+    "at": "2026-12-23 11:08",
     "kind": "depth_rise",
     "obs": 15,
     "ecmwf": 0,
@@ -94,7 +94,7 @@
    },
    {
     "id": "ng_norikura",
-    "at": "2026-12-23 10:08",
+    "at": "2026-12-23 11:08",
     "kind": "depth_rise",
     "obs": 0,
     "ecmwf": 0,
@@ -102,7 +102,7 @@
    },
    {
     "id": "goryu",
-    "at": "2026-12-23 10:08",
+    "at": "2026-12-23 11:08",
     "kind": "depth_rise",
     "obs": 0,
     "ecmwf": 0,
@@ -736,7 +736,7 @@
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 9,
-   "rawTempDiff": 1.6,
+   "rawTempDiff": 1.7,
    "depthRise": {
     "days": 13,
     "observedCm": 15,
@@ -801,15 +801,15 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": 0.6
+     "meanDiff": 0.7
     },
     {
      "level": "mid",
-     "meanDiff": -2.3
+     "meanDiff": -2.4
     },
     {
      "level": "base",
-     "meanDiff": -5.1
+     "meanDiff": -5.2
     }
    ],
    "depthRise": {
@@ -831,15 +831,15 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -2.1
+     "meanDiff": -2
     },
     {
      "level": "mid",
-     "meanDiff": -3.2
+     "meanDiff": -3.1
     },
     {
      "level": "base",
-     "meanDiff": -4.4
+     "meanDiff": -4.3
     }
    ],
    "depthRise": {
@@ -861,15 +861,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 1.4
+     "meanDiff": 1.3
     },
     {
      "level": "base",
-     "meanDiff": -1.8
+     "meanDiff": -1.9
     },
     {
      "level": "top",
-     "meanDiff": 4.5
+     "meanDiff": 4.6
     }
    ],
    "depthRise": {
@@ -892,15 +892,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -1
+     "meanDiff": -0.9
     },
     {
      "level": "mid",
-     "meanDiff": 1.6
+     "meanDiff": 1.7
     },
     {
      "level": "top",
-     "meanDiff": 4
+     "meanDiff": 4.2
     }
    ]
   },
@@ -1024,11 +1024,11 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.5
+     "meanDiff": -0.6
     },
     {
      "level": "mid",
-     "meanDiff": 1.2
+     "meanDiff": 1.1
     },
     {
      "level": "top",
@@ -1250,7 +1250,7 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": -0.1
+     "meanDiff": -0.2
     },
     {
      "level": "top",
@@ -1258,7 +1258,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -1.4
+     "meanDiff": -1.5
     }
    ],
    "depthRise": {
