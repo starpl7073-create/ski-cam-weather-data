@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T22:09:13.537Z",
+ "updated": "2026-12-23T22:41:29.685Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -16,11 +16,11 @@
  "regions": {
   "hokkaido": {
    "factor": 2,
-   "raw": 2.28,
-   "pairs": 57,
+   "raw": 2.27,
+   "pairs": 60,
    "resorts": 6,
-   "observedCm": 689,
-   "forecastCm": 303
+   "observedCm": 712,
+   "forecastCm": 313
   },
   "tohoku": {
    "factor": 0.93,
@@ -79,7 +79,7 @@
    "tbias": 0.6
   },
   "appi": {
-   "pfactor": 0.88,
+   "pfactor": 0.94,
    "tbias": 0
   },
   "rusutsu": {
@@ -107,11 +107,11 @@
    "tbias": 0
   },
   "hirafu": {
-   "pfactor": 1.89,
+   "pfactor": 1.93,
    "tbias": 0
   },
   "niseko": {
-   "pfactor": 1.89,
+   "pfactor": 1.93,
    "tbias": 0
   },
   "kamui": {
