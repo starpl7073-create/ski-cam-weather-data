@@ -10,11 +10,6 @@
   "why": "지난 시즌 공지 페이지만 읽힘 · 26/27 최신 공지 미확인"
  },
  {
-  "id": "hk_mombetsu_city_oyama_ski_area",
-  "since": "2026-12-20",
-  "why": "이번 시즌 공지 미확인(오늘 조회 한도로 공식 페이지 못 엶)"
- },
- {
   "id": "ng_echo_valley",
   "since": "2026-12-20",
   "why": "공식 사이트 못 찾음"
@@ -88,11 +83,6 @@
   "id": "ni_snowwood",
   "since": "2026-12-23",
   "why": "공식 사이트 못 찾음"
- },
- {
-  "id": "owani",
-  "since": "2026-12-23",
-  "why": "접속 실패(robots 확인 불가)"
  },
  {
   "id": "kc_hirusen",
@@ -203,5 +193,85 @@
   "id": "ng_mt_norikura",
   "since": "2026-12-24",
   "why": "공식 사이트 확인 불가"
+ },
+ {
+  "id": "hk_toyotomi_onsen_ski_area",
+  "since": "2026-12-24",
+  "why": "공식 페이지에 이번 시즌 정보 없음"
+ },
+ {
+  "id": "alpensia",
+  "since": "2026-12-24",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "muju",
+  "since": "2026-12-24",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "hk_mombetsu_city_oyama_ski_area",
+  "since": "2026-12-24",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "hk_hidaka_kokusai_ski_resort",
+  "since": "2026-12-24",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "furano",
+  "since": "2026-12-24",
+  "why": "봇 차단으로 본문 못 읽음"
+ },
+ {
+  "id": "owani",
+  "since": "2026-12-24",
+  "why": "접속 실패(robots.txt 읽기 불가)"
+ },
+ {
+  "id": "sahoro",
+  "since": "2026-12-24",
+  "why": "접속 실패(robots.txt 읽기 불가)"
+ },
+ {
+  "id": "o2",
+  "since": "2026-12-24",
+  "why": "접속 실패(robots.txt 읽기 불가)"
+ },
+ {
+  "id": "eden",
+  "since": "2026-12-24",
+  "why": "접속 실패(게시판 robots 읽기 불가)"
+ },
+ {
+  "id": "yongpyong",
+  "since": "2026-12-24",
+  "why": "접속 실패·현재 현황 미확인"
+ },
+ {
+  "id": "elysian",
+  "since": "2026-12-24",
+  "why": "자바스크립트 전용, 본문 없음"
+ },
+ {
+  "id": "oak",
+  "since": "2026-12-24",
+  "why": "자바스크립트 전용, 본문 없음"
+ },
+ {
+  "id": "welli",
+  "since": "2026-12-24",
+  "why": "12/23 스노우파크 운영 안내 본문 미확인"
+ },
+ {
+  "id": "jisan",
+  "since": "2026-12-24",
+  "why": "12/23 셔틀차량 운영 안내 본문 미확인"
+ },
+ {
+  "id": "phoenix",
+  "since": "2026-12-24",
+  "why": "검색에 공식 사이트 주소가 나오지 않아 못 엶"
  }
 ]

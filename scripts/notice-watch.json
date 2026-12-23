@@ -2899,7 +2899,7 @@
    "name": "가루루스온센 산라이바 스키장",
    "country": "jp",
    "region": "홋카이도",
-   "page": "https://sanlaiva.com/",
+   "page": "https://sanlaiva.com/sanlaiva_eme/open-info?lang=en",
    "batch": 4,
    "social": [
     "https://www.facebook.com/KarurusuSANLAIVA",
@@ -2915,7 +2915,8 @@
    "page": "https://ski-kitanaganuma.com/",
    "batch": 4,
    "social": [
-    "https://www.instagram.com/kitanaganuma_ski"
+    "https://www.instagram.com/kitanaganuma_ski",
+    "https://www.instagram.com/ski_kitanaganuma"
    ]
   },
   {
@@ -3112,7 +3113,9 @@
    "batch": 4,
    "social": [
     "https://www.facebook.com/mountracey.skiresort",
-    "https://www.instagram.com/mountracey_ski"
+    "https://www.instagram.com/mountracey_ski",
+    "https://www.instagram.com/mt.racey_ski",
+    "https://www.facebook.com/yrop2021"
    ]
   },
   {
@@ -3144,7 +3147,7 @@
    "name": "니세코 모이와 스키 리조트",
    "country": "jp",
    "region": "홋카이도",
-   "page": "https://niseko-moiwa.jp/",
+   "page": "https://niseko-moiwa.jp/ja/news/",
    "batch": 4,
    "social": [
     "https://www.facebook.com/NisekoMoiwaSkiResort",
@@ -3187,7 +3190,9 @@
    "social": [
     "https://www.facebook.com/RusutsuResort",
     "https://twitter.com/rusutsuitter",
-    "https://www.instagram.com/rusutsuresort_official"
+    "https://www.instagram.com/rusutsuresort_official",
+    "https://www.facebook.com/RusutsuResort.en",
+    "https://twitter.com/rusutsuitter_en"
    ]
   },
   {
@@ -3208,7 +3213,7 @@
    "name": "산타 프레젠트 파크",
    "country": "jp",
    "region": "홋카이도",
-   "page": "https://www.asahikawasantapresentpark.com/cont1/main.html",
+   "page": "https://www.asahikawasantapresentpark.com/",
    "batch": 4,
    "social": [
     "https://x.com/asahikawa_santa"
@@ -3245,7 +3250,7 @@
    "name": "알펜시아",
    "country": "kr",
    "region": "강원",
-   "page": "https://www.alpensia.com/en/ski/introduction.do",
+   "page": "https://www.alpensia.com/ski/main.do",
    "batch": 4,
    "social": [
     "https://www.instagram.com/alpensia_official",
