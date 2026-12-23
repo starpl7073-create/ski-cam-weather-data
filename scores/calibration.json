@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T23:58:38.735Z",
+ "updated": "2026-12-23T00:28:51.992Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -120,7 +120,7 @@
   },
   "asahidake": {
    "pfactor": 1,
-   "tbias": 0.5
+   "tbias": 0.6
   },
   "alpensia": {
    "pfactor": 1,
