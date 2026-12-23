@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T23:09:53.270Z",
+ "updated": "2026-12-23T23:40:10.443Z",
  "observedDays": 20,
  "from": "2026-12-03",
  "to": "2026-12-23",
@@ -1595,15 +1595,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": -0.2
+     "meanDiff": -0.3
     },
     {
      "level": "top",
-     "meanDiff": 1.7
+     "meanDiff": 1.6
     },
     {
      "level": "base",
-     "meanDiff": -1.9
+     "meanDiff": -2
     }
    ],
    "depthRise": {
@@ -1685,15 +1685,15 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -1.2
+     "meanDiff": -1.1
     },
     {
      "level": "mid",
-     "meanDiff": -3.7
+     "meanDiff": -3.8
     },
     {
      "level": "base",
-     "meanDiff": -6.2
+     "meanDiff": -6.3
     }
    ],
    "depthRise": {
@@ -1745,7 +1745,7 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": -0.1
+     "meanDiff": -0.2
     },
     {
      "level": "top",
@@ -1753,7 +1753,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -3
+     "meanDiff": -3.1
     }
    ],
    "depthRise": {
@@ -1827,25 +1827,25 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 15,
+   "unknownHeightReadings": 16,
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": -0.5
+     "meanDiff": -0.3
     },
     {
      "level": "top",
-     "meanDiff": 0.8
+     "meanDiff": 1.1
     },
     {
      "level": "base",
-     "meanDiff": -2.2
+     "meanDiff": -2
     }
    ],
    "depthRise": {
-    "days": 15,
+    "days": 16,
     "observedCm": 92,
-    "forecastCm": 31
+    "forecastCm": 34
    }
   },
   "gh_dynaland": {
@@ -1882,7 +1882,7 @@
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 34,
-   "rawTempDiff": 1
+   "rawTempDiff": 1.1
   },
   "kiroro": {
    "pfactor": 1.76,
@@ -1912,11 +1912,11 @@
     },
     {
      "level": "base",
-     "meanDiff": -1.2
+     "meanDiff": -1.3
     },
     {
      "level": "top",
-     "meanDiff": 1.9
+     "meanDiff": 1.8
     }
    ],
    "depthRise": {
@@ -2014,15 +2014,15 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": 0
+     "meanDiff": 0.2
     },
     {
      "level": "mid",
-     "meanDiff": -0.5
+     "meanDiff": -0.2
     },
     {
      "level": "base",
-     "meanDiff": -1.5
+     "meanDiff": -1.2
     }
    ],
    "depthRise": {
@@ -2138,7 +2138,7 @@
     },
     {
      "level": "mid",
-     "meanDiff": -1.1
+     "meanDiff": -1.2
     },
     {
      "level": "base",
@@ -2463,12 +2463,12 @@
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 10,
-   "rawTempDiff": 1.2,
+   "tempPairs": 11,
+   "rawTempDiff": 1.1,
    "depthRise": {
-    "days": 10,
+    "days": 11,
     "observedCm": 25,
-    "forecastCm": 58
+    "forecastCm": 63
    }
   },
   "ng_kashimayari": {
@@ -4549,7 +4549,7 @@
   "misses": [
    {
     "id": "ng_sugadaira",
-    "at": "2026-12-24 08:09",
+    "at": "2026-12-24 08:39",
     "obs": 0,
     "fc": 5.7,
     "fcTop": 5.7,
@@ -4559,10 +4559,29 @@
    },
    {
     "id": "appi",
-    "at": "2026-12-24 08:09",
+    "at": "2026-12-24 08:39",
     "obs": 0,
     "fc": 5,
     "temp": 0
+   },
+   {
+    "id": "goryu",
+    "at": "2026-12-24 08:08",
+    "obs": 0,
+    "fc": 8.3,
+    "fcTop": 8.2,
+    "fcBase": 3.3,
+    "kind": "depth_rise",
+    "temp": -1
+   },
+   {
+    "id": "asahidake",
+    "at": "2026-12-24 08:00",
+    "obs": 0,
+    "fc": 5.4,
+    "fcTop": 5.4,
+    "fcBase": 4.9,
+    "kind": "depth_rise"
    },
    {
     "id": "gt_tambara",
@@ -4603,16 +4622,6 @@
     "fcBase": 2.1,
     "kind": "depth_rise",
     "temp": 2.2
-   },
-   {
-    "id": "goryu",
-    "at": "2026-12-24 07:25",
-    "obs": 0,
-    "fc": 8.3,
-    "fcTop": 8.2,
-    "fcBase": 3.3,
-    "kind": "depth_rise",
-    "temp": -1
    },
    {
     "id": "gt_kawaba",
@@ -4900,16 +4909,6 @@
     "fcTop": 11.2,
     "fcBase": 11.2,
     "kind": "depth_rise"
-   },
-   {
-    "id": "ng_tangram",
-    "at": "2026-12-20 08:19",
-    "obs": 1,
-    "fc": 8.5,
-    "fcTop": 9.2,
-    "fcBase": 6.2,
-    "kind": "depth_rise",
-    "temp": 0
    }
   ],
   "mountainTemp": {
