@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T21:10:20.528Z",
+ "updated": "2026-12-23T21:39:09.873Z",
  "observedDays": 20,
  "from": "2026-12-03",
  "to": "2026-12-23",
@@ -1689,17 +1689,17 @@
     },
     {
      "level": "mid",
-     "meanDiff": -3.6
+     "meanDiff": -3.5
     },
     {
      "level": "base",
-     "meanDiff": -6.1
+     "meanDiff": -6
     }
    ],
    "depthRise": {
     "days": 16,
     "observedCm": 16,
-    "forecastCm": 37
+    "forecastCm": 38
    }
   },
   "ng_sanosaka": {
@@ -1912,7 +1912,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -1.1
+     "meanDiff": -1.2
     },
     {
      "level": "top",
@@ -2104,7 +2104,7 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": 0
+     "meanDiff": 0.1
     },
     {
      "level": "mid",
@@ -2112,7 +2112,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -0.9
+     "meanDiff": -1
     }
    ],
    "depthRise": {
@@ -2163,12 +2163,12 @@
    "unknownHeightReadings": 16,
    "thermometerFits": [
     {
-     "level": "top",
-     "meanDiff": 0.7
-    },
-    {
      "level": "mid",
      "meanDiff": -0.7
+    },
+    {
+     "level": "top",
+     "meanDiff": 0.8
     },
     {
      "level": "base",
@@ -2514,15 +2514,15 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -3.8
+     "meanDiff": -3.9
     },
     {
      "level": "mid",
-     "meanDiff": -4
+     "meanDiff": -4.2
     },
     {
      "level": "base",
-     "meanDiff": -4.6
+     "meanDiff": -4.8
     }
    ],
    "depthRise": {
@@ -4542,7 +4542,7 @@
   "misses": [
    {
     "id": "ng_sugadaira",
-    "at": "2026-12-24 06:10",
+    "at": "2026-12-24 06:38",
     "obs": 0,
     "fc": 5.7,
     "fcTop": 5.7,
@@ -4552,7 +4552,7 @@
    },
    {
     "id": "gt_tambara",
-    "at": "2026-12-24 06:10",
+    "at": "2026-12-24 06:38",
     "obs": 0,
     "fc": 4.2,
     "fcTop": 5,
@@ -4562,7 +4562,7 @@
    },
    {
     "id": "ng_shiga_yokoteyama",
-    "at": "2026-12-24 06:10",
+    "at": "2026-12-24 06:38",
     "obs": 0,
     "fc": 5.1,
     "fcTop": 5.2,
@@ -4572,13 +4572,23 @@
    },
    {
     "id": "ng_shiga_shibutoge",
-    "at": "2026-12-24 06:10",
+    "at": "2026-12-24 06:38",
     "obs": 0,
     "fc": 5.3,
     "fcTop": 5.3,
     "fcBase": 5.2,
     "kind": "depth_rise",
     "temp": 4
+   },
+   {
+    "id": "goryu",
+    "at": "2026-12-24 06:08",
+    "obs": 0,
+    "fc": 8.3,
+    "fcTop": 8.2,
+    "fcBase": 3.3,
+    "kind": "depth_rise",
+    "temp": -1
    },
    {
     "id": "gt_kawaba",
@@ -4589,16 +4599,6 @@
     "fcBase": 4.8,
     "kind": "depth_rise",
     "temp": 3
-   },
-   {
-    "id": "goryu",
-    "at": "2026-12-24 05:08",
-    "obs": 0,
-    "fc": 7.9,
-    "fcTop": 7.9,
-    "fcBase": 3.1,
-    "kind": "depth_rise",
-    "temp": -1
    },
    {
     "id": "ng_sanosaka",
