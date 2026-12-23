@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T01:59:28.167Z",
+ "updated": "2026-12-23T02:29:34.455Z",
  "observedDays": 19,
  "from": "2026-12-03",
  "to": "2026-12-22",
@@ -1614,13 +1614,13 @@
   },
   "goryu": {
    "pfactor": 1,
-   "tbias": 0.4,
+   "tbias": 0.5,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 10,
-   "rawTempDiff": 0.8,
+   "rawTempDiff": 0.9,
    "depthRise": {
     "days": 15,
     "observedCm": 15,
@@ -1689,11 +1689,11 @@
     },
     {
      "level": "mid",
-     "meanDiff": -3.3
+     "meanDiff": -3.4
     },
     {
      "level": "base",
-     "meanDiff": -5.8
+     "meanDiff": -5.9
     }
    ],
    "depthRise": {
@@ -1776,15 +1776,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 1.2
+     "meanDiff": 1.3
     },
     {
      "level": "base",
-     "meanDiff": -1.5
+     "meanDiff": -1.4
     },
     {
      "level": "top",
-     "meanDiff": 3.9
+     "meanDiff": 4
     }
    ]
   },
@@ -4549,13 +4549,13 @@
   "misses": [
    {
     "id": "ng_sanosaka",
-    "at": "2026-12-23 10:08",
+    "at": "2026-12-23 11:08",
     "obs": 15,
     "fc": 0,
     "fcTop": 0,
     "fcBase": 0,
     "kind": "depth_rise",
-    "temp": -6
+    "temp": -4
    },
    {
     "id": "asahidake",
