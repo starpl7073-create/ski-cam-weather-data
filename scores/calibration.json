@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T22:41:29.685Z",
+ "updated": "2026-12-23T23:09:53.270Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -20,15 +20,15 @@
    "pairs": 60,
    "resorts": 6,
    "observedCm": 712,
-   "forecastCm": 313
+   "forecastCm": 314
   },
   "tohoku": {
-   "factor": 0.93,
-   "raw": 0.71,
+   "factor": 0.92,
+   "raw": 0.69,
    "pairs": 5,
    "resorts": 1,
    "observedCm": 24,
-   "forecastCm": 34
+   "forecastCm": 35
   },
   "central": {
    "factor": 1,
@@ -79,7 +79,7 @@
    "tbias": 0.6
   },
   "appi": {
-   "pfactor": 0.94,
+   "pfactor": 0.87,
    "tbias": 0
   },
   "rusutsu": {
@@ -126,17 +126,13 @@
    "pfactor": 1,
    "tbias": 0.2
   },
-  "eden": {
-   "pfactor": 1,
-   "tbias": 0.1
-  },
   "high1": {
    "pfactor": 1,
-   "tbias": 0.4
+   "tbias": 0.3
   },
   "jisan": {
    "pfactor": 1,
-   "tbias": -0.1
+   "tbias": -0.2
   },
   "o2": {
    "pfactor": 1,
@@ -144,7 +140,7 @@
   },
   "oak": {
    "pfactor": 1,
-   "tbias": 0.4
+   "tbias": 0.3
   },
   "yongpyong": {
    "pfactor": 1,
