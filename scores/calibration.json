@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T23:40:10.443Z",
+ "updated": "2026-12-24T00:11:01.049Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -24,11 +24,11 @@
   },
   "tohoku": {
    "factor": 0.92,
-   "raw": 0.69,
+   "raw": 0.67,
    "pairs": 5,
    "resorts": 1,
    "observedCm": 24,
-   "forecastCm": 35
+   "forecastCm": 36
   },
   "central": {
    "factor": 1,
@@ -79,7 +79,7 @@
    "tbias": 0.6
   },
   "appi": {
-   "pfactor": 0.87,
+   "pfactor": 0.86,
    "tbias": 0
   },
   "rusutsu": {

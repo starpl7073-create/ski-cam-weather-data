@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T23:40:10.443Z",
+ "updated": "2026-12-24T00:11:01.049Z",
  "observedDays": 20,
  "from": "2026-12-03",
  "to": "2026-12-23",
@@ -1763,24 +1763,24 @@
    }
   },
   "appi": {
-   "pfactor": 0.87,
+   "pfactor": 0.86,
    "tbias": 0,
    "snowyPairs": 4,
    "aboveFreezingDays": 1,
    "observedCm": 14,
-   "forecastCm": 23,
-   "rawRatio": 0.61,
+   "forecastCm": 24,
+   "rawRatio": 0.59,
    "tempPairs": 0,
    "rawTempDiff": null,
    "unknownHeightReadings": 17,
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 1.2
+     "meanDiff": 1.1
     },
     {
      "level": "base",
-     "meanDiff": -1.5
+     "meanDiff": -1.6
     },
     {
      "level": "top",
@@ -1908,15 +1908,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.5
+     "meanDiff": 0.7
     },
     {
      "level": "base",
-     "meanDiff": -1.3
+     "meanDiff": -1
     },
     {
      "level": "top",
-     "meanDiff": 1.8
+     "meanDiff": 2.1
     }
    ],
    "depthRise": {
@@ -2202,7 +2202,7 @@
    "snowyPairs": 13,
    "observedCm": 175,
    "forecastCm": 80,
-   "rawRatio": 2.2,
+   "rawRatio": 2.19,
    "tempPairs": 0,
    "rawTempDiff": null,
    "unknownHeightReadings": 17,
@@ -2464,11 +2464,11 @@
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 11,
-   "rawTempDiff": 1.1,
+   "rawTempDiff": 1.2,
    "depthRise": {
     "days": 11,
     "observedCm": 25,
-    "forecastCm": 63
+    "forecastCm": 64
    }
   },
   "ng_kashimayari": {
@@ -3429,11 +3429,11 @@
   },
   "tohoku": {
    "factor": 0.92,
-   "raw": 0.69,
+   "raw": 0.67,
    "pairs": 5,
    "resorts": 1,
    "observedCm": 24,
-   "forecastCm": 35
+   "forecastCm": 36
   },
   "central": {
    "factor": 1,
@@ -4549,7 +4549,7 @@
   "misses": [
    {
     "id": "ng_sugadaira",
-    "at": "2026-12-24 08:39",
+    "at": "2026-12-24 09:10",
     "obs": 0,
     "fc": 5.7,
     "fcTop": 5.7,
@@ -4559,10 +4559,19 @@
    },
    {
     "id": "appi",
-    "at": "2026-12-24 08:39",
+    "at": "2026-12-24 09:01",
     "obs": 0,
-    "fc": 5,
-    "temp": 0
+    "fc": 5.8,
+    "temp": -1
+   },
+   {
+    "id": "asahidake",
+    "at": "2026-12-24 09:00",
+    "obs": 0,
+    "fc": 6.2,
+    "fcTop": 6.2,
+    "fcBase": 5.6,
+    "kind": "depth_rise"
    },
    {
     "id": "goryu",
@@ -4573,15 +4582,6 @@
     "fcBase": 3.3,
     "kind": "depth_rise",
     "temp": -1
-   },
-   {
-    "id": "asahidake",
-    "at": "2026-12-24 08:00",
-    "obs": 0,
-    "fc": 5.4,
-    "fcTop": 5.4,
-    "fcBase": 4.9,
-    "kind": "depth_rise"
    },
    {
     "id": "gt_tambara",
@@ -5136,12 +5136,12 @@
   "snowyDays": 72,
   "observed": 753,
   "raw": {
-   "total": 389.1,
-   "mae": 6.84
+   "total": 390,
+   "mae": 6.85
   },
   "learned": {
-   "total": 521.6,
-   "mae": 6.08
+   "total": 522.5,
+   "mae": 6.09
   }
  }
 }
