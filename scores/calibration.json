@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T19:52:07.900Z",
+ "updated": "2026-12-24T20:21:56.294Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -15,20 +15,20 @@
  },
  "regions": {
   "hokkaido": {
-   "factor": 2,
-   "raw": 2.25,
-   "pairs": 60,
+   "factor": 1.99,
+   "raw": 2.23,
+   "pairs": 62,
    "resorts": 6,
-   "observedCm": 712,
-   "forecastCm": 316
+   "observedCm": 728,
+   "forecastCm": 326
   },
   "tohoku": {
-   "factor": 0.93,
-   "raw": 0.7,
-   "pairs": 5,
+   "factor": 0.88,
+   "raw": 0.59,
+   "pairs": 6,
    "resorts": 1,
    "observedCm": 24,
-   "forecastCm": 34
+   "forecastCm": 41
   },
   "central": {
    "factor": 1,
@@ -79,7 +79,7 @@
    "tbias": 0.6
   },
   "appi": {
-   "pfactor": 0.88,
+   "pfactor": 0.8,
    "tbias": 0
   },
   "rusutsu": {
@@ -88,11 +88,11 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 0.9
+   "tbias": 1.1
   },
   "kiroro": {
-   "pfactor": 1.76,
-   "tbias": -0.1
+   "pfactor": 1.78,
+   "tbias": 0.3
   },
   "ng_madarao": {
    "pfactor": 0.89,
@@ -103,7 +103,7 @@
    "tbias": 0.3
   },
   "kokusai": {
-   "pfactor": 1.69,
+   "pfactor": 1.67,
    "tbias": 0
   },
   "hirafu": {
