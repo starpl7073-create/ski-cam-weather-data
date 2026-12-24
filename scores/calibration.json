@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T02:12:57.535Z",
+ "updated": "2026-12-24T02:43:41.452Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -72,7 +72,7 @@
  "resorts": {
   "goryu": {
    "pfactor": 1,
-   "tbias": 0.4
+   "tbias": 0.5
   },
   "ng_hakuba47": {
    "pfactor": 1,
@@ -88,7 +88,7 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 0.8
+   "tbias": 0.9
   },
   "kiroro": {
    "pfactor": 1.76,
