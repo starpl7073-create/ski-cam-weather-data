@@ -1504,8 +1504,13 @@
    "name": "마운트 노리쿠라",
    "country": "jp",
    "region": "나가노",
-   "page": "https://www.norikura.co.jp/snow/",
-   "batch": 2
+   "page": "https://www.brnorikura.jp/",
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/mt.norikura_snow_resort",
+    "https://www.facebook.com/mt.norikura",
+    "https://x.com/Mt_Norikura"
+   ]
   },
   {
    "id": "ng_ninja",
@@ -1559,7 +1564,7 @@
    "name": "온타케 스키장",
    "country": "jp",
    "region": "나가노",
-   "page": "https://ontakeskijo.com/",
+   "page": "https://ontakeskijo.com/information/",
    "batch": 2,
    "social": [
     "https://www.instagram.com/ontakeskijo",
@@ -1580,7 +1585,7 @@
    "name": "류오 스키 파크",
    "country": "jp",
    "region": "나가노",
-   "page": "https://www.ryuoo.com/winter/",
+   "page": "https://ryuoo.com/news/",
    "batch": 2,
    "social": [
     "https://www.facebook.com/soraterrace.ryuooski",
