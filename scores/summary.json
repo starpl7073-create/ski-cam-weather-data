@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T20:21:56.294Z",
+ "updated": "2026-12-24T20:52:04.184Z",
  "observedDays": 21,
  "from": "2026-12-03",
  "to": "2026-12-24",
@@ -2108,7 +2108,7 @@
     },
     {
      "level": "mid",
-     "meanDiff": 0.3
+     "meanDiff": 0.2
     },
     {
      "level": "top",
@@ -2418,7 +2418,7 @@
     },
     {
      "level": "mid",
-     "meanDiff": 1
+     "meanDiff": 0.9
     },
     {
      "level": "top",
@@ -2574,11 +2574,11 @@
     },
     {
      "level": "mid",
-     "meanDiff": -2.3
+     "meanDiff": -2.6
     },
     {
      "level": "base",
-     "meanDiff": -2.7
+     "meanDiff": -3.2
     }
    ],
    "depthRise": {
@@ -4564,7 +4564,7 @@
   "misses": [
    {
     "id": "appi",
-    "at": "2026-12-25 05:21",
+    "at": "2026-12-25 05:51",
     "obs": 0,
     "fc": 6.9,
     "temp": -4
