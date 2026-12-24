@@ -188,7 +188,8 @@
    "depthAt": "base",
    "height": 1515,
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-24T12:11:33+09:00"
+   "fetched": "2026-12-24T12:43:31+09:00",
+   "tempFetched": "2026-12-24T12:11:33+09:00"
   },
   "ng_jiigatake": {
    "at": "2026-12-24 11:08",
@@ -408,10 +409,11 @@
    "temp": -0.5,
    "depth": 5,
    "depthAt": "base",
+   "source": "메이호 스키장 공식",
+   "fetched": "2026-12-24T12:43:31+09:00",
    "tempTop": -2.3,
    "tempLevel": "base",
-   "source": "메이호 스키장 공식",
-   "fetched": "2026-12-24T12:11:33+09:00"
+   "tempFetched": "2026-12-24T12:11:33+09:00"
   }
  }
 }
