@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T06:15:27.868Z",
+ "updated": "2026-12-24T06:44:06.460Z",
  "observedDays": 20,
  "from": "2026-12-03",
  "to": "2026-12-23",
@@ -2563,8 +2563,8 @@
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 2,
-   "rawTempDiff": 2.5,
+   "tempPairs": 4,
+   "rawTempDiff": 1.6,
    "depthRise": {
     "days": 1,
     "observedCm": 0,

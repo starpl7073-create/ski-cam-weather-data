@@ -414,6 +414,17 @@
    "tempTop": -2.3,
    "tempLevel": "base",
    "tempFetched": "2026-12-24T12:11:33+09:00"
+  },
+  "ng_nozawa": {
+   "at": "2026-12-24 15:15",
+   "snow24": null,
+   "temp": 5,
+   "depth": 20,
+   "depthAt": "top",
+   "tempTop": 0,
+   "tempLevel": "base",
+   "source": "노자와온천 스키장 공식",
+   "fetched": "2026-12-24T15:43:49+09:00"
   }
  }
 }
