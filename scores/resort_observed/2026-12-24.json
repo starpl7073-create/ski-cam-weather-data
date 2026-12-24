@@ -421,10 +421,11 @@
    "temp": 5,
    "depth": 20,
    "depthAt": "top",
+   "source": "노자와온천 스키장 공식",
+   "fetched": "2026-12-24T16:14:31+09:00",
    "tempTop": 0,
    "tempLevel": "base",
-   "source": "노자와온천 스키장 공식",
-   "fetched": "2026-12-24T15:43:49+09:00"
+   "tempFetched": "2026-12-24T15:43:49+09:00"
   }
  }
 }
