@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T00:11:01.049Z",
+ "updated": "2026-12-24T00:40:57.663Z",
  "observedDays": 20,
  "from": "2026-12-03",
  "to": "2026-12-23",
@@ -1749,7 +1749,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 2.7
+     "meanDiff": 2.8
     },
     {
      "level": "base",
@@ -1758,7 +1758,7 @@
    ],
    "depthRise": {
     "days": 16,
-    "observedCm": 76,
+    "observedCm": 81,
     "forecastCm": 43
    }
   },
@@ -1908,15 +1908,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.7
+     "meanDiff": 0.6
     },
     {
      "level": "base",
-     "meanDiff": -1
+     "meanDiff": -1.2
     },
     {
      "level": "top",
-     "meanDiff": 2.1
+     "meanDiff": 1.9
     }
    ],
    "depthRise": {
@@ -2142,7 +2142,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -2.5
+     "meanDiff": -2.6
     }
    ],
    "depthRise": {
@@ -2183,13 +2183,13 @@
   },
   "gt_oze_iwakura": {
    "pfactor": 1,
-   "tbias": 0.3,
+   "tbias": 0.4,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 32,
-   "rawTempDiff": 0.4,
+   "rawTempDiff": 0.5,
    "depthRise": {
     "days": 16,
     "observedCm": 0,
@@ -4549,7 +4549,7 @@
   "misses": [
    {
     "id": "ng_sugadaira",
-    "at": "2026-12-24 09:10",
+    "at": "2026-12-24 09:40",
     "obs": 0,
     "fc": 5.7,
     "fcTop": 5.7,
@@ -4559,10 +4559,30 @@
    },
    {
     "id": "appi",
-    "at": "2026-12-24 09:01",
+    "at": "2026-12-24 09:37",
     "obs": 0,
     "fc": 5.8,
     "temp": -1
+   },
+   {
+    "id": "gt_oze_iwakura",
+    "at": "2026-12-24 09:11",
+    "obs": 0,
+    "fc": 6.3,
+    "fcTop": 6.4,
+    "fcBase": 2.1,
+    "kind": "depth_rise",
+    "temp": 5.6
+   },
+   {
+    "id": "goryu",
+    "at": "2026-12-24 09:08",
+    "obs": 0,
+    "fc": 8.3,
+    "fcTop": 8.2,
+    "fcBase": 3.3,
+    "kind": "depth_rise",
+    "temp": 0
    },
    {
     "id": "asahidake",
@@ -4572,16 +4592,6 @@
     "fcTop": 6.2,
     "fcBase": 5.6,
     "kind": "depth_rise"
-   },
-   {
-    "id": "goryu",
-    "at": "2026-12-24 08:08",
-    "obs": 0,
-    "fc": 8.3,
-    "fcTop": 8.2,
-    "fcBase": 3.3,
-    "kind": "depth_rise",
-    "temp": -1
    },
    {
     "id": "gt_tambara",
@@ -4612,16 +4622,6 @@
     "fcBase": 5.2,
     "kind": "depth_rise",
     "temp": 4
-   },
-   {
-    "id": "gt_oze_iwakura",
-    "at": "2026-12-24 07:40",
-    "obs": 0,
-    "fc": 6.3,
-    "fcTop": 6.4,
-    "fcBase": 2.1,
-    "kind": "depth_rise",
-    "temp": 2.2
    },
    {
     "id": "gt_kawaba",
