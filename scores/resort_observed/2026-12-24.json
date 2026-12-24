@@ -55,10 +55,10 @@
    "at": "2026-12-24 08:00",
    "snow24": 11,
    "temp": -2,
-   "depth": 100,
+   "depth": 90,
    "depthAt": "base",
    "source": "키로로 공식",
-   "fetched": "2026-12-24T09:10:49+09:00",
+   "fetched": "2026-12-24T16:44:15+09:00",
    "tempTop": -6,
    "tempLevel": "base",
    "tempFetched": "2026-12-24T07:09:02+09:00"
@@ -426,6 +426,17 @@
    "tempTop": 0,
    "tempLevel": "base",
    "tempFetched": "2026-12-24T15:43:49+09:00"
+  },
+  "ng_hakuba47": {
+   "at": "2026-12-24 08:48",
+   "snow24": null,
+   "temp": null,
+   "depth": 80,
+   "depthAt": "base",
+   "height": 1450,
+   "source": "Hakuba Valley 공식",
+   "tempLate": true,
+   "fetched": "2026-12-24T16:44:15+09:00"
   }
  }
 }

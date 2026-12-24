@@ -9,5 +9,16 @@
     "peak_depth_cm": 195.0,
     "base_depth_cm": 100.0,
     "fetched_at_jst": "2026-12-24T07:09:04+09:00"
+  },
+  {
+    "date": "2026-12-24",
+    "source_url": "https://www.kiroro.co.jp/dashboard/",
+    "widget_updated_jst": "2026-12-24 16:21",
+    "interval_end_jst": null,
+    "peak_24h_cm": 15.0,
+    "base_24h_cm": 11.0,
+    "peak_depth_cm": 190.0,
+    "base_depth_cm": 90.0,
+    "fetched_at_jst": "2026-12-24T16:44:17+09:00"
   }
 ]
