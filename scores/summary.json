@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T17:50:24.637Z",
+ "updated": "2026-12-24T18:21:05.487Z",
  "observedDays": 21,
  "from": "2026-12-03",
  "to": "2026-12-24",
@@ -2884,7 +2884,7 @@
     "kind": "kma_depth",
     "wet": true,
     "fell": 0,
-    "precipObs": 0.4,
+    "precipObs": 1.8,
     "precipFc": 2.3
    }
   ],
