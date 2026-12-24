@@ -156,7 +156,7 @@
    "name": "히루젠 베어 밸리",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://www.hiruzenbearvalley.com/",
+   "page": "https://sites.google.com/view/hiruzen-bearvalleyski/",
    "batch": 1
   },
   {
@@ -233,7 +233,7 @@
    "name": "쿠니자카이 고원",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://ohana-shiga.com/",
+   "page": "https://ohana-shiga.com/status/",
    "batch": 1,
    "social": [
     "https://www.instagram.com/ohana_resort_shiga"
@@ -511,11 +511,15 @@
    "name": "가루이자와 스노우 파크",
    "country": "jp",
    "region": "군마·도치기",
-   "page": "https://karuizawa.holidayinnresorts.com/ski/",
+   "page": "https://karuizawa-snowpark.com/news/",
    "batch": 1,
    "social": [
     "https://www.instagram.com/anaholidayinnresortkaruizawa",
-    "https://x.com/HIR_karuizawa"
+    "https://x.com/HIR_karuizawa",
+    "https://www.facebook.com/KaruizawaSnowPark",
+    "https://twitter.com/karuizawasnow",
+    "https://www.instagram.com/karuizawa_snowpark",
+    "https://page.line.me/845menic"
    ]
   },
   {
@@ -1419,8 +1423,7 @@
    "batch": 2,
    "social": [
     "https://www.instagram.com/snowresort_romance",
-    "https://x.com/romance_ski",
-    "https://www.facebook.com/profile.php"
+    "https://x.com/romance_ski"
    ]
   },
   {
