@@ -177,17 +177,18 @@
    "depth": 0,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-24T11:43:29+09:00"
+   "fetched": "2026-12-24T12:11:33+09:00",
+   "tempFetched": "2026-12-24T11:43:29+09:00"
   },
   "goryu": {
-   "at": "2026-12-24 11:08",
+   "at": "2026-12-24 11:45",
    "snow24": null,
    "temp": 2,
    "depth": 60,
    "depthAt": "base",
    "height": 1515,
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-24T11:43:29+09:00"
+   "fetched": "2026-12-24T12:11:33+09:00"
   },
   "ng_jiigatake": {
    "at": "2026-12-24 11:08",
@@ -196,7 +197,8 @@
    "depth": 40,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-24T11:43:29+09:00"
+   "fetched": "2026-12-24T12:11:33+09:00",
+   "tempFetched": "2026-12-24T11:43:29+09:00"
   },
   "ng_madarao": {
    "at": "2026-12-24 11:30",
@@ -214,7 +216,8 @@
    "depth": 15,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-24T11:43:29+09:00"
+   "fetched": "2026-12-24T12:11:33+09:00",
+   "tempFetched": "2026-12-24T11:43:29+09:00"
   },
   "ng_sanosaka": {
    "at": "2026-12-24 11:08",
@@ -223,7 +226,8 @@
    "depth": 15,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-24T11:43:29+09:00"
+   "fetched": "2026-12-24T12:11:33+09:00",
+   "tempFetched": "2026-12-24T11:43:29+09:00"
   },
   "tsugaike": {
    "at": "2026-12-24 11:08",
@@ -232,7 +236,8 @@
    "depth": 120,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-24T11:43:29+09:00"
+   "fetched": "2026-12-24T12:11:33+09:00",
+   "tempFetched": "2026-12-24T11:43:29+09:00"
   },
   "gt_kawaba": {
    "at": "2026-12-24 06:03",
@@ -396,6 +401,17 @@
    "source": "호시노 리조트 토마무 공식",
    "fetched": "2026-12-24T09:10:49+09:00",
    "tempFetched": "2026-12-24T08:39:58+09:00"
+  },
+  "gh_meihou": {
+   "at": "2026-12-24 11:52",
+   "snow24": null,
+   "temp": -0.5,
+   "depth": 5,
+   "depthAt": "base",
+   "tempTop": -2.3,
+   "tempLevel": "base",
+   "source": "메이호 스키장 공식",
+   "fetched": "2026-12-24T12:11:33+09:00"
   }
  }
 }

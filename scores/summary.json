@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T02:43:41.452Z",
+ "updated": "2026-12-24T03:11:44.776Z",
  "observedDays": 20,
  "from": "2026-12-03",
  "to": "2026-12-23",
@@ -4578,6 +4578,16 @@
   ],
   "misses": [
    {
+    "id": "goryu",
+    "at": "2026-12-24 11:45",
+    "obs": 0,
+    "fc": 10,
+    "fcTop": 10,
+    "fcBase": 3.2,
+    "kind": "depth_rise",
+    "temp": 2
+   },
+   {
     "id": "ng_kurumayama",
     "at": "2026-12-24 11:43",
     "obs": 0,
@@ -4596,16 +4606,6 @@
     "fcBase": 5.2,
     "kind": "depth_rise",
     "temp": -0.8
-   },
-   {
-    "id": "goryu",
-    "at": "2026-12-24 11:08",
-    "obs": 0,
-    "fc": 10,
-    "fcTop": 10,
-    "fcBase": 3.2,
-    "kind": "depth_rise",
-    "temp": 2
    },
    {
     "id": "gt_oze_iwakura",
