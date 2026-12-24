@@ -1,0 +1,11 @@
+{
+  "run": "2026-12-23T12:00:00.000Z",
+  "index_updated": null,
+  "index_built": "2026-12-23T21:47:26.461Z",
+  "now_updated": "2026-12-23T21:47:26.552Z",
+  "snow_daily_updated": "2026-12-23T21:47:26.552Z",
+  "forecast_commit": "a2796dfa6efb057f8e0bafab65d55b43d1ffa230",
+  "forecast_commit_time": "2026-12-23T21:49:21+00:00",
+  "archived_at": "2026-12-24T02:23Z",
+  "note": "index.json에는 updated 필드가 없고 built만 있어요. 공개 시각은 forecast 커밋 시각(2026-12-23T21:49:21Z = 12/24 06:49 KST)으로 봐요."
+}
