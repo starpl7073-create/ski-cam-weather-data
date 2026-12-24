@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T22:52:26.990Z",
+ "updated": "2026-12-24T23:22:32.291Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -24,7 +24,7 @@
   },
   "tohoku": {
    "factor": 0.89,
-   "raw": 0.62,
+   "raw": 0.63,
    "pairs": 6,
    "resorts": 1,
    "observedCm": 25,
@@ -124,15 +124,15 @@
   },
   "alpensia": {
    "pfactor": 1,
-   "tbias": 0.2
+   "tbias": 0.3
   },
   "high1": {
    "pfactor": 1,
-   "tbias": 0.3
+   "tbias": 0.4
   },
   "jisan": {
    "pfactor": 1,
-   "tbias": -0.2
+   "tbias": -0.1
   },
   "o2": {
    "pfactor": 1,
@@ -140,11 +140,11 @@
   },
   "oak": {
    "pfactor": 1,
-   "tbias": 0.3
+   "tbias": 0.4
   },
   "yongpyong": {
    "pfactor": 1,
-   "tbias": 0.2
+   "tbias": 0.3
   }
  }
 }
