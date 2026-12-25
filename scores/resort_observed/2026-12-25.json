@@ -437,6 +437,16 @@
    "fetched": "2026-12-25T10:24:23+09:00",
    "tempTop": -1,
    "tempFetched": "2026-12-25T09:53:34+09:00"
+  },
+  "gh_dynaland": {
+   "at": "2026-12-25 07:00",
+   "snow24": null,
+   "temp": null,
+   "depth": 60,
+   "depthAt": "base",
+   "source": "다이나랜드 공식",
+   "tempLate": true,
+   "fetched": "2026-12-25T13:24:37+09:00"
   }
  }
 }

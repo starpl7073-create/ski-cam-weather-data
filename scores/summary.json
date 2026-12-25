@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T03:54:47.772Z",
+ "updated": "2026-12-25T04:24:48.193Z",
  "observedDays": 21,
  "from": "2026-12-03",
  "to": "2026-12-24",
@@ -1872,7 +1872,7 @@
      "meanDiff": 1.5
     }
    ],
-   "depthFrozen": 16
+   "depthFrozen": 17
   },
   "hakkoda": {
    "pfactor": 1,
