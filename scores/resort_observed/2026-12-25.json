@@ -457,6 +457,17 @@
    "source": "다카스 스노파크 공식",
    "fetched": "2026-12-25T16:56:01+09:00",
    "tempFetched": "2026-12-25T16:25:52+09:00"
+  },
+  "ng_hakuba47": {
+   "at": "2026-12-25 08:07",
+   "snow24": null,
+   "temp": null,
+   "depth": 80,
+   "depthAt": "base",
+   "height": 1450,
+   "source": "Hakuba Valley 공식",
+   "tempLate": true,
+   "fetched": "2026-12-26T01:30:22+09:00"
   }
  }
 }
