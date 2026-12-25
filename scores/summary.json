@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T00:53:47.141Z",
+ "updated": "2026-12-25T01:24:38.063Z",
  "observedDays": 21,
  "from": "2026-12-03",
  "to": "2026-12-24",
@@ -1609,7 +1609,7 @@
    "depthRise": {
     "days": 17,
     "observedCm": 0,
-    "forecastCm": 32
+    "forecastCm": 33
    }
   },
   "goryu": {
@@ -1624,7 +1624,7 @@
    "depthRise": {
     "days": 17,
     "observedCm": 15,
-    "forecastCm": 73
+    "forecastCm": 76
    }
   },
   "happo": {
@@ -1689,17 +1689,17 @@
     },
     {
      "level": "mid",
-     "meanDiff": -3.8
+     "meanDiff": -3.9
     },
     {
      "level": "base",
-     "meanDiff": -6.3
+     "meanDiff": -6.4
     }
    ],
    "depthRise": {
     "days": 17,
     "observedCm": 16,
-    "forecastCm": 41
+    "forecastCm": 43
    }
   },
   "ng_sanosaka": {
@@ -1729,7 +1729,7 @@
    "depthRise": {
     "days": 17,
     "observedCm": 15,
-    "forecastCm": 30
+    "forecastCm": 32
    }
   },
   "tsugaike": {
@@ -1749,7 +1749,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 2.7
+     "meanDiff": 2.6
     },
     {
      "level": "base",
@@ -1759,17 +1759,17 @@
    "depthRise": {
     "days": 17,
     "observedCm": 81,
-    "forecastCm": 46
+    "forecastCm": 50
    }
   },
   "appi": {
-   "pfactor": 0.82,
+   "pfactor": 0.83,
    "tbias": 0,
    "snowyPairs": 5,
    "aboveFreezingDays": 1,
    "observedCm": 15,
-   "forecastCm": 28,
-   "rawRatio": 0.54,
+   "forecastCm": 27,
+   "rawRatio": 0.55,
    "tempPairs": 0,
    "rawTempDiff": null,
    "unknownHeightReadings": 18,
@@ -1898,7 +1898,7 @@
    "pfactor": 0.89,
    "tbias": 0,
    "snowyPairs": 3,
-   "aboveFreezingDays": 1,
+   "aboveFreezingDays": 2,
    "observedCm": 17,
    "forecastCm": 29,
    "rawRatio": 0.59,
@@ -2148,7 +2148,7 @@
    "depthRise": {
     "days": 17,
     "observedCm": 30,
-    "forecastCm": 36
+    "forecastCm": 38
    }
   },
   "gt_katashina": {
@@ -2197,27 +2197,27 @@
    }
   },
   "kokusai": {
-   "pfactor": 1.68,
+   "pfactor": 1.67,
    "tbias": 0,
    "snowyPairs": 14,
    "observedCm": 180,
-   "forecastCm": 87,
-   "rawRatio": 2.08,
+   "forecastCm": 88,
+   "rawRatio": 2.05,
    "tempPairs": 0,
    "rawTempDiff": null,
    "unknownHeightReadings": 18,
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.3
+     "meanDiff": 0.5
     },
     {
      "level": "base",
-     "meanDiff": -1.8
+     "meanDiff": -1.6
     },
     {
      "level": "top",
-     "meanDiff": 2.4
+     "meanDiff": 2.6
     }
    ]
   },
@@ -2584,21 +2584,21 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -0.1
+     "meanDiff": -0.3
     },
     {
      "level": "mid",
-     "meanDiff": -0.7
+     "meanDiff": -0.9
     },
     {
      "level": "base",
-     "meanDiff": -1.6
+     "meanDiff": -1.8
     }
    ],
    "depthRise": {
     "days": 2,
     "observedCm": 10,
-    "forecastCm": 9
+    "forecastCm": 12
    }
   },
   "alpensia": {
@@ -3453,11 +3453,11 @@
  "regionsFromResorts": {
   "hokkaido": {
    "factor": 2,
-   "raw": 2.27,
+   "raw": 2.26,
    "pairs": 66,
    "resorts": 6,
    "observedCm": 764,
-   "forecastCm": 336
+   "forecastCm": 337
   },
   "tohoku": {
    "factor": 0.9,
@@ -3468,12 +3468,12 @@
    "forecastCm": 39
   },
   "central": {
-   "factor": 1,
-   "raw": 0.5,
-   "pairs": 4,
+   "factor": 0.86,
+   "raw": 0.45,
+   "pairs": 5,
    "resorts": 1,
    "observedCm": 17,
-   "forecastCm": 34
+   "forecastCm": 38
   },
   "hokuriku_gifu": {
    "factor": 1,
@@ -4580,21 +4580,21 @@
   ],
   "misses": [
    {
-    "id": "ng_kurumayama",
-    "at": "2026-12-25 09:53",
-    "obs": 10,
-    "fc": 1.8,
-    "fcTop": 1.9,
-    "fcBase": 1.8,
-    "kind": "depth_rise",
-    "temp": 2
+    "id": "appi",
+    "at": "2026-12-25 10:24",
+    "obs": 1,
+    "fc": 5,
+    "temp": -3
    },
    {
-    "id": "appi",
-    "at": "2026-12-25 09:53",
-    "obs": 1,
-    "fc": 5.2,
-    "temp": -4
+    "id": "goryu",
+    "at": "2026-12-25 10:08",
+    "obs": 0,
+    "fc": 5.9,
+    "fcTop": 5.9,
+    "fcBase": 3,
+    "kind": "depth_rise",
+    "temp": 0
    },
    {
     "id": "asahidake",
@@ -5163,15 +5163,15 @@
   "rule": "per-resort precipitation factor learned only from earlier days, applied to the next; snowy = any of the three >= 3 cm",
   "days": 18,
   "reportDays": 136,
-  "snowyDays": 79,
+  "snowyDays": 80,
   "observed": 806,
   "raw": {
-   "total": 416.5,
-   "mae": 6.7
+   "total": 421,
+   "mae": 6.65
   },
   "learned": {
-   "total": 565.4,
-   "mae": 6.02
+   "total": 570.1,
+   "mae": 6
   }
  }
 }
