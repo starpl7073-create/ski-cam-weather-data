@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T00:23:43.324Z",
+ "updated": "2026-12-25T00:53:47.141Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -88,7 +88,7 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 0.9
+   "tbias": 0.8
   },
   "kiroro": {
    "pfactor": 1.74,
