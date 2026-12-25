@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T06:57:03.897Z",
+ "updated": "2026-12-25T07:26:06.658Z",
  "observedDays": 21,
  "from": "2026-12-03",
  "to": "2026-12-24",
@@ -2540,19 +2540,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 1,
+   "unknownHeightReadings": 2,
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -0.5
+     "meanDiff": -1.1
     },
     {
      "level": "mid",
-     "meanDiff": -2.8
+     "meanDiff": -2.6
     },
     {
      "level": "base",
-     "meanDiff": -4.8
+     "meanDiff": -4.3
     }
    ]
   },
