@@ -1497,7 +1497,10 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://kijima.snowpark.jp/snow/",
-   "batch": 2
+   "batch": 2,
+   "social": [
+    "https://www.instagram.com/kijima_snowpark"
+   ]
   },
   {
    "id": "ng_mt_norikura",
