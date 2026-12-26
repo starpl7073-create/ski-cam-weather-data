@@ -4,6 +4,7 @@ import { recall, remember } from './edge-cache.mjs';
 const sources = {
   yongpyong:'https://hosts.weatheri.co.kr/yongpyong/weatherInfo_if.html',
   high1:'https://bn.weatheri.co.kr/kangwonland/weather3.php',
+  happo:'https://www.happo-one.jp/',
   appi:'https://www.appi.co.jp/',
   hakuba:'https://www.hakubavalley.com/en/weather_en/'
 };
@@ -19,6 +20,31 @@ const jp = new Map([['Snow',71],['Light Snow',71],['雪',71],['小雪',71],
 // Exact present-condition tokens only. Never substring-match a daily forecast or sleet.
 const kr = new Map([['구름많음',2],['흐림',3],['눈',71],['약한눈',71],['소낙눈',71]]);
 function stamp(ms){return new Date(ms+32400000).toISOString().slice(0,16)}
+// Each station has its own clock. Never use a snow depth or a page fetch as a weather observation.
+export function happoNow(html,now=Date.now()){
+  const codes=new Map([['SNOW',71],['RAIN',61],['CLOUDY',3]]);
+  const sites=new Map([['黒菱',1680],['兎平',1400],['ゴンドラ山麓駅',770]]);
+  let newest=-Infinity, result;
+  for(const part of html.split(/<div\s+class="condition-box"\s*>/).slice(1)){
+    const row=part.split('<div class="livecam">')[0].slice(0,1600);
+    const point=row.match(/<span class="jp">\s*([^<]+?)\s*<\/span>/)?.[1];
+    const height=sites.get(point);
+    const time=row.match(/<div class="update">\s*Update at (\d{4}\.\d\d\.\d\d) (\d\d:\d\d)\s*<\/div>/);
+    if(!height||!time)continue;
+    const iso=time[1].replaceAll('.','-')+'T'+time[2];
+    const at=Date.parse(iso+':00+09:00');
+    if(!Number.isFinite(at)||stamp(at)!==iso||iso.slice(0,10)!==stamp(now).slice(0,10)||
+       at>now||now-at>=70*60000||at<newest)continue;
+    const code=codes.get(row.match(/<div class="weather">\s*<span class="([A-Z]+)"/)?.[1]);
+    if(at===newest){
+      if(result?.code!==code)result=undefined;
+      continue;
+    }
+    newest=at;
+    result=code?{at,code,src:'happo',height}:undefined;
+  }
+  return result;
+}
 export function parseResortNow(source,text,now=Date.now()){
   const result={}, today=stamp(now).slice(0,10),seen=new Set();
   function put(id,time,code){
@@ -31,7 +57,10 @@ export function parseResortNow(source,text,now=Date.now()){
     if(now<at||now-at>=maxAge*60000)return;
     result[id]={at,code};
   }
-  if(source==='hakuba'){
+  if(source==='happo'){
+    const report=happoNow(text,now);
+    return report?{happo:report}:{};
+  }else if(source==='hakuba'){
     for(const [,row] of text.split('<!-- //report-item -->').map(part=>part.split('<div class="report-item">'))){
       if(!row)continue;
       const name=row.match(/class="gelande_name">\s*([^<]+)<\/h3>/)?.[1].trim();
@@ -96,7 +125,7 @@ async function amedasLatest(){
   }catch{return null}
 }
 export async function resortNow(){
-  const key='resort-now-v4';
+  const key='resort-now-v5';
   let data=await recall(key);
   if(!data){
     const results=await Promise.all(Object.entries(sources).map(async ([name,url])=>{
@@ -106,7 +135,10 @@ export async function resortNow(){
         return name==='hakuba'&&Object.keys(parsed).length?confirmHakuba(parsed,await amedasLatest()):parsed;
       }catch{return {}}
     }));
-    data=Object.assign({},...results);
+    // Prefer a valid Valley report. Use the resort's own station only when absent.
+    const local=results[Object.keys(sources).indexOf('happo')];
+    data=Object.assign({},...results.filter(r=>r!==local));
+    if(!data.happo&&local.happo)data.happo=local.happo;
     await remember(key,data,Object.keys(data).length?180:60);
   }
   return Response.json(data,{headers:{'Cache-Control':'public, max-age=45'}});

@@ -2800,7 +2800,7 @@ function parseCardWeather(payload,review,now){
     // A webcam snow review may carry its own validity (max 35 min) for 30-minute re-checks; otherwise 15 min.
     const minutes=review?(code===71&&Number.isInteger(row?.minutes)&&row.minutes>0&&row.minutes<=35?row.minutes:15):jp?(id==='appi'?30:70):row?.code===71?30:65;
     if(!(jp?[3,61,71]:[2,3,71]).includes(code)||!validCardTime(at,minutes,now))continue;
-    result.set(id,{at,code,minutes,src:row?.src});
+    result.set(id,{at,code,minutes,src:row?.src,height:row?.height});
   }
   return result;
 }
@@ -2864,7 +2864,7 @@ function krCurrent(id,item){
   }else if(v.code===3&&v.src!=='amedas'&&![0,1,2,51,53].includes(w.weather_code))return w;
   const en=snowEyeLanguage.isEnglish();
   const krLabel=v.code===2?(en?'Mostly cloudy':'구름 많음'):weatherLabel(v.code);
-  const name=v===review?(en?'Webcam':'웹캠'):v.src==='amedas'?(en?'JMA gauge':'기상청 관측'):jp?(id==='appi'?'APPI':'Hakuba Valley'):'Weatheri';
+  const name=v===review?(en?'Webcam':'웹캠'):id==='happo'&&v.src==='happo'?'Happo-One '+v.height+'m':v.src==='amedas'?(en?'JMA gauge':'기상청 관측'):jp?(id==='appi'?'APPI':'Hakuba Valley'):'Weatheri';
   return {...w,weather_code:v.code===2?3:v.code,krLabel,
     krInfo:name+' · '+resortHourMinute(v.at).slice(11)+(jp?' JST':' KST')};
 }
