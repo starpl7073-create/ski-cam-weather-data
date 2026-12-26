@@ -2670,7 +2670,7 @@ function filterResorts(q){
 }
 let precipFilter='',precipRenderTimer=0;
 function cardCandidates(query){
-  return filterResorts(query).filter(r=>(!r.closed||r.id==='ng_echo_valley')&&!r.unverified);
+  return filterResorts(query).filter(r=>(!window.snowValleyIds||window.snowValleyIds.has(r.id))&&(!r.closed||r.id==='ng_echo_valley')&&!r.unverified);
 }
 function precipitationRank(resort){
   const weather=weatherCache.get(resort.id)?.data;
@@ -5429,7 +5429,7 @@ async function updateWeatherCards(force=false){
   if(document.hidden||navigator.onLine===false)return;
   void refreshResortNow(force===true);
   if(krCloudAt||precipFilter||Array.from(krCloudResorts).some(id=>document.getElementById("resort-card-"+id)))void refreshKrCloud(force===true);
-  const ids=precipFilter
+  const ids=(precipFilter||window.snowValleyIds)
     ?cardCandidates(document.getElementById('search').value).map(r=>r.id)
     :Array.from(document.querySelectorAll('[data-weather]'),el=>el.closest('.card'))
       .filter(card=>{const bounds=card.getBoundingClientRect();return bounds.bottom>=-300&&bounds.top<=window.innerHeight+500})
@@ -6627,6 +6627,7 @@ async function showResortWeather(id){
 
 const regionEnglishMap={all:'ALL','경기':'GYEONGGI','강원':'GANGWON','전북':'JEONBUK','경남':'GYEONGNAM','홋카이도':'HOKKAIDO','도호쿠':'TOHOKU','니가타':'NIIGATA','나가노':'NAGANO','군마·도치기':'GUNMA · TOCHIGI','기후·호쿠리쿠':'GIFU · HOKURIKU','간사이·주고쿠':'KANSAI · CHUGOKU'};
 function renderRegions(){
+  window.syncSnowValley?.();
   const bar=document.getElementById('regionBar');
   if(!bar)return;
   bar.hidden=country==='kr';
@@ -7374,4 +7375,4 @@ if(snowAlertResort){
 }
 
 </script><script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js" defer></script><script src="/factory-phase.js?v=8"></script>
-</body></html>
+<script src="/valley-compare.js?v=1" defer></script></body></html>
