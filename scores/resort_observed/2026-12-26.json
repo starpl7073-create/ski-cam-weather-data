@@ -460,6 +460,20 @@
    "source": "Hakuba Valley 공식",
    "tempLate": true,
    "fetched": "2026-12-26T12:35:28+09:00"
+  },
+  "hirafu": {
+   "at": "2026-12-26 14:02",
+   "snow24": 0,
+   "temp": null,
+   "source": "니세코 그랑 히라후 공식",
+   "fetched": "2026-12-26T14:06:42+09:00"
+  },
+  "niseko": {
+   "at": "2026-12-26 14:02",
+   "snow24": 0,
+   "temp": null,
+   "source": "니세코 그랑 히라후 공식",
+   "fetched": "2026-12-26T14:06:42+09:00"
   }
  }
 }

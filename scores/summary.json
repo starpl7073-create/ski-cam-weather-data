@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T04:36:42.148Z",
+ "updated": "2026-12-26T05:06:55.676Z",
  "observedDays": 22,
  "from": "2026-12-03",
  "to": "2026-12-25",
@@ -2327,22 +2327,22 @@
    ]
   },
   "hirafu": {
-   "pfactor": 2.07,
+   "pfactor": 1.52,
    "tbias": 0,
-   "snowyPairs": 11,
+   "snowyPairs": 12,
    "observedCm": 143,
-   "forecastCm": 50,
-   "rawRatio": 2.84,
+   "forecastCm": 76,
+   "rawRatio": 1.87,
    "tempPairs": 0,
    "rawTempDiff": null
   },
   "niseko": {
-   "pfactor": 2.07,
+   "pfactor": 1.52,
    "tbias": 0,
-   "snowyPairs": 11,
+   "snowyPairs": 12,
    "observedCm": 143,
-   "forecastCm": 50,
-   "rawRatio": 2.84,
+   "forecastCm": 77,
+   "rawRatio": 1.87,
    "tempPairs": 0,
    "rawTempDiff": null
   },
@@ -3437,12 +3437,12 @@
  },
  "regionsFromResorts": {
   "hokkaido": {
-   "factor": 1.78,
-   "raw": 1.95,
-   "pairs": 70,
+   "factor": 1.62,
+   "raw": 1.74,
+   "pairs": 72,
    "resorts": 6,
    "observedCm": 879,
-   "forecastCm": 451
+   "forecastCm": 504
   },
   "tohoku": {
    "factor": 0.88,
@@ -4569,6 +4569,18 @@
   ],
   "misses": [
    {
+    "id": "niseko",
+    "at": "2026-12-26 14:02",
+    "obs": 0,
+    "fc": 26.2
+   },
+   {
+    "id": "hirafu",
+    "at": "2026-12-26 14:02",
+    "obs": 0,
+    "fc": 26.1
+   },
+   {
     "id": "ng_kurumayama",
     "at": "2026-12-26 11:36",
     "obs": 0,
@@ -4918,26 +4930,6 @@
     "fcTop": 0.1,
     "fcBase": 0.1,
     "kind": "depth_rise"
-   },
-   {
-    "id": "goryu",
-    "at": "2026-12-22 06:36",
-    "obs": 5,
-    "fc": 0.1,
-    "fcTop": 0.1,
-    "fcBase": 0.1,
-    "kind": "depth_rise",
-    "temp": -3
-   },
-   {
-    "id": "gt_kawaba",
-    "at": "2026-12-22 06:00",
-    "obs": 20,
-    "fc": 0,
-    "fcTop": 0,
-    "fcBase": 0,
-    "kind": "depth_rise",
-    "temp": -5.6
    }
   ],
   "mountainTemp": {
@@ -5161,16 +5153,16 @@
  "walkForward": {
   "rule": "per-resort precipitation factor learned only from earlier days, applied to the next; snowy = any of the three >= 3 cm",
   "days": 19,
-  "reportDays": 143,
-  "snowyDays": 87,
+  "reportDays": 145,
+  "snowyDays": 89,
   "observed": 1012,
   "raw": {
-   "total": 610.9,
-   "mae": 7.06
+   "total": 663.2,
+   "mae": 7.49
   },
   "learned": {
-   "total": 824.6,
-   "mae": 6.84
+   "total": 932.9,
+   "mae": 7.9
   }
  }
 }
