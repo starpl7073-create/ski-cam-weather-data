@@ -52,6 +52,15 @@ def fetch(endpoint, params, key, retries=3):
     raise RuntimeError(f"fetch failed: {endpoint}: {last}")
 
 
+def air_temperature(token):
+    """Preserve sub-zero TA readings, including -9.0. Exclude missing codes such as -99."""
+    try:
+        value = float(token)
+    except (ValueError, TypeError):
+        return None
+    return value if -60 <= value <= 60 else None
+
+
 def number(token):
     try:
         value = float(token)
@@ -146,7 +155,7 @@ def read_hour(text, stations):
             "snow_depth_cm": number(parts[COL["sd_tot"]]),
             "snowfall_day_cm": number(parts[COL["sd_day"]]),
             "snowfall_3h_cm": number(parts[COL["sd_hr3"]]),
-            "temperature_c": number(parts[COL["ta"]]),
+            "temperature_c": air_temperature(parts[COL["ta"]]),
             "humidity_pct": number(parts[COL["hm"]]),
             "wind_ms": number(parts[COL["ws"]]),
             # how much fell, as water: the depth alone hides wet snow that settles as it falls.
