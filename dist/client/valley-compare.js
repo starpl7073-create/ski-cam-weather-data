@@ -33,7 +33,18 @@ small{color:#b8d2e7;font-size:11px}
 #map aside{font-size:10px;left:6px}
 @media(max-width:420px){#panel{padding:5px}.grid{gap:1px;padding:13px 4px}.grid b{font-size:12px}.tools{gap:3px}.tools button,select{padding:9px 5px;font-size:11px}.head{font-size:10px}.grid span{gap:1px}.grid svg{width:16px}.grid.row{font-size:12px}}
 @container (max-width:330px){#map button{font-size:10px;padding:5px 2px}.grid b{font-size:11px}}
-#panel{container-type:inline-size}.grid .weather-snow-mobile{display:none}
+#panel{container-type:inline-size}
+.grid{grid-template-columns:minmax(0,1.58fr) minmax(0,1.13fr) repeat(3,minmax(0,1fr));text-align:center;padding-inline:8px}
+.grid.row{height:60px;padding-block:0}
+.grid.row b{display:flex;flex-direction:column;justify-content:center;line-height:1.35}
+.grid.row b small{height:14px;line-height:14px}
+.grid.row>span{display:grid;grid-template-columns:19px 3.4ch;gap:2px;justify-content:center;align-items:center;text-align:right}
+.grid.row>span>em{display:grid;place-items:center;width:19px;font-style:normal}
+.grid.row>span svg{width:18px;height:18px}
+.grid.row>span>strong{font-weight:500}
+.grid.head>div:not(:first-child){text-align:center}
+@container(max-width:345px){.grid{padding-inline:5px;font-size:11px}.grid.head{font-size:10px}.grid.row b{font-size:11px}.grid.row>span{font-size:11px;gap:0}.grid.row>span svg{width:15px}}
+.grid .weather-snow-mobile{display:none}
 `;
 function art(){
 let s='<svg viewBox="0 0 720 280" preserveAspectRatio="none"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#12436c"/><stop offset=".5" stop-color="#91daff"/><stop offset="1" stop-color="#fcffff"/></linearGradient></defs><rect width="720" height="280" fill="url(#sky)"/>'
@@ -83,7 +94,7 @@ function paint(){
  '<button data-id="'+x.id+'">'+x.name+' ↗</button>':
  '<button data-site="'+x.id+'" '+(websiteLink(x.r)?'':'disabled')+'>'+x.name+' · '+(websiteLink(x.r)?L('공홈','Site'):'—')+'</button>').join('')+'</div>':
  '<div class="grid head">'+head.map(h=>'<div>'+h+'</div>').join('')+'</div>'+
- rows.map(x=>'<button class="grid row" data-id="'+x.id+'"><b>'+x.name+(x.stamp?'<small style="display:block;font-weight:400;font-size:10px">'+x.stamp+'</small>':'')+'</b><span>'+x.icon+x.temp+'</span><i>'+v(x.today)+'</i><div>'+v(x.next)+'</div><div>'+v(x.depth)+'</div></button>').join('');
+ rows.map(x=>'<button class="grid row" data-id="'+x.id+'"><b>'+x.name+'<small style="font-weight:400;font-size:10px">'+x.stamp+'</small></b><span><em>'+x.icon+'</em><strong>'+x.temp+'</strong></span><i>'+v(x.today)+'</i><div>'+v(x.next)+'</div><div>'+v(x.depth)+'</div></button>').join('');
 }
 function refresh(){
  $('sort').hidden=cam;

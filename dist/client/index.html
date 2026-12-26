@@ -904,7 +904,14 @@ html.dialog-scroll-locked body{overflow:hidden!important;overscroll-behavior:non
   #forecastDialog[open],#hourlyDialog[open]{position:fixed;top:max(calc(env(safe-area-inset-top,0px) + 10px),64px);right:8px;bottom:max(calc(env(safe-area-inset-bottom,0px) + 8px),8px);left:8px;width:auto;max-width:none;height:auto;max-height:none;margin:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   #hourlyDialog[open]{max-width:440px;margin-inline:auto}
   #forecastDialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;overscroll-behavior:none}
-  #forecastDialog .forecast-head{position:relative}
+  #forecastDialog .forecast-head{position:relative;padding-inline:56px;word-break:keep-all;text-wrap:balance}
+  #forecastDialog .forecast-compare>.observation-column>.forecast-panel{align-self:stretch;box-sizing:border-box;width:100%;min-width:0}
+  #forecastDialog .forecast-compare>.observation-column{min-width:0;grid-template-columns:minmax(0,1fr)}
+  #forecastDialog #inlineHourlyBody{min-width:0;max-width:100%}
+  #inlineHourlyBody .hourly-chart svg text{transform-box:fill-box;transform-origin:center;transform:scaleX(3.5)}
+  #inlineHourlyBody .hourly-chart svg text[fill="#ffd7df"],#inlineHourlyBody .hourly-chart svg text[fill="#ffe08a"]{display:none}
+  #inlineHourlyBody .hourly-chart svg text[data-compact-hide]{display:none}
+  #inlineHourlyBody .hourly-chart svg text[fill="#9dbbd1"][x="12"]{transform-origin:left}
   #forecastDialog .forecast-body{min-width:0;min-height:0;overflow:hidden auto;overscroll-behavior:none}
   #forecastDialog .elev-grid-scroll{overflow:auto hidden;overscroll-behavior-x:none}
   .slope-map-dialog[open]{position:fixed;top:max(calc(env(safe-area-inset-top,0px) + 10px),64px);right:0;bottom:0;left:0;width:100%;height:auto;max-height:none;margin:0;--slope-top-inset:0px!important;box-shadow:0 -80px 0 #0b2e50,0 22px 90px #000a}
@@ -1022,7 +1029,7 @@ dialog{--dialog-control-bg:#173e5d;--dialog-control-border:#467693;--dialog-cont
 #viewer #viewerName:focus{outline:none}
 #forecastDialog #forecastClose{top:50%;left:10px;right:auto;transform:translateY(-50%)}
 #forecastDialog .forecast-head{padding-inline:96px}
-@media(max-width:600px){#forecastDialog .forecast-head{padding-inline:56px 90px}}
+@media(max-width:600px){#forecastDialog .forecast-head{padding-inline:56px}}
 .card > :is(.top,.resort-operation,.actions){translate:0 7px}
 .resort-updates-header .news-countries{margin-inline-end:8px}
 .card .card-weather-column{translate:0 4px}
@@ -5540,14 +5547,14 @@ function restoreDetailedForecasts(source){
     const cache=new Map(entries.filter(entry=>Array.isArray(entry)&&entry.length===2&&typeof entry[0]==='string'&&/:(base|mid|top)$/.test(entry[0])));
     for(const [key,item] of cache){
       const coord=weatherCoords[key.split(':')[0]];
-      if(!detailedForecastEntry(cache,key)||!coord||JSON.stringify(item.coord)!==JSON.stringify(coord))cache.delete(key);
+      if((key.startsWith('ng_jiigatake:')&&item.jiiLevels!==1)||!detailedForecastEntry(cache,key)||!coord||JSON.stringify(item.coord)!==JSON.stringify(coord))cache.delete(key);
     }
     return new Map([...cache].sort((a,b)=>a[1].at-b[1].at).slice(-24));
   }catch{return new Map()}
 }
 function saveDetailedForecast(source,cache,key,data){
   if(!validDetailedForecastData(data))throw Error('invalid daily forecast');
-  cache.set(key,{data,at:Date.now(),coord:weatherCoords[key.split(':')[0]],skyVersion:2});
+  cache.set(key,{data,at:Date.now(),coord:weatherCoords[key.split(':')[0]],skyVersion:2,jiiLevels:key.startsWith('ng_jiigatake:')?1:undefined});
   for(const [entryKey] of cache)detailedForecastEntry(cache,entryKey);
   const entries=[...cache].sort((a,b)=>a[1].at-b[1].at).slice(-24);
   try{localStorage.setItem('snow-eye-detailed-'+source+'-v1',JSON.stringify(entries))}catch{}
@@ -6000,7 +6007,7 @@ function hourlyChart(model,hours,date){
     if(rh>0.5)bars+='<rect x="'+(x+15)+'" y="'+(base-rh)+'" width="6" height="'+rh+'" rx="2" fill="#5aa9e6" opacity=".85"><title>'+t+' 비 '+safeNumber(rain[i],1)+' mm</title></rect>';
     if(sh>0.5)bars+='<rect x="'+(x+3)+'" y="'+(base-sh)+'" width="'+(rh>0.5?11:18)+'" height="'+sh+'" rx="3" fill="#f07c93"><title>'+t+' 눈 '+safeNumber(snow[i],1)+' cm</title></rect>';
     if(snow[i]>=0.3)bars+='<text x="'+(x+12)+'" y="'+(base-sh-4)+'" text-anchor="middle" font-size="9" fill="#ffd7df">'+safeNumber(snow[i],1)+'</text>';
-    if(i%3===0)bars+='<text x="'+(x+12)+'" y="'+(H-6)+'" text-anchor="middle" font-size="10" fill="#9dbbd1">'+t.slice(0,2)+'시</text>';
+    if(i%3===0)bars+='<text '+(i%6?'data-compact-hide ':'')+'x="'+(x+12)+'" y="'+(H-6)+'" text-anchor="middle" font-size="10" fill="#9dbbd1">'+t.slice(0,2)+'시</text>';
     bars+='<rect x="'+x+'" y="0" width="24" height="'+H+'" fill="transparent" data-hour="'+t+'" style="cursor:pointer"/>';
   });
   const todayKey=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
@@ -6117,7 +6124,7 @@ function elevGridConfig(id){
     if(Number.isFinite(base)&&Number.isFinite(top)&&top-base>=100&&weatherCoords[id]){
       const mid=Math.round((base+top)/2/10)*10;
       cfg={levels:[{key:'top',label:'상단',m:top},{key:'mid',label:'중단',m:mid},{key:'base',label:'하단',m:base}],
-        note:(v?'공식 고도 ':'추정 고도 ')+base.toLocaleString('en-US')+'·'+mid.toLocaleString('en-US')+'·'+top.toLocaleString('en-US')+'m'+(v?'':' (리프트 위치·지형 자료로 추정 · 공식 확인 전)'),estimated:!v};
+        note:(id==='ng_jiigatake'?'공식 하단·상단, 중단 추정 ':v?'공식 고도 ':'추정 고도 ')+base.toLocaleString('en-US')+'·'+mid.toLocaleString('en-US')+'·'+top.toLocaleString('en-US')+'m'+(v?'':' (리프트 위치·지형 자료로 추정 · 공식 확인 전)'),estimated:!v};
     }
   }
   elevGridCache.set(id,cfg);return cfg;
@@ -6407,6 +6414,7 @@ forecastDialog.addEventListener('close',()=>{clearTimeout(elevGridState.retryTim
 
 // Verified resort elevation only. Midpoint is calculated, not an official station elevation.
 const verifiedResortElevations={
+  ng_jiigatake:{base:940,top:1200,source:'https://www.hakubavalley.com/en/ski_resort_info_en/'},
   furano:{base:235,top:1074,source:'https://weathernews.jp/ski/spot/31602/'},
   happo:{base:760,top:1831,source:'https://www.hakubavalley.com/en/ski_resort_info_en/'},
   tsugaike:{base:800,top:1704,source:'https://www.tsugaike.gr.jp/snow/gelande'},
@@ -7375,4 +7383,4 @@ if(snowAlertResort){
 }
 
 </script><script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js" defer></script><script src="/factory-phase.js?v=8"></script>
-<script src="/valley-compare.js?v=1" defer></script></body></html>
+<script src="/valley-compare.js?v=2" defer></script></body></html>
