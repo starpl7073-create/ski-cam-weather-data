@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T22:45:59.296Z",
+ "updated": "2026-12-26T23:14:28.213Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -20,11 +20,11 @@
    "pairs": 78,
    "resorts": 6,
    "observedCm": 967,
-   "forecastCm": 560
+   "forecastCm": 559
   },
   "tohoku": {
    "factor": 0.91,
-   "raw": 0.75,
+   "raw": 0.76,
    "pairs": 8,
    "resorts": 1,
    "observedCm": 45,
@@ -76,7 +76,7 @@
   },
   "ng_hakuba47": {
    "pfactor": 1,
-   "tbias": 0.6
+   "tbias": 0.7
   },
   "appi": {
    "pfactor": 0.87,
@@ -103,7 +103,7 @@
    "tbias": 0.5
   },
   "kokusai": {
-   "pfactor": 1.49,
+   "pfactor": 1.51,
    "tbias": 0
   },
   "hirafu": {
@@ -117,6 +117,10 @@
   "kamui": {
    "pfactor": 1.34,
    "tbias": -0.7
+  },
+  "ng_fujimi_panorama": {
+   "pfactor": 1,
+   "tbias": 0.1
   },
   "asahidake": {
    "pfactor": 1,
@@ -136,19 +140,19 @@
   },
   "high1": {
    "pfactor": 1,
-   "tbias": 0.4
+   "tbias": 0.5
   },
   "jisan": {
    "pfactor": 1,
-   "tbias": -0.1
+   "tbias": -0.2
   },
   "o2": {
    "pfactor": 1,
-   "tbias": 0.4
+   "tbias": 0.5
   },
   "oak": {
    "pfactor": 1,
-   "tbias": 0.4
+   "tbias": 0.3
   },
   "yongpyong": {
    "pfactor": 1,
