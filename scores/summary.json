@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T03:05:42.285Z",
+ "updated": "2026-12-26T03:35:41.655Z",
  "observedDays": 22,
  "from": "2026-12-03",
  "to": "2026-12-25",
@@ -1667,9 +1667,9 @@
    "tempPairs": 7,
    "rawTempDiff": 1.4,
    "depthRise": {
-    "days": 17,
-    "observedCm": 38,
-    "forecastCm": 76
+    "days": 18,
+    "observedCm": 58,
+    "forecastCm": 111
    }
   },
   "ng_norikura": {
