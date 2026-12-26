@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T02:07:11.336Z",
+ "updated": "2026-12-26T02:36:22.219Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -31,12 +31,12 @@
    "forecastCm": 57
   },
   "central": {
-   "factor": 0.99,
-   "raw": 0.97,
+   "factor": 1.01,
+   "raw": 1.02,
    "pairs": 7,
    "resorts": 2,
-   "observedCm": 92,
-   "forecastCm": 94
+   "observedCm": 98,
+   "forecastCm": 96
   },
   "hokuriku_gifu": {
    "factor": 1,
@@ -88,14 +88,14 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 0.9
+   "tbias": 1
   },
   "kiroro": {
    "pfactor": 1.66,
    "tbias": -0.1
   },
   "ng_madarao": {
-   "pfactor": 1.09,
+   "pfactor": 1.11,
    "tbias": 0
   },
   "gt_oze_iwakura": {
