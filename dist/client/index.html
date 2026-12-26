@@ -2534,7 +2534,7 @@ function persistWeatherCache(name,cache,isValid){
 }
 const validSnowCache=item=>Array.isArray(item.values)&&item.values.length>=7&&item.values.every(value=>Number.isFinite(value)&&value>=0);
 const validCurrentCache=item=>Number.isFinite(item.data?.temperature_2m);
-const homeSnowCache=restoreWeatherCache('snow',validSnowCache);
+const homeSnowCache=restoreWeatherCache('snow-v2',validSnowCache);
 const homeSnowTTL=3*60*60*1000;
 let homeSnowLoading=false,homeSnowPending=false,homeSnowNeedsRender=false,homeSnowDays=3;
 let homeSnowProviderCooldown=0;
@@ -2542,10 +2542,26 @@ function snowForecastDate(){return new Date(Date.now()+9*60*60*1000).toISOString
 function homeSnowDayOffset(item){
   return (Date.parse(snowForecastDate())-Date.parse(item?.forecastStart))/86400000;
 }
+// Compare complete, fixed-height windows in tenths of a centimetre.
+function rankedSnowTotal(rows,offset,days){
+  if(!Array.isArray(rows)||rows.length<offset+days)return null;
+  let best=null;
+  for(let level=0;level<3;level++){
+    let total=0;
+    for(let day=offset;day<offset+days;day++){
+      const cm=rows[day]?.[level];
+      if(!Number.isFinite(cm)||cm<0){total=null;break}
+      total+=Math.round(cm*10);
+    }
+    if(total!==null&&(best===null||total>best))best=total;
+  }
+  return best===null?null:best/10;
+}
 function homeSnowTotal(id,days=homeSnowDays){
   const item=homeSnowCache.get(id);
   const offset=homeSnowDayOffset(item);
   if(!Array.isArray(item?.values)||!Number.isInteger(offset)||offset<0||Date.now()-(item.lastSuccess||item.at)>6*60*60*1000)return null;
+  if(item.factory&&(days===3||days===7))return rankedSnowTotal(item.heightDays,offset,days);
   const values=item.values.slice(offset,offset+days);
   return values.length===days&&values.every(x=>typeof x==='number'&&Number.isFinite(x)&&x>=0)?values.reduce((a,b)=>a+b,0):null;
 }
@@ -2558,6 +2574,7 @@ function recordHomeSnowFailure(id){
   const failures=Math.min(8,(previous?.failures||0)+1);
   const retryDelay=Math.min(10*60*1000,90*1000*Math.pow(2,failures-1));
   homeSnowCache.set(id,{
+    factory:retained&&previous.factory,heightDays:retained?previous.heightDays:null,
     values:retained?previous.values:null,
     forecastStart:retained?previous.forecastStart:null,
     lastSuccess:retained?lastSuccess:null,
@@ -2619,11 +2636,11 @@ async function loadHomeSnow(){
         const missing=[];
         for(const item of batch){
           const days=fd.resorts[item.id];
-          // the height (top/mid/base) that gets the most snow over the coming days
+          // Keep the existing card and chart series separate from the period rankings.
           const level=Array.isArray(days)?[0,1,2].reduce((b,l)=>days.reduce((a,d)=>a+(Number(d?.[l])||0),0)>days.reduce((a,d)=>a+(Number(d?.[b])||0),0)?l:b,2):2;
           const values=Array.isArray(days)?days.map(d=>d?.[level]):null;
           if(values&&values.length>=7&&values.every(v=>Number.isFinite(v)&&v>=0)){
-            homeSnowCache.set(item.id,{values,forecastStart:fd.start,error:false,failures:0,at,lastSuccess:at,fetchedAt:at,retryAt:0,factory:true});
+            homeSnowCache.set(item.id,{values,heightDays:days,forecastStart:fd.start,error:false,failures:0,at,lastSuccess:at,fetchedAt:at,retryAt:0,factory:true});
           }else missing.push(item);
         }
         if(!missing.length){renderRanking();homeSnowNeedsRender=false;return;}
@@ -2704,7 +2721,7 @@ async function loadHomeSnow(){
     }
   }finally{
     homeSnowLoading=false;
-    persistWeatherCache('snow',homeSnowCache,validSnowCache);
+    persistWeatherCache('snow-v2',homeSnowCache,validSnowCache);
     if(homeSnowNeedsRender){homeSnowNeedsRender=false;renderRanking();}
     if(homeSnowPending){homeSnowPending=false;loadHomeSnow();}
   }
