@@ -156,8 +156,12 @@
    "name": "히루젠 베어 밸리",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://sites.google.com/view/hiruzen-bearvalleyski/",
-   "batch": 1
+   "page": "https://sites.google.com/view/hiruzen-bearvalleyski/%E3%83%9B%E3%83%BC%E3%83%A0/",
+   "batch": 1,
+   "social": [
+    "https://www.instagram.com/hiruzen_bearvalleyski",
+    "https://x.com/Bear_ski"
+   ]
   },
   {
    "id": "kc_hyogomine",
@@ -256,7 +260,7 @@
    "name": "만바",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://www.manba-ski.jp/information/",
+   "page": "https://www.manba-ski.jp/news/",
    "batch": 1,
    "social": [
     "https://www.facebook.com/manba.ski",
@@ -294,7 +298,7 @@
    "name": "미즈호 하이랜드",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://www.mizuhohighland.com/",
+   "page": "https://mizuhohighland.com/news/",
    "batch": 1,
    "social": [
     "https://twitter.com/mizuhohighland",
@@ -336,7 +340,7 @@
    "name": "오지로",
    "country": "jp",
    "region": "간사이·주고쿠",
-   "page": "https://www.ojiro.or.jp/",
+   "page": "https://www.ojiro.or.jp/condition/",
    "batch": 1,
    "social": [
     "https://www.facebook.com/ojiroski",
@@ -631,7 +635,10 @@
    "country": "jp",
    "region": "군마·도치기",
    "page": "https://nikkoyumoto-ski.com/",
-   "batch": 1
+   "batch": 1,
+   "social": [
+    "https://x.com/yumotoski01"
+   ]
   },
   {
    "id": "gt_norn",
@@ -836,7 +843,7 @@
    "name": "히라유 온천",
    "country": "jp",
    "region": "기후·호쿠리쿠",
-   "page": "https://www.hirayunomori.com/",
+   "page": "https://www.hirayunomori.com/news/",
    "batch": 1,
    "social": [
     "https://www.instagram.com/hirayu_ski.and.camp"
