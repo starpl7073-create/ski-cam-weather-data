@@ -177,7 +177,8 @@
    "depth": 30,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-26T11:36:09+09:00"
+   "fetched": "2026-12-26T12:05:13+09:00",
+   "tempFetched": "2026-12-26T11:36:09+09:00"
   },
   "gh_dynaland": {
    "at": "2026-12-26 05:00",
@@ -197,7 +198,8 @@
    "depthAt": "base",
    "height": 1515,
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-26T11:36:09+09:00"
+   "fetched": "2026-12-26T12:05:13+09:00",
+   "tempFetched": "2026-12-26T11:36:09+09:00"
   },
   "ng_jiigatake": {
    "at": "2026-12-26 11:08",
@@ -206,16 +208,17 @@
    "depth": 40,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-26T11:36:09+09:00"
+   "fetched": "2026-12-26T12:05:13+09:00",
+   "tempFetched": "2026-12-26T11:36:09+09:00"
   },
   "ng_madarao": {
-   "at": "2026-12-26 11:20",
+   "at": "2026-12-26 11:50",
    "snow24": 56,
    "temp": -6,
-   "depth": 61,
+   "depth": 62,
    "depthAt": "base",
    "source": "마다라오 공식 (이이야마시 마다라오 관측소)",
-   "fetched": "2026-12-26T11:36:09+09:00"
+   "fetched": "2026-12-26T12:05:13+09:00"
   },
   "ng_norikura": {
    "at": "2026-12-26 11:08",
@@ -224,7 +227,8 @@
    "depth": 30,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-26T11:36:09+09:00"
+   "fetched": "2026-12-26T12:05:13+09:00",
+   "tempFetched": "2026-12-26T11:36:09+09:00"
   },
   "ng_sanosaka": {
    "at": "2026-12-26 11:08",
@@ -233,7 +237,8 @@
    "depth": 30,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-26T11:36:09+09:00"
+   "fetched": "2026-12-26T12:05:13+09:00",
+   "tempFetched": "2026-12-26T11:36:09+09:00"
   },
   "tsugaike": {
    "at": "2026-12-26 11:08",
@@ -242,7 +247,8 @@
    "depth": 120,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-26T11:36:09+09:00"
+   "fetched": "2026-12-26T12:05:13+09:00",
+   "tempFetched": "2026-12-26T11:36:09+09:00"
   },
   "gt_kawaba": {
    "at": "2026-12-26 06:01",
