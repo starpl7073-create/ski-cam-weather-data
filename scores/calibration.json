@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T01:05:47.884Z",
+ "updated": "2026-12-26T01:36:16.741Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -15,12 +15,12 @@
  },
  "regions": {
   "hokkaido": {
-   "factor": 1.81,
-   "raw": 1.99,
+   "factor": 1.78,
+   "raw": 1.95,
    "pairs": 70,
    "resorts": 6,
    "observedCm": 879,
-   "forecastCm": 442
+   "forecastCm": 451
   },
   "tohoku": {
    "factor": 0.88,
@@ -31,12 +31,12 @@
    "forecastCm": 57
   },
   "central": {
-   "factor": 1.04,
-   "raw": 1.13,
+   "factor": 1.03,
+   "raw": 1.11,
    "pairs": 7,
    "resorts": 2,
-   "observedCm": 88,
-   "forecastCm": 78
+   "observedCm": 92,
+   "forecastCm": 83
   },
   "hokuriku_gifu": {
    "factor": 1,
@@ -95,7 +95,7 @@
    "tbias": -0.1
   },
   "ng_madarao": {
-   "pfactor": 1.11,
+   "pfactor": 1.09,
    "tbias": 0
   },
   "gt_oze_iwakura": {
@@ -115,7 +115,7 @@
    "tbias": 0
   },
   "kamui": {
-   "pfactor": 1.48,
+   "pfactor": 1.33,
    "tbias": -0.6
   },
   "asahidake": {
