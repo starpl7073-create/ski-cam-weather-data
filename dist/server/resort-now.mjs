@@ -91,10 +91,7 @@ const hakubaGauge = {
   goryu:'48141', tsugaike:'48141', happo:'48141', ng_sanosaka:'48141', ng_hakuba47:'48141', ng_iwatake:'48141',
   ng_norikura:'48097', cortina:'48097', ng_jiigatake:'48191', ng_kashimayari:'48191'
 };
-// Hakuba Valley re-stamps its page every hour even when the weather cell is not re-entered.
-// Keep its rain/snow/cloudy word only when the nearest gauge does not contradict it:
-// rain or snow needs some precipitation in the last hour, cloudy needs none.
-// A missing gauge value contradicts nothing, so the official word is kept.
+// A nearby gauge can detect precipitation but a dry gauge cannot rule out slope snow.
 export function confirmHakuba(data,obs){
   const out={};
   const ok=a=>Array.isArray(a)&&Number.isFinite(a[0])&&a[1]===0;
@@ -104,11 +101,11 @@ export function confirmHakuba(data,obs){
     if(!(r&&ok(r.precipitation1h)&&ok(r.precipitation10m))){out[id]=v;continue}
     const wet=r.precipitation1h[0]>0||r.precipitation10m[0]>0;
     const agree=wet?(v.code===61||v.code===71):v.code===3;
-    if(agree){out[id]=v;continue}
+    if(!wet||agree){out[id]=v;continue}
     // The official word contradicts the gauge: show what the gauge says instead of falling back to the model.
     const temp=ok(r.temp)?r.temp[0]:ok(obs['48141']?.temp)?obs['48141'].temp[0]:null;
-    if(!wet)out[id]={...v,code:3,src:'amedas'};
-    else if(Number.isFinite(temp))out[id]={...v,code:temp>=1.5?61:71,src:'amedas'};
+    if(Number.isFinite(temp))out[id]={...v,code:temp>=1.5?61:71,src:'amedas'};
+    else out[id]=v;
   }
   return out;
 }
@@ -125,7 +122,7 @@ async function amedasLatest(){
   }catch{return null}
 }
 export async function resortNow(){
-  const key='resort-now-v5';
+  const key='resort-now-v6';
   let data=await recall(key);
   if(!data){
     const results=await Promise.all(Object.entries(sources).map(async ([name,url])=>{

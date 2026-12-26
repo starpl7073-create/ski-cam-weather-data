@@ -34,7 +34,7 @@ small{color:#b8d2e7;font-size:11px}
 @media(max-width:420px){#panel{padding:5px}.grid{gap:1px;padding:13px 4px}.grid b{font-size:12px}.tools{gap:3px}.tools button,select{padding:9px 5px;font-size:11px}.head{font-size:10px}.grid span{gap:1px}.grid svg{width:16px}.grid.row{font-size:12px}}
 @container (max-width:330px){#map button{font-size:10px;padding:5px 2px}.grid b{font-size:11px}}
 #panel{container-type:inline-size}
-#legend,#sources{display:block;text-align:center;line-height:1.55;margin-top:6px;word-break:keep-all;text-wrap:balance}
+#review,#legend,#sources{display:block;text-align:center;line-height:1.55;margin-top:6px;word-break:keep-all;text-wrap:balance}
 #sources:empty{display:none}
 #sources a{display:inline-block;color:#86e4ff;padding:5px 6px;border:0;background:none;text-decoration:underline;text-underline-offset:3px}
 .grid{grid-template-columns:minmax(0,1.58fr) minmax(0,1.13fr) repeat(3,minmax(0,1fr));text-align:center;padding-inline:8px}
@@ -78,11 +78,12 @@ function read(item){
  const o=snowState.jpWeather.data?.resorts?.[id];
  const stamp=Date.parse(o?.reported_at?.replace(' ','T')+':00+09:00');
  const age=Date.now()-Date.parse(o?.fetched_at_jst);
- const fresh=o?.status==='ok'&&stamp<=Date.now()&&o.reported_at.slice(0,10)===snowForecastDate()&&age>=0&&age<=6*3600000;
+ const verified=group!==groups['나가노']||Object.hasOwn(o||{},'snowfall_reported_cm');
+ const fresh=verified&&o?.status==='ok'&&stamp<=Date.now()&&o.reported_at.slice(0,10)===snowForecastDate()&&age>=0&&age<=6*3600000;
  const cache=homeSnowCache.get(id);
  const offset=homeSnowDayOffset(cache);
  const next=Number.isInteger(offset)&&offset>=0&&homeSnowTotal(id,2)!=null?valid(cache.values[offset+1]):null;
- return {...item,temp,stamp:fresh?o.reported_at.slice(11,16):'',icon:icon?.innerHTML||'',today:fresh?valid(o.snowfall_today_cm):null,
+ return {...item,temp,review:fresh&&!!o.snowfall_review,stamp:fresh&&o.snowfall_review?o.reported_at.slice(11,16)+L(' 검토',' *'):fresh?o.reported_at.slice(11,16):'',icon:icon?.innerHTML||'',today:fresh?valid(o.snowfall_today_cm):null,
  next,depth:fresh?valid(o.snow_depth_cm):null,cam:!!webcamLink(item.r)};
 }
 function paint(){
@@ -99,6 +100,7 @@ function paint(){
  rows.map(({id,name,i})=>'<button data-id="'+id+'" style="left:'+(hak?11+i*8.65:16+i*22)+'%;top:'+(i%2?65:36)+'%">'+name+'</button>').join('');
  const missing=cam?[]:rows.filter(x=>snowReports[x.id]&&(x.today===null||x.depth===null));
  $('legend').hidden=cam;
+ $('review').hidden=cam||!rows.some(x=>x.review);
  $('sources').innerHTML=missing.length?L('미확인 항목 공홈 확인','Check missing reports')+'<br>'+missing.map(x=>'<a target="_blank" rel="noopener noreferrer" href="'+snowReports[x.id]+'">'+x.name+' ↗</a>').join(''):'';
  const v=x=>x===null?'—':+x.toFixed(1);
  const head=(en?['Resort','Now','New','Tmrw','Depth']:['스키장','현재','오늘 신설','내일 예상','적설']);
@@ -121,7 +123,7 @@ function sync(){
  en=snowEyeLanguage.isEnglish();
  items=group[2].split(' ').map((id,i)=>({id,i,name:group[en?4:3].split(' ')[i],r:resorts.find(r=>r.id===id)})).filter(x=>x.r);
  const title=group[en?1:0]+' · '+items.length+L('곳',' resorts');
- root.innerHTML='<style>'+styles+'</style><button id="enter" aria-expanded="false">'+title+' ⌄</button><section id="panel" hidden><div id="map"></div><div class="tools"><button id="weather">'+L('날씨 비교','Weather')+'</button><button id="cams">'+L('웹캠 모아보기','Cams')+'</button><select class="end" id="sort" aria-label="'+L('정렬','Sort')+'">'+['default','today','next','depth'].map((k,i)=>'<option value="'+k+'">'+(en?['Map','New','Tomorrow','Depth']:['지도 순서','오늘 신설순','내일 예상순','적설량순'])[i]+'</option>').join('')+'</select><button id="fold" aria-expanded="true">'+L('지도','Map')+' −</button></div><div id="list"></div><small id="legend">'+L('cm · 이름 아래는 오늘 신설·적설 발표 시각 · — 미확인','cm · Times under names are today’s snow reports · — unavailable')+'</small><small id="sources"></small></section>';
+ root.innerHTML='<style>'+styles+'</style><button id="enter" aria-expanded="false">'+title+' ⌄</button><section id="panel" hidden><div id="map"></div><div class="tools"><button id="weather">'+L('날씨 비교','Weather')+'</button><button id="cams">'+L('웹캠 모아보기','Cams')+'</button><select class="end" id="sort" aria-label="'+L('정렬','Sort')+'">'+['default','today','next','depth'].map((k,i)=>'<option value="'+k+'">'+(en?['Map','New','Tomorrow','Depth']:['지도 순서','오늘 신설순','내일 예상순','적설량순'])[i]+'</option>').join('')+'</select><button id="fold" aria-expanded="true">'+L('지도','Map')+' −</button></div><div id="list"></div><small id="legend">'+L('cm · 이름 아래는 오늘 신설·적설 발표 시각 · — 미확인','cm · Times under names are today’s snow reports · — unavailable')+'</small><small id="review" hidden>'+L('검토 · 전일 누적과 맞지 않아 신설 표시 보류','* New snow pending a check against season totals')+'</small><small id="sources"></small></section>';
  $('enter').onclick=()=>{
   open=!open;clearInterval(timer);
   window.snowValleyIds=open?new Set(items.map(x=>x.id)):null;
@@ -130,8 +132,20 @@ function sync(){
   $('panel').hidden=!open;
   render();
   if(open){
-   refresh();loadSnow('jpWeather').then(paint).catch(()=>{});
-   timer=setInterval(()=>{if(!document.hidden)paint()},1500);
+   refresh();
+   const hak=group===groups['나가노'];
+   let retryAt=0;
+   function updateReport(){
+    if(document.hidden)return;
+    if(hak&&Date.now()>=retryAt){
+     retryAt=Date.now()+300000;
+     loadSnow('jpWeather',true).then(paint).catch(()=>{});
+    }
+    paint();
+   }
+   if(!hak)loadSnow('jpWeather').then(paint).catch(()=>{});
+   updateReport();
+   timer=setInterval(updateReport,1500);
   }
  };
  $('fold').onclick=()=>{
