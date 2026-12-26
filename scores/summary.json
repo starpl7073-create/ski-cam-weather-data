@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T15:41:16.809Z",
+ "updated": "2026-12-26T16:11:31.217Z",
  "observedDays": 23,
  "from": "2026-12-03",
  "to": "2026-12-26",
@@ -2666,17 +2666,6 @@
  "koreaCheck": {
   "alpensia": [
    {
-    "at": "2026-12-17 08:00",
-    "obs": 1.7,
-    "fc": 6.5,
-    "kind": "kma_depth",
-    "wet": true,
-    "temp": 0.1,
-    "fell": 1,
-    "precipObs": 1.6,
-    "precipFc": 12.8
-   },
-   {
     "at": "2026-12-18 08:00",
     "obs": 0,
     "fc": 0.8,
@@ -2766,20 +2755,15 @@
     "fell": 0,
     "precipObs": 0,
     "precipFc": 0.1
+   },
+   {
+    "at": "2026-12-27 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth"
    }
   ],
   "eden": [
-   {
-    "at": "2026-12-17 08:00",
-    "obs": 0,
-    "fc": 0,
-    "kind": "kma_depth",
-    "wet": true,
-    "temp": 8.3,
-    "fell": 0,
-    "precipObs": 9.8,
-    "precipFc": 6.1
-   },
    {
     "at": "2026-12-18 08:00",
     "obs": 0,
@@ -2878,20 +2862,15 @@
     "fell": 0,
     "precipObs": 0,
     "precipFc": 0.1
+   },
+   {
+    "at": "2026-12-27 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth"
    }
   ],
   "high1": [
-   {
-    "at": "2026-12-17 08:00",
-    "obs": 1,
-    "fc": 1.5,
-    "kind": "kma_depth",
-    "wet": true,
-    "temp": 2.3,
-    "fell": 2.4,
-    "precipObs": 7.2,
-    "precipFc": 11.9
-   },
    {
     "at": "2026-12-18 08:00",
     "obs": 0.2,
@@ -2987,20 +2966,15 @@
     "fell": 0,
     "precipObs": 0,
     "precipFc": 0
+   },
+   {
+    "at": "2026-12-27 08:00",
+    "obs": 0.8,
+    "fc": 0,
+    "kind": "kma_depth"
    }
   ],
   "jisan": [
-   {
-    "at": "2026-12-17 08:00",
-    "obs": 0,
-    "fc": 0,
-    "kind": "kma_depth",
-    "wet": true,
-    "temp": 4.6,
-    "fell": 0,
-    "precipObs": 15,
-    "precipFc": 16.8
-   },
    {
     "at": "2026-12-18 08:00",
     "obs": 0,
@@ -3098,20 +3072,15 @@
     "fell": 0,
     "precipObs": 0,
     "precipFc": 0
+   },
+   {
+    "at": "2026-12-27 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth"
    }
   ],
   "o2": [
-   {
-    "at": "2026-12-17 08:00",
-    "obs": 1,
-    "fc": 0.6,
-    "kind": "kma_depth",
-    "wet": true,
-    "temp": 2.3,
-    "fell": 2.4,
-    "precipObs": 7.2,
-    "precipFc": 13.6
-   },
    {
     "at": "2026-12-18 08:00",
     "obs": 0.2,
@@ -3207,20 +3176,15 @@
     "fell": 0,
     "precipObs": 0,
     "precipFc": 0
+   },
+   {
+    "at": "2026-12-27 08:00",
+    "obs": 0.8,
+    "fc": 0,
+    "kind": "kma_depth"
    }
   ],
   "oak": [
-   {
-    "at": "2026-12-17 08:00",
-    "obs": 0,
-    "fc": 0,
-    "kind": "kma_depth",
-    "wet": true,
-    "temp": 4.9,
-    "fell": 0,
-    "precipObs": 8,
-    "precipFc": 13.1
-   },
    {
     "at": "2026-12-18 08:00",
     "obs": 0,
@@ -3318,20 +3282,15 @@
     "fell": 0,
     "precipObs": 0,
     "precipFc": 0
+   },
+   {
+    "at": "2026-12-27 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth"
    }
   ],
   "yongpyong": [
-   {
-    "at": "2026-12-17 08:00",
-    "obs": 1.7,
-    "fc": 6.1,
-    "kind": "kma_depth",
-    "wet": true,
-    "temp": 0.1,
-    "fell": 1,
-    "precipObs": 1.6,
-    "precipFc": 12.9
-   },
    {
     "at": "2026-12-18 08:00",
     "obs": 0,
@@ -3422,6 +3381,12 @@
     "fell": 0,
     "precipObs": 0,
     "precipFc": 0.1
+   },
+   {
+    "at": "2026-12-27 08:00",
+    "obs": 0,
+    "fc": 0,
+    "kind": "kma_depth"
    }
   ]
  },
