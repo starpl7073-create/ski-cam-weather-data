@@ -85,16 +85,6 @@
   "why": "접속 실패(robots.txt 읽기 불가)"
  },
  {
-  "id": "inawashiro",
-  "since": "2026-12-24",
-  "why": "페이지 열기 승인 필요"
- },
- {
-  "id": "ni_yuzawa_park",
-  "since": "2026-12-24",
-  "why": "공지 목록 접속 실패(2회)"
- },
- {
   "id": "kc_yawatakogen",
   "since": "2026-12-25",
   "why": "이미지 공지"
@@ -235,11 +225,6 @@
   "why": "페이지 열기 승인 필요"
  },
  {
-  "id": "jeunesse_kurikoma",
-  "since": "2026-12-26",
-  "why": "12/26 개장 여부 공식 사이트에 없음(당일 정보는 SNS)"
- },
- {
   "id": "ni_nagaoka",
   "since": "2026-12-26",
   "why": "본문 미확인(오래된 저장본만 열림)"
@@ -248,11 +233,6 @@
   "id": "ni_naeba",
   "since": "2026-12-26",
   "why": "접속 실패(봇 차단)"
- },
- {
-  "id": "ni_snowwood",
-  "since": "2026-12-26",
-  "why": "공식 사이트 못 찾음"
  },
  {
   "id": "amihari",
@@ -473,5 +453,35 @@
   "id": "ni_budoh",
   "since": "2026-12-27",
   "why": "공식 사이트에 운영 공지 없음"
+ },
+ {
+  "id": "inawashiro",
+  "since": "2026-12-27",
+  "why": "12/25·12/26 공지 본문 미확인(셔틀)"
+ },
+ {
+  "id": "ni_muica",
+  "since": "2026-12-27",
+  "why": "12/26 공지 본문 미확인(접속 실패)"
+ },
+ {
+  "id": "ni_suginohara",
+  "since": "2026-12-27",
+  "why": "접속 실패(봇 차단)"
+ },
+ {
+  "id": "ni_yuzawa_park",
+  "since": "2026-12-27",
+  "why": "접속 실패(robots.txt)"
+ },
+ {
+  "id": "jeunesse_kurikoma",
+  "since": "2026-12-27",
+  "why": "공지 목록 접속 실패"
+ },
+ {
+  "id": "ni_snowwood",
+  "since": "2026-12-27",
+  "why": "공식 사이트 못 찾음"
  }
 ]
