@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T00:33:50.552Z",
+ "updated": "2026-12-26T01:05:47.884Z",
  "observedDays": 22,
  "from": "2026-12-03",
  "to": "2026-12-25",
@@ -1768,8 +1768,8 @@
    "snowyPairs": 6,
    "aboveFreezingDays": 1,
    "observedCm": 25,
-   "forecastCm": 46,
-   "rawRatio": 0.55,
+   "forecastCm": 45,
+   "rawRatio": 0.56,
    "tempPairs": 0,
    "rawTempDiff": null,
    "unknownHeightReadings": 19,
@@ -1784,7 +1784,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 3.8
+     "meanDiff": 3.9
     }
    ]
   },
@@ -1882,7 +1882,7 @@
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 38,
-   "rawTempDiff": 1.1
+   "rawTempDiff": 1.2
   },
   "kiroro": {
    "pfactor": 1.66,
@@ -2148,7 +2148,7 @@
    "depthRise": {
     "days": 18,
     "observedCm": 40,
-    "forecastCm": 47
+    "forecastCm": 48
    }
   },
   "gt_katashina": {
@@ -2189,31 +2189,31 @@
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 36,
-   "rawTempDiff": 0.5,
+   "rawTempDiff": 0.6,
    "depthRise": {
     "days": 18,
     "observedCm": 15,
-    "forecastCm": 50
+    "forecastCm": 51
    }
   },
   "kokusai": {
-   "pfactor": 1.47,
+   "pfactor": 1.45,
    "tbias": 0,
    "snowyPairs": 15,
    "observedCm": 210,
-   "forecastCm": 123,
-   "rawRatio": 1.71,
+   "forecastCm": 124,
+   "rawRatio": 1.69,
    "tempPairs": 0,
    "rawTempDiff": null,
    "unknownHeightReadings": 19,
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.4
+     "meanDiff": 0.5
     },
     {
      "level": "base",
-     "meanDiff": -1.7
+     "meanDiff": -1.6
     },
     {
      "level": "top",
@@ -2347,12 +2347,12 @@
    "rawTempDiff": null
   },
   "kamui": {
-   "pfactor": 1.5,
+   "pfactor": 1.48,
    "tbias": -0.6,
    "snowyPairs": 7,
    "observedCm": 90,
    "forecastCm": 44,
-   "rawRatio": 2.07,
+   "rawRatio": 2.03,
    "tempPairs": 34,
    "rawTempDiff": -0.7
   },
@@ -2575,21 +2575,21 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 2.4
+     "meanDiff": 2.7
     },
     {
      "level": "mid",
-     "meanDiff": 3.2
+     "meanDiff": 3.5
     },
     {
      "level": "top",
-     "meanDiff": 3.8
+     "meanDiff": 4
     }
    ],
    "depthRise": {
     "days": 3,
     "observedCm": 10,
-    "forecastCm": 31
+    "forecastCm": 27
    }
   },
   "alpensia": {
@@ -3437,16 +3437,16 @@
  },
  "regionsFromResorts": {
   "hokkaido": {
-   "factor": 1.82,
-   "raw": 2,
+   "factor": 1.81,
+   "raw": 1.99,
    "pairs": 70,
    "resorts": 6,
    "observedCm": 879,
-   "forecastCm": 440
+   "forecastCm": 442
   },
   "tohoku": {
    "factor": 0.88,
-   "raw": 0.61,
+   "raw": 0.62,
    "pairs": 7,
    "resorts": 1,
    "observedCm": 35,
@@ -4570,11 +4570,11 @@
   "misses": [
    {
     "id": "ng_kurumayama",
-    "at": "2026-12-26 09:33",
+    "at": "2026-12-26 10:05",
     "obs": 0,
-    "fc": 16,
-    "fcTop": 15.4,
-    "fcBase": 13,
+    "fc": 12.6,
+    "fcTop": 12.3,
+    "fcBase": 8.4,
     "kind": "depth_rise",
     "temp": 2
    },
@@ -5165,12 +5165,12 @@
   "snowyDays": 87,
   "observed": 1002,
   "raw": {
-   "total": 581.8,
-   "mae": 6.91
+   "total": 583.3,
+   "mae": 6.9
   },
   "learned": {
-   "total": 787.7,
-   "mae": 6.54
+   "total": 790.9,
+   "mae": 6.58
   }
  }
 }
