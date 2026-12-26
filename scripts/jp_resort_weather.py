@@ -79,7 +79,7 @@ def clean(value):
 
 
 # --- Hakuba Valley: one official page for the ten Hakuba resorts -------------------------
-HAKUBA_URL = "https://www.hakubavalley.com/en/weather_en/"
+HAKUBA_URL = "https://www.hakubavalley.com/weather/"
 HAKUBA_IDS = {
     "jigatake": "ng_jiigatake",
     "kashimayari": "ng_kashimayari",
@@ -99,56 +99,67 @@ HAKUBA_IDS = {
 HAKUBA_POINT_HEIGHT = {"Top(1450)": 1450, "アルプス平": 1515}
 
 
-def hakuba_detail(url):
-    """Each resort's detail page has the measurements the list page leaves out: temperature and today's snowfall."""
-    try:
-        html = fetch(url, attempts=2)
-    except OSError:
+def hakuba_number(raw, lo=0, hi=5000):
+    return float(raw) if re.fullmatch(r"-?\d+(?:\.\d+)?", raw) and lo <= float(raw) <= hi else None
+
+
+def hakuba_detail(html, url):
+    # The English mirror substitutes zeros for empty cells. Use a single Japanese
+    # report for timestamp, weather, depth and snowfall, never the summary card.
+    section = html.partition("WEATHER&SNOW REPORT")[2].partition("</table>")[0]
+    stamp = re.search(r'detail_date">\s*(\d{4}/\d\d/\d\d \d\d:\d\d)', section)
+    row = re.search(r'今日の降雪.*?累計降雪量.*?</tr>\s*<tr>(.*?)</tr>', section, re.S)
+    if not stamp or not row:
         return {}
-    row = re.search(r'(?s)today.s snowfall.*?</tr>\s*<tr>(.*?)</tr>', html)
-    if not row:
+    cells = [clean(c) for c in re.findall(r'(?s)<t[hd][^>]*>(.*?)</t[hd]>', row[1])]
+    if len(cells) < 6:
         return {}
-    cells = [clean(c) for c in re.findall(r'(?s)<t[hd][^>]*>(.*?)</t[hd]>', row.group(1))]
-    if len(cells) < 5:
+    point, weather, temp, depth, today, total = cells[:6]
+    at = datetime.strptime(stamp[1], "%Y/%m/%d %H:%M").replace(tzinfo=JST)
+    if at > datetime.now(JST):
         return {}
-    point, _, temp, _, today = cells[:5]
-    num_or_none = lambda v, lo, hi: float(v) if re.fullmatch(r"-?\d+(\.\d+)?", v) and lo <= float(v) <= hi else None
-    # 'today's snowfall' has no stated window (since midnight? since the morning report?), so it is kept apart
-    # from a 24 h figure and not used to learn from until its window is known
-    out = {"temperature_c": num_or_none(temp, -40, 40), "snowfall_today_cm": num_or_none(today, 0, 200),
-           "measure_point": point or None}
-    if point in HAKUBA_POINT_HEIGHT:
-        out["measure_height_m"] = HAKUBA_POINT_HEIGHT[point]
-    return {k: v for k, v in out.items() if v is not None}
+    return dict(reported_at=at.strftime("%Y-%m-%d %H:%M"), weather=weather_ko(weather),
+                weather_raw=weather or None, temperature_c=hakuba_number(temp, -40, 40),
+                measure_point=point or None, snow_depth_cm=hakuba_number(depth),
+                **({"measure_height_m": HAKUBA_POINT_HEIGHT[point]} if point in HAKUBA_POINT_HEIGHT else {}),
+                snowfall_reported_cm=hakuba_number(today, 0, 200), season_total_cm=hakuba_number(total),
+                source_name="Hakuba Valley 공식", source_url=url)
+
+
+def check_hakuba_snow(entry, old):
+    """Carry the last report before midnight, not the previous hourly refresh."""
+    day = entry["reported_at"][:10]
+    yesterday = (datetime.fromisoformat(day) - timedelta(days=1)).date().isoformat()
+    point = entry["measure_point"]
+    prev = old.get("previous_day") or {}
+    if (old.get("reported_at") or "")[:10] == yesterday:
+        prev = {k: old.get(k) for k in ("reported_at", "measure_point", "season_total_cm", "snowfall_reported_cm")}
+    raw = entry["snowfall_reported_cm"]
+    entry["snowfall_today_cm"] = raw
+    if not point or prev.get("measure_point") != point or (prev.get("reported_at") or "")[:10] != yesterday:
+        return
+    entry["previous_day"] = prev
+    total, before = entry["season_total_cm"], prev.get("season_total_cm")
+    if raw is not None and total is not None and before is not None and total - before != raw:
+        entry["snowfall_today_cm"] = None
+        entry["snowfall_review"] = "repeat" if total == before and raw == prev.get("snowfall_reported_cm") else "total_mismatch"
 
 
 def parse_hakuba(html):
     out = {}
-    for block in re.findall(r'(?s)<div class="report-item">(.*?)<!-- //report-item -->', html):
-        def grab(pattern):
-            m = re.search(pattern, block, re.S)
-            return clean(m.group(1)) if m else ""
-        name = grab(r'gelande_name">(.*?)</h3>')
-        key = next((k for k in HAKUBA_IDS if k in re.sub(r"[^a-z0-9]", "", name.lower())), None)
-        if not key:
+    for rid in HAKUBA_IDS.values():
+        slug = rid.removeprefix("ng_")
+        url = HAKUBA_URL + "detail_" + slug + "/"
+        if url not in html:
             continue
-        weather = grab(r'weather_status">.*?status-label">(.*?)</span>')
-        depth = grab(r'snow_status">\s*<span class="status-item">(.*?)</span>')
-        stamp = re.search(r"(\d{4})/(\d{2})/(\d{2})\s+(\d{2}:\d{2})", grab(r'class="date">(.*?)</span>'))
-        if not weather and not depth:
-            continue  # resort has not posted a report
-        detail = re.search(r'href="(https://www\.hakubavalley\.com/en/weather_en/detail_[a-z0-9_]+/)"', block)
-        out[HAKUBA_IDS[key]] = {
-            **(hakuba_detail(detail.group(1)) if detail else {}),
-            "weather": weather_ko(weather),
-            "weather_raw": weather or None,
-            "snow_depth_cm": float(depth) if re.fullmatch(r"\d+(\.\d+)?", depth) else None,
-            "reported_at": f"{stamp.group(1)}-{stamp.group(2)}-{stamp.group(3)} {stamp.group(4)}" if stamp else None,
-            "source_name": "Hakuba Valley 공식",
-            "source_url": HAKUBA_URL,
-        }
-    if len(out) < 3:
-        raise RuntimeError(f"only {len(out)} Hakuba resorts parsed")
+        try:
+            report = hakuba_detail(fetch(url, attempts=2), url)
+            if report:
+                out[rid] = report
+        except (OSError, ValueError) as error:
+            print(f"{rid}: {error}", file=sys.stderr)
+    if not out:
+        raise RuntimeError("no Hakuba reports")
     return out
 
 
@@ -1081,6 +1092,11 @@ def main():
                 print(f"{name}: ERROR {type(error).__name__}: {error}", file=sys.stderr)
                 continue
             for rid, entry in parsed.items():
+                if name == "hakuba":
+                    old = previous.get(rid, {})
+                    if (old.get("reported_at") or "") > entry["reported_at"]:
+                        continue
+                    check_hakuba_snow(entry, old)
                 if rid == "kiroro":
                     archive_kiroro(entry, datetime.now(JST).isoformat(timespec="seconds"))
                 out[rid] = {"status": "ok", "fetched_at_jst": now, **entry}
