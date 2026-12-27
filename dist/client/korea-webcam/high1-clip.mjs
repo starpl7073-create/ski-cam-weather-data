@@ -20,6 +20,53 @@ export function latestSegments(text) {
   return [last];
 }
 
+// Prefer a full pair in time order. One bad or slow HTTP response must
+// not throw away the other independently decodable segment.
+export async function availablePackets(tasks,signal,grace=1200) {
+  const ready=[];
+  const pending=tasks.map(async (task,i)=>ready[i]=await task);
+  await Promise.any(pending);
+  let timer;
+  try {
+    await Promise.race([Promise.allSettled(pending),new Promise(done=>{timer=setTimeout(done,grace)})]);
+  } finally {
+    clearTimeout(timer);
+  }
+  if (signal.aborted) throw Error('Cancelled');
+  return ready.filter(Boolean);
+}
+
+// Keep a single worker invocation below the resource limit even for HD feeds.
+const blockSize=188*6144;
+export async function cameraSegment(url,signal) {
+  async function block(start,knownSize) {
+    const end=Math.min(start+blockSize,knownSize||Infinity)-1;
+    const request=()=>fetch(url,{signal,cache:'no-store',redirect:'error',
+      headers:{Range:'bytes='+start+'-'+end}});
+    let response=await request();
+    if (!signal?.aborted && [502,503,504].includes(response.status)) {
+      await new Promise(resolve=>setTimeout(resolve,350));
+      response=await request();
+    }
+    const span=response.headers.get('Content-Range')?.match(/^bytes (\d+)-(\d+)\/(\d+)$/);
+    const size=Number(span?.[3]);
+    if(response.status!==206 || !span || size<=start || size%188 || size>12*1024*1024 ||
+       (knownSize && size!==knownSize) || Number(span[1])!==start ||
+       Number(span[2])!==Math.min(end,size-1)) throw Error('Invalid camera range');
+    const data=new Uint8Array(await response.arrayBuffer());
+    if(data.length!==Math.min(size-start,blockSize)||data[0]!==0x47) throw Error('Invalid TS');
+    return {data,size};
+  }
+  const {data,size}=await block(0);
+  const bytes=new Uint8Array(size);
+  bytes.set(data);
+  for(let start=blockSize;start<size;start+=3*blockSize){
+    const steps=[start,start+blockSize,start+2*blockSize].filter(i=>i<size);
+    await Promise.all(steps.map(async i=>bytes.set((await block(i,size)).data,i)));
+  }
+  return bytes;
+}
+
 export async function high1Clip(channel, signal) {
   if (!/^(?:[1-9]|1[0-8])$/.test(channel)) throw Error('Invalid channel');
   const read = async file => {
@@ -33,12 +80,18 @@ export async function high1Clip(channel, signal) {
   ]);
   const [list] = playlistFiles(master, /^chunklist_w\d+\.m3u8$/);
   const segments = latestSegments(await (await read(list)).text());
-  const packets = await Promise.all(segments.map(async file => {
-    const data = new Uint8Array(await (await read(file)).arrayBuffer());
-    if (data[0] !== 0x47 || data.length%188 || data.length>12*1024*1024) throw Error('Invalid TS');
-    return data;
-  }));
   if (signal.aborted) throw Error('Cancelled');
+  const downloads=new AbortController();
+  const cancel=()=>downloads.abort();
+  signal.addEventListener('abort',cancel,{once:true});
+  let packets;
+  try {
+    packets = await availablePackets(segments.map(file=>
+      cameraSegment('/api/webcam-media/high1/'+channel+'/'+file,downloads.signal)),signal);
+  } finally {
+    signal.removeEventListener('abort',cancel);
+    cancel();
+  }
   const muxer = new globalThis.muxjs.Transmuxer();
   const output = [];
   muxer.on('data', part => {

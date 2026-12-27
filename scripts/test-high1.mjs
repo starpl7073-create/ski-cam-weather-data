@@ -66,3 +66,20 @@ test('mobile probes, cross-packet, suffix and invalid byte ranges',async()=>{
     if(lo===0)assert.equal(calls,1);
   }
 });
+test('Each aligned mobile block takes only one upstream socket, including the clipped tail',async()=>{
+ const packet=188, limit=6144*packet, size=limit+20*packet;
+ const data=Buffer.alloc(size);
+ for(let i=0;i<size;i++) data[i]=i%packet?i%251:71;
+ for(const a of [0,limit]){
+   let calls=0;
+   const end=Math.min(a+limit,size);
+   const open=addr=>{
+     calls++;
+     return upstream(data.subarray(a,end),a+'-'+(end-1)+'/'+size)(addr);
+   };
+   const res=await high1Live('3','media_w1_2.ts',open,'bytes='+a+'-'+(a+limit-1));
+   assert.equal(calls,1);
+   assert.equal(res.status,206);
+   assert.deepEqual(Buffer.from(await res.arrayBuffer()),data.subarray(a,end));
+ }
+});

@@ -246,7 +246,7 @@ async function play(retry=false, clip=preferClip) {
     if (request!==sequence) return;
     if (!high1 || retry || viewing || waitingForTap) return stop(unavailable);
     stop('');
-    play(true, !clip);
+    play(true, !clip || preferClip);
   }
   if (high1) video.onerror = failed;
   if (retry) status.textContent = english ? 'Reconnecting…' : '다시 연결 중…';

@@ -4,6 +4,20 @@ export async function high1Live(channel,file,open,range=null) {
   if (!/^(?:[1-9]|1[0-8])$/.test(channel) ||
       !/^(?:playlist\.m3u8|chunklist_w\d+\.m3u8|media_w\d+_\d+\.ts)$/.test(file)) throw Error('Invalid camera');
   if(!file.endsWith('.ts'))return readFeed(channel,file,open);
+  // Pass a bounded, packet-aligned mobile request through one socket.
+  // The origin range and byte count are verified again by readFeed.
+  const aligned=range?.match(/^bytes=(\d+)-(\d+)$/i);
+  if(aligned){
+    const a=Number(aligned[1]),b=Number(aligned[2]);
+    if(a%188===0&&(b+1)%188===0&&a<=b&&b<12*1024*1024&&b-a<188*6144){
+      const {data,total}=await readFeed(channel,file,open,a,b);
+      const end=Math.min(b,total-1);
+      return new Response(data.subarray(0,end-a+1),{status:206,headers:{
+        'Content-Type':'video/mp2t','Accept-Ranges':'bytes','Cache-Control':'no-store',
+        'Content-Range':'bytes '+a+'-'+end+'/'+total
+      }});
+    }
+  }
   // HD segments are ~4 MB. A single long transfer can exceed the live window.
   // Read a small aligned prefix and then four bounded ranges, checking every offset.
   const first=await readFeed(channel,file,open,0,188*512-1);
@@ -28,7 +42,11 @@ export async function high1Live(channel,file,open,range=null) {
   const parts=await Promise.all(pending);
   if(parts.some(x=>x.total!==total))throw Error('Segment changed');
   const bytes=[first.data.subarray(lo,hi+1)];
-  if(parts.length)bytes.push(new Blob(parts.map(x=>x.data)).slice(Math.max(0,lo-start),hi+1-start));
+  let cursor=start;
+  for(const {data} of parts){
+    bytes.push(data.subarray(Math.max(0,lo-cursor),hi+1-cursor));
+    cursor+=data.length;
+  }
   const body=new Blob(bytes);
   if(body.size!==hi-lo+1)throw Error('Truncated range');
   return new Response(body,{status:headers['Content-Range']?206:200,headers});
