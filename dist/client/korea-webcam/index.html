@@ -100,6 +100,7 @@ let player, timer, active = false, viewing = false, sequence = 0;
 const duration = 15;
 const high1 = id==='high1';
 let waitingForTap = false;
+let clipRequest;
 if (high1) {
   video.muted = true;
   video.playsInline = true;
@@ -109,7 +110,9 @@ function stop(message) {
   sequence++;
   active = false;
   if (high1) {
-    video.onerror = null;
+    video.onerror = video.onended = null;
+    clipRequest?.abort();
+    clipRequest = null;
     waitingForTap = false;
     replay.textContent = english ? 'Watch again' : '다시 보기';
   }
@@ -188,6 +191,9 @@ async function sourceUrl() {
 }
 // Some Chromium builds report native HLS but stall on the High1 MPEG-TS feed.
 const preferHlsJs=id==='high1' && window.MediaSource?.isTypeSupported('video/mp4; codecs="avc1.640028"');
+// iPhone usually has native HLS or ManagedMediaSource, but no MediaSource.
+// Use a recent MP4 clip there, and keep a separate playback path on failure.
+const preferClip = high1 && (!preferHlsJs || params.get('mode')==='clip') && !!video.canPlayType('video/mp4');
 function startHigh1(request) {
   if (request!==sequence || !active || viewing) return;
   video.play().catch(error => {
@@ -199,7 +205,7 @@ function startHigh1(request) {
     replay.hidden = false;
   });
 }
-async function play(retry=false) {
+async function play(retry=false, clip=preferClip) {
   if (!camera || active) return;
   active = true;
   const request = ++sequence;
@@ -240,12 +246,35 @@ async function play(retry=false) {
     if (request!==sequence) return;
     if (!high1 || retry || viewing || waitingForTap) return stop(unavailable);
     stop('');
-    play(true);
+    play(true, !clip);
   }
   if (high1) video.onerror = failed;
   if (retry) status.textContent = english ? 'Reconnecting…' : '다시 연결 중…';
-  timer = setTimeout(failed, high1 && !retry ? 15000 : 25000);
+  timer = setTimeout(failed, high1 && !retry && !clip ? 12000 : 25000);
   try {
+    if (high1 && clip) {
+      status.textContent = english ? 'Loading latest video…' : '최신 영상 불러오는 중…';
+      clipRequest = new AbortController();
+      const {signal} = clipRequest;
+      const {high1Clip} = await import('./high1-clip.mjs');
+      const blob = await high1Clip(camera[0], signal);
+      if (request!==sequence) return;
+      // Some WebKit builds fail range probes of blob: videos intermittently.
+      const clipUrl = await new Promise((resolve,reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reader.onabort = () => reject(Error('Clip read failed'));
+        signal.addEventListener('abort',()=>reader.abort(),{once:true});
+        reader.readAsDataURL(blob);
+      });
+      if (request!==sequence) return;
+      video.onended = () => {
+        if (request===sequence) stop(english ? 'Viewing ended.' : '재생이 끝났어요.');
+      };
+      video.src = clipUrl;
+      startHigh1(request);
+      return;
+    }
     const url = await sourceUrl();
     if (request!==sequence) return;
     if (!url) throw Error();
@@ -290,7 +319,7 @@ replay.onclick = () => {
     timer = setTimeout(video.onerror, 25000);
     return startHigh1(sequence);
   }
-  if (!embedded && kind!=='image' && !video.canPlayType('application/vnd.apple.mpegurl') && !window.Hls) location.reload();
+  if (!high1 && !embedded && kind!=='image' && !video.canPlayType('application/vnd.apple.mpegurl') && !window.Hls) location.reload();
   else play();
 };
 addEventListener('pagehide', () => { if (active) stop(''); });
@@ -303,12 +332,21 @@ if (resort?.type === 'external') {
 } else if (camera) {
   document.title = document.getElementById('title').textContent =
     resort[lang]+' · '+camera[english?2:1];
-  if (embedded || kind==='image' || (!preferHlsJs && video.canPlayType('application/vnd.apple.mpegurl'))) play();
+  if (preferClip || embedded || kind==='image' || (!preferHlsJs && video.canPlayType('application/vnd.apple.mpegurl'))) play();
   else {
     const script = document.createElement('script');
     script.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js';
-    script.onload = () => play();
-    script.onerror = () => video.canPlayType('application/vnd.apple.mpegurl') ? play() : stop(unavailable);
+    if (high1) {
+      const loadTimeout = setTimeout(() => {
+        script.onload = script.onerror = null;
+        play(false,true);
+      }, 4000);
+      script.onload = () => { clearTimeout(loadTimeout); play(false,!window.Hls?.isSupported()); };
+      script.onerror = () => { clearTimeout(loadTimeout); play(false,true); };
+    } else {
+      script.onload = () => play();
+      script.onerror = () => video.canPlayType('application/vnd.apple.mpegurl') ? play() : stop(unavailable);
+    }
     document.head.append(script);
   }
 } else {

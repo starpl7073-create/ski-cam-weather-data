@@ -4051,7 +4051,7 @@ if(r.country==='kr' && id!=='yongpyong' && Object.hasOwn(domesticCameras,id)){
   viewerFrame.hidden=viewerStill.hidden=true;
   const external = resort.type === 'external';
   const entries = resort.cameras.map(([channel,ko,en,link]) => [ko,en,external ? (link || resort.official) :
-    '/korea-webcam/#resort='+id+'&cam='+channel+'&lang='+lang+'&from=list']);
+    '/korea-webcam/'+(id==='high1'?'?v=h1mp4':'')+'#resort='+id+'&cam='+channel+'&lang='+lang+'&from=list']);
   if (entries.length === 1 && !resort.statusOnly) {
     const url = entries[0][2];
     if (fromHash) location.replace(url);
