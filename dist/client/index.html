@@ -107,6 +107,7 @@ html:lang(en) .elev-grid-date[aria-current="date"] b{font-size:11px;letter-spaci
 .elev-bar.snow{background:#ef6f86}.elev-bar.rain{background:#5aa7d6}.elev-bar.rain.sleet{background:#a99be8}
 .elev-val{font-size:11px;font-weight:800;line-height:1.25;white-space:nowrap}
 .elev-val.snow{font-size:13px}
+.elev-cell .muju-amount{font-size:12px;text-align:center;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
 .elev-val-icon{font-size:.75em;margin-right:1px}
 .elev-val.snow{color:#ff9eb0}.elev-val.rain{color:#8cd5ff;font-weight:700}.elev-val.rain.sleet{color:#c7bcff}.elev-sleet-note{color:#c7bcff}
 .elev-val.zero{color:#a6bece;font-weight:500}
@@ -6427,7 +6428,7 @@ function elevSnowEyeNote(item){
 // scores/season.json (2026-12-26 12Z), using hours ending 01–24 KST.
 // Dec 25: 21:00 report, remaining three model hours zero. Dec 26: 2 mm × 15.
 const mujuSummitSnow={
-  '2026-12-25':{amount:32,model:18,until:21},
+  '2026-12-25':{amount:32,model:18},
   '2026-12-26':{amount:30,model:1,approx:true}
 };
 function mujuSnowReported(id,date){
@@ -6435,9 +6436,6 @@ function mujuSnowReported(id,date){
 }
 function mujuSnowLabel(record){
   return (record.approx?'≈':'')+record.amount/10+'cm';
-}
-function mujuSnowTime(record){
-  return record.until?(snowEyeLanguage.isEnglish()?'21:00':'21시 기준'):'';
 }
 function elevGridRender(){
   const box=document.getElementById('elevGrid'),id=elevGridState.id;if(!box||!id)return;
@@ -6472,7 +6470,7 @@ function elevGridRender(){
       const reported=l.key==='top'&&mujuSnowReported(id,date);
       if(reported){
         inner='<div class="elev-bars" aria-hidden="true"><span class="elev-bar snow" style="height:'+Math.max(3,Math.round(reported.amount/10/maxSnow*30))+'px"></span></div>'+
-          '<span class="elev-val snow">❄ '+mujuSnowLabel(reported)+'</span><span class="elev-val">'+mujuSnowTime(reported)+'</span>';
+          '<span class="elev-val snow muju-amount">'+mujuSnowLabel(reported)+'</span>';
       }
       else if(!d)inner='<div class="elev-bars"></div><span class="elev-val missing"'+(date>m.lastData?' title="받은 예보가 이 날짜까지 닿지 않아요">예보 없음':'>자료 없음')+'</span>';
       else{
@@ -6481,7 +6479,7 @@ function elevGridRender(){
           '<span class="elev-val snow'+(d.snow<0.5?' zero':'')+'"><span class="elev-val-icon" aria-hidden="true">❄</span>'+elevFmt(d.snow,'cm')+(d.partial?'<span class="elev-partial" title="일부 시간 자료만 있음">*</span>':'')+'</span>'+
           (d.rain>=0.5?(d.sleet*2>=d.rain?'<span class="elev-val rain sleet" title="진눈깨비 (비·눈 섞임)"><span class="elev-val-icon" aria-hidden="true">☂❄</span>'+elevFmt(d.rain,'mm')+'</span>':'<span class="elev-val rain"><span class="elev-val-icon" aria-hidden="true">☂</span>'+elevFmt(d.rain,'mm')+'</span>'):'');
       }
-      return '<button type="button" class="elev-cell tier-'+elevTier(date).key+(sel?' selected':'')+'" data-level="'+l.key+'" data-date="'+date+'" aria-label="'+l.label+' '+f.date+(reported?' '+mujuSnowLabel(reported)+' '+mujuSnowTime(reported):'')+' 오전·오후·야간 보기">'+inner+'</button>';
+      return '<button type="button" class="elev-cell tier-'+elevTier(date).key+(sel?' selected':'')+'" data-level="'+l.key+'" data-date="'+date+'" aria-label="'+l.label+' '+f.date+(reported?' '+mujuSnowLabel(reported):'')+' 오전·오후·야간 보기">'+inner+'</button>';
     }).join('')).join('');
   const srcButtons=backup?'':'<div class="elev-grid-src" role="group" aria-label="적설 계산 기준"><button type="button" data-src="self" aria-pressed="'+useSelf+'">SNOW EYE 계산</button><button type="button" data-src="om" aria-pressed="'+(!useSelf)+'">Open-Meteo 원값</button></div>';
   const oldScroll=box.querySelector('.elev-grid-scroll'),keepScroll=oldScroll?oldScroll.scrollLeft:null;
@@ -6517,7 +6515,7 @@ function elevGridDetail(m,item,useSelf){
   box.hidden=false;
   const tier=elevTier(sel.date);
   const report=l.key==='top'&&mujuSnowReported(id,sel.date);
-  box.innerHTML=(report?'<p class="elev-detail-note">'+'❄️ '+mujuSnowLabel(report)+' '+mujuSnowTime(report)+(snowEyeLanguage.isEnglish()?' · Forecast below':' · 아래 표는 당시 예보예요.')+'</p>':'')+'<h4>'+l.label+' '+l.m.toLocaleString('en-US')+'m × '+f.date+' '+f.day+' <span class="elev-tier-badge tier-'+tier.key+'">신뢰도 '+tier.label+'</span></h4>'+
+  box.innerHTML=(report?'<p class="elev-detail-note">'+'❄️ '+mujuSnowLabel(report)+(snowEyeLanguage.isEnglish()?' · Forecast below':' · 아래 표는 당시 예보예요.')+'</p>':'')+'<h4>'+l.label+' '+l.m.toLocaleString('en-US')+'m × '+f.date+' '+f.day+' <span class="elev-tier-badge tier-'+tier.key+'">신뢰도 '+tier.label+'</span></h4>'+
     '<p class="elev-detail-note elev-tier-note">'+tier.note+' (2025-26 시즌 기상청 관측 7곳으로 채점)</p>'+
     '<div class="elev-detail-wrap"><table><thead><tr><th>시간대</th><th>눈</th><th>비</th><th>기온</th><th>어는 고도</th><th>최대풍속</th>'+otherHead+'</tr></thead><tbody>'+rows+'</tbody></table></div>'+
     '<p class="elev-detail-note">예상 신설량 = 그 시간대에 새로 내릴 눈 (쌓인 적설 깊이 아님). SNOW EYE 계산은 습구온도와 어는 고도로 눈·비를 나누고 기온별 눈/물 비율(1:10~1:15)을 적용한 값이에요. 2025-26 시즌 기상청 관측소 7곳(해발 176~1,253m)의 실제 강설량으로 채점했어요: 실제 대비 78~87%, Open-Meteo 원값은 35~41%. 1,300m 이상 상단과 8일 이후 예보는 아직 실측 검증 전이에요. 어는 고도는 그 시간대 최저값이에요.</p>';
