@@ -1,3 +1,4 @@
+import { jpSensor } from './jp-sensors.mjs';
 import { krCloud } from './kr-cloud.mjs';
 import { resortNow } from './resort-now.mjs';
 import { hirafuNow } from './hirafu-now.mjs';
@@ -77,6 +78,7 @@ export function createSnowAlertWorker(resorts, coordinates, targets = {}, archiv
   return {
     async fetch(request, env) {
       const path = new URL(request.url).pathname;
+      if (path === '/api/weather/jp-sensor') return jpSensor(request,catalog);
       if (path.startsWith('/api/webcam-media/')) return webcamMedia(request);
       if (path === '/api/catalog/archive') {
         const page = Number(new URL(request.url).searchParams.get('page')||0);

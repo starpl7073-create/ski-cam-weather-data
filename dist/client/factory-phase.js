@@ -56,6 +56,14 @@
   if (typeof krSnowHour !== 'undefined') krSnowHour = id => snowWater(id) >= 1000;
   // Trace amounts may accompany the sky label as a forecast, never a live detection.
   if (typeof krHourlySnowForecast !== 'undefined') krHourlySnowForecast = id => snowWater(id) > 0;
+  window.jpSnowPhase = id => {
+    const now=Date.now(), updated=Date.parse(data?.updated), h=hourOf(id);
+    if(!h||!(now>=updated&&now-updated<=12*3600000&&now>=loadedAt))return null;
+    const r=data.resorts[id], i=Math.floor((now-Date.parse(data.start+':00+09:00'))/3600000)+1;
+    const persistent=[i-1,i,i+1].every(k=>Number.isFinite(r.p?.[k])&&r.p[k]>=3&&r.p[k]<=100&&
+      r.s?.[k]===100&&Number.isFinite(r.t[k])&&r.t[k]<=-20);
+    return {...h,updated,persistent};
+  };
   window.drawWeather = function (id, ...rest) {
     const w = typeof weatherCache !== 'undefined' ? weatherCache.get(id)?.data : null;
     load();

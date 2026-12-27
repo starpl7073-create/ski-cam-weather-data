@@ -5569,6 +5569,7 @@ function drawWeather(id){
   let shown=u&&shown0&&Number.isFinite(shown0.temperature_2m)?{...shown0,temperature_2m:u.t,_weather_source:shown0._weather_source||(u.a?u.a.label+' 기준 보정 · 하단 '+(elevGridConfig(id)?.levels.find(l=>l.key==='base')?.m)+'m':undefined)}:shown0;
   const reported=activeReport(id)!==null;
   if(!reported)shown=jpObsSnow(id,krObsSky(id,shown));
+  if(!reported&&window.jpFlurries)shown=window.jpFlurries(id,item,shown);
   // 2026-12-20 19:39 user: do not show the depth-based "눈 예보" outlook text on cards (kept in code for verification).
   const outlook='';
   // 2026-12-20 20:35 user: no "눈 예보" wording on cards. Forecast-only snow still stays out of the live snow count (krForecastOnly).
@@ -5586,6 +5587,7 @@ function drawWeather(id){
     if(summaryIcon){
       const weather=item?.error&&!reported?null:shown;
       summaryIcon.innerHTML=weather?.krFallback?'🌡️':Number.isFinite(weather?.weather_code)?weatherIcon(weather.weather_code,weather.is_day):'';
+      summaryIcon.dataset.jpHint=weather?.jpHint||'';
       summaryIcon.title=weather?.krInfo?(weather.krLabel+' · '+weather.krInfo): (weather&&Number.isFinite(weather.weather_code)?weatherLabel(weather.weather_code):'');
     }
     const name=el.closest('.card')?.querySelector('.resort-summary-name');
@@ -5593,7 +5595,7 @@ function drawWeather(id){
       let detail=name.querySelector('.zone-report');
       if(shown?.krBase||outlook){
         if(!detail){detail=document.createElement('small');detail.className='zone-report';name.append(detail)}
-        detail.textContent=outlook?'❄️ '+outlook:shown.krForecastOnly?shown.krLabel:shown.krLabel+' · '+shown.krBase;
+        detail.textContent=outlook?'❄️ '+outlook:shown.jpHint?shown.jpHint:shown.krForecastOnly?shown.krLabel:shown.krLabel+' · '+shown.krBase;
       }else detail?.remove();
     }
     delete el.dataset.weatherScene;
@@ -7693,5 +7695,5 @@ if(snowAlertResort){
   jumpToRankedResort(snowAlertResort.id);
 }
 
-</script><script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js" defer></script><script src="/factory-phase.js?v=8"></script>
-<script src="/valley-compare.js?v=7" defer></script></body></html>
+</script><script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js" defer></script><script src="/jp-flurries.js?v=1"></script><script src="/factory-phase.js?v=9"></script>
+<script src="/valley-compare.js?v=8" defer></script></body></html>

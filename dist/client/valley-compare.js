@@ -39,6 +39,7 @@ small{color:#b8d2e7;font-size:11px}
 .grid.row{height:60px;padding-block:0}
 .grid.row b{display:flex;flex-direction:column;justify-content:center;line-height:1.35}
 .grid.row b small{height:14px;line-height:14px}
+.grid.row b small:empty:not(:last-child){display:none}
 .grid.row>span{display:grid;grid-template-columns:19px 3.4ch;gap:2px;justify-content:center;align-items:center;text-align:right}
 .grid.row>span>em{display:grid;place-items:center;width:19px;font-style:normal}
 .grid.row>span svg{width:18px;height:18px}
@@ -75,7 +76,7 @@ function read(item){
  const cache=homeSnowCache.get(id);
  const offset=homeSnowDayOffset(cache);
  const next=Number.isInteger(offset)&&offset>=0&&homeSnowTotal(id,2)!=null?valid(cache.values[offset+1]):null;
- return {...item,temp,stamp:fresh&&o.snowfall_review?o.reported_at.slice(11,16)+L(' 검토',' *'):fresh?o.reported_at.slice(11,16):'',icon:icon?.innerHTML||'',today:fresh?valid(o.snowfall_today_cm):null,
+ return {...item,temp,hint:icon?.dataset.jpHint||'',stamp:fresh&&o.snowfall_review?o.reported_at.slice(11,16)+L(' 검토',' *'):fresh?o.reported_at.slice(11,16):'',icon:icon?.innerHTML||'',today:fresh?valid(o.snowfall_today_cm):null,
  next,depth:fresh?valid(o.snow_depth_cm):null,cam:!!webcamLink(item.r)};
 }
 function paint(){
@@ -97,7 +98,7 @@ function paint(){
  '<button data-id="'+x.id+'">'+x.name+' ↗</button>':
  '<button data-site="'+x.id+'" '+(websiteLink(x.r)?'':'disabled')+'>'+x.name+' · '+(websiteLink(x.r)?L('공홈','Site'):'—')+'</button>').join('')+'</div>':
  '<div class="grid head">'+head.map(h=>'<div>'+h+'</div>').join('')+'</div>'+
- rows.map(x=>'<button class="grid row" data-id="'+x.id+'"><b>'+x.name+'<small style="font-weight:400;font-size:10px">'+x.stamp+'</small></b><span><em>'+x.icon+'</em><strong>'+x.temp+'</strong></span><i>'+v(x.today)+'</i><div>'+v(x.next)+'</div><div>'+v(x.depth)+'</div></button>').join('');
+ rows.map(x=>'<button class="grid row" data-id="'+x.id+'"><b>'+x.name+'<small style="font-weight:400;font-size:10px">'+x.stamp+'</small>'+(x.hint?'<small style="color:#73dbff;font-size:10px;white-space:normal">'+x.hint+'</small>':'')+'</b><span><em>'+x.icon+'</em><strong>'+x.temp+'</strong></span><i>'+v(x.today)+'</i><div>'+v(x.next)+'</div><div>'+v(x.depth)+'</div></button>').join('');
 }
 function refresh(){
  $('sort').hidden=cam;
