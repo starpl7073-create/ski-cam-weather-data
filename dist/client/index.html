@@ -3013,6 +3013,13 @@ function slopeSignal(id,item,w,now){
   return {...w,weather_code:71,krLabel:trace?(en?'Flurries possible':'눈발'):(en?'Snow':'눈'),krInfo:label+(en?' · Auto ':' · 자동 판정 ')+hm+' KST',
     krBase:trace?label:'',krNote:'',krPartial:false,krForecastOnly:trace,krFallback:false};
 }
+function slopeCanUpdateSky(v,official,now){
+  if(!official||!validCardTime(official.at,official.minutes,now))return true;
+  if(!v||![0,1,2,3].includes(official.code))return false;
+  const times=[v.at,v.radar];
+  if(v.basis!=='aws')for(const cam of Object.values(v.cams||{}))times.push(cam?.[0]);
+  return times.every(t=>Number.isFinite(t)&&t*1000>official.at);
+}
 async function loadSlopeFeed(){
   try{
     const url='https://raw.githubusercontent.com/starpl7073-create/ski-cam-weather-data/kr-live/now.json';
@@ -3027,7 +3034,8 @@ function krCurrent(id,item){
   const w=baseCurrent(id,item),now=Date.now();
   if(w&&activeReport(id)===null&&krSlopeFeed&&krSnowDetectors[id]){
     const officialNow=resortNowData.get(id),reviewNow=reviewedSky.get(id);
-    if(![officialNow,reviewNow].some(x=>x&&validCardTime(x.at,x.minutes,now))){
+    if(!(reviewNow&&validCardTime(reviewNow.at,reviewNow.minutes,now))&&
+       slopeCanUpdateSky(krSlopeFeed.sites?.[id],officialNow,now)){
       const corrected=slopeSignal(id,item,w,now);
       if(corrected)return corrected;
     }

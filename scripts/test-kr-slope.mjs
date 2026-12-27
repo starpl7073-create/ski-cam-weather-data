@@ -35,3 +35,11 @@ test('weak radar edge with two cameras is advisory only',()=>{
  assert.equal(check({basis:'trace',pixels:0}),null);
  assert.equal(check({basis:'trace',pixels:1,cams:{0:[920,'one',1],1:[940,'two',1]}}),null);
 });
+test('only supersede an older sky-only report when every new input is later',()=>{
+ const allow=new Function('v','official',`const validCardTime=()=>true;${view}return slopeCanUpdateSky(v,official,1100000)`);
+ const v={basis:'cam',at:900,radar:700,cams:{0:[910],1:[920]}};
+ assert.ok(allow(v,{code:3,at:600000}));
+ for(const code of [61,68,71,95])assert.ok(!allow(v,{code,at:600000}));
+ for(const at of [700000,850000,950000])assert.ok(!allow(v,{code:3,at}));
+ assert.ok(!allow({...v,cams:{0:[520]}},{code:3,at:600000}));
+});
