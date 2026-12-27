@@ -1,205 +1,205 @@
 {
- "updated": "2026-12-27T14:51:16.250Z",
- "observedDays": 23,
+ "updated": "2026-12-27T15:23:24.644Z",
+ "observedDays": 24,
  "from": "2026-12-03",
- "to": "2026-12-26",
+ "to": "2026-12-27",
  "note": "Lead 1 = forecast for the next Japan day. Snowfall is AMeDAS 24 h snowfall (from snow-depth increase), so it reads low in settling snow. ratioObsToForecast > 1: forecast too low.",
  "byLead": {
   "1": {
-   "n": 2132,
-   "maeCm": 1.3,
-   "totalForecastCm": 3769,
-   "totalObservedCm": 4092,
-   "ratioObsToForecast": 1.09,
+   "n": 2239,
+   "maeCm": 1.4,
+   "totalForecastCm": 4131,
+   "totalObservedCm": 4652,
+   "ratioObsToForecast": 1.13,
    "ge5cm": {
-    "observed": 273,
-    "hit": 163,
-    "miss": 110,
-    "falseAlarm": 59,
-    "hitRate": 60
+    "observed": 308,
+    "hit": 180,
+    "miss": 128,
+    "falseAlarm": 63,
+    "hitRate": 58
    },
    "ge10cm": {
-    "observed": 141,
-    "hit": 71,
-    "miss": 70,
-    "falseAlarm": 39,
-    "hitRate": 50
+    "observed": 159,
+    "hit": 77,
+    "miss": 82,
+    "falseAlarm": 43,
+    "hitRate": 48
    },
    "ge20cm": {
-    "observed": 47,
-    "hit": 22,
-    "miss": 25,
+    "observed": 55,
+    "hit": 23,
+    "miss": 32,
     "falseAlarm": 9,
-    "hitRate": 47
+    "hitRate": 42
    }
   },
   "2": {
-   "n": 2023,
-   "maeCm": 1.4,
-   "totalForecastCm": 3792,
-   "totalObservedCm": 4082,
-   "ratioObsToForecast": 1.08,
+   "n": 2128,
+   "maeCm": 1.6,
+   "totalForecastCm": 4255,
+   "totalObservedCm": 4641,
+   "ratioObsToForecast": 1.09,
    "ge5cm": {
-    "observed": 273,
-    "hit": 162,
-    "miss": 111,
-    "falseAlarm": 66,
-    "hitRate": 59
+    "observed": 308,
+    "hit": 188,
+    "miss": 120,
+    "falseAlarm": 77,
+    "hitRate": 61
    },
    "ge10cm": {
-    "observed": 141,
-    "hit": 68,
-    "miss": 73,
-    "falseAlarm": 35,
+    "observed": 159,
+    "hit": 76,
+    "miss": 83,
+    "falseAlarm": 38,
     "hitRate": 48
    },
    "ge20cm": {
-    "observed": 47,
-    "hit": 21,
-    "miss": 26,
+    "observed": 55,
+    "hit": 22,
+    "miss": 33,
     "falseAlarm": 13,
-    "hitRate": 45
-   }
-  },
-  "3": {
-   "n": 2022,
-   "maeCm": 1.5,
-   "totalForecastCm": 3849,
-   "totalObservedCm": 4082,
-   "ratioObsToForecast": 1.06,
-   "ge5cm": {
-    "observed": 273,
-    "hit": 143,
-    "miss": 130,
-    "falseAlarm": 58,
-    "hitRate": 52
-   },
-   "ge10cm": {
-    "observed": 141,
-    "hit": 66,
-    "miss": 75,
-    "falseAlarm": 39,
-    "hitRate": 47
-   },
-   "ge20cm": {
-    "observed": 47,
-    "hit": 27,
-    "miss": 20,
-    "falseAlarm": 17,
-    "hitRate": 57
-   }
-  },
-  "4-5": {
-   "n": 1916,
-   "maeCm": 1.6,
-   "totalForecastCm": 3607,
-   "totalObservedCm": 3936,
-   "ratioObsToForecast": 1.09,
-   "ge5cm": {
-    "observed": 258,
-    "hit": 137,
-    "miss": 121,
-    "falseAlarm": 64,
-    "hitRate": 53
-   },
-   "ge10cm": {
-    "observed": 139,
-    "hit": 66,
-    "miss": 73,
-    "falseAlarm": 37,
-    "hitRate": 47
-   },
-   "ge20cm": {
-    "observed": 47,
-    "hit": 19,
-    "miss": 28,
-    "falseAlarm": 20,
     "hitRate": 40
    }
   },
-  "6-7": {
-   "n": 1704,
-   "maeCm": 1.9,
-   "totalForecastCm": 3026,
-   "totalObservedCm": 3764,
-   "ratioObsToForecast": 1.24,
+  "3": {
+   "n": 2127,
+   "maeCm": 1.6,
+   "totalForecastCm": 4270,
+   "totalObservedCm": 4641,
+   "ratioObsToForecast": 1.09,
    "ge5cm": {
-    "observed": 242,
-    "hit": 115,
-    "miss": 127,
-    "falseAlarm": 58,
-    "hitRate": 48
+    "observed": 308,
+    "hit": 164,
+    "miss": 144,
+    "falseAlarm": 70,
+    "hitRate": 53
    },
    "ge10cm": {
-    "observed": 134,
-    "hit": 56,
-    "miss": 78,
-    "falseAlarm": 29,
-    "hitRate": 42
+    "observed": 159,
+    "hit": 72,
+    "miss": 87,
+    "falseAlarm": 41,
+    "hitRate": 45
    },
    "ge20cm": {
-    "observed": 47,
+    "observed": 55,
+    "hit": 27,
+    "miss": 28,
+    "falseAlarm": 17,
+    "hitRate": 49
+   }
+  },
+  "4-5": {
+   "n": 2021,
+   "maeCm": 1.8,
+   "totalForecastCm": 3998,
+   "totalObservedCm": 4495,
+   "ratioObsToForecast": 1.12,
+   "ge5cm": {
+    "observed": 293,
+    "hit": 155,
+    "miss": 138,
+    "falseAlarm": 75,
+    "hitRate": 53
+   },
+   "ge10cm": {
+    "observed": 157,
+    "hit": 71,
+    "miss": 86,
+    "falseAlarm": 43,
+    "hitRate": 45
+   },
+   "ge20cm": {
+    "observed": 55,
+    "hit": 19,
+    "miss": 36,
+    "falseAlarm": 20,
+    "hitRate": 35
+   }
+  },
+  "6-7": {
+   "n": 1809,
+   "maeCm": 2.1,
+   "totalForecastCm": 3530,
+   "totalObservedCm": 4323,
+   "ratioObsToForecast": 1.22,
+   "ge5cm": {
+    "observed": 277,
+    "hit": 140,
+    "miss": 137,
+    "falseAlarm": 73,
+    "hitRate": 51
+   },
+   "ge10cm": {
+    "observed": 152,
+    "hit": 62,
+    "miss": 90,
+    "falseAlarm": 34,
+    "hitRate": 41
+   },
+   "ge20cm": {
+    "observed": 55,
     "hit": 13,
-    "miss": 34,
-    "falseAlarm": 19,
-    "hitRate": 28
+    "miss": 42,
+    "falseAlarm": 20,
+    "hitRate": 24
    }
   },
   "8+": {
-   "n": 1066,
-   "maeCm": 2.8,
-   "totalForecastCm": 2164,
-   "totalObservedCm": 3233,
-   "ratioObsToForecast": 1.49,
+   "n": 1171,
+   "maeCm": 3.3,
+   "totalForecastCm": 3299,
+   "totalObservedCm": 3792,
+   "ratioObsToForecast": 1.15,
    "ge5cm": {
-    "observed": 200,
-    "hit": 68,
-    "miss": 132,
-    "falseAlarm": 40,
-    "hitRate": 34
+    "observed": 235,
+    "hit": 101,
+    "miss": 134,
+    "falseAlarm": 77,
+    "hitRate": 43
    },
    "ge10cm": {
-    "observed": 120,
-    "hit": 34,
-    "miss": 86,
-    "falseAlarm": 33,
-    "hitRate": 28
+    "observed": 138,
+    "hit": 50,
+    "miss": 88,
+    "falseAlarm": 58,
+    "hitRate": 36
    },
    "ge20cm": {
-    "observed": 44,
-    "hit": 7,
-    "miss": 37,
-    "falseAlarm": 14,
-    "hitRate": 16
+    "observed": 52,
+    "hit": 11,
+    "miss": 41,
+    "falseAlarm": 26,
+    "hitRate": 21
    }
   }
  },
  "snowyDaysLead1to3": {
-  "n": 1002,
-  "maeCm": 6.7,
-  "totalForecastCm": 9226,
-  "totalObservedCm": 10922,
-  "ratioObsToForecast": 1.18,
+  "n": 1134,
+  "maeCm": 6.9,
+  "totalForecastCm": 10164,
+  "totalObservedCm": 12490,
+  "ratioObsToForecast": 1.23,
   "ge5cm": {
-   "observed": 819,
-   "hit": 468,
-   "miss": 351,
-   "falseAlarm": 183,
-   "hitRate": 57
+   "observed": 924,
+   "hit": 532,
+   "miss": 392,
+   "falseAlarm": 210,
+   "hitRate": 58
   },
   "ge10cm": {
-   "observed": 423,
-   "hit": 205,
-   "miss": 218,
-   "falseAlarm": 113,
-   "hitRate": 48
+   "observed": 477,
+   "hit": 225,
+   "miss": 252,
+   "falseAlarm": 122,
+   "hitRate": 47
   },
   "ge20cm": {
-   "observed": 141,
-   "hit": 70,
-   "miss": 71,
+   "observed": 165,
+   "hit": 72,
+   "miss": 93,
    "falseAlarm": 39,
-   "hitRate": 50
+   "hitRate": 44
   }
  },
  "snowiestStations": [
@@ -207,29 +207,60 @@
    "station": "15041",
    "name": "Shumarinai",
    "resort": "hk_shibetsu_city_hinata_ski_area",
-   "n": 36,
-   "maeCm": 8.5,
-   "totalForecastCm": 146,
-   "totalObservedCm": 411,
-   "ratioObsToForecast": 2.81,
+   "n": 39,
+   "maeCm": 9.1,
+   "totalForecastCm": 178,
+   "totalObservedCm": 492,
+   "ratioObsToForecast": 2.77,
    "ge5cm": {
-    "observed": 36,
-    "hit": 9,
+    "observed": 39,
+    "hit": 12,
     "miss": 27,
     "falseAlarm": 0,
-    "hitRate": 25
+    "hitRate": 31
+   },
+   "ge10cm": {
+    "observed": 18,
+    "hit": 3,
+    "miss": 15,
+    "falseAlarm": 3,
+    "hitRate": 17
+   },
+   "ge20cm": {
+    "observed": 6,
+    "hit": 0,
+    "miss": 6,
+    "falseAlarm": 0,
+    "hitRate": 0
+   }
+  },
+  {
+   "station": "16217",
+   "name": "Kutchan",
+   "resort": "hanazono",
+   "n": 36,
+   "maeCm": 5.9,
+   "totalForecastCm": 205,
+   "totalObservedCm": 378,
+   "ratioObsToForecast": 1.84,
+   "ge5cm": {
+    "observed": 33,
+    "hit": 14,
+    "miss": 19,
+    "falseAlarm": 3,
+    "hitRate": 42
    },
    "ge10cm": {
     "observed": 15,
-    "hit": 0,
-    "miss": 15,
-    "falseAlarm": 3,
-    "hitRate": 0
+    "hit": 3,
+    "miss": 12,
+    "falseAlarm": 0,
+    "hitRate": 20
    },
    "ge20cm": {
-    "observed": 3,
+    "observed": 6,
     "hit": 0,
-    "miss": 3,
+    "miss": 6,
     "falseAlarm": 0,
     "hitRate": 0
    }
@@ -266,34 +297,34 @@
    }
   },
   {
-   "station": "16217",
-   "name": "Kutchan",
-   "resort": "hanazono",
+   "station": "16091",
+   "name": "Otaru",
+   "resort": "asarigawa",
    "n": 33,
-   "maeCm": 5.8,
-   "totalForecastCm": 181,
-   "totalObservedCm": 372,
-   "ratioObsToForecast": 2.06,
+   "maeCm": 6,
+   "totalForecastCm": 234,
+   "totalObservedCm": 353,
+   "ratioObsToForecast": 1.51,
    "ge5cm": {
-    "observed": 33,
-    "hit": 14,
-    "miss": 19,
-    "falseAlarm": 0,
-    "hitRate": 42
+    "observed": 30,
+    "hit": 12,
+    "miss": 18,
+    "falseAlarm": 3,
+    "hitRate": 40
    },
    "ge10cm": {
-    "observed": 15,
-    "hit": 3,
-    "miss": 12,
-    "falseAlarm": 0,
-    "hitRate": 20
+    "observed": 12,
+    "hit": 4,
+    "miss": 8,
+    "falseAlarm": 1,
+    "hitRate": 33
    },
    "ge20cm": {
-    "observed": 6,
-    "hit": 0,
+    "observed": 9,
+    "hit": 3,
     "miss": 6,
     "falseAlarm": 0,
-    "hitRate": 0
+    "hitRate": 33
    }
   },
   {
@@ -328,37 +359,6 @@
    }
   },
   {
-   "station": "16091",
-   "name": "Otaru",
-   "resort": "asarigawa",
-   "n": 30,
-   "maeCm": 6.5,
-   "totalForecastCm": 222,
-   "totalObservedCm": 338,
-   "ratioObsToForecast": 1.52,
-   "ge5cm": {
-    "observed": 27,
-    "hit": 12,
-    "miss": 15,
-    "falseAlarm": 3,
-    "hitRate": 44
-   },
-   "ge10cm": {
-    "observed": 12,
-    "hit": 4,
-    "miss": 8,
-    "falseAlarm": 1,
-    "hitRate": 33
-   },
-   "ge20cm": {
-    "observed": 9,
-    "hit": 3,
-    "miss": 6,
-    "falseAlarm": 0,
-    "hitRate": 33
-   }
-  },
-  {
    "station": "14163",
    "name": "Sapporo",
    "resort": "bankei",
@@ -390,19 +390,81 @@
    }
   },
   {
+   "station": "69152",
+   "name": "Mt. Daisen",
+   "resort": "kc_daisen",
+   "n": 9,
+   "maeCm": 18.3,
+   "totalForecastCm": 138,
+   "totalObservedCm": 303,
+   "ratioObsToForecast": 2.19,
+   "ge5cm": {
+    "observed": 9,
+    "hit": 9,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   },
+   "ge10cm": {
+    "observed": 6,
+    "hit": 5,
+    "miss": 1,
+    "falseAlarm": 0,
+    "hitRate": 83
+   },
+   "ge20cm": {
+    "observed": 3,
+    "hit": 3,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   }
+  },
+  {
+   "station": "15241",
+   "name": "Takikawa",
+   "resort": "hk_mt_kamoi_kokusai_ski_resort",
+   "n": 27,
+   "maeCm": 8.8,
+   "totalForecastCm": 164,
+   "totalObservedCm": 286,
+   "ratioObsToForecast": 1.75,
+   "ge5cm": {
+    "observed": 24,
+    "hit": 8,
+    "miss": 16,
+    "falseAlarm": 3,
+    "hitRate": 33
+   },
+   "ge10cm": {
+    "observed": 18,
+    "hit": 3,
+    "miss": 15,
+    "falseAlarm": 3,
+    "hitRate": 17
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
    "station": "12471",
    "name": "Sounkyo",
    "resort": "kurodake",
-   "n": 25,
-   "maeCm": 5.6,
-   "totalForecastCm": 261,
+   "n": 27,
+   "maeCm": 5.7,
+   "totalForecastCm": 273,
    "totalObservedCm": 285,
-   "ratioObsToForecast": 1.09,
+   "ratioObsToForecast": 1.04,
    "ge5cm": {
     "observed": 21,
     "hit": 15,
     "miss": 6,
-    "falseAlarm": 4,
+    "falseAlarm": 6,
     "hitRate": 71
    },
    "ge10cm": {
@@ -452,37 +514,6 @@
    }
   },
   {
-   "station": "69152",
-   "name": "Mt. Daisen",
-   "resort": "kc_daisen",
-   "n": 6,
-   "maeCm": 26.2,
-   "totalForecastCm": 122,
-   "totalObservedCm": 279,
-   "ratioObsToForecast": 2.29,
-   "ge5cm": {
-    "observed": 6,
-    "hit": 6,
-    "miss": 0,
-    "falseAlarm": 0,
-    "hitRate": 100
-   },
-   "ge10cm": {
-    "observed": 6,
-    "hit": 5,
-    "miss": 1,
-    "falseAlarm": 0,
-    "hitRate": 83
-   },
-   "ge20cm": {
-    "observed": 3,
-    "hit": 3,
-    "miss": 0,
-    "falseAlarm": 0,
-    "hitRate": 100
-   }
-  },
-  {
    "station": "15356",
    "name": "Iwamizawa",
    "resort": "hk_hokkaido_green_land_white_park",
@@ -517,16 +548,16 @@
    "station": "12442",
    "name": "Asahikawa",
    "resort": "santa_present",
-   "n": 25,
+   "n": 26,
    "maeCm": 5.8,
-   "totalForecastCm": 137,
+   "totalForecastCm": 144,
    "totalObservedCm": 267,
-   "ratioObsToForecast": 1.95,
+   "ratioObsToForecast": 1.86,
    "ge5cm": {
     "observed": 24,
     "hit": 8,
     "miss": 16,
-    "falseAlarm": 1,
+    "falseAlarm": 2,
     "hitRate": 33
    },
    "ge10cm": {
@@ -542,37 +573,6 @@
     "miss": 3,
     "falseAlarm": 0,
     "hitRate": 0
-   }
-  },
-  {
-   "station": "15241",
-   "name": "Takikawa",
-   "resort": "hk_mt_kamoi_kokusai_ski_resort",
-   "n": 24,
-   "maeCm": 9.5,
-   "totalForecastCm": 123,
-   "totalObservedCm": 256,
-   "ratioObsToForecast": 2.08,
-   "ge5cm": {
-    "observed": 21,
-    "hit": 5,
-    "miss": 16,
-    "falseAlarm": 3,
-    "hitRate": 24
-   },
-   "ge10cm": {
-    "observed": 15,
-    "hit": 0,
-    "miss": 15,
-    "falseAlarm": 3,
-    "hitRate": 0
-   },
-   "ge20cm": {
-    "observed": 0,
-    "hit": 0,
-    "miss": 0,
-    "falseAlarm": 0,
-    "hitRate": null
    }
   },
   {
@@ -672,16 +672,16 @@
    "station": "12626",
    "name": "Furano",
    "resort": "furano",
-   "n": 16,
-   "maeCm": 6.2,
-   "totalForecastCm": 156,
+   "n": 17,
+   "maeCm": 6.1,
+   "totalForecastCm": 162,
    "totalObservedCm": 234,
-   "ratioObsToForecast": 1.5,
+   "ratioObsToForecast": 1.45,
    "ge5cm": {
     "observed": 15,
     "hit": 13,
     "miss": 2,
-    "falseAlarm": 1,
+    "falseAlarm": 2,
     "hitRate": 87
    },
    "ge10cm": {
@@ -703,23 +703,23 @@
    "station": "13277",
    "name": "Rumoi",
    "resort": "hk_mashike_choei_shokanbetsudake_ski_area",
-   "n": 35,
-   "maeCm": 8.2,
-   "totalForecastCm": 377,
-   "totalObservedCm": 216,
-   "ratioObsToForecast": 0.57,
+   "n": 38,
+   "maeCm": 8.3,
+   "totalForecastCm": 422,
+   "totalObservedCm": 234,
+   "ratioObsToForecast": 0.55,
    "ge5cm": {
-    "observed": 18,
-    "hit": 12,
+    "observed": 21,
+    "hit": 15,
     "miss": 6,
     "falseAlarm": 17,
-    "hitRate": 67
+    "hitRate": 71
    },
    "ge10cm": {
     "observed": 9,
     "hit": 4,
     "miss": 5,
-    "falseAlarm": 4,
+    "falseAlarm": 7,
     "hitRate": 44
    },
    "ge20cm": {
@@ -734,24 +734,55 @@
    "station": "12301",
    "name": "Wassamu",
    "resort": "hk_wassamu_higashiyama_ski_area",
-   "n": 27,
-   "maeCm": 3.4,
-   "totalForecastCm": 135,
-   "totalObservedCm": 210,
-   "ratioObsToForecast": 1.55,
+   "n": 30,
+   "maeCm": 3.7,
+   "totalForecastCm": 174,
+   "totalObservedCm": 228,
+   "ratioObsToForecast": 1.31,
    "ge5cm": {
-    "observed": 27,
-    "hit": 11,
+    "observed": 30,
+    "hit": 14,
     "miss": 16,
     "falseAlarm": 0,
-    "hitRate": 41
+    "hitRate": 47
    },
    "ge10cm": {
     "observed": 6,
     "hit": 3,
     "miss": 3,
-    "falseAlarm": 0,
+    "falseAlarm": 3,
     "hitRate": 50
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "12181",
+   "name": "Nayoro",
+   "resort": "nayoro",
+   "n": 27,
+   "maeCm": 5.3,
+   "totalForecastCm": 130,
+   "totalObservedCm": 204,
+   "ratioObsToForecast": 1.57,
+   "ge5cm": {
+    "observed": 24,
+    "hit": 7,
+    "miss": 17,
+    "falseAlarm": 3,
+    "hitRate": 29
+   },
+   "ge10cm": {
+    "observed": 3,
+    "hit": 0,
+    "miss": 3,
+    "falseAlarm": 3,
+    "hitRate": 0
    },
    "ge20cm": {
     "observed": 0,
@@ -793,50 +824,50 @@
    }
   },
   {
-   "station": "12181",
-   "name": "Nayoro",
-   "resort": "nayoro",
-   "n": 24,
-   "maeCm": 5.9,
-   "totalForecastCm": 108,
-   "totalObservedCm": 183,
-   "ratioObsToForecast": 1.7,
+   "station": "52081",
+   "name": "Shirakawa",
+   "resort": "gh_nanto",
+   "n": 7,
+   "maeCm": 17.4,
+   "totalForecastCm": 97,
+   "totalObservedCm": 180,
+   "ratioObsToForecast": 1.86,
    "ge5cm": {
-    "observed": 21,
+    "observed": 6,
     "hit": 4,
-    "miss": 17,
-    "falseAlarm": 3,
-    "hitRate": 19
+    "miss": 2,
+    "falseAlarm": 1,
+    "hitRate": 67
    },
    "ge10cm": {
-    "observed": 3,
-    "hit": 0,
+    "observed": 6,
+    "hit": 3,
     "miss": 3,
-    "falseAlarm": 3,
-    "hitRate": 0
+    "falseAlarm": 1,
+    "hitRate": 50
    },
    "ge20cm": {
-    "observed": 0,
-    "hit": 0,
-    "miss": 0,
+    "observed": 6,
+    "hit": 2,
+    "miss": 4,
     "falseAlarm": 0,
-    "hitRate": null
+    "hitRate": 33
    }
   },
   {
    "station": "15161",
    "name": "Fukagawa",
    "resort": "kamui",
-   "n": 21,
+   "n": 23,
    "maeCm": 5.1,
-   "totalForecastCm": 132,
-   "totalObservedCm": 173,
-   "ratioObsToForecast": 1.31,
+   "totalForecastCm": 146,
+   "totalObservedCm": 175,
+   "ratioObsToForecast": 1.2,
    "ge5cm": {
     "observed": 18,
     "hit": 8,
     "miss": 10,
-    "falseAlarm": 3,
+    "falseAlarm": 5,
     "hitRate": 44
    },
    "ge10cm": {
@@ -851,6 +882,37 @@
     "hit": 0,
     "miss": 0,
     "falseAlarm": 0,
+    "hitRate": null
+   }
+  },
+  {
+   "station": "16206",
+   "name": "Rankoshi",
+   "resort": "annupuri",
+   "n": 22,
+   "maeCm": 5.2,
+   "totalForecastCm": 169,
+   "totalObservedCm": 171,
+   "ratioObsToForecast": 1.01,
+   "ge5cm": {
+    "observed": 18,
+    "hit": 11,
+    "miss": 7,
+    "falseAlarm": 4,
+    "hitRate": 61
+   },
+   "ge10cm": {
+    "observed": 6,
+    "hit": 0,
+    "miss": 6,
+    "falseAlarm": 3,
+    "hitRate": 0
+   },
+   "ge20cm": {
+    "observed": 0,
+    "hit": 0,
+    "miss": 0,
+    "falseAlarm": 2,
     "hitRate": null
    }
   },
@@ -886,19 +948,81 @@
    }
   },
   {
+   "station": "52221",
+   "name": "Nagataki",
+   "resort": "gh_winghills",
+   "n": 3,
+   "maeCm": 41.8,
+   "totalForecastCm": 40,
+   "totalObservedCm": 165,
+   "ratioObsToForecast": 4.17,
+   "ge5cm": {
+    "observed": 3,
+    "hit": 3,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   },
+   "ge10cm": {
+    "observed": 3,
+    "hit": 3,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   },
+   "ge20cm": {
+    "observed": 3,
+    "hit": 0,
+    "miss": 3,
+    "falseAlarm": 0,
+    "hitRate": 0
+   }
+  },
+  {
+   "station": "63071",
+   "name": "Uwano Highlands",
+   "resort": "kc_hachikita",
+   "n": 6,
+   "maeCm": 15.4,
+   "totalForecastCm": 106,
+   "totalObservedCm": 165,
+   "ratioObsToForecast": 1.55,
+   "ge5cm": {
+    "observed": 3,
+    "hit": 3,
+    "miss": 0,
+    "falseAlarm": 3,
+    "hitRate": 100
+   },
+   "ge10cm": {
+    "observed": 3,
+    "hit": 3,
+    "miss": 0,
+    "falseAlarm": 1,
+    "hitRate": 100
+   },
+   "ge20cm": {
+    "observed": 3,
+    "hit": 3,
+    "miss": 0,
+    "falseAlarm": 0,
+    "hitRate": 100
+   }
+  },
+  {
    "station": "48061",
    "name": "Shinano-Machi",
    "resort": "ng_kurohime",
-   "n": 6,
+   "n": 8,
    "maeCm": 5.9,
-   "totalForecastCm": 147,
+   "totalForecastCm": 159,
    "totalObservedCm": 162,
-   "ratioObsToForecast": 1.1,
+   "ratioObsToForecast": 1.02,
    "ge5cm": {
     "observed": 6,
     "hit": 6,
     "miss": 0,
-    "falseAlarm": 0,
+    "falseAlarm": 2,
     "hitRate": 100
    },
    "ge10cm": {
@@ -979,64 +1103,33 @@
    }
   },
   {
-   "station": "63071",
-   "name": "Uwano Highlands",
-   "resort": "kc_hachikita",
-   "n": 3,
-   "maeCm": 25.2,
-   "totalForecastCm": 78,
-   "totalObservedCm": 153,
-   "ratioObsToForecast": 1.97,
-   "ge5cm": {
-    "observed": 3,
-    "hit": 3,
-    "miss": 0,
-    "falseAlarm": 0,
-    "hitRate": 100
-   },
-   "ge10cm": {
-    "observed": 3,
-    "hit": 3,
-    "miss": 0,
-    "falseAlarm": 0,
-    "hitRate": 100
-   },
-   "ge20cm": {
-    "observed": 3,
-    "hit": 3,
-    "miss": 0,
-    "falseAlarm": 0,
-    "hitRate": 100
-   }
-  },
-  {
-   "station": "16206",
-   "name": "Rankoshi",
-   "resort": "annupuri",
-   "n": 19,
-   "maeCm": 5.7,
-   "totalForecastCm": 148,
+   "station": "11016",
+   "name": "Wakkanai",
+   "resort": "hk_wakkanai_city_komadori_ski_area",
+   "n": 20,
+   "maeCm": 5.3,
+   "totalForecastCm": 175,
    "totalObservedCm": 144,
-   "ratioObsToForecast": 0.97,
+   "ratioObsToForecast": 0.82,
    "ge5cm": {
     "observed": 15,
-    "hit": 8,
-    "miss": 7,
-    "falseAlarm": 4,
-    "hitRate": 53
+    "hit": 10,
+    "miss": 5,
+    "falseAlarm": 5,
+    "hitRate": 67
    },
    "ge10cm": {
     "observed": 6,
-    "hit": 0,
-    "miss": 6,
+    "hit": 2,
+    "miss": 4,
     "falseAlarm": 3,
-    "hitRate": 0
+    "hitRate": 33
    },
    "ge20cm": {
     "observed": 0,
     "hit": 0,
     "miss": 0,
-    "falseAlarm": 2,
+    "falseAlarm": 1,
     "hitRate": null
    }
   },
@@ -1075,16 +1168,16 @@
    "station": "48097",
    "name": "Otari",
    "resort": "cortina",
-   "n": 6,
-   "maeCm": 10,
-   "totalForecastCm": 84,
+   "n": 8,
+   "maeCm": 9.3,
+   "totalForecastCm": 98,
    "totalObservedCm": 144,
-   "ratioObsToForecast": 1.71,
+   "ratioObsToForecast": 1.47,
    "ge5cm": {
     "observed": 6,
     "hit": 3,
     "miss": 3,
-    "falseAlarm": 0,
+    "falseAlarm": 2,
     "hitRate": 50
    },
    "ge10cm": {
@@ -1227,6 +1320,68 @@
    }
   },
   {
+   "station": "23166",
+   "name": "Mori",
+   "resort": "hk_greenpia_onuma",
+   "n": 10,
+   "maeCm": 9.3,
+   "totalForecastCm": 91,
+   "totalObservedCm": 136,
+   "ratioObsToForecast": 1.49,
+   "ge5cm": {
+    "observed": 9,
+    "hit": 6,
+    "miss": 3,
+    "falseAlarm": 1,
+    "hitRate": 67
+   },
+   "ge10cm": {
+    "observed": 6,
+    "hit": 3,
+    "miss": 3,
+    "falseAlarm": 0,
+    "hitRate": 50
+   },
+   "ge20cm": {
+    "observed": 3,
+    "hit": 0,
+    "miss": 3,
+    "falseAlarm": 1,
+    "hitRate": 0
+   }
+  },
+  {
+   "station": "23191",
+   "name": "Lake Onuma",
+   "resort": "hakodate_nanae",
+   "n": 12,
+   "maeCm": 11.4,
+   "totalForecastCm": 116,
+   "totalObservedCm": 136,
+   "ratioObsToForecast": 1.17,
+   "ge5cm": {
+    "observed": 9,
+    "hit": 6,
+    "miss": 3,
+    "falseAlarm": 3,
+    "hitRate": 67
+   },
+   "ge10cm": {
+    "observed": 3,
+    "hit": 1,
+    "miss": 2,
+    "falseAlarm": 4,
+    "hitRate": 33
+   },
+   "ge20cm": {
+    "observed": 3,
+    "hit": 0,
+    "miss": 3,
+    "falseAlarm": 1,
+    "hitRate": 0
+   }
+  },
+  {
    "station": "35361",
    "name": "Oisawa",
    "resort": "gassan",
@@ -1258,81 +1413,19 @@
    }
   },
   {
-   "station": "20356",
-   "name": "Shintoku",
-   "resort": "sahoro",
-   "n": 15,
-   "maeCm": 2.5,
-   "totalForecastCm": 102,
-   "totalObservedCm": 126,
-   "ratioObsToForecast": 1.23,
-   "ge5cm": {
-    "observed": 15,
-    "hit": 6,
-    "miss": 9,
-    "falseAlarm": 0,
-    "hitRate": 40
-   },
-   "ge10cm": {
-    "observed": 3,
-    "hit": 3,
-    "miss": 0,
-    "falseAlarm": 2,
-    "hitRate": 100
-   },
-   "ge20cm": {
-    "observed": 0,
-    "hit": 0,
-    "miss": 0,
-    "falseAlarm": 0,
-    "hitRate": null
-   }
-  },
-  {
-   "station": "48031",
-   "name": "Nozawa Onsen",
-   "resort": "ng_nozawa",
+   "station": "57176",
+   "name": "Kuzuryu",
+   "resort": "gh_fukui_izumi",
    "n": 6,
-   "maeCm": 6.9,
-   "totalForecastCm": 167,
-   "totalObservedCm": 126,
-   "ratioObsToForecast": 0.75,
+   "maeCm": 18.1,
+   "totalForecastCm": 55,
+   "totalObservedCm": 129,
+   "ratioObsToForecast": 2.35,
    "ge5cm": {
-    "observed": 6,
-    "hit": 6,
-    "miss": 0,
-    "falseAlarm": 0,
-    "hitRate": 100
-   },
-   "ge10cm": {
     "observed": 3,
     "hit": 3,
     "miss": 0,
     "falseAlarm": 3,
-    "hitRate": 100
-   },
-   "ge20cm": {
-    "observed": 3,
-    "hit": 3,
-    "miss": 0,
-    "falseAlarm": 0,
-    "hitRate": 100
-   }
-  },
-  {
-   "station": "66046",
-   "name": "Kaminagata",
-   "resort": "kc_hirusen",
-   "n": 3,
-   "maeCm": 22.4,
-   "totalForecastCm": 56,
-   "totalObservedCm": 123,
-   "ratioObsToForecast": 2.2,
-   "ge5cm": {
-    "observed": 3,
-    "hit": 3,
-    "miss": 0,
-    "falseAlarm": 0,
     "hitRate": 100
    },
    "ge10cm": {
@@ -1348,99 +1441,6 @@
     "miss": 3,
     "falseAlarm": 0,
     "hitRate": 0
-   }
-  },
-  {
-   "station": "23166",
-   "name": "Mori",
-   "resort": "hk_greenpia_onuma",
-   "n": 7,
-   "maeCm": 12,
-   "totalForecastCm": 85,
-   "totalObservedCm": 121,
-   "ratioObsToForecast": 1.43,
-   "ge5cm": {
-    "observed": 6,
-    "hit": 6,
-    "miss": 0,
-    "falseAlarm": 1,
-    "hitRate": 100
-   },
-   "ge10cm": {
-    "observed": 6,
-    "hit": 3,
-    "miss": 3,
-    "falseAlarm": 0,
-    "hitRate": 50
-   },
-   "ge20cm": {
-    "observed": 3,
-    "hit": 0,
-    "miss": 3,
-    "falseAlarm": 1,
-    "hitRate": 0
-   }
-  },
-  {
-   "station": "11016",
-   "name": "Wakkanai",
-   "resort": "hk_wakkanai_city_komadori_ski_area",
-   "n": 17,
-   "maeCm": 5.9,
-   "totalForecastCm": 158,
-   "totalObservedCm": 120,
-   "ratioObsToForecast": 0.76,
-   "ge5cm": {
-    "observed": 12,
-    "hit": 8,
-    "miss": 4,
-    "falseAlarm": 5,
-    "hitRate": 67
-   },
-   "ge10cm": {
-    "observed": 6,
-    "hit": 2,
-    "miss": 4,
-    "falseAlarm": 3,
-    "hitRate": 33
-   },
-   "ge20cm": {
-    "observed": 0,
-    "hit": 0,
-    "miss": 0,
-    "falseAlarm": 1,
-    "hitRate": null
-   }
-  },
-  {
-   "station": "54841",
-   "name": "Yuzawa",
-   "resort": "ni_gala",
-   "n": 6,
-   "maeCm": 3.2,
-   "totalForecastCm": 133,
-   "totalObservedCm": 117,
-   "ratioObsToForecast": 0.88,
-   "ge5cm": {
-    "observed": 6,
-    "hit": 6,
-    "miss": 0,
-    "falseAlarm": 0,
-    "hitRate": 100
-   },
-   "ge10cm": {
-    "observed": 3,
-    "hit": 3,
-    "miss": 0,
-    "falseAlarm": 2,
-    "hitRate": 100
-   },
-   "ge20cm": {
-    "observed": 3,
-    "hit": 3,
-    "miss": 0,
-    "falseAlarm": 0,
-    "hitRate": 100
    }
   }
  ],
@@ -1455,6 +1455,24 @@
    "precipMm": 23.7
   },
   {
+   "station": "52221",
+   "name": "Nagataki",
+   "resort": "gh_winghills",
+   "date": "2026-12-27",
+   "forecastCm": 11.1,
+   "observedCm": 55,
+   "precipMm": 10.1
+  },
+  {
+   "station": "52081",
+   "name": "Shirakawa",
+   "resort": "gh_nanto",
+   "date": "2026-12-27",
+   "forecastCm": 3.3,
+   "observedCm": 39,
+   "precipMm": 2.9
+  },
+  {
    "station": "13277",
    "name": "Rumoi",
    "resort": "hk_mashike_choei_shokanbetsudake_ski_area",
@@ -1462,6 +1480,24 @@
    "forecastCm": 48.3,
    "observedCm": 15,
    "precipMm": 36.6
+  },
+  {
+   "station": "57176",
+   "name": "Kuzuryu",
+   "resort": "gh_fukui_izumi",
+   "date": "2026-12-27",
+   "forecastCm": 11.2,
+   "observedCm": 43,
+   "precipMm": 10.1
+  },
+  {
+   "station": "57121",
+   "name": "Ono",
+   "resort": "gh_karigahara",
+   "date": "2026-12-27",
+   "forecastCm": 13.5,
+   "observedCm": 42,
+   "precipMm": 13.4
   },
   {
    "station": "15041",
@@ -1527,6 +1563,15 @@
    "precipMm": 14
   },
   {
+   "station": "52041",
+   "name": "Kawai",
+   "resort": "gh_hida_nagareha",
+   "date": "2026-12-27",
+   "forecastCm": 2.1,
+   "observedCm": 23,
+   "precipMm": 1.8
+  },
+  {
    "station": "54566",
    "name": "Sumon",
    "resort": "ni_suhara",
@@ -1534,51 +1579,6 @@
    "forecastCm": 12.1,
    "observedCm": 32,
    "precipMm": 16.3
-  },
-  {
-   "station": "15356",
-   "name": "Iwamizawa",
-   "resort": "hk_hokkaido_green_land_white_park",
-   "date": "2026-12-13",
-   "forecastCm": 5.8,
-   "observedCm": 25,
-   "precipMm": 4.8
-  },
-  {
-   "station": "54721",
-   "name": "Nou",
-   "resort": "ni_charmant",
-   "date": "2026-12-26",
-   "forecastCm": 32.3,
-   "observedCm": 14,
-   "precipMm": 52.9
-  },
-  {
-   "station": "57317",
-   "name": "Obama",
-   "resort": "kc_akaguri",
-   "date": "2026-12-26",
-   "forecastCm": 3.4,
-   "observedCm": 21,
-   "precipMm": 34.7
-  },
-  {
-   "station": "54191",
-   "name": "Shimoseki",
-   "resort": "ni_tainai",
-   "date": "2026-12-26",
-   "forecastCm": 17.4,
-   "observedCm": 1,
-   "precipMm": 22.7
-  },
-  {
-   "station": "16091",
-   "name": "Otaru",
-   "resort": "asarigawa",
-   "date": "2026-12-25",
-   "forecastCm": 7.1,
-   "observedCm": 23,
-   "precipMm": 6.2
   }
  ],
  "resorts": {
@@ -3510,39 +3510,39 @@
  },
  "amedasRatioDiagnostic": {
   "hokkaido": {
-   "factor": 1.38,
-   "raw": 1.39,
-   "pairs": 848,
-   "observedCm": 6942,
-   "forecastCm": 4994
+   "factor": 1.35,
+   "raw": 1.36,
+   "pairs": 899,
+   "observedCm": 7245,
+   "forecastCm": 5333
   },
   "tohoku": {
-   "factor": 0.88,
-   "raw": 0.86,
-   "pairs": 183,
-   "observedCm": 1023,
-   "forecastCm": 1195
+   "factor": 0.93,
+   "raw": 0.92,
+   "pairs": 210,
+   "observedCm": 1197,
+   "forecastCm": 1295
   },
   "central": {
-   "factor": 0.9,
-   "raw": 0.89,
-   "pairs": 204,
-   "observedCm": 2474,
-   "forecastCm": 2795
+   "factor": 0.89,
+   "raw": 0.88,
+   "pairs": 237,
+   "observedCm": 2596,
+   "forecastCm": 2957
   },
   "hokuriku_gifu": {
-   "factor": 0.7,
-   "raw": 0.48,
-   "pairs": 70,
-   "observedCm": 351,
-   "forecastCm": 737
+   "factor": 1.09,
+   "raw": 1.12,
+   "pairs": 123,
+   "observedCm": 1281,
+   "forecastCm": 1147
   },
   "west": {
    "factor": 1.4,
-   "raw": 1.9,
-   "pairs": 32,
-   "observedCm": 848,
-   "forecastCm": 446
+   "raw": 1.78,
+   "pairs": 50,
+   "observedCm": 971,
+   "forecastCm": 545
   },
   "korea": {
    "factor": 1,
@@ -3556,25 +3556,25 @@
   "rule": "station-days with >= 5 mm; cmPerMm = AMeDAS snow24 / precipitation; tempErr = forecast mean temp - observed mean, wetTempErr = forecast temp while wet - observed (lead 1; runs archived from Dec 11)",
   "byWetTemp": {
    "-2..0": {
-    "days": 53,
-    "precip": 659,
-    "obsSnow": 780,
-    "fcSnow": 546,
-    "cmPerMm": 1.18
+    "days": 58,
+    "precip": 748,
+    "obsSnow": 877,
+    "fcSnow": 594,
+    "cmPerMm": 1.17
    },
    "<-2": {
-    "days": 82,
-    "precip": 808,
-    "obsSnow": 1397,
-    "fcSnow": 994,
-    "cmPerMm": 1.73
+    "days": 91,
+    "precip": 934,
+    "obsSnow": 1589,
+    "fcSnow": 1041,
+    "cmPerMm": 1.7
    },
    "0..1": {
-    "days": 58,
-    "precip": 808,
-    "obsSnow": 370,
-    "fcSnow": 381,
-    "cmPerMm": 0.46
+    "days": 64,
+    "precip": 916,
+    "obsSnow": 433,
+    "fcSnow": 405,
+    "cmPerMm": 0.47
    },
    ">=3": {
     "days": 453,
@@ -3598,323 +3598,10 @@
     "cmPerMm": 0.02
    }
   },
-  "wetDays": 707,
-  "meanTempErrOnWetDays": 0.2,
+  "wetDays": 727,
+  "meanTempErrOnWetDays": 0.1,
   "meanTempErrWhileWet": 0.4,
   "rows": [
-   {
-    "date": "2026-12-26",
-    "sid": "12691",
-    "name": "Ikutora",
-    "precip": 6.5,
-    "tWet": -7,
-    "rh": 73,
-    "obsSnow": 21,
-    "cmPerMm": 3.23,
-    "fcSnow": 22.1,
-    "fcPrecip": 16.5,
-    "fcTemp": -9.4,
-    "tempErr": -0.8,
-    "fcTWet": -6.9,
-    "wetTempErr": 0.1
-   },
-   {
-    "date": "2026-12-26",
-    "sid": "13277",
-    "name": "Rumoi",
-    "precip": 11,
-    "tWet": -6.3,
-    "rh": 82,
-    "obsSnow": 15,
-    "cmPerMm": 1.36,
-    "fcSnow": 48.3,
-    "fcPrecip": 36.6,
-    "fcTemp": -6.7,
-    "tempErr": -0.1,
-    "fcTWet": -6.4,
-    "wetTempErr": -0.1
-   },
-   {
-    "date": "2026-12-26",
-    "sid": "14163",
-    "name": "Sapporo",
-    "precip": 26.5,
-    "tWet": -4.7,
-    "rh": 77,
-    "obsSnow": 27,
-    "cmPerMm": 1.02,
-    "fcSnow": 20.4,
-    "fcPrecip": 16.6,
-    "fcTemp": -6.7,
-    "tempErr": -0.2,
-    "fcTWet": -4.5,
-    "wetTempErr": 0.2
-   },
-   {
-    "date": "2026-12-26",
-    "sid": "14206",
-    "name": "Eniwa-Shimamatsu",
-    "precip": 9.5,
-    "tWet": -4.5,
-    "rh": 86,
-    "obsSnow": 27,
-    "cmPerMm": 2.84,
-    "fcSnow": 19.7,
-    "fcPrecip": 15.6,
-    "fcTemp": -6.7,
-    "tempErr": 1.1,
-    "fcTWet": -5.2,
-    "wetTempErr": -0.7
-   },
-   {
-    "date": "2026-12-26",
-    "sid": "15041",
-    "name": "Shumarinai",
-    "precip": 8.5,
-    "tWet": -9.1,
-    "rh": 87,
-    "obsSnow": 8,
-    "cmPerMm": 0.94,
-    "fcSnow": 15.3,
-    "fcPrecip": 11.6,
-    "fcTemp": -10.7,
-    "tempErr": -0.6,
-    "fcTWet": -7,
-    "wetTempErr": 2.1
-   },
-   {
-    "date": "2026-12-26",
-    "sid": "15161",
-    "name": "Fukagawa",
-    "precip": 8,
-    "tWet": -6.6,
-    "rh": 80,
-    "obsSnow": 12,
-    "cmPerMm": 1.5,
-    "fcSnow": 18.4,
-    "fcPrecip": 14.3,
-    "fcTemp": -9,
-    "tempErr": -1,
-    "fcTWet": -6,
-    "wetTempErr": 0.6
-   },
-   {
-    "date": "2026-12-26",
-    "sid": "15241",
-    "name": "Takikawa",
-    "precip": 5.5,
-    "tWet": -6.6,
-    "rh": 89,
-    "obsSnow": 8,
-    "cmPerMm": 1.45,
-    "fcSnow": 18.5,
-    "fcPrecip": 14.3,
-    "fcTemp": -8.3,
-    "tempErr": -0.6,
-    "fcTWet": -6.2,
-    "wetTempErr": 0.4
-   },
-   {
-    "date": "2026-12-26",
-    "sid": "15356",
-    "name": "Iwamizawa",
-    "precip": 12.5,
-    "tWet": -6.5,
-    "rh": 89,
-    "obsSnow": 15,
-    "cmPerMm": 1.2,
-    "fcSnow": 18.9,
-    "fcPrecip": 14.5,
-    "fcTemp": -7,
-    "tempErr": -0.1,
-    "fcTWet": -6.4,
-    "wetTempErr": 0.1
-   },
-   {
-    "date": "2026-12-26",
-    "sid": "15442",
-    "name": "Yubari",
-    "precip": 15,
-    "tWet": -6.9,
-    "rh": 99,
-    "obsSnow": 36,
-    "cmPerMm": 2.4,
-    "fcSnow": 20.7,
-    "fcPrecip": 15.4,
-    "fcTemp": -8.8,
-    "tempErr": -0.3,
-    "fcTWet": -7.2,
-    "wetTempErr": -0.3
-   },
-   {
-    "date": "2026-12-26",
-    "sid": "16091",
-    "name": "Otaru",
-    "precip": 28,
-    "tWet": -4.6,
-    "rh": 80,
-    "obsSnow": 21,
-    "cmPerMm": 0.75,
-    "fcSnow": 25.3,
-    "fcPrecip": 20.6,
-    "fcTemp": -6.6,
-    "tempErr": 0.3,
-    "fcTWet": -4.6,
-    "wetTempErr": 0
-   },
-   {
-    "date": "2026-12-26",
-    "sid": "16206",
-    "name": "Rankoshi",
-    "precip": 6,
-    "tWet": -7.5,
-    "rh": 78,
-    "obsSnow": 9,
-    "cmPerMm": 1.5,
-    "fcSnow": 17.1,
-    "fcPrecip": 13.2,
-    "fcTemp": -7.5,
-    "tempErr": -0.4,
-    "fcTWet": -6.2,
-    "wetTempErr": 1.3
-   },
-   {
-    "date": "2026-12-26",
-    "sid": "16217",
-    "name": "Kutchan",
-    "precip": 15,
-    "tWet": -8.1,
-    "rh": 88,
-    "obsSnow": 28,
-    "cmPerMm": 1.87,
-    "fcSnow": 14.8,
-    "fcPrecip": 11.3,
-    "fcTemp": -8.3,
-    "tempErr": 0,
-    "fcTWet": -6.7,
-    "wetTempErr": 1.4
-   },
-   {
-    "date": "2026-12-26",
-    "sid": "17112",
-    "name": "Mombetsu",
-    "precip": 25.5,
-    "tWet": -3.7,
-    "rh": 82,
-    "obsSnow": 35,
-    "cmPerMm": 1.37,
-    "fcSnow": 29.7,
-    "fcPrecip": 26.3,
-    "fcTemp": -5.9,
-    "tempErr": 1.4,
-    "fcTWet": -2.6,
-    "wetTempErr": 1.1
-   },
-   {
-    "date": "2026-12-26",
-    "sid": "18171",
-    "precip": 18.5,
-    "tWet": -1.2,
-    "rh": 73,
-    "obsSnow": 24,
-    "cmPerMm": 1.3
-   },
-   {
-    "date": "2026-12-26",
-    "sid": "20186",
-    "name": "Nukabiragensenkyo",
-    "precip": 11.5,
-    "tWet": -6.8,
-    "rh": 70,
-    "obsSnow": 21,
-    "cmPerMm": 1.83,
-    "fcSnow": 19.9,
-    "fcPrecip": 15.4,
-    "fcTemp": -10.1,
-    "tempErr": -1.1,
-    "fcTWet": -5.9,
-    "wetTempErr": 0.9
-   },
-   {
-    "date": "2026-12-26",
-    "sid": "20356",
-    "name": "Shintoku",
-    "precip": 10,
-    "tWet": -5.3,
-    "rh": 76,
-    "obsSnow": 17,
-    "cmPerMm": 1.7,
-    "fcSnow": 19.8,
-    "fcPrecip": 16.1,
-    "fcTemp": -7.6,
-    "tempErr": -0.7,
-    "fcTWet": -4.8,
-    "wetTempErr": 0.5
-   },
-   {
-    "date": "2026-12-26",
-    "sid": "20421",
-    "name": "Memuro",
-    "precip": 12.5,
-    "tWet": -4.3,
-    "rh": 70,
-    "obsSnow": 22,
-    "cmPerMm": 1.76,
-    "fcSnow": 17.9,
-    "fcPrecip": 15.6,
-    "fcTemp": -5.9,
-    "tempErr": 0.3,
-    "fcTWet": -3,
-    "wetTempErr": 1.3
-   },
-   {
-    "date": "2026-12-26",
-    "sid": "23166",
-    "name": "Mori",
-    "precip": 7,
-    "tWet": -2.5,
-    "rh": 76,
-    "obsSnow": 10,
-    "cmPerMm": 1.43,
-    "fcSnow": 9.2,
-    "fcPrecip": 8,
-    "fcTemp": -7.9,
-    "tempErr": 0.7,
-    "fcTWet": -2.9,
-    "wetTempErr": -0.4
-   },
-   {
-    "date": "2026-12-26",
-    "sid": "31366",
-    "name": "Ajigasawa",
-    "precip": 6,
-    "tWet": -1.4,
-    "rh": 71,
-    "obsSnow": 1,
-    "cmPerMm": 0.17,
-    "fcSnow": 11.3,
-    "fcPrecip": 11.1,
-    "fcTemp": -3.9,
-    "tempErr": -0.8,
-    "fcTWet": -2.5,
-    "wetTempErr": -1.1
-   },
-   {
-    "date": "2026-12-26",
-    "sid": "31482",
-    "name": "Sukayu",
-    "precip": 17,
-    "tWet": -8.3,
-    "rh": 92,
-    "obsSnow": 41,
-    "cmPerMm": 2.41,
-    "fcSnow": 20,
-    "fcPrecip": 14,
-    "fcTemp": -10.7,
-    "tempErr": -0.1,
-    "fcTWet": -9.2,
-    "wetTempErr": -0.9
-   },
    {
     "date": "2026-12-26",
     "sid": "31646",
@@ -4553,17 +4240,335 @@
     "tempErr": 0.3,
     "fcTWet": -0.8,
     "wetTempErr": 0.2
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "15041",
+    "name": "Shumarinai",
+    "precip": 11.5,
+    "tWet": -10.5,
+    "rh": 89,
+    "obsSnow": 27,
+    "cmPerMm": 2.35,
+    "fcSnow": 10.7,
+    "fcPrecip": 7.1,
+    "fcTemp": -12.2,
+    "tempErr": -1.4,
+    "fcTWet": -11.6,
+    "wetTempErr": -1.1
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "16206",
+    "name": "Rankoshi",
+    "precip": 5.5,
+    "tWet": -7.6,
+    "rh": 79,
+    "obsSnow": 9,
+    "cmPerMm": 1.64,
+    "fcSnow": 7.8,
+    "fcPrecip": 5.3,
+    "fcTemp": -11.1,
+    "tempErr": -3.3,
+    "fcTWet": -11.4,
+    "wetTempErr": -3.8
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "32311",
+    "name": "Aniai",
+    "precip": 6,
+    "tWet": -4.7,
+    "rh": 87,
+    "obsSnow": 17,
+    "cmPerMm": 2.83,
+    "fcSnow": 3.8,
+    "fcPrecip": 3,
+    "fcTemp": -5.5,
+    "tempErr": -0.6,
+    "fcTWet": -5.1,
+    "wetTempErr": -0.4
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "32691",
+    "name": "Yuzawa",
+    "precip": 5,
+    "tWet": -5.4,
+    "rh": 100,
+    "obsSnow": 5,
+    "cmPerMm": 1,
+    "fcSnow": 3.5,
+    "fcPrecip": 2.8,
+    "fcTemp": -5.8,
+    "tempErr": -0.9,
+    "fcTWet": -4.3,
+    "wetTempErr": 1.1
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "48141",
+    "name": "Hakuba",
+    "precip": 6,
+    "tWet": -4.5,
+    "rh": 91,
+    "obsSnow": 6,
+    "cmPerMm": 1,
+    "fcSnow": 2.7,
+    "fcPrecip": 2.3,
+    "fcTemp": -5.4,
+    "tempErr": 0.2,
+    "fcTWet": -4.4,
+    "wetTempErr": 0.1
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "52041",
+    "name": "Kawai",
+    "precip": 15,
+    "tWet": -4.5,
+    "rh": 90,
+    "obsSnow": 23,
+    "cmPerMm": 1.53,
+    "fcSnow": 2.1,
+    "fcPrecip": 1.8,
+    "fcTemp": -3.1,
+    "tempErr": 0.5,
+    "fcTWet": -3.2,
+    "wetTempErr": 1.3
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "52081",
+    "name": "Shirakawa",
+    "precip": 30.5,
+    "tWet": -3.2,
+    "rh": 92,
+    "obsSnow": 39,
+    "cmPerMm": 1.28,
+    "fcSnow": 3.3,
+    "fcPrecip": 2.9,
+    "fcTemp": -3.1,
+    "tempErr": 0.4,
+    "fcTWet": -2.7,
+    "wetTempErr": 0.5
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "52221",
+    "name": "Nagataki",
+    "precip": 40.5,
+    "tWet": -3.1,
+    "rh": 94,
+    "obsSnow": 55,
+    "cmPerMm": 1.36,
+    "fcSnow": 11.1,
+    "fcPrecip": 10.1,
+    "fcTemp": -2.2,
+    "tempErr": 0.4,
+    "fcTWet": -2,
+    "wetTempErr": 1.1
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "52381",
+    "name": "Tarumi",
+    "precip": 6.5,
+    "tWet": -1.3,
+    "rh": 98,
+    "obsSnow": 8,
+    "cmPerMm": 1.23,
+    "fcSnow": 5.2,
+    "fcPrecip": 5.9,
+    "fcTemp": 0.2,
+    "tempErr": 0.6,
+    "fcTWet": 0.5,
+    "wetTempErr": 1.8
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "54191",
+    "name": "Shimoseki",
+    "precip": 6,
+    "tWet": -2.3,
+    "rh": 87,
+    "obsSnow": 11,
+    "cmPerMm": 1.83,
+    "fcSnow": 2.2,
+    "fcPrecip": 1.8,
+    "fcTemp": -3.1,
+    "tempErr": -1.5,
+    "fcTWet": -3.9,
+    "wetTempErr": -1.6
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "54236",
+    "name": "Matsuhama",
+    "precip": 9.5,
+    "tWet": -1.7,
+    "obsSnow": 10,
+    "cmPerMm": 1.05,
+    "fcSnow": 1.6,
+    "fcPrecip": 1.4,
+    "fcTemp": -2.4,
+    "tempErr": -2,
+    "fcTWet": -3,
+    "wetTempErr": -1.3
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "54661",
+    "name": "Yasuzuka",
+    "precip": 7.5,
+    "tWet": -1.3,
+    "rh": 90,
+    "obsSnow": 14,
+    "cmPerMm": 1.87,
+    "fcSnow": 2.8,
+    "fcPrecip": 2.3,
+    "fcTemp": -4,
+    "tempErr": -1.7,
+    "fcTWet": -4.2,
+    "wetTempErr": -2.9
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "54721",
+    "name": "Nou",
+    "precip": 11.5,
+    "tWet": 0,
+    "rh": 92,
+    "obsSnow": 12,
+    "cmPerMm": 1.04,
+    "fcSnow": 1.5,
+    "fcPrecip": 1.3,
+    "fcTemp": -2.8,
+    "tempErr": -1.9,
+    "fcTWet": -2.5,
+    "wetTempErr": -2.5
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "55091",
+    "name": "Fushiki",
+    "precip": 21,
+    "tWet": 0.5,
+    "rh": 95,
+    "obsSnow": 8,
+    "cmPerMm": 0.38,
+    "fcSnow": 5.7,
+    "fcPrecip": 6.9,
+    "fcTemp": 0.8,
+    "tempErr": 1.1,
+    "fcTWet": 1,
+    "wetTempErr": 0.5
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "55141",
+    "name": "Tonami",
+    "precip": 22.5,
+    "tWet": 0,
+    "rh": 96,
+    "obsSnow": 16,
+    "cmPerMm": 0.71,
+    "fcSnow": 2.5,
+    "fcPrecip": 2.7,
+    "fcTemp": 0.3,
+    "tempErr": 1.1,
+    "fcTWet": 1.1,
+    "wetTempErr": 1.1
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "55151",
+    "name": "Akigashima",
+    "precip": 15.5,
+    "tWet": 0.5,
+    "obsSnow": 13,
+    "cmPerMm": 0.84,
+    "fcSnow": 1.9,
+    "fcPrecip": 2,
+    "fcTemp": 0.7,
+    "tempErr": 0.8,
+    "fcTWet": 0.6,
+    "wetTempErr": 0.1
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "56146",
+    "name": "Nanao",
+    "precip": 15,
+    "tWet": 0.7,
+    "rh": 99,
+    "obsSnow": 1,
+    "cmPerMm": 0.07,
+    "fcSnow": 3.7,
+    "fcPrecip": 7.6,
+    "fcTemp": 1.4,
+    "tempErr": 0.9,
+    "fcTWet": 1.7,
+    "wetTempErr": 1
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "56286",
+    "name": "Hakusan-kawachi",
+    "precip": 22.5,
+    "tWet": 0.2,
+    "rh": 92,
+    "obsSnow": 13,
+    "cmPerMm": 0.58,
+    "fcSnow": 8,
+    "fcPrecip": 8,
+    "fcTemp": -1.1,
+    "tempErr": -0.9,
+    "fcTWet": 0.2,
+    "wetTempErr": 0
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "57121",
+    "name": "Ono",
+    "precip": 39.5,
+    "tWet": -0.7,
+    "rh": 96,
+    "obsSnow": 42,
+    "cmPerMm": 1.06,
+    "fcSnow": 13.5,
+    "fcPrecip": 13.4,
+    "fcTemp": -0.4,
+    "tempErr": 0.4,
+    "fcTWet": -0.1,
+    "wetTempErr": 0.6
+   },
+   {
+    "date": "2026-12-27",
+    "sid": "57206",
+    "name": "Imajo",
+    "precip": 26,
+    "tWet": -0.3,
+    "rh": 90,
+    "obsSnow": 23,
+    "cmPerMm": 0.88,
+    "fcSnow": 24.4,
+    "fcPrecip": 29.6,
+    "fcTemp": 0,
+    "tempErr": 0.2,
+    "fcTWet": 0.3,
+    "wetTempErr": 0.6
    }
   ]
  },
  "regime": {
   "name": "hokkaidoWestCold",
   "rule": "850 hPa <= -12 °C, lat >= 42.3, lon <= 142.3, learned at stations >= 150 m",
-  "stationDays": 51,
-  "observedCm": 392,
-  "forecastCm": 214,
-  "rawRatio": 1.83,
-  "factor": 1.87,
+  "stationDays": 56,
+  "observedCm": 398,
+  "forecastCm": 228,
+  "rawRatio": 1.74,
+  "factor": 1.8,
   "source": "learned"
  },
  "audit": {
@@ -4964,9 +4969,65 @@
   ],
   "mountainTemp": {
    "rule": "stations >= 800 m, forecast mean - observed mean, lead 1",
-   "stationDays": 120,
+   "stationDays": 128,
    "meanErr": -0.4,
    "rows": [
+    {
+     "date": "2026-12-27",
+     "name": "Kaida Highlands",
+     "alt": 1138,
+     "obs": -7.4,
+     "fc": -6.7
+    },
+    {
+     "date": "2026-12-27",
+     "name": "Karuizawa",
+     "alt": 999,
+     "obs": -5.5,
+     "fc": -6.1
+    },
+    {
+     "date": "2026-12-27",
+     "name": "Sugadaira",
+     "alt": 1252,
+     "obs": -9.4,
+     "fc": -8.3
+    },
+    {
+     "date": "2026-12-27",
+     "name": "Kusatsu",
+     "alt": 1224,
+     "obs": -7.2,
+     "fc": -9
+    },
+    {
+     "date": "2026-12-27",
+     "name": "Oku-Nikko",
+     "alt": 1292,
+     "obs": -6.4,
+     "fc": -10.3
+    },
+    {
+     "date": "2026-12-27",
+     "name": "Dorobu",
+     "alt": 924,
+     "obs": -6,
+     "fc": -4.3
+    },
+    {
+     "date": "2026-12-27",
+     "name": "Hinoemata",
+     "alt": 975,
+     "obs": -8.1,
+     "fc": -9.2
+    },
+    {
+     "date": "2026-12-27",
+     "name": "Sukayu",
+     "alt": 889,
+     "obs": -11.1,
+     "fc": -11.3
+    },
     {
      "date": "2026-12-26",
      "name": "Kaida Highlands",
@@ -5120,62 +5181,6 @@
      "alt": 924,
      "obs": 2.2,
      "fc": 3.4
-    },
-    {
-     "date": "2026-12-24",
-     "name": "Hinoemata",
-     "alt": 975,
-     "obs": 1.8,
-     "fc": 1
-    },
-    {
-     "date": "2026-12-24",
-     "name": "Sukayu",
-     "alt": 889,
-     "obs": -2.1,
-     "fc": -2.7
-    },
-    {
-     "date": "2026-12-23",
-     "name": "Kaida Highlands",
-     "alt": 1138,
-     "obs": -1.9,
-     "fc": 1.5
-    },
-    {
-     "date": "2026-12-23",
-     "name": "Karuizawa",
-     "alt": 999,
-     "obs": 0,
-     "fc": 0.3
-    },
-    {
-     "date": "2026-12-23",
-     "name": "Sugadaira",
-     "alt": 1252,
-     "obs": -2.4,
-     "fc": -0.9
-    },
-    {
-     "date": "2026-12-23",
-     "name": "Kusatsu",
-     "alt": 1224,
-     "obs": 0.7,
-     "fc": -1.2
-    },
-    {
-     "date": "2026-12-23",
-     "name": "Oku-Nikko",
-     "alt": 1292,
-     "obs": -0.1,
-     "fc": 0
-    },
-    {
-     "date": "2026-12-23",
-     "name": "Dorobu",
-     "alt": 924,
-     "obs": -1.8,
-     "fc": 2.1
     }
    ]
   }
