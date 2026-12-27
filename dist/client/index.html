@@ -6431,8 +6431,7 @@ function mujuWeatherHistory(id,dates){
   const fresh=en?'Natural snowfall total unknown':'당일 자연 신설량 미확인';
   const precip=en?'Daily precipitation (KMA) · Seolcheonbong 2.0 mm · nearby Deogyusan AWS 735 0 mm':'기상청 일강수량 · 설천봉 2.0mm · 인근 덕유산 AWS 735 0mm';
   return '<aside class="elev-grid-status" data-history-date="'+date+'"><strong>'+title+'</strong> · '+fresh+
-    '<br>'+depth+' <a style="color:inherit" href="https://www.jeonmae.co.kr/news/articleView.html?idxno=1326170" target="_blank" rel="noopener noreferrer">'+
-    (en?'Source ↗':'전국매일신문 ↗')+'</a><br>'+precip+'</aside>';
+    '<br>'+depth+'<br>'+precip+'</aside>';
 }
 function elevGridRender(){
   const box=document.getElementById('elevGrid'),id=elevGridState.id;if(!box||!id)return;
