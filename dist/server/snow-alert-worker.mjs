@@ -1,7 +1,7 @@
 import { krCloud } from './kr-cloud.mjs';
 import { resortNow } from './resort-now.mjs';
 import { hirafuNow } from './hirafu-now.mjs';
-import { kmaNow } from './kma-now.mjs';
+import { kmaNow, mujuLower } from './kma-now.mjs';
 import { webcamMedia } from './webcam-media.mjs';
 import { fetchOpenMeteoWithKey, openMeteoKey } from './open-meteo-key.mjs';
 import { fetchElevationGrid, recordForecasts, saveElevationGridTool, saveFactoryGrid } from './elevation-forecast.mjs';
@@ -90,6 +90,7 @@ export function createSnowAlertWorker(resorts, coordinates, targets = {}, archiv
       if (path === '/api/weather/kr-cloud' && request.method === 'GET') return krCloud(catalog,env);
       if (path === '/api/weather/resort-now' && request.method === 'GET') return resortNow();
       if (path === '/api/weather/kma-now' && request.method === 'GET') return kmaNow();
+      if (path === '/api/weather/muju-lower' && request.method === 'GET') return mujuLower();
       if (path === '/api/weather/hirafu-now' && request.method === 'GET') return hirafuNow();
       if (path === '/api/weather/current-backup') {
         return fetchBackupWeather(request, catalog, env);

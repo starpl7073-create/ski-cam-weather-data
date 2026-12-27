@@ -5333,16 +5333,34 @@ function nowAnchor(id){
 // delta at the anchor hour (model value m0 there), weight at a later stamp
 const anchorDelta=(a,elev,m0)=>Math.max(-6,Math.min(6,a.t-0.0065*(elev-a.alt)-m0));
 const anchorWeight=(stamp,key)=>{const h=(Date.parse(stamp+':00Z')-Date.parse(key+':00Z'))/3600e3;return h<0||h>=12?0:1-h/12};
-function anchorRow(id,row,elev){
+// 48141 daily mean forecast bias, Dec 14–20 2026. Only the unanchored
+// share of the base forecast gets the offset. Leave observations intact.
+const hakubaBaseIds=new Set(['hakuba','tsugaike','happo','goryu','ng_iwatake','ng_sanosaka','ng_hakuba47']);
+function hakubaBase(id,elev){
+  if(!hakubaBaseIds.has(id)||elev!==elevGridConfig(id)?.levels.find(l=>l.key==='base')?.m)return false;
+  const station=snowState.jp.data?.resorts?.[id]?.station_id;
+  return station==null||String(station)===HAKUBA_AMEDAS;
+}
+function baseBias(stamp,key,now){
+  return stamp>=now&&stamp.slice(0,10)<=localStamp(Date.now()+86400000).slice(0,10)?
+    -(3.4/7)*(key?1-anchorWeight(stamp,key):1):0;
+}
+function biasTemperature(value,offset){return offset?Math.round((value+offset)*10)/10:value}
+function anchorRow(id,row,elev,adjustBase=true){
   try{
     if(!Array.isArray(row?.temperature_2m)||!Array.isArray(row.time))return row;
-    const a=nowAnchor(id);if(!a)return row;
-    const key=localStamp(a.at),i0=row.time.indexOf(key),m0=row.temperature_2m[i0];
-    if(i0<0||!Number.isFinite(m0))return row;
-    const delta=anchorDelta(a,elev,m0);if(Math.abs(delta)<0.1)return row;
-    const t=row.temperature_2m.slice();
-    for(let i=i0;i<Math.min(t.length,i0+12);i++)if(Number.isFinite(t[i]))t[i]=Math.round((t[i]+delta*anchorWeight(row.time[i],key))*10)/10;
-    return {...row,temperature_2m:t,krNowcast:{delta:Math.round(delta*10)/10,station:a.label,at:key}};
+    const a=nowAnchor(id),hak=adjustBase&&hakubaBase(id,elev);
+    const key=a?localStamp(a.at):null,i0=key?row.time.indexOf(key):-1;
+    const active=i0>=0&&Number.isFinite(row.temperature_2m[i0]);
+    const delta=active?anchorDelta(a,elev,row.temperature_2m[i0]):0;
+    if(!hak&&Math.abs(delta)<0.1)return row;
+    const now=localStamp(Date.now());
+    const t=row.temperature_2m.map((v,i)=>{
+      if(!Number.isFinite(v))return v;
+      const stamp=row.time[i],obs=Math.abs(delta)>=0.1?delta*anchorWeight(stamp,key):0;
+      return biasTemperature(v,obs+(hak?baseBias(stamp,active?key:null,now):0));
+    });
+    return {...row,temperature_2m:t,...(active?{krNowcast:{delta:Math.round(delta*10)/10,station:a.label,at:key}}:{})};
   }catch{return row}
 }
 // The card's temperature: the base row's value for the current hour, the same number the hourly table shows.
@@ -5354,11 +5372,12 @@ function unifiedNowTemp(id){
     const at=stamp=>{const v=typeof f==='function'?f(id,stamp):null;if(Number.isFinite(v))return v;const i=grid?.time?.indexOf(stamp);return i>=0&&Number.isFinite(grid.temperature_2m[i])?grid.temperature_2m[i]:null};
     const stamp=localStamp(Date.now()),m=at(stamp),a=nowAnchor(id);
     if(!Number.isFinite(m))return a&&Date.now()-a.at<=100*60000?{t:Math.round((a.t-0.0065*(base-a.alt))*10)/10,a}:null;
-    if(!a)return {t:m};
+    const hak=hakubaBase(id,base),fallback=hak?biasTemperature(m,baseBias(stamp,null,stamp)):m;
+    if(!a)return {t:fallback};
     const key=localStamp(a.at),m0=at(key);
-    if(!Number.isFinite(m0))return Date.now()-a.at<=100*60000?{t:Math.round((a.t-0.0065*(base-a.alt))*10)/10,a}:{t:m};
+    if(!Number.isFinite(m0))return Date.now()-a.at<=100*60000?{t:Math.round((a.t-0.0065*(base-a.alt))*10)/10,a}:{t:fallback};
     const delta=anchorDelta(a,base,m0);
-    return {t:Math.abs(delta)<0.1?m:Math.round((m+delta*anchorWeight(stamp,key))*10)/10,a};
+    return {t:biasTemperature(m,(Math.abs(delta)<0.1?0:delta*anchorWeight(stamp,key))+(hak?baseBias(stamp,key,stamp):0)),a};
   }catch{return null}
 }
 // Korean sky from the KMA station's observed total cloud (tenths, KMA bands: 0-5 맑음, 6-8 구름 많음, 9-10 흐림).
@@ -6027,16 +6046,51 @@ function hourlyModelCell(model,time){
    Shift its temperature by the latest KMA ASOS reading (moved to the forecast height at 6.5 C/km):
    the whole difference at the observed hour, fading to nothing over the next 12 hours
    (backtest 12/12-19, 13 resorts, hours 1-24 after the reading: MAE 1.57 -> 1.34 C; every resort better). Readings older than 3 h are not used. */
+// Binary lower-slope forecast only. Never manufacture precipitation amounts.
+let lower735=null,lowerPending=false,lowerRetry=0,lowerTimer;
+async function refreshLower735(){
+  if(lowerPending||Date.now()<lowerRetry)return;
+  lowerPending=true;
+  try{
+    const r=await fetch('/api/weather/muju-lower',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+    if(!r.ok)return;
+    const v=await r.json();
+    if(v.station!==735||v.stamp!==resortHourStamp().replace(/\D/g,''))return;
+    lower735=v;
+    if(selectedForecastResort==='muju'&&activeLocalElevation==='base'&&forecastDialog.open&&lastForecastData)renderForecast(lastForecastData);
+    if(hourlyDialog.open&&hourlyResortId==='muju'&&hourlyLevel==='base')openHourly('muju',hourlyDate,hourlyModelSource,'base');
+  }catch{}finally{
+    lowerPending=false;
+    const now=Date.now(),next=(Math.floor(now/3600000)+1)*3600000;
+    lowerRetry=lower735?.stamp===resortHourStamp().replace(/\D/g,'')?next:Math.min(next,now+90000);
+    clearTimeout(lowerTimer);
+    lowerTimer=setTimeout(()=>{
+      if(forecastDialog.open&&selectedForecastResort==='muju')refreshLower735();
+    },lowerRetry-now+1000);
+  }
+}
+function lowerCode(t,p,T,rh,fl,elev,code,dry){
+  const now=resortHourStamp();
+  if(t<now||t>=localStamp(Date.now()+24*3600000)||!Number.isFinite(p)||p<0||!Number.isFinite(T))return code;
+  const o=lower735;
+  const persistent=t===now&&o?.station===735&&o.stamp===t.replace(/\D/g,'')&&
+    Number.isFinite(o.mm)&&o.mm>=0.5&&Number.isFinite(o.rh)&&o.rh>=90&&o.rh<=100;
+  if(p<0.2&&!persistent)return dry;
+  if([61,63,65,68,71,73,75].includes(code))return code;
+  const phase=elevSelfSplit(1,T,rh,fl,elev);
+  return phase.snow>=phase.rain?71:phase.sleet?68:61;
+}
 function elevHourlyFromGrid(id,date,level){
   const m=elevGridState.model;if(!m||elevGridState.id!==id||m.source!=='ecmwf')return null;
   const cfg=elevGridConfig(id),li=cfg?.levels.findIndex(l=>l.key===level);if(!cfg||li<0)return null;
   const elev=cfg.levels[li].m,row=anchorRow(id,m.rows[li],elev);if(!row?.time?.length)return null;
+  const phaseRow=hakubaBase(id,elev)?anchorRow(id,m.rows[li],elev,false):row;
   const sky=(id===selectedForecastResort&&level===activeLocalElevation&&lastForecastData?lastForecastData:
     detailedForecastEntry(forecastCache,id+':'+level)?.data)?.hourly;
   const h={time:[],temperature_2m:[],snowfall:[],rain:[],precipitation:[],wind_speed_10m:[],wind_gusts_10m:[],visibility_class:[],weather_code:[],is_day:[]};
   const tAt=new Map(row.time.map((s0,i)=>[s0,row.temperature_2m?.[i]]));
   row.time.forEach((t0,i)=>{const t=hourStart(t0);if(t.slice(0,10)!==date)return;
-    const T=row.temperature_2m?.[i],P=row.precipitation?.[i],split=elevSelfSplit(P,T,row.relative_humidity_2m?.[i],row.freezing_level_height?.[i],elev);
+    const T=phaseRow.temperature_2m?.[i],P=row.precipitation?.[i],split=elevSelfSplit(P,T,row.relative_humidity_2m?.[i],row.freezing_level_height?.[i],elev);
     const snow=split?split.snow:null,rain=split?split.rain:null,sleet=split?split.sleet:0,vis=row.visibility_class?.[i];
     h.time.push(t);h.temperature_2m.push(Number.isFinite(tAt.get(t))?tAt.get(t):null);h.precipitation.push(P);h.snowfall.push(snow);h.rain.push(rain);
     h.wind_speed_10m.push(row.wind_speed_10m?.[i]??null);h.wind_gusts_10m.push(row.wind_gusts_10m?.[i]??null);h.visibility_class.push(Number.isFinite(vis)?vis:null);
@@ -6045,7 +6099,8 @@ function elevHourlyFromGrid(id,date,level){
     const skyCode=[0,1,2,3,45,48].includes(instant?.code)?instant.code:
       Number.isFinite(cloud)&&cloud>=0&&cloud<=100?(cloud<=50?0:cloud<=80?2:3):null;
     h.is_day.push(instant?.day);
-    h.weather_code.push(!split?instant?.code??null:snow>=1.5?75:snow>=0.5?73:snow>=0.1&&!(sleet*2>=rain&&rain>=snow)?71:rain>=0.1&&sleet*2>=rain?68:rain>=4?65:rain>=1?63:rain>=0.1?61:vis===2?45:skyCode);
+    const code=!split?instant?.code??null:snow>=1.5?75:snow>=0.5?73:snow>=0.1&&!(sleet*2>=rain&&rain>=snow)?71:rain>=0.1&&sleet*2>=rain?68:rain>=4?65:rain>=1?63:rain>=0.1?61:vis===2?45:skyCode;
+    h.weather_code.push(id==='muju'&&level==='base'?lowerCode(t,P,T,row.relative_humidity_2m?.[i],row.freezing_level_height?.[i],elev,code,vis===2?45:skyCode):code);
   });
   return h.time.length?{hourly:h}:null;
 }
@@ -6063,11 +6118,12 @@ function factoryDailyFor(id,level){
   const m=elevGridState.model;if(!m||elevGridState.id!==id||m.source!=='ecmwf')return null;
   const cfg=elevGridConfig(id),li=cfg?.levels.findIndex(l=>l.key===level);if(!cfg||li<0)return null;
   const elev=cfg.levels[li].m,row=anchorRow(id,m.rows[li],elev);if(!row?.time?.length)return null;
+  const phaseRow=hakubaBase(id,elev)?anchorRow(id,m.rows[li],elev,false):row;
   const days=new Map();
   row.time.forEach((t,i)=>{
     const start=hourStart(t),date=start.slice(0,10),d=days.get(date)??{hi:-Infinity,lo:Infinity,wind:0,snow:0,rain:0,sleet:0,hours:[],n:0};
     d.hours.push(start.slice(11,16));days.set(date,d);
-    const T=row.temperature_2m?.[i],P=row.precipitation?.[i];if(!Number.isFinite(T)||!Number.isFinite(P))return;
+    const T=phaseRow.temperature_2m?.[i],P=row.precipitation?.[i];if(!Number.isFinite(T)||!Number.isFinite(P))return;
     const split=elevSelfSplit(P,T,row.relative_humidity_2m?.[i],row.freezing_level_height?.[i],elev);
     const w=row.wind_speed_10m?.[i];if(!Number.isFinite(w))return;d.wind=Math.max(d.wind,w);
     if(split){d.snow+=split.snow;d.rain+=split.rain;d.sleet+=split.sleet||0}d.n++;
@@ -6370,6 +6426,7 @@ async function elevGridFetchBackup(id){
 }
 
 function elevGridOpen(id){
+  if(id==='muju')refreshLower735();
   const box=document.getElementById('elevGrid');if(!box)return;
   clearTimeout(elevGridState.retryTimer);elevGridState.retryStep=0;
   if(!elevGridConfig(id)){box.hidden=true;box.innerHTML='';elevGridState.id=null;return}
@@ -6443,7 +6500,7 @@ function elevGridRender(){
   if(!item){
     box.innerHTML='<div class="elev-grid-status">'+(elevGridState.loading?'고도별 예상 적설량을 불러오는 중…':'<span class="warn">예보 서버 연결 실패 · 자동으로 다시 시도하고 있어요.</span>')+'</div>';return;
   }
-  const m=elevGridBuild(item.source==='ecmwf'?item.rows.map((r,li)=>anchorRow(id,r,cfg.levels[li].m)):item.rows,cfg.levels.map(l=>l.m));
+  const m=elevGridBuild(item.source==='ecmwf'?item.rows.map((r,li)=>anchorRow(id,r,cfg.levels[li].m,false)):item.rows,cfg.levels.map(l=>l.m));
   const backup=item.source!=='om';
   const useSelf=backup||elevGridState.source==='self';
   const time=new Date(item.at).toLocaleString(snowEyeLanguage.isEnglish()?'en-US':'ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
