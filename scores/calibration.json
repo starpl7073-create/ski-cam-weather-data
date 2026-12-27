@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T20:54:50.864Z",
+ "updated": "2026-12-27T21:24:42.692Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -20,7 +20,7 @@
    "pairs": 80,
    "resorts": 6,
    "observedCm": 1010,
-   "forecastCm": 567
+   "forecastCm": 568
   },
   "tohoku": {
    "factor": 0.95,
@@ -91,7 +91,7 @@
    "tbias": 0.8
   },
   "kiroro": {
-   "pfactor": 1.64,
+   "pfactor": 1.63,
    "tbias": -0.2
   },
   "ng_madarao": {
