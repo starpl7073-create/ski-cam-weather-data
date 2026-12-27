@@ -268,3 +268,14 @@ test('split Muju sensors require summit humidity and a summit label',async()=>{
  opts.conditions[314].rh=80;
  assert.notEqual((await replaySky(opts)).w.weather_code,71);
 });
+test('Gangwon field observations override dry sensors for 30 minutes without spreading to neighbours',()=>{
+ const report=Object.fromEntries(['yongpyong','phoenix','welli'].map(id=>[id,{observedAt:'2026-12-16T18:49:00+09:00',weatherCode:71}]));
+ const flags={318:false,100:false,660:false,338:false};
+ const read=(id,offset)=>simulate({id,offset,report,flags,data:{weather_code:2}}).weather_code;
+ for(const id of Object.keys(report)){
+  assert.equal(read(id,0),71);
+  assert.equal(read(id,1799999),71);
+  assert.notEqual(read(id,1800000),71);
+ }
+ assert.notEqual(read('alpensia',0),71);
+});

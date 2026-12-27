@@ -2839,7 +2839,7 @@ function parseCurrentReports(payload,now){
   if(!payload||typeof payload!=='object'||Array.isArray(payload))throw Error('Invalid reports');
   const reports=new Map();
   for(const [id,entry] of Object.entries(payload)){
-    if(!Object.hasOwn(krDetectors,id)||!entry)continue;
+    if(!Object.hasOwn(krSnowDetectors,id)||!entry)continue;
     // One observation for all three zones. Never merge partial reports across times.
     const levels=entry.levels;
     const mixedBase=levels?.base===68&&levels.mid===71&&levels.top===71;
