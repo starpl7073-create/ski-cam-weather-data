@@ -1,6 +1,6 @@
 // The official High1 player serves HTTP HLS on a fixed IP and non-standard
 // port. Workers fetch() cannot fetch an IP literal. Only read these 18 feeds.
-export async function high1Live(channel,file,open) {
+export async function high1Live(channel,file,open,range=null) {
   if (!/^(?:[1-9]|1[0-8])$/.test(channel) ||
       !/^(?:playlist\.m3u8|chunklist_w\d+\.m3u8|media_w\d+_\d+\.ts)$/.test(file)) throw Error('Invalid camera');
   if(!file.endsWith('.ts'))return readFeed(channel,file,open);
@@ -8,13 +8,30 @@ export async function high1Live(channel,file,open) {
   // Read a small aligned prefix and then four bounded ranges, checking every offset.
   const first=await readFeed(channel,file,open,0,188*512-1);
   const {total}=first;
-  const start=first.data.length;
-  const step=Math.ceil((total-start)/(4*188))*188;
+  const headers={'Content-Type':'video/mp2t','Accept-Ranges':'bytes','Cache-Control':'public, max-age=10'};
+  let lo=0,hi=total-1;
+  // Safari probes a segment with bytes=0-1. Never cache a partial response as a whole segment.
+  const span=range?.match(/^bytes=(\d*)-(\d*)$/i);
+  if(span&&(span[1]||span[2])){
+    lo=span[1]?Number(span[1]):Math.max(0,total-Number(span[2]));
+    if(span[1]&&span[2])hi=Math.min(hi,Number(span[2]));
+    headers['Cache-Control']='no-store';
+    if(lo>hi)return new Response(null,{status:416,headers:{...headers,'Content-Range':'bytes */'+total}});
+    headers['Content-Range']='bytes '+lo+'-'+hi+'/'+total;
+  }
+  // Keep upstream reads packet-aligned; the downstream byte range need not be aligned.
+  const start=Math.max(first.data.length,Math.floor(lo/188)*188);
+  const end=Math.ceil((hi+1)/188)*188;
+  const step=Math.max(188,Math.ceil((end-start)/(4*188))*188);
   const pending=[];
-  for(let i=start;i<total;i+=step)pending.push(readFeed(channel,file,open,i,Math.min(i+step,total)-1));
+  for(let i=start;i<end;i+=step)pending.push(readFeed(channel,file,open,i,Math.min(i+step,end)-1));
   const parts=await Promise.all(pending);
   if(parts.some(x=>x.total!==total))throw Error('Segment changed');
-  return new Response(new Blob([first.data,...parts.map(x=>x.data)]),{headers:{'Content-Type':'video/mp2t','Cache-Control':'public, max-age=10'}});
+  const bytes=[first.data.subarray(lo,hi+1)];
+  if(parts.length)bytes.push(new Blob(parts.map(x=>x.data)).slice(Math.max(0,lo-start),hi+1-start));
+  const body=new Blob(bytes);
+  if(body.size!==hi-lo+1)throw Error('Truncated range');
+  return new Response(body,{status:headers['Content-Range']?206:200,headers});
 }
 
 async function readFeed(channel,file,open,start,end){
@@ -69,7 +86,10 @@ async function readFeed(channel,file,open,start,end){
       if(lines[0]!=='#EXTM3U'||!lines.some(x=>x&&!x.startsWith('#'))||
          lines.some(x=>/URI\s*=/i.test(x)||!/^($|#|chunklist_w\d+\.m3u8$|media_w\d+_\d+\.ts$)/.test(x)))throw Error('Invalid HLS');
     }
-    return new Response(data,{headers:{'Content-Type':'application/vnd.apple.mpegurl','Cache-Control':'no-store'}});
+    // Wowza sends legacy decimal AVC attributes. The camera SPS has flags 0x00.
+    const playlist=new TextDecoder().decode(data).replace(/"avc1\.100\.(40|42)"/g,
+      (_,level)=>'"avc1.6400'+Number(level).toString(16)+'"');
+    return new Response(playlist,{headers:{'Content-Type':'application/vnd.apple.mpegurl','Cache-Control':'no-store'}});
   } finally {
     clearTimeout(timer);
     socket.close().catch(()=>{});

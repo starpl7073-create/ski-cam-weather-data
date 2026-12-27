@@ -92,15 +92,27 @@ replay.textContent = english ? 'Watch again' : '다시 보기';
 fallback.textContent = english ? 'Open resort webcam' : '리조트 웹캠 열기';
 if (resort?.official) {
   const channel=camera?.[0];
-  fallback.href=id==='high1' && camera ? camera[3] : resort.official;
+  fallback.href=resort.official;
   if (channel && id==='muju') fallback.href='http://www.mdysresort.com/guide/webcam_popup_jh.asp?cam_num='+channel;
   if (channel && id==='o2') fallback.href='http://118.46.149.144:8080/streaming/streamhls.jsp?ch='+channel;
 }
 let player, timer, active = false, viewing = false, sequence = 0;
 const duration = 15;
+const high1 = id==='high1';
+let waitingForTap = false;
+if (high1) {
+  video.muted = true;
+  video.playsInline = true;
+  video.preload = 'auto';
+}
 function stop(message) {
   sequence++;
   active = false;
+  if (high1) {
+    video.onerror = null;
+    waitingForTap = false;
+    replay.textContent = english ? 'Watch again' : '다시 보기';
+  }
   viewing = false;
   clearTimeout(timer);
   if (player) player.destroy();
@@ -176,7 +188,18 @@ async function sourceUrl() {
 }
 // Some Chromium builds report native HLS but stall on the High1 MPEG-TS feed.
 const preferHlsJs=id==='high1' && window.MediaSource?.isTypeSupported('video/mp4; codecs="avc1.640028"');
-async function play() {
+function startHigh1(request) {
+  if (request!==sequence || !active || viewing) return;
+  video.play().catch(error => {
+    if (request!==sequence || viewing || error.name!=='NotAllowedError') return;
+    clearTimeout(timer);
+    waitingForTap = true;
+    status.textContent = english ? 'Tap play to watch.' : '재생 버튼을 눌러주세요.';
+    replay.textContent = english ? 'Play' : '재생';
+    replay.hidden = false;
+  });
+}
+async function play(retry=false) {
   if (!camera || active) return;
   active = true;
   const request = ++sequence;
@@ -213,29 +236,46 @@ async function play() {
     return;
   }
   status.textContent = english ? 'Connecting…' : '연결 중…';
-  timer = setTimeout(() => stop(unavailable), 25000);
+  function failed() {
+    if (request!==sequence) return;
+    if (!high1 || retry || viewing || waitingForTap) return stop(unavailable);
+    stop('');
+    play(true);
+  }
+  if (high1) video.onerror = failed;
+  if (retry) status.textContent = english ? 'Reconnecting…' : '다시 연결 중…';
+  timer = setTimeout(failed, high1 && !retry ? 15000 : 25000);
   try {
     const url = await sourceUrl();
     if (request!==sequence) return;
     if (!url) throw Error();
     if (video.canPlayType('application/vnd.apple.mpegurl') && !(preferHlsJs && window.Hls?.isSupported())) {
       video.src=url;
+      if (high1) {
+        video.load();
+        startHigh1(request);
+      }
     } else if (window.Hls?.isSupported()) {
       player=new Hls();
-      player.on(Hls.Events.ERROR, (_,data)=>{if (request===sequence && data.fatal) stop(unavailable);});
+      player.on(Hls.Events.ERROR, (_,data)=>{if (data.fatal) failed();});
+      if (high1) player.on(Hls.Events.MANIFEST_PARSED, ()=>startHigh1(request));
       player.loadSource(url);
       player.attachMedia(video);
     } else throw Error();
   } catch {
-    if (request===sequence) stop(unavailable);
+    failed();
   }
 }
 video.oncanplay = () => {
-  if (active && video.paused) video.play().catch(() => { if (active) status.textContent = english ? 'Tap play to watch.' : '재생 버튼을 눌러주세요.'; });
+  if (!high1 && active && video.paused) video.play().catch(() => { if (active) status.textContent = english ? 'Tap play to watch.' : '재생 버튼을 눌러주세요.'; });
 };
 video.onplaying = () => {
   if (!active || viewing) return;
   viewing = true;
+  if (high1) {
+    waitingForTap = false;
+    replay.hidden = true;
+  }
   fallback.hidden = true;
   status.textContent = '';
   clearTimeout(timer);
@@ -243,6 +283,13 @@ video.onplaying = () => {
 };
 video.onerror = () => { if (active) stop(unavailable); };
 replay.onclick = () => {
+  if (waitingForTap && active) {
+    waitingForTap = false;
+    replay.hidden = true;
+    status.textContent = english ? 'Connecting…' : '연결 중…';
+    timer = setTimeout(video.onerror, 25000);
+    return startHigh1(sequence);
+  }
   if (!embedded && kind!=='image' && !video.canPlayType('application/vnd.apple.mpegurl') && !window.Hls) location.reload();
   else play();
 };
@@ -260,7 +307,7 @@ if (resort?.type === 'external') {
   else {
     const script = document.createElement('script');
     script.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js';
-    script.onload = play;
+    script.onload = () => play();
     script.onerror = () => video.canPlayType('application/vnd.apple.mpegurl') ? play() : stop(unavailable);
     document.head.append(script);
   }
