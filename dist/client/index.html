@@ -6422,6 +6422,18 @@ function elevSnowEyeNote(item){
   if(fix.length)parts.push('<span title="기상청 관측과 비교해 배운 보정">실측 학습 보정 '+fix.join(' · ')+'</span>');
   return parts.length?' · '+parts.join(' · '):'';
 }
+function mujuWeatherHistory(id,dates){
+  const date='2026-12-26';
+  if(id!=='muju'||!dates.includes(date)||snowForecastDate()<=date)return '';
+  const en=snowEyeLanguage.isEnglish();
+  const title=en?'Dec 26 · Snow reported in Muju':'12/26 무주 · 눈 제보';
+  const depth=en?'Seolcheonbong · 08:00 KST snow depth 22.6 cm':'설천봉 오전 8시 적설 22.6cm';
+  const fresh=en?'Natural snowfall total unknown':'당일 자연 신설량 미확인';
+  const precip=en?'Daily precipitation (KMA) · Seolcheonbong 2.0 mm · nearby Deogyusan AWS 735 0 mm':'기상청 일강수량 · 설천봉 2.0mm · 인근 덕유산 AWS 735 0mm';
+  return '<aside class="elev-grid-status" data-history-date="'+date+'"><strong>'+title+'</strong> · '+fresh+
+    '<br>'+depth+' <a style="color:inherit" href="https://www.jeonmae.co.kr/news/articleView.html?idxno=1326170" target="_blank" rel="noopener noreferrer">'+
+    (en?'Source ↗':'전국매일신문 ↗')+'</a><br>'+precip+'</aside>';
+}
 function elevGridRender(){
   const box=document.getElementById('elevGrid'),id=elevGridState.id;if(!box||!id)return;
   const cfg=elevGridConfig(id),item=elevGridState.model;
@@ -6463,6 +6475,7 @@ function elevGridRender(){
   const oldScroll=box.querySelector('.elev-grid-scroll'),keepScroll=oldScroll?oldScroll.scrollLeft:null;
   box.innerHTML='<div class="elev-grid-head"><b>❄ 고도별 신설량 · 지난 3일 + 16일</b>'+srcButtons+'</div>'+
     '<div class="elev-grid-status">'+notes.join(' · ')+'</div>'+
+    mujuWeatherHistory(id,m.dates)+
     '<div class="elev-grid-scroll"><div class="elev-grid-table" style="--days:'+m.dates.length+'">'+head+body+'</div></div>'+
     '<div class="elev-grid-legend"><span class="elev-tier-legend"><i class="elev-tier-dot tier-past"></i>지난 3일(그때 예보) <i class="elev-tier-dot tier-high"></i>신뢰도 높음 0~2일 <i class="elev-tier-dot tier-mid"></i>보통 3~7일 <i class="elev-tier-dot tier-low"></i>낮음 8일~</span><span><i style="background:#ef6f86"></i>눈 (cm, 0시~24시)</span><span><i style="background:#5aa7d6"></i>비 (mm)</span><span><i style="background:#a99be8"></i>진눈깨비 (mm, 비·눈 섞임)</span><span>* 일부 시간 자료만 있음</span><span>'+cfg.note+'</span></div>'+
     '<div id="elevDetail" class="elev-detail"'+(elevGridState.sel?'':' hidden')+'></div>';
