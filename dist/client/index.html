@@ -2860,6 +2860,7 @@ function activeReport(id){
 function applyCurrentReports(next){
   clearTimeout(reportTimer);
   const changed=new Set([...currentReports.keys(),...next.keys()]);
+  if(changed.has("yongpyong"))changed.add("alpensia");
   const prev=currentReports;
   currentReports=next;
   if(next.size){
@@ -3047,6 +3048,11 @@ function baseCurrent(id,item){
       const cold=n=>krMinute.stations[n]===true&&Number.isFinite(krMinute.conditions?.[n]?.t)&&krMinute.conditions[n].t<=-1;
       const phase=krHourlySnowForecast?.(id);
       const local=phase&&w.temperature_2m<0&&ids.some(cold);
+      // Nearby field evidence can resolve a split detector pair only with local phase support.
+      if(id==='alpensia'&&local&&cold(318)&&flags.includes(false)&&activeReport('yongpyong')!==null){
+        return {...w,weather_code:71,krLabel:en?'Snow':'눈',krPartial:false,krForecastOnly:false,
+          krInfo:'AWS 318 '+stamp+(en?' · Yongpyong report + snow forecast':' · 용평 현장 확인 · 눈 예보')};
+      }
       const strong=[2,3,45,48].includes(w.weather_code)&&krSnowHour?.(id);
       const upper=id==='muju'&&flags[1]!==true&&cold(314)&&krMinute.conditions[314].rh>=90&&phase;
       if(upper||(!flags.includes(false)&&(strong||local)&&

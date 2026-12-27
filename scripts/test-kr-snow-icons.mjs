@@ -279,3 +279,10 @@ test('Gangwon field observations override dry sensors for 30 minutes without spr
  }
  assert.notEqual(read('alpensia',0),71);
 });
+test('Alpensia needs local cold wet YongSan and snow phase to resolve conflicting detectors with a Yongpyong report',async()=>{
+ const report={yongpyong:{observedAt:'2026-12-16T18:49:00+09:00',weatherCode:71}};
+ const opts={id:'alpensia',flags:{318:true,100:false},conditions:{318:{t:-8}},p:10,extra:{temperature_2m:-8},report};
+ assert.equal((await replaySky(opts)).w.weather_code,71);
+ for(const change of [{report:{}},{p:0},{flags:{318:false,100:false}},{s:0},{age:300001},{conditions:{318:{t:2}}}])
+  assert.notEqual((await replaySky({...opts,...change})).w.weather_code,71);
+});
