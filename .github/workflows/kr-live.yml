@@ -1,11 +1,7 @@
 name: KR slope observations
 on:
   workflow_dispatch:
-  # Independent wakeup if GitHub skips scheduled events. Always check out main.
-  workflow_run:
-    workflows: ["Snow depth and resort weather"]
-    types: [completed]
-    branches: [main]
+  # jma-snow.yml also dispatches this collector if GitHub skips cron events.
   push:
     branches: [main]
     paths: ['.github/workflows/kr-live.yml', 'scripts/kr_live/**']
