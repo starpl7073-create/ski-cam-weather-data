@@ -154,7 +154,14 @@ function sync(){
   const id=btn.dataset.id||btn.dataset.site,r=items.find(x=>x.id===id)?.r;
   if(!r)return;
   if(btn.dataset.site)window.open(websiteLink(r),'_blank','noopener');
-  else if(cam&&webcamLink(r))openViewer(id);
+  else if(cam&&webcamLink(r)){
+   const hakuba=group===groups['나가노'];
+   openViewer(id,false,hakuba);
+   if(hakuba&&viewer.open){
+    window.snowEyeDialogScroll.acquire();
+    viewer.addEventListener('close',window.snowEyeDialogScroll.release,{once:true});
+   }
+  }
   else openForecast(id);
  };
 }

@@ -3920,7 +3920,7 @@ function showWebcamGallery(r,cameras,official=webcamLink(r)){
 }
 // YouTube cameras share the current gallery UI and official source link.
 function openYoutubeCams(r,cams){showWebcamGallery(r,cams,webcamLink(r))}
-function openViewer(id, fromHash=false){const r=resorts.find(x=>x.id===id);if(!r||!webcamLink(r))return;
+function openViewer(id, fromHash=false, inlineGallery=false){const r=resorts.find(x=>x.id===id);if(!r||!webcamLink(r))return;
 const officialLink=document.getElementById('viewerExternal');
 officialLink.target=high1SameTab(id)?'_self':'_blank';
 officialLink.onclick=high1SameTab(id)?rememberHigh1Menu:null;
@@ -3938,6 +3938,11 @@ const youtubeEntries=(jpYoutubeCams?.[id]||[]).flatMap(({ko,en,youtube})=>{
   return [[ko,en,'frame',url+'?autoplay=1&mute=1&playsinline=1']];
 });
 const allCameras=[...youtubeEntries,...galleryEntries];
+// Stay above the comparison list even when there is only one camera.
+if(inlineGallery&&allCameras.length===1){
+  showWebcamGallery(r,[allCameras[0].slice(0,4)],official);
+  return;
+}
 if(allCameras.length>1||youtubeEntries.length){
   if(youtubeEntries.length)openYoutubeCams(r,allCameras);else showWebcamGallery(r,allCameras,official);
   return;
@@ -3993,6 +3998,14 @@ if(galleryEntries.length===1){
   const url=galleryEntries[0][4];
   if(fromHash) location.replace(url);
   else window.open(url,'_blank','noopener,noreferrer');
+  return;
+}
+if(inlineGallery&&id==='ng_sanosaka'){
+  viewerStill.hidden=true;
+  document.getElementById('viewerStillError').hidden=true;
+  viewerFrame.hidden=false;
+  viewerFrame.src=webcamPage+'#sanosaka-wrapper';
+  viewer.showModal();
   return;
 }
 if(r.country==='jp'&&!locationWebcams[id]){
@@ -7681,4 +7694,4 @@ if(snowAlertResort){
 }
 
 </script><script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js" defer></script><script src="/factory-phase.js?v=8"></script>
-<script src="/valley-compare.js?v=6" defer></script></body></html>
+<script src="/valley-compare.js?v=7" defer></script></body></html>
