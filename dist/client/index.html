@@ -2986,8 +2986,52 @@ async function refreshResortNow(force){
     resortNowPending=false;
   }
 }
+// Short-lived, independent of manual reports, forecasts and snowfall totals.
+let krSlopeFeed=null;
+function slopeSignal(id,item,w,now){
+  const sec=now/1000, feed=krSlopeFeed, v=feed?.sites?.[id], orig=item?.data;
+  if(!v||!Object.hasOwn(krSnowDetectors,id)||!['cam','aws','trace'].includes(v.basis)||
+     ![feed.time,v.at,v.radar,v.until,v.temp,v.pixels,orig?.temperature_2m,item.at].every(Number.isFinite)||
+     sec<feed.time||sec-feed.time>420||sec>=v.until||v.at>feed.time||sec-v.at>600||
+     v.radar>feed.time||sec-v.radar>900||v.pixels<(v.basis==='trace'?1:3)||v.pixels>9||
+     v.temp> -1||v.temp< -50||orig.temperature_2m>=0||orig.temperature_2m< -50||
+     item.error||item.failedAt||now<item.at||now-item.at>=weatherTTL||orig._weather_source||
+     ![0,1,2,3,71,73].includes(orig.weather_code)||
+     !(w.krFallback||[0,1,2,3,71,73].includes(w.weather_code))||
+     ([71,73].includes(w.weather_code)&&!w.krForecastOnly))return null;
+  const trace=v.basis==='trace',cam=trace||v.basis==='cam';
+  if(cam){
+    const hits=Object.values(v.cams||{}).filter(a=>Array.isArray(a)&&Number.isFinite(a[0])&&
+      a[0]<=feed.time&&sec-a[0]<=540&&typeof a[1]==='string'&&[1,1.5,2].includes(a[2]));
+    if(!(v.wind>=0&&v.wind<6&&v.rh>=75&&v.rh<=100)||!hits.some(a=>a[2]===2||(!trace&&v.tilted===true&&a[2]===1.5))||
+       new Set(hits.map(a=>a[1])).size<2)return null;
+  }else if(v.wet!==true||(krMinute?.at>v.at*1000&&krMinute.at<=now&&
+    krMinute.stations?.[krSnowDetectors[id][0]]===false))return null;
+  const en=snowEyeLanguage.isEnglish();
+  const label=cam?(en?'Webcams + radar':'웹캠 · 레이더'):(en?'AWS + radar':'강수계 · 레이더');
+  const hm=new Date(feed.time*1000+9*3600000).toISOString().slice(11,16);
+  return {...w,weather_code:71,krLabel:trace?(en?'Flurries possible':'눈발'):(en?'Snow':'눈'),krInfo:label+(en?' · Auto ':' · 자동 판정 ')+hm+' KST',
+    krBase:trace?label:'',krNote:'',krPartial:false,krForecastOnly:trace,krFallback:false};
+}
+async function loadSlopeFeed(){
+  try{
+    const url='https://raw.githubusercontent.com/starpl7073-create/ski-cam-weather-data/kr-live/now.json';
+    const r=await fetch(url+'?m='+Math.floor(Date.now()/60000),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(5000)});
+    if(!r.ok)return;
+    const data=await r.json();
+    if(data?.sites&&Number.isFinite(data.time)&&data.time<=Date.now()/1000&&
+       (!krSlopeFeed||data.time>=krSlopeFeed.time))krSlopeFeed=data;
+  }catch{} // no extension on failure
+}
 function krCurrent(id,item){
   const w=baseCurrent(id,item),now=Date.now();
+  if(w&&activeReport(id)===null&&krSlopeFeed&&krSnowDetectors[id]){
+    const officialNow=resortNowData.get(id),reviewNow=reviewedSky.get(id);
+    if(![officialNow,reviewNow].some(x=>x&&validCardTime(x.at,x.minutes,now))){
+      const corrected=slopeSignal(id,item,w,now);
+      if(corrected)return corrected;
+    }
+  }
   if(!w||!Number.isFinite(w.weather_code)||item.error||item.failedAt||activeReport(id)!==null||
      w._hirafu||[45,48,65,66,67,68,75,77,82,85,86,95,96,99].includes(w.weather_code))return w;
   const review=reviewedSky.get(id),official=resortNowData.get(id);
@@ -3100,6 +3144,7 @@ function baseCurrent(id,item){
 async function refreshKrMinute(){
   if(krLoading||Date.now()<krNext)return;
   krLoading=true;
+  const slopeRequest=loadSlopeFeed();
   try{
     const r=await fetch('/api/weather/kma-now',{cache:'no-store',signal:AbortSignal.timeout(9000)});
     if(r.ok){
@@ -3107,6 +3152,7 @@ async function refreshKrMinute(){
       if(Number.isFinite(next?.at)&&next.at<=Date.now()&&next.stations&&(!krMinute||next.at>=krMinute.at))krMinute=next;
     }
   }catch{}finally{
+    await slopeRequest;
     krNext=Date.now()+55000;
     krLoading=false;
     for(const id of Object.keys(krSnowDetectors))if(weatherCache.has(id))drawWeather(id);
