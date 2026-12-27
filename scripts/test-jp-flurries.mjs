@@ -79,3 +79,20 @@ test('fixed tile destinations, bounded time, fresh camera only and fail closed',
   modified=now-600000;
   assert.equal((await read('cam')).status,204);
 });
+test('Kiroro crosses a tile seam: require simultaneous adjoining tile and count its nearest echo',()=>{
+  const point=[43.069,140.989],center={at:now,data:new Uint8Array(256*256*4)};
+  const next={at:now,data:center.data.slice()};
+  next.data.set([242,242,255,255],9*4);
+  assert.equal(radar(center,point),null);
+  assert.equal(radar(center,point,{'0,1':{...next,at:now-300000}}),null);
+  assert.equal(radar(center,point,{'0,1':next}).near,1);
+});
+test('cannot request arbitrary radar tiles via resort id',async t=>{
+  t.mock.method(globalThis,'fetch',()=>assert.fail('invalid offset reached network'));
+  const catalog=new Map([['kiroro',{latitude:43.069,longitude:140.989}]]);
+  for(const q of ['dy=-1','dy=2','dx=1','dx=bad','dx=0.2']){
+    const req=new Request('https://example.org/?type=radar&id=kiroro&lag=0&'+q);
+    assert.equal((await jpSensor(req,catalog)).status,204);
+  }
+  assert.equal(globalThis.fetch.mock.callCount(),0);
+});

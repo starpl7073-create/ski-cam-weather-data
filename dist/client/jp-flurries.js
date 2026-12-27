@@ -2,15 +2,18 @@
 (function(){
   const minute=60000,sky=[0,1,2,3],pixels=new Set(['242,242,255','160,210,255','33,140,255','0,65,255','250,245,0','255,153,0','255,40,0','180,0,104']);
   const recent=(now,at,ms)=>Number.isFinite(at)&&at<=now&&now-at<ms;
-  function radar(tile,coords){
+  function radar(tile,coords,neighbors={}){
     if(!tile||tile.data.length!==256*256*4)return null;
     const [lat,lon]=coords;
     const x=Math.floor((lon+180)/360*262144)%256;
     const y=Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)*131072)%256;
-    if(x<2||y<2||x>253||y>253)return null;
+
     let mask=0,near=0;
     for(let v=-2;v<=2;v++)for(let u=-2;u<=2;u++){
-      const k=4*((y+v)*256+x+u),d=tile.data;
+      const dx=Math.floor((x+u)/256),dy=Math.floor((y+v)/256);
+      const source=dx||dy?neighbors[dx+','+dy]:tile;
+      if(!source||source.at!==tile.at||source.data.length!==256*256*4)return null;
+      const k=4*(((y+v)&255)*256+((x+u)&255)),d=source.data;
       if(!d[k+3])continue;
       if(d[k+3]!==255||!pixels.has([d[k],d[k+1],d[k+2]].join(',')))return null;
       mask|=1<<((v+2)*5+u+2);
@@ -54,9 +57,9 @@
   const observations=new Map(),tiles=new Map(),tracked=new Set();
   const ids=new Set(resorts.filter(x=>x.country==='jp').map(x=>x.id));
   const cams=new Set('cortina ng_norikura gt_norn gt_kawaba hk_karurus_onsen_sanlaiva_ski_area kc_biwako_valley ng_nozawa ni_yuzawa_kogen ng_ninja kc_manba ni_tainai ng_kashimayari happo tsugaike ng_jiigatake'.split(' '));
-  async function sample(id,type,lag=0){
+  async function sample(id,type,lag=0,dx=0,dy=0){
     try{
-      const r=await fetch('/api/weather/jp-sensor?type='+type+'&id='+encodeURIComponent(id)+'&lag='+lag,{signal:AbortSignal.timeout(9000)});
+      const r=await fetch('/api/weather/jp-sensor?type='+type+'&id='+encodeURIComponent(id)+'&lag='+lag+'&dx='+dx+'&dy='+dy,{signal:AbortSignal.timeout(9000)});
       const at=Number(r.headers.get('X-Sample-Time')),cam=type==='cam';
       if(r.status!==200||!recent(Date.now(),at,(cam?8:18)*minute))return null;
       const bitmap=await createImageBitmap(await r.blob());
@@ -78,17 +81,25 @@
     let o=observations.get(id);
     if(!o){o={};observations.set(id,o)}
     const [lat,lon]=coords;
-    const key=Math.floor((lon+180)/360*1024)+'/'+Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)*512);
-    let pair=tiles.get(key);
-    if(!pair||!recent(now,pair.time,4*minute)){
-      pair={time:now,images:Promise.all([sample(id,'radar'),sample(id,'radar',1)])};
-      tiles.set(key,pair);
+    const x=Math.floor((lon+180)/360*262144),y=Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)*131072);
+    const offsets=p=>p%256<2?[0,-1]:p%256>253?[0,1]:[0];
+    const pairs=[];
+    for(const dx of offsets(x))for(const dy of offsets(y)){
+      const key=(Math.floor(x/256)+dx)+'/'+(Math.floor(y/256)+dy);
+      let pair=tiles.get(key);
+      if(!pair||!recent(now,pair.time,4*minute)){
+        pair={time:now,images:Promise.all([sample(id,'radar',0,dx,dy),sample(id,'radar',1,dx,dy)])};
+        tiles.set(key,pair);
+      }
+      pairs.push({key:dx+','+dy,...pair});
     }
-    if(o.pair!==pair.time){
-      o.pair=pair.time;
-      pair.images.then(([a,b])=>{
-        if(o.pair!==pair.time)return;
-        o.a=radar(a,coords);o.b=radar(b,coords);window.drawWeather(id);
+    const version=pairs.map(p=>p.time).join('/');
+    if(o.pair!==version){
+      o.pair=version;
+      Promise.all(pairs.map(p=>p.images)).then(images=>{
+        if(o.pair!==version)return;
+        const read=lag=>radar(images[0][lag],coords,Object.fromEntries(pairs.map((p,i)=>[p.key,images[i][lag]])));
+        o.a=read(0);o.b=read(1);window.drawWeather(id);
       });
     }
     if(cams.has(id)&&!recent(now,o.check,90000)){

@@ -45,6 +45,12 @@ export async function jpSensor(request,catalog){
     }else if(type==='radar'){
       const lag=q.get('lag');
       if(!['0','1'].includes(lag))return missing();
+      // Accept adjoining tiles only if the five-pixel window actually crosses that edge.
+      const px=Math.floor((place.longitude+180)/360*262144);
+      const py=Math.floor((1-Math.asinh(Math.tan(place.latitude*Math.PI/180))/Math.PI)*131072);
+      const dx=Number(q.get('dx')),dy=Number(q.get('dy'));
+      const allowed=(p,d)=>d===0||(d===-1&&p%256<2)||(d===1&&p%256>253);
+      if(!allowed(px,dx)||!allowed(py,dy))return missing();
       const latest=await upstream(jma+'targetTimes_N1.json',55);
       if(!latest.ok)return missing();
       const s=(await latest.json()).find(r=>r.elements?.includes('hrpns')&&r.basetime===r.validtime)?.basetime;
@@ -53,8 +59,8 @@ export async function jpSensor(request,catalog){
       if(!(now>=top&&now-top<=720000))return missing();
       at=top-Number(lag)*300000;
       const t=new Date(at).toISOString().slice(0,19).replace(/\D/g,'');
-      const x=Math.floor((place.longitude+180)/360*1024);
-      const y=Math.floor((1-Math.asinh(Math.tan(place.latitude*Math.PI/180))/Math.PI)*512);
+      const x=Math.floor(px/256)+dx;
+      const y=Math.floor(py/256)+dy;
       url=jma+t+'/none/'+t+'/surf/hrpns/10/'+x+'/'+y+'.png';
       mime='image/png';ttl=900;
     }else return missing();
