@@ -1,6 +1,14 @@
 name: KR slope observations
 on:
   workflow_dispatch:
+  # Independent wakeup if GitHub skips scheduled events. Always check out main.
+  workflow_run:
+    workflows: ["Snow depth and resort weather"]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/kr-live.yml', 'scripts/kr_live/**']
   schedule:
     - cron: '1-59/5 * * * *'
 permissions:
@@ -12,7 +20,7 @@ jobs:
   sample:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 34
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,7 +44,6 @@ jobs:
           python -m pip install --only-binary=:all: -r scripts/kr_live/requirements.txt
           python -m unittest discover -s scripts/kr_live
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg)
-          python scripts/kr_live/detect.py
       - name: Publish only observations on the separate data branch
         env:
           GH_TOKEN: ${{ github.token }}
@@ -44,9 +51,36 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
           gh auth setup-git
-          parents=()
-          if test -s parent; then parents=(-p "$(cat parent)"); fi
-          blob=$(git hash-object -w now.json)
-          tree=$(printf '100644 blob %s\tnow.json\n' "$blob" | git mktree)
-          result=$(git commit-tree "$tree" "${parents[@]}" -m "KR observations")
-          git push origin "$result:refs/heads/kr-live"
+          set -euo pipefail
+          # Six slots per runner. No synthetic timestamps, no replay or force-push.
+          next=$(date +%s)
+          if test -s previous.json; then
+            last=$(python -c 'import json;print(int(json.load(open("previous.json"))["time"]))')
+            if (( last <= next && next - last < 280 )); then next=$((last + 280)); fi
+          fi
+          sample_once() {
+            rm -f now.json
+            env -u GH_TOKEN timeout 100 python scripts/kr_live/detect.py || return 1
+            parents=()
+            if test -s parent; then parents=(-p "$(cat parent)"); fi
+            blob=$(git hash-object -w now.json) || return 1
+            tree=$(printf '100644 blob %s\tnow.json\n' "$blob" | git mktree) || return 1
+            result=$(git commit-tree "$tree" "${parents[@]}" -m "KR observations") || return 1
+            git push origin "$result:refs/heads/kr-live" || return 1
+            printf '%s\n' "$result" >parent
+            mv now.json previous.json
+          }
+          failed=0
+          for slot in 1 2 3 4 5 6; do
+            delay=$((next - $(date +%s)))
+            if (( delay > 0 )); then sleep "$delay"; fi
+            next=$(($(date +%s) + 300))
+            if ! sample_once; then
+              echo "::warning::KR sample $slot failed; keep original observation times"
+              failed=1
+              git fetch --depth=1 origin refs/heads/kr-live
+              git show FETCH_HEAD:now.json >previous.json
+              git rev-parse FETCH_HEAD >parent
+            fi
+          done
+          exit "$failed"
