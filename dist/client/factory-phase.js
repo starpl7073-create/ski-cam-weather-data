@@ -12,7 +12,17 @@
   function load() {
     if (loading || Date.now() < retryAt || (data && Date.now() - loadedAt < 30 * 60000)) return loading;
     retryAt = Date.now() + 60000;
-    loading = fetch(URL, { cache: 'no-cache', signal: AbortSignal.timeout(15000) })
+    // A 503 on cold start also suppresses all Japanese radar checks. Retry
+    // transient upstream failures once, shared by all cards, within the same timeout.
+    const options = { cache: 'no-cache', signal: AbortSignal.timeout(15000) };
+    loading = fetch(URL, options)
+      .then(async r => {
+        if (![502,503,504].includes(r.status)) return r;
+        const after=Number(r.headers?.get('retry-after')||0);
+        if(!Number.isFinite(after)||after>5||after<0)return r;
+        await new Promise(resolve=>setTimeout(resolve,Math.max(1500,after*1000)));
+        return fetch(URL, options);
+      })
       .then(r => (r.ok ? r.json() : null))
       .then(j => { if (j?.resorts && j.start) { data = j; loadedAt = Date.now(); } })
       .catch(e => console.warn('[SNOW EYE] now.json unavailable', e))

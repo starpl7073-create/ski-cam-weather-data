@@ -96,3 +96,19 @@ test('cannot request arbitrary radar tiles via resort id',async t=>{
   }
   assert.equal(globalThis.fetch.mock.callCount(),0);
 });
+test('a transient model 503 cannot silently disable JP radar on first load; retry once, respect backoff',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const source=readFileSync(new URL('../dist/client/factory-phase.js',import.meta.url),'utf8');
+  for(const [status,after,success,count] of [[503,0,true,2],[503,0,false,2],[503,60,false,1],[404,0,false,1]]){
+    let calls=0;
+    const window={drawWeather(){}};
+    const now=Date.parse('2026-12-27T12:50:00Z');
+    const fetch=async()=>++calls===2&&success?Response.json({updated:new Date(now).toISOString(),start:'2026-12-27T20:00',
+      resorts:{test:{p:[5,10,8,3],t:[-73,-69,-72,-78],s:[100,100,100,100]}}}):new Response('',{status,headers:{'Retry-After':String(after)}});
+    new Function('window','fetch','setTimeout','Date',source)(window,fetch,fn=>fn(),class extends Date{static now(){return now}});
+    window.drawWeather('test');
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(calls,count);
+    assert.equal(window.jpSnowPhase('test')?.p,success?8:undefined);
+  }
+});
