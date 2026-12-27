@@ -95,6 +95,8 @@ if (resort?.official) {
   fallback.href=resort.official;
   if (channel && id==='muju') fallback.href='http://www.mdysresort.com/guide/webcam_popup_jh.asp?cam_num='+channel;
   if (channel && id==='o2') fallback.href='http://118.46.149.144:8080/streaming/streamhls.jsp?ch='+channel;
+  // 2026-12-28: High1 relay can fail on some phones; always offer that camera's official player.
+  if (channel && id==='high1') fallback.href='http://www.high1.com/webcam/pop_webcam.do?ch='+channel;
 }
 let player, timer, active = false, viewing = false, sequence = 0;
 const duration = 15;
@@ -212,7 +214,7 @@ async function play(retry=false, clip=preferClip) {
   layout.removeAttribute('data-unavailable');
   video.hidden = embedded || kind==='image';
   replay.hidden = true;
-  fallback.hidden = resort.type!=='relay';
+  fallback.hidden = resort.type!=='relay' && !high1;
   if (kind==='image') {
     snapshot.hidden=false;
     snapshot.alt=camera[english?2:1];
@@ -305,7 +307,7 @@ video.onplaying = () => {
     waitingForTap = false;
     replay.hidden = true;
   }
-  fallback.hidden = true;
+  fallback.hidden = !high1;
   status.textContent = '';
   clearTimeout(timer);
   timer = setTimeout(() => stop(english ? 'Viewing ended.' : '재생이 끝났어요.'), duration*1000);
