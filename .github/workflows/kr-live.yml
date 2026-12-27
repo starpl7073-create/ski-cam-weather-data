@@ -1,0 +1,52 @@
+name: KR slope observations
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '1-59/5 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: kr-live
+  cancel-in-progress: false
+jobs:
+  sample:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/kr_live
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/kr_live/requirements.txt
+      - name: Read the last sample
+        run: |
+          if git ls-remote --heads origin refs/heads/kr-live | grep -q refs/heads/kr-live; then
+            git fetch --depth=1 origin refs/heads/kr-live
+            git show FETCH_HEAD:now.json >previous.json
+            git rev-parse FETCH_HEAD >parent
+          fi
+      - name: Score short clips in memory and check KMA times
+        run: |
+          python -m pip install --only-binary=:all: -r scripts/kr_live/requirements.txt
+          python -m unittest discover -s scripts/kr_live
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg)
+          python scripts/kr_live/detect.py
+      - name: Publish only observations on the separate data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
+          parents=()
+          if test -s parent; then parents=(-p "$(cat parent)"); fi
+          blob=$(git hash-object -w now.json)
+          tree=$(printf '100644 blob %s\tnow.json\n' "$blob" | git mktree)
+          result=$(git commit-tree "$tree" "${parents[@]}" -m "KR observations")
+          git push origin "$result:refs/heads/kr-live"
