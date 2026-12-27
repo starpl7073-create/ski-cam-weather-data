@@ -4,7 +4,8 @@
   "welli": {"observedAt": "2026-12-27T18:32:00+09:00", "weatherCode": 71},
   "jisan": {"observedAt": "2026-12-27T18:34:00+09:00", "weatherCode": 71},
   "elysian": {"observedAt": "2026-12-27T18:34:00+09:00", "weatherCode": 71},
-  "o2": {"observedAt": "2026-12-16T18:42:00+09:00", "weatherCode": 71},
+  "alpensia": {"observedAt": "2026-12-27T18:38:00+09:00", "weatherCode": 71},
+  "o2": {"observedAt": "2026-12-27T18:38:00+09:00", "weatherCode": 71},
   "reviewedSky": {
     "yongpyong": {
       "at": 1797767220000,
