@@ -5,15 +5,15 @@
   "jisan": {"observedAt": "2026-12-28T08:19:00+09:00", "weatherCode": 71},
   "elysian": {"observedAt": "2026-12-27T18:34:00+09:00", "weatherCode": 71},
   "alpensia": {"observedAt": "2026-12-28T07:53:00+09:00", "weatherCode": 71},
-  "o2": {"observedAt": "2026-12-28T07:53:00+09:00", "weatherCode": 71},
+  "o2": {"observedAt": "2026-12-28T08:29:00+09:00", "weatherCode": 71},
   "reviewedSky": {
     "yongpyong": {
       "at": 1797767220000,
       "code": 3
     },
     "high1": {
-      "at": 1797491880000,
-      "code": 3
+      "at": 1798414260000,
+      "code": 71
     },
     "o2": {
       "at": 1797491880000,
