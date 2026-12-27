@@ -1072,7 +1072,7 @@ async function fetchWeatherWithRetry(url,timeoutMs,readBody=response=>response){
 /* Dec 19: list mode already shows the opening/closing line in the card's header row; don't repeat it inside the opened card */
 #grid.resort-list-mode .resort-operation{display:none}
 .weekly-caution{margin:6px 0 0;padding:6px 9px;border-radius:8px;background:rgba(255,170,0,.12);border:1px solid rgba(255,170,0,.35);font-size:12.5px;line-height:1.45}.weekly-caution b{font-weight:700}.weekly-caution small{display:block;opacity:.7;font-size:11px}
-</style><script src="/domestic-cameras.js?v=11" defer></script><script src="/yongpyong-cameras.js" defer></script></head><body><div id="launch-splash" hidden aria-hidden="true"></div><script id="launch-splash-init">
+</style><script src="/domestic-cameras.js?v=12" defer></script><script src="/yongpyong-cameras.js" defer></script></head><body><div id="launch-splash" hidden aria-hidden="true"></div><script id="launch-splash-init">
 const finishLaunchSplash = (() => {
   // iOS already displays apple-touch-startup-image before the first web paint.
   // A second copy here makes the system crossfade between differently sized photos.
@@ -2827,8 +2827,8 @@ const krDetectors={
   yongpyong:[318,100],alpensia:[318,100],high1:[674],welli:[338],
   o2:[216],muju:[314,735],oak:[547]
 };
-// Myeonon (AWS 660) supplies positive evidence only. Keep Phoenix's other weather paths intact.
-const krSnowDetectors={...krDetectors,phoenix:[660]};
+// Nearby stations supply positive evidence only. Dry valley sensors cannot rule out slope snow.
+const krSnowDetectors={...krDetectors,phoenix:[660],konjiam:[460],jisan:[461],vivaldi:[558],elysian:[588]};
 let krSnowHour=null,krHourlySnowForecast=null;
 let krMinute=null,krNext=0,krLoading=false;
 // Operator-supplied resort reports affect the current card and its filters only.
@@ -3038,14 +3038,25 @@ function baseCurrent(id,item){
   const source=(en?'Nearby KMA AWS ':'인근 기상청 AWS ')+ids.join('/')+' '+stamp;
   // A detector supplies occurrence, the current forecast hour supplies phase.
   // Return a view only: the next dry sample must immediately remove this correction.
-  if(recent&&age<=300000&&flags.includes(true)&&!flags.includes(false)&&
-     [2,3,45,48].includes(w.weather_code)&&!w._weather_source&&!item.error&&!item.failedAt&&
-     Number.isFinite(w.temperature_2m)&&krSnowHour?.(id)){
+  if(recent&&age<=300000&&flags.includes(true)&&
+     [0,1,2,3,45,48,71,73].includes(w.weather_code)&&!w._weather_source&&!item.error&&!item.failedAt&&
+     Number.isFinite(w.temperature_2m)){
     const cacheAge=Date.now()-item.at;
     const modelAge=Date.now()-Date.parse(w.time+':00+09:00');
     if(cacheAge>=0&&cacheAge<weatherTTL&&modelAge>=0&&modelAge<weatherTTL){
-      return {...w,weather_code:71,krLabel:en?'Snow':'눈',krPartial:false,
-        krInfo:source+' · '+(en?'Snow forecast':'눈 예보')};
+      const cold=n=>krMinute.stations[n]===true&&Number.isFinite(krMinute.conditions?.[n]?.t)&&krMinute.conditions[n].t<=-1;
+      const phase=krHourlySnowForecast?.(id);
+      const local=phase&&w.temperature_2m<0&&ids.some(cold);
+      const strong=[2,3,45,48].includes(w.weather_code)&&krSnowHour?.(id);
+      const upper=id==='muju'&&flags[1]!==true&&cold(314)&&krMinute.conditions[314].rh>=90&&phase;
+      if(upper||(!flags.includes(false)&&(strong||local)&&
+         !(id==='muju'&&flags[1]!==true&&krMinute.conditions?.[314]))){
+        return {...w,weather_code:model==='snow'?w.weather_code:71,
+          krLabel:upper?(en?'Summit snow':'상단 눈'):(en?'Snow':'눈'),
+          krBase:upper?(en?'Seolcheonbong':'설천봉'):'',
+          krPartial:false,krForecastOnly:false,
+          krInfo:(upper?'AWS 314 '+stamp:source)+' · '+(en?'Precipitation detected + snow forecast':'강수 감지 · 눈 예보')};
+      }
     }
   }
   if(!krDetectors[id])return model==='snow'&&!wet?forecast():w;
@@ -3153,7 +3164,8 @@ function currentPrecipitationWeather(id){
   const item=currentItem(id);
   if(activeReport(id)!==null)return krCurrent(id,item);
   if(!Number.isFinite(item?.data?.weather_code)||Date.now()-item.at>=weatherTTL)return null;
-  return krCurrent(id,item);
+  const u=typeof unifiedNowTemp==='function'&&krSnowDetectors[id]?unifiedNowTemp(id):null;
+  return krCurrent(id,u?{...item,data:{...item.data,temperature_2m:u.t}}:item);
 }
 function precipitationEmptyMessage(candidates){
   const missing=candidates.filter(r=>weatherCoords[r.id]&&!currentPrecipitationWeather(r.id));

@@ -1,3 +1,4 @@
+import {high1Live} from './high1-live.mjs';
 // Serve only the public media paths used by the three HTTP-only resort players.
 const cameraPaths = {
   high1: { channel: /^(?:[1-9]|1[0-8])$/, base: id => 'http://59.30.12.195:1935/live/ch'+id+'.stream/' },
@@ -22,6 +23,7 @@ export async function webcamMedia(request) {
   const sourceFile = resort === 'o2' && file.endsWith('.m3u8') ? 'cam'+mediaChannel+'.m3u8' : file;
   const source = new URL(sourceFile,route.base(channel));
   try {
+    if(resort==='high1')return await high1Live(channel,file,(await import('cloudflare:sockets')).connect);
     if (resort==='muju') {
       if (file==='playlist.m3u8') {
         const page = await fetch('http://www.mdysresort.com/guide/webcam_popup_jh.asp?cam_num='+channel,{redirect:'error'});

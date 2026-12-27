@@ -63,7 +63,7 @@ const domesticCameras = {
     ]
   },
   high1: {
-    ko: '하이원', en: 'High1', type: 'external',
+    ko: '하이원', en: 'High1', type: 'relay',
     official: 'https://www.high1.com/ski/slopeView.do?key=748&mode=p',
     hint: {ko: '지점을 누르면 하이원 공식 플레이어에서 영상이 열려요.', en: 'Choose a location to open its High1 webcam.'},
     cameras: [

@@ -1,22 +1,28 @@
 import { recall, remember } from './edge-cache.mjs';
 
 const source='https://www.weather.go.kr/cgi-bin/aws/nph-aws_txt_min_guide_test';
-const key='kma-minute-v1';
+const key='kma-minute-v2';
 // Only the precipitation detector is instantaneous. 15/60 min totals can lag.
 export function parseMinute(html,now=Date.now()){
   const date=html.match(/class=["']?ehead[^>]*>[^<]*?(\d{4})\.(\d\d)\.(\d\d)\.(\d\d:\d\d)/i);
   if(!date) throw Error('Missing KMA time');
   const at=Date.parse(date[1]+'-'+date[2]+'-'+date[3]+'T'+date[4]+':00+09:00');
   if(!(now-at>=0 && now-at<=600000)) throw Error('Stale KMA time');
-  const stations={};
+  const stations={},conditions={};
   for(const row of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)){
     const cells=Array.from(row[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi),m=>m[1].replace(/<[^>]*>/g,'').trim());
     const [id,,,symbol]=cells;
     if(!/^\d{2,4}$/.test(id)||cells.length<10||!row[1].includes('stn_select('+id+')'))continue;
-    if(symbol==='○'||symbol==='●')stations[id]=symbol==='●';
+    if(symbol!=='○'&&symbol!=='●')continue;
+    stations[id]=symbol==='●';
+    // AWS minute table: instantaneous air temperature and relative humidity.
+    if(cells.length===20&&/^-?\d+(?:\.\d+)?$/.test(cells[10])){
+      const t=Number(cells[10]),rh=/^\d+$/.test(cells[17])?Number(cells[17]):null;
+      if(t>=-50&&t<=50)conditions[id]={t,rh:rh!==null&&rh<=100?rh:null};
+    }
   }
   if(!Object.keys(stations).length)throw Error('Missing KMA stations');
-  return {at,stations};
+  return Object.keys(conditions).length?{at,stations,conditions}:{at,stations};
 }
 
 // KMA sends CP949. Convert only the two detector glyphs for UTF-8-only runtimes.

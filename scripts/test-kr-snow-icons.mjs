@@ -58,11 +58,11 @@ const needsRefresh=new Function('id','item','clock','force',`
 const atMinute=m=>Date.parse('2026-12-16T19:00:00+09:00')+60000*m;
 test('refresh when the 15-minute source reaches age 30, even after a late page load',()=>{
  const item={at:atMinute(14),data:{time:'2026-12-16T19:00'}};
- for(const id of ['o2','alpensia','yongpyong','high1','welli','oak','muju','phoenix']){
+ for(const id of ['o2','alpensia','yongpyong','high1','welli','oak','muju','phoenix','konjiam','jisan','vivaldi','elysian']){
   assert.equal(needsRefresh(id,item,atMinute(30)-1),false);
   assert.equal(needsRefresh(id,item,atMinute(30)),true);
  }
- for(const id of ['jisan','hirafu']){
+ for(const id of ['eden','hirafu']){
   assert.equal(needsRefresh(id,item,atMinute(30)),false);
   assert.equal(needsRefresh(id,item,atMinute(44)),true);
  }
@@ -115,11 +115,11 @@ test('one simultaneous field report separates base sleet and snow higher up',()=
 });
 
 const factory=readFileSync(new URL('../dist/client/factory-phase.js',import.meta.url),'utf8');
-async function replaySky({id='yongpyong',p=52,s=100,code=3,updated=base-4*3600000,flags={318:true,100:true},age=0,report={},extra={},failed=false}={}){
+async function replaySky({id='yongpyong',p=52,s=100,code=3,updated=base-4*3600000,flags={318:true,100:true},age=0,report={},extra={},conditions={},failed=false}={}){
  const item={at:base,failedAt:failed?base:undefined,data:{time:'2026-12-16T18:45',temperature_2m:1,cloud_cover:97,weather_code:code,...extra}};
  const payload={updated:new Date(updated).toISOString(),start:'2026-12-16T19:00',
   resorts:{[id]:{t:[4,4],s:[s,0],p:[p,0]}}};
- const run=new Function('id','item','payload','report','base',`
+ const run=new Function('id','item','payload','report','base','conditions',`
  let clock=base;
  const Date=class extends globalThis.Date {static now(){return clock}};
  const snowEyeLanguage={isEnglish:()=>false},weatherTTL=1800000,resorts=[];
@@ -133,12 +133,12 @@ async function replaySky({id='yongpyong',p=52,s=100,code=3,updated=base-4*360000
  return (flags,age,delta=0)=>{
   clock=base+delta;
   currentReports=parseCurrentReports(report,clock);
-  krMinute={at:clock-age,stations:flags};
+  krMinute={at:clock-age,stations:flags,conditions};
   window.drawWeather(id);
   return krCurrent(id,item);
  };
  `);
- const sample=run(id,item,payload,report,base);
+ const sample=run(id,item,payload,report,base,conditions);
  await new Promise(resolve=>setImmediate(resolve));
  return {w:sample(flags,age),sample,item};
 }
@@ -251,4 +251,20 @@ test('Korean model-only snow stays visible but cannot populate the live snow lis
  assert.equal(check({id:'phoenix',code:71,flags:{660:true}})[1],'snow');
  assert.equal(check({id:'eden',code:61})[1],'rain');
  assert.equal(simulate({id:'hirafu',data:{weather_code:71}}).krLabel,undefined);
+});
+test('weak snow requires local recent cold wet AWS and current phase',async()=>{
+ for(const [id,n] of [['konjiam',460],['jisan',461],['vivaldi',558],['elysian',588]]){
+  const opts={id,code:0,p:2,flags:{[n]:true},conditions:{[n]:{t:-2}},extra:{temperature_2m:-3}};
+  const {w,sample}=await replaySky(opts);
+  assert.equal(w.weather_code,71,id);
+  assert.equal(sample({[n]:false},0).weather_code,0);
+  for(const change of [{p:0},{age:300001},{conditions:{}},{conditions:{[n]:{t:1}}},{s:0},{extra:{temperature_2m:1}}])
+    assert.equal((await replaySky({...opts,...change})).w.weather_code,0);
+ }
+});
+test('split Muju sensors require summit humidity and a summit label',async()=>{
+ const opts={id:'muju',p:9,flags:{314:true,735:false},conditions:{314:{t:-11.4,rh:95}},extra:{temperature_2m:-5}};
+ assert.equal((await replaySky(opts)).w.krLabel,'상단 눈');
+ opts.conditions[314].rh=80;
+ assert.notEqual((await replaySky(opts)).w.weather_code,71);
 });

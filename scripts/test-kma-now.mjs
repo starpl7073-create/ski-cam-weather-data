@@ -20,3 +20,9 @@ test('upstream outage',async t=>{
   t.mock.method(globalThis,'fetch',async()=>new Response(null,{status:502}));
   assert.equal((await kmaNow()).status,503);
 });
+test('minute conditions keep humidity and signed temperature separate from rain totals',()=>{
+ const cells=['-11.4',240,'WSW',5,236,'WSW',6,95,1021,'address'].map(x=>'<td>'+x+'</td>').join('');
+ const html=text.replace('</tr>',cells+'</tr>');
+ assert.deepEqual(parseMinute(html,time).conditions[314],{t:-11.4,rh:95});
+ assert.equal(parseMinute(html.replace('-11.4','-'),time).conditions,undefined);
+});
