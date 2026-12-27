@@ -3,13 +3,29 @@
 export async function high1Live(channel,file,open) {
   if (!/^(?:[1-9]|1[0-8])$/.test(channel) ||
       !/^(?:playlist\.m3u8|chunklist_w\d+\.m3u8|media_w\d+_\d+\.ts)$/.test(file)) throw Error('Invalid camera');
+  if(!file.endsWith('.ts'))return readFeed(channel,file,open);
+  // HD segments are ~4 MB. A single long transfer can exceed the live window.
+  // Read a small aligned prefix and then four bounded ranges, checking every offset.
+  const first=await readFeed(channel,file,open,0,188*512-1);
+  const {total}=first;
+  const start=first.data.length;
+  const step=Math.ceil((total-start)/(4*188))*188;
+  const pending=[];
+  for(let i=start;i<total;i+=step)pending.push(readFeed(channel,file,open,i,Math.min(i+step,total)-1));
+  const parts=await Promise.all(pending);
+  if(parts.some(x=>x.total!==total))throw Error('Segment changed');
+  return new Response(new Blob([first.data,...parts.map(x=>x.data)]),{headers:{'Content-Type':'video/mp2t','Cache-Control':'public, max-age=10'}});
+}
+
+async function readFeed(channel,file,open,start,end){
+  const range=start===undefined?'':'Range: bytes='+start+'-'+end+'\r\n';
   const hostname='59.30.12.195',port=1935;
   const socket=open({hostname,port});
   const timer=setTimeout(()=>socket.close().catch(()=>{}),15000);
   try {
     const writer=socket.writable.getWriter();
     await writer.write(new TextEncoder().encode(
-      'GET /live/ch'+channel+'.stream/'+file+' HTTP/1.0\r\nHost: '+hostname+':'+port+'\r\nConnection: close\r\n\r\n'));
+      'GET /live/ch'+channel+'.stream/'+file+' HTTP/1.0\r\nHost: '+hostname+':'+port+'\r\n'+range+'Connection: close\r\n\r\n'));
     writer.releaseLock();
     const reader=socket.readable.getReader();
     const video=file.endsWith('.ts'),limit=video?12*1024*1024:16384;
@@ -25,7 +41,7 @@ export async function high1Live(channel,file,open) {
           if(header.length>8192)throw Error('Headers');
         }
         if(!header.endsWith('\r\n\r\n'))continue;
-        if(!/^HTTP\/1\.[01] 200 /.test(header)||/\r\ntransfer-encoding:/i.test(header))throw Error('HTTP');
+        if(!/^HTTP\/1\.[01] (200|206) /.test(header)||/\r\ntransfer-encoding:/i.test(header))throw Error('HTTP');
         const count=header.match(/\r\ncontent-length:\s*(\d+)\r\n/i);
         if(count)length=Number(count[1]);
         value=value.subarray(i);
@@ -42,12 +58,18 @@ export async function high1Live(channel,file,open) {
     for(const part of parts){data.set(part,offset);offset+=part.length}
     if(video){
       if(size%188||data[0]!==71)throw Error('Invalid TS');
+      if(/^HTTP\/1\.[01] 200 /.test(header)&&start===0)return {data,total:size};
+      const match=header.match(/\r\ncontent-range: bytes (\d+)-(\d+)\/(\d+)\r\n/i);
+      const total=Number(match?.[3]);
+      if(!match||total>limit||total%188||Number(match[1])!==start||Number(match[2])!==Math.min(total-1,end)||
+         start+size!==Number(match[2])+1)throw Error('Invalid range');
+      return {data,total};
     }else{
       const lines=new TextDecoder().decode(data).trim().split(/\r?\n/);
       if(lines[0]!=='#EXTM3U'||!lines.some(x=>x&&!x.startsWith('#'))||
          lines.some(x=>/URI\s*=/i.test(x)||!/^($|#|chunklist_w\d+\.m3u8$|media_w\d+_\d+\.ts$)/.test(x)))throw Error('Invalid HLS');
     }
-    return new Response(data,{headers:{'Content-Type':video?'video/mp2t':'application/vnd.apple.mpegurl','Cache-Control':video?'public, max-age=10':'no-store'}});
+    return new Response(data,{headers:{'Content-Type':'application/vnd.apple.mpegurl','Cache-Control':'no-store'}});
   } finally {
     clearTimeout(timer);
     socket.close().catch(()=>{});

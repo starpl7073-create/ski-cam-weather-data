@@ -174,6 +174,8 @@ async function sourceUrl() {
   }
   return source;
 }
+// Some Chromium builds report native HLS but stall on the High1 MPEG-TS feed.
+const preferHlsJs=id==='high1' && window.MediaSource?.isTypeSupported('video/mp4; codecs="avc1.640028"');
 async function play() {
   if (!camera || active) return;
   active = true;
@@ -216,7 +218,7 @@ async function play() {
     const url = await sourceUrl();
     if (request!==sequence) return;
     if (!url) throw Error();
-    if (video.canPlayType('application/vnd.apple.mpegurl')) {
+    if (video.canPlayType('application/vnd.apple.mpegurl') && !(preferHlsJs && window.Hls?.isSupported())) {
       video.src=url;
     } else if (window.Hls?.isSupported()) {
       player=new Hls();
@@ -254,12 +256,12 @@ if (resort?.type === 'external') {
 } else if (camera) {
   document.title = document.getElementById('title').textContent =
     resort[lang]+' · '+camera[english?2:1];
-  if (embedded || kind==='image' || video.canPlayType('application/vnd.apple.mpegurl')) play();
+  if (embedded || kind==='image' || (!preferHlsJs && video.canPlayType('application/vnd.apple.mpegurl'))) play();
   else {
     const script = document.createElement('script');
     script.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js';
     script.onload = play;
-    script.onerror = () => stop(unavailable);
+    script.onerror = () => video.canPlayType('application/vnd.apple.mpegurl') ? play() : stop(unavailable);
     document.head.append(script);
   }
 } else {
