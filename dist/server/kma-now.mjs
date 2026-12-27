@@ -56,16 +56,34 @@ export function lowerReading(html,stamp){
   const mm=Number(cells[2]),rh=Number(cells[14]);
   return rh<=100?{station:735,stamp,mm,rh}:null;
 }
+// The individual AWS time series can still be blank when the station
+// table already contains the same hour's reading. Require exact KST.
+export function lowerTable(html,stamp){
+  const header=html.match(/class=["']?ehead[^>]*>[^<]*?(\d{4})\.(\d\d)\.(\d\d)\.(\d\d):(\d\d)/i);
+  if(header?.slice(1).join('')!==stamp)return null;
+  const row=Array.from(html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi),m=>m[1]).find(s=>s.includes('stn_select(735)'));
+  if(!row)return null;
+  const c=Array.from(row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi),m=>m[1].replace(/<[^>]*>/g,'').trim());
+  if(c.length!==20||c[0]!=='735'||c[2]!=='660m'||![c[5],c[17]].every(x=>/^\d+(\.\d+)?$/.test(x)))return null;
+  return Number(c[17])<=100?{station:735,stamp,mm:Number(c[5]),rh:Number(c[17])}:null;
+}
 export async function mujuLower(){
   const stamp=new Date(Date.now()+9*3600000).toISOString().slice(0,13).replace(/\D/g,'')+'00';
   const key='muju735-'+stamp;
   try{
     let value=await recall(key);
     if(!value){
-      const r=await fetch('https://www.weather.go.kr/cgi-bin/aws/nph-aws_txt_min_cal_test?'+stamp+'&0&MINDB_60M&735&m&',{signal:AbortSignal.timeout(6000)});
-      if(!r.ok)throw Error();
-      value=lowerReading(new TextDecoder().decode(await r.arrayBuffer()),stamp);
-      if(!value)throw Error();
+      const read=async(url,parse)=>{
+        const r=await fetch(url,{signal:AbortSignal.timeout(10000)});
+        if(!r.ok)throw Error();
+        const v=parse(new TextDecoder().decode(await r.arrayBuffer()),stamp);
+        if(!v)throw Error();
+        return v;
+      };
+      value=await Promise.any([
+        read(source+'?'+stamp,lowerTable),
+        read('https://www.weather.go.kr/cgi-bin/aws/nph-aws_txt_min_cal_test?'+stamp+'&0&MINDB_60M&735&m&',lowerReading)
+      ]);
       await remember(key,value,3600);
     }
     return Response.json(value,{headers:{'Cache-Control':'no-store'}});

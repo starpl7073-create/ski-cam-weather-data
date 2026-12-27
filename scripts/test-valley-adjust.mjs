@@ -11,3 +11,12 @@ test('735 reads hourly precipitation, humidity and exact stamp',()=>{
   assert.equal(lowerReading(sample(1,95).replace('735','314'),stamp),null);
   for(const v of [sample('-',92),sample('',50),sample(-1,99),sample(1,101)])assert.equal(lowerReading(v,stamp),null);
 });
+import {lowerTable} from '../dist/server/kma-now.mjs';
+test('matched KMA station table excludes 15 min and 3h columns',()=>{
+ const header='<span class=ehead> 2026.12.25.05:00</span>';
+ const fields=['<a href="stn_select(735)">735</a>','station','660m','●',0,0.5,1,1.5,1.5,1,0.7,29.1,'NNE',.9,23.3,'NNE',.4,96,1019.7,'region'];
+ const html=header+'<tr>'+fields.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+ assert.deepEqual(lowerTable(html,'202612250500'),{station:735,stamp:'202612250500',mm:.5,rh:96});
+ assert.equal(lowerTable(html,'202612250600'),null);
+ assert.equal(lowerTable(html.replace('>96<','>.<'),'202612250500'),null);
+});

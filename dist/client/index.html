@@ -6052,7 +6052,7 @@ async function refreshLower735(){
   if(lowerPending||Date.now()<lowerRetry)return;
   lowerPending=true;
   try{
-    const r=await fetch('/api/weather/muju-lower',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+    const r=await fetch('/api/weather/muju-lower',{cache:'no-store',signal:AbortSignal.timeout(12000)});
     if(!r.ok)return;
     const v=await r.json();
     if(v.station!==735||v.stamp!==resortHourStamp().replace(/\D/g,''))return;
