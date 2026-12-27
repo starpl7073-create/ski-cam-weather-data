@@ -65,10 +65,10 @@
    "at": "2026-12-27 08:00",
    "snow24": 13,
    "temp": -13,
-   "depth": 120,
+   "depth": 115,
    "depthAt": "base",
    "source": "키로로 공식",
-   "fetched": "2026-12-27T08:44:25+09:00",
+   "fetched": "2026-12-27T14:16:43+09:00",
    "tempTop": -17,
    "tempLevel": "base",
    "tempFetched": "2026-12-27T07:45:47+09:00"
