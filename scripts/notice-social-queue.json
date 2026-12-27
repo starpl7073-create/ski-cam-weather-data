@@ -110,24 +110,9 @@
   "why": "페이지 열기 승인 필요"
  },
  {
-  "id": "kc_yogo",
-  "since": "2026-12-27",
-  "why": "접속 실패(http 리다이렉트 반복)"
- },
- {
   "id": "kc_kagamiganaru",
   "since": "2026-12-27",
   "why": "페이지 열기 승인 필요"
- },
- {
-  "id": "gh_gujo_vacances",
-  "since": "2026-12-27",
-  "why": "페이지 열기 승인 필요"
- },
- {
-  "id": "gt_mtjeans",
-  "since": "2026-12-27",
-  "why": "접속 실패(robots.txt)"
  },
  {
   "id": "gh_tonami",
@@ -173,5 +158,65 @@
   "id": "ni_snowwood",
   "since": "2026-12-27",
   "why": "공식 사이트 못 찾음"
+ },
+ {
+  "id": "kc_hachi",
+  "since": "2026-12-28",
+  "why": "공식 사이트 오픈 정보 미갱신"
+ },
+ {
+  "id": "kc_kunizakai",
+  "since": "2026-12-28",
+  "why": "영업 현황 이미지뿐"
+ },
+ {
+  "id": "kc_mizuho",
+  "since": "2026-12-28",
+  "why": "12/27 OPEN 시간 공지 이미지뿐"
+ },
+ {
+  "id": "kc_osorakan",
+  "since": "2026-12-28",
+  "why": "운영 현황 위젯 미표시"
+ },
+ {
+  "id": "kc_skyvalley",
+  "since": "2026-12-28",
+  "why": "공지 제목만 확인, 본문 미확인"
+ },
+ {
+  "id": "kc_yogo",
+  "since": "2026-12-28",
+  "why": "공식 사이트 접속 실패(리디렉트 반복)"
+ },
+ {
+  "id": "gt_manza",
+  "since": "2026-12-28",
+  "why": "공지 목록 봇 차단으로 본문 미확인"
+ },
+ {
+  "id": "gt_minakami_kogen",
+  "since": "2026-12-28",
+  "why": "운영 현황 JS 전용·오픈 후속 공지 미확인"
+ },
+ {
+  "id": "gt_nikko_yumoto",
+  "since": "2026-12-28",
+  "why": "12/25 개장 이후 운영 현황 공지 없음"
+ },
+ {
+  "id": "gt_mtjeans",
+  "since": "2026-12-28",
+  "why": "공식 사이트 접속 실패(robots)"
+ },
+ {
+  "id": "gh_gujo_vacances",
+  "since": "2026-12-28",
+  "why": "페이지 열기 승인 필요"
+ },
+ {
+  "id": "gh_gokurakuzaka",
+  "since": "2026-12-28",
+  "why": "2026-27 운영 공지 미확인"
  }
 ]
