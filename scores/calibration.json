@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T01:16:31.085Z",
+ "updated": "2026-12-27T01:45:30.737Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -88,7 +88,7 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 1
+   "tbias": 0.9
   },
   "kiroro": {
    "pfactor": 1.64,
@@ -115,8 +115,8 @@
    "tbias": 0
   },
   "kamui": {
-   "pfactor": 1.37,
-   "tbias": -0.6
+   "pfactor": 1.38,
+   "tbias": -0.5
   },
   "ng_fujimi_panorama": {
    "pfactor": 1,

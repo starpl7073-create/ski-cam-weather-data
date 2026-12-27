@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T01:16:31.085Z",
+ "updated": "2026-12-27T01:45:30.737Z",
  "observedDays": 23,
  "from": "2026-12-03",
  "to": "2026-12-26",
@@ -1876,7 +1876,7 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 1,
+   "tbias": 0.9,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
@@ -2347,12 +2347,12 @@
    "rawTempDiff": null
   },
   "kamui": {
-   "pfactor": 1.37,
-   "tbias": -0.6,
+   "pfactor": 1.38,
+   "tbias": -0.5,
    "snowyPairs": 8,
    "observedCm": 100,
-   "forecastCm": 58,
-   "rawRatio": 1.74,
+   "forecastCm": 57,
+   "rawRatio": 1.75,
    "tempPairs": 36,
    "rawTempDiff": -0.7
   },
@@ -2575,15 +2575,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 4.4
+     "meanDiff": 4.2
     },
     {
      "level": "mid",
-     "meanDiff": 5.4
+     "meanDiff": 5.2
     },
     {
      "level": "top",
-     "meanDiff": 6.3
+     "meanDiff": 6.2
     }
    ],
    "depthRise": {
@@ -4557,14 +4557,14 @@
   "misses": [
    {
     "id": "kokusai",
-    "at": "2026-12-27 10:16",
+    "at": "2026-12-27 10:45",
     "obs": 30,
     "fc": 8.1,
     "temp": -13.3
    },
    {
     "id": "appi",
-    "at": "2026-12-27 10:16",
+    "at": "2026-12-27 10:45",
     "obs": 10,
     "fc": 2.6,
     "temp": -8
@@ -5157,12 +5157,12 @@
   "snowyDays": 96,
   "observed": 1110,
   "raw": {
-   "total": 715.4,
+   "total": 714.8,
    "mae": 7.46
   },
   "learned": {
-   "total": 1007.5,
-   "mae": 7.9
+   "total": 1006.7,
+   "mae": 7.91
   }
  }
 }
