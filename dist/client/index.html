@@ -6426,16 +6426,16 @@ function elevSnowEyeNote(item){
 }
 // Muju summit only. Amounts in tenths of a cm. Model amounts checked against
 // scores/season.json (2026-12-26 12Z), using hours ending 01–24 KST.
-// Dec 25: 21:00 report, remaining three model hours zero. Dec 26: 2 mm × 15.
+// Dec 25: 21:00 report, remaining three model hours zero. Dec 26: snowfall reported, no measured amount. Keep the seasonal model unchanged.
 const mujuSummitSnow={
   '2026-12-25':{amount:32,model:18},
-  '2026-12-26':{amount:30,model:1,approx:true}
+  '2026-12-26':{amount:null}
 };
 function mujuSnowReported(id,date){
   return id==='muju'&&date<snowForecastDate()?mujuSummitSnow[date]:null;
 }
 function mujuSnowLabel(record){
-  return (record.approx?'≈':'')+record.amount/10+'cm';
+  return Number.isFinite(record.amount)?record.amount/10+'cm':(snowEyeLanguage.isEnglish()?'Snow':'눈');
 }
 function elevGridRender(){
   const box=document.getElementById('elevGrid'),id=elevGridState.id;if(!box||!id)return;
@@ -6456,7 +6456,7 @@ function elevGridRender(){
   // Bars use a fixed floor (20 cm snow / 20 mm rain = full height) so 1-2 cm days stay short instead of filling the cell (2026-12-21 user).
   let maxSnow=20,maxRain=20;
   const grid=cfg.levels.map((l,li)=>m.dates.map(date=>{const d=m.day(m.levels[li],date,useSelf);if(d){maxSnow=Math.max(maxSnow,d.snow);maxRain=Math.max(maxRain,d.rain)}return d}));
-  for(const date of m.dates){const record=mujuSnowReported(id,date);if(record)maxSnow=Math.max(maxSnow,record.amount/10)}
+  for(const date of m.dates){const record=mujuSnowReported(id,date);if(Number.isFinite(record?.amount))maxSnow=Math.max(maxSnow,record.amount/10)}
   const head='<div class="elev-grid-corner"></div>'+m.dates.map(date=>{const f=formatForecastDate(date),wd=new Date(date+'T12:00:00').getDay();
     const tier=elevTier(date),isToday=elevLeadDays(date)===0;
     const reported=mujuSnowReported(id,date);
@@ -6468,7 +6468,9 @@ function elevGridRender(){
       const f=formatForecastDate(date);
       let inner;
       const reported=l.key==='top'&&mujuSnowReported(id,date);
-      if(reported){
+      if(reported&&!Number.isFinite(reported.amount)){
+        inner='<div class="elev-bars" aria-hidden="true"></div><span class="elev-val snow muju-amount">'+mujuSnowLabel(reported)+'</span>';
+      }else if(reported){
         inner='<div class="elev-bars" aria-hidden="true"><span class="elev-bar snow" style="height:'+Math.max(3,Math.round(reported.amount/10/maxSnow*30))+'px"></span></div>'+
           '<span class="elev-val snow muju-amount">'+mujuSnowLabel(reported)+'</span>';
       }
@@ -6825,11 +6827,11 @@ function seasonRanking(selected,f,level,now,english){
   const values=[];
   if(win)for(const r of eligible){
     let total=seasonAmount(f.resorts[r.id],level,win.hours);
-    // Replace the two archived contributions once per render. Keep raw snapshots intact.
+    // Only numeric reports replace archived amounts. A snow icon alone never changes totals.
     if(total!==null&&r.id==='muju'&&level===0&&f.season==='2026-27'&&
        Date.parse(f.oursFrom)===Date.parse('2026-12-06T00:00:00+09:00')&&
        Date.parse(f.through)>=Date.parse('2026-12-27T00:00:00+09:00')){
-      const records=Object.values(mujuSummitSnow);
+      const records=Object.values(mujuSummitSnow).filter(x=>Number.isFinite(x.amount)&&Number.isFinite(x.model));
       const old=records.reduce((n,x)=>n+x.model,0);
       const replacement=records.reduce((n,x)=>n+x.amount,0);
       if(Math.round(f.resorts.muju.ours[0]*10)>=old)total=(Math.round(total*10)-old+replacement)/10;
