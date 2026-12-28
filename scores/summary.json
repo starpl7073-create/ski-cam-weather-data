@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T01:26:20.768Z",
+ "updated": "2026-12-28T01:57:15.084Z",
  "observedDays": 24,
  "from": "2026-12-03",
  "to": "2026-12-27",
@@ -1715,20 +1715,20 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -2.7
+     "meanDiff": -2.8
     },
     {
      "level": "mid",
-     "meanDiff": -3.9
+     "meanDiff": -4
     },
     {
      "level": "base",
-     "meanDiff": -5.1
+     "meanDiff": -5.2
     }
    ],
    "depthRise": {
     "days": 20,
-    "observedCm": 40,
+    "observedCm": 45,
     "forecastCm": 57
    }
   },
@@ -1880,13 +1880,13 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 0.9,
+   "tbias": 0.8,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 42,
-   "rawTempDiff": 1.1
+   "rawTempDiff": 1
   },
   "kiroro": {
    "pfactor": 1.69,
@@ -2138,15 +2138,15 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -0.5
+     "meanDiff": -0.6
     },
     {
      "level": "mid",
-     "meanDiff": -1.6
+     "meanDiff": -1.7
     },
     {
      "level": "base",
-     "meanDiff": -3
+     "meanDiff": -3.1
     }
    ],
    "depthRise": {
@@ -2217,7 +2217,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -1.4
+     "meanDiff": -1.5
     },
     {
      "level": "top",
@@ -2530,7 +2530,7 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 4,
+   "unknownHeightReadings": 5,
    "thermometerFits": [
     {
      "level": "top",
@@ -2546,9 +2546,9 @@
     }
    ],
    "depthRise": {
-    "days": 2,
-    "observedCm": 25,
-    "forecastCm": 28
+    "days": 3,
+    "observedCm": 35,
+    "forecastCm": 40
    }
   },
   "ng_nozawa": {
@@ -2579,15 +2579,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 1
+     "meanDiff": 0.8
     },
     {
      "level": "mid",
-     "meanDiff": 2.1
+     "meanDiff": 1.9
     },
     {
      "level": "top",
-     "meanDiff": 3.1
+     "meanDiff": 3
     }
    ],
    "depthRise": {
@@ -4589,10 +4589,30 @@
   "misses": [
    {
     "id": "kokusai",
-    "at": "2026-12-28 10:26",
+    "at": "2026-12-28 10:57",
     "obs": 25,
     "fc": 7,
     "temp": -6
+   },
+   {
+    "id": "ng_sanosaka",
+    "at": "2026-12-28 10:35",
+    "obs": 15,
+    "fc": 4.8,
+    "fcTop": 5,
+    "fcBase": 4.5,
+    "kind": "depth_rise",
+    "temp": -5
+   },
+   {
+    "id": "goryu",
+    "at": "2026-12-28 10:19",
+    "obs": 0,
+    "fc": 6.3,
+    "fcTop": 6.6,
+    "fcBase": 5.5,
+    "kind": "depth_rise",
+    "temp": -1
    },
    {
     "id": "cortina",
@@ -4623,16 +4643,6 @@
     "fcBase": 4.7,
     "kind": "depth_rise",
     "temp": -6
-   },
-   {
-    "id": "goryu",
-    "at": "2026-12-28 10:08",
-    "obs": 0,
-    "fc": 6.3,
-    "fcTop": 6.6,
-    "fcBase": 5.5,
-    "kind": "depth_rise",
-    "temp": -1
    },
    {
     "id": "asahidake",
@@ -4956,16 +4966,6 @@
     "fcBase": 23.3,
     "kind": "depth_rise",
     "temp": -8
-   },
-   {
-    "id": "ng_shiga_takamagahara",
-    "at": "2026-12-26 08:00",
-    "obs": 0,
-    "fc": 24.5,
-    "fcTop": 25.1,
-    "fcBase": 20.1,
-    "kind": "depth_rise",
-    "temp": -10
    }
   ],
   "mountainTemp": {
