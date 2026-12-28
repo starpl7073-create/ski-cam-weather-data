@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T14:35:43.474Z",
+ "updated": "2026-12-28T15:04:11.263Z",
  "observedDays": 24,
  "from": "2026-12-03",
  "to": "2026-12-27",
@@ -4967,9 +4967,65 @@
   ],
   "mountainTemp": {
    "rule": "stations >= 800 m, forecast mean - observed mean, lead 1",
-   "stationDays": 128,
+   "stationDays": 136,
    "meanErr": -0.4,
    "rows": [
+    {
+     "date": "2026-12-28",
+     "name": "Kaida Highlands",
+     "alt": 1138,
+     "obs": -4.6,
+     "fc": -3.8
+    },
+    {
+     "date": "2026-12-28",
+     "name": "Karuizawa",
+     "alt": 999,
+     "obs": -1.8,
+     "fc": -2.5
+    },
+    {
+     "date": "2026-12-28",
+     "name": "Sugadaira",
+     "alt": 1252,
+     "obs": -5.4,
+     "fc": -5.3
+    },
+    {
+     "date": "2026-12-28",
+     "name": "Kusatsu",
+     "alt": 1224,
+     "obs": -3.6,
+     "fc": -5.3
+    },
+    {
+     "date": "2026-12-28",
+     "name": "Oku-Nikko",
+     "alt": 1292,
+     "obs": -2.4,
+     "fc": -5.5
+    },
+    {
+     "date": "2026-12-28",
+     "name": "Dorobu",
+     "alt": 924,
+     "obs": -2.7,
+     "fc": -1.1
+    },
+    {
+     "date": "2026-12-28",
+     "name": "Hinoemata",
+     "alt": 975,
+     "obs": -2.3,
+     "fc": -4.5
+    },
+    {
+     "date": "2026-12-28",
+     "name": "Sukayu",
+     "alt": 889,
+     "obs": -6.1,
+     "fc": -6.2
+    },
     {
      "date": "2026-12-27",
      "name": "Kaida Highlands",
@@ -5123,62 +5179,6 @@
      "alt": 924,
      "obs": -0.3,
      "fc": 1.7
-    },
-    {
-     "date": "2026-12-25",
-     "name": "Hinoemata",
-     "alt": 975,
-     "obs": 0.5,
-     "fc": 0.1
-    },
-    {
-     "date": "2026-12-25",
-     "name": "Sukayu",
-     "alt": 889,
-     "obs": -4,
-     "fc": -5.1
-    },
-    {
-     "date": "2026-12-24",
-     "name": "Kaida Highlands",
-     "alt": 1138,
-     "obs": 1.3,
-     "fc": 0.4
-    },
-    {
-     "date": "2026-12-24",
-     "name": "Karuizawa",
-     "alt": 999,
-     "obs": 0.6,
-     "fc": 0.9
-    },
-    {
-     "date": "2026-12-24",
-     "name": "Sugadaira",
-     "alt": 1252,
-     "obs": 0.1,
-     "fc": -0.2
-    },
-    {
-     "date": "2026-12-24",
-     "name": "Kusatsu",
-     "alt": 1224,
-     "obs": 1.6,
-     "fc": 0.3
-    },
-    {
-     "date": "2026-12-24",
-     "name": "Oku-Nikko",
-     "alt": 1292,
-     "obs": 2.5,
-     "fc": 0.4
-    },
-    {
-     "date": "2026-12-24",
-     "name": "Dorobu",
-     "alt": 924,
-     "obs": 2.2,
-     "fc": 3.4
     }
    ]
   }
