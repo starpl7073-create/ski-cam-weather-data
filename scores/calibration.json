@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T20:37:21.061Z",
+ "updated": "2026-12-28T21:05:47.487Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -16,7 +16,7 @@
  "regions": {
   "hokkaido": {
    "factor": 1.74,
-   "raw": 1.87,
+   "raw": 1.88,
    "pairs": 84,
    "resorts": 6,
    "observedCm": 1095,
@@ -24,7 +24,7 @@
   },
   "tohoku": {
    "factor": 0.88,
-   "raw": 0.7,
+   "raw": 0.71,
    "pairs": 10,
    "resorts": 1,
    "observedCm": 55,
@@ -91,7 +91,7 @@
    "tbias": 1
   },
   "kiroro": {
-   "pfactor": 1.87,
+   "pfactor": 1.88,
    "tbias": 0.1
   },
   "ng_madarao": {
