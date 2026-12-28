@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T16:03:20.002Z",
+ "updated": "2026-12-28T16:33:44.622Z",
  "observedDays": 25,
  "from": "2026-12-03",
  "to": "2026-12-28",
@@ -2700,16 +2700,6 @@
  "koreaCheck": {
   "alpensia": [
    {
-    "at": "2026-12-19 08:00",
-    "obs": 0,
-    "fc": 0,
-    "kind": "kma_depth",
-    "temp": -6.5,
-    "fell": 0,
-    "precipObs": 0,
-    "precipFc": 0
-   },
-   {
     "at": "2026-12-20 08:00",
     "obs": 0,
     "fc": 2.3,
@@ -2799,20 +2789,15 @@
     "fell": 0,
     "precipObs": 0,
     "precipFc": 2.4
+   },
+   {
+    "at": "2026-12-29 08:00",
+    "obs": 32.5,
+    "fc": 0.1,
+    "kind": "kma_depth"
    }
   ],
   "eden": [
-   {
-    "at": "2026-12-19 08:00",
-    "obs": 0,
-    "fc": 0,
-    "kind": "kma_depth",
-    "wet": true,
-    "temp": 4.4,
-    "fell": 0,
-    "precipObs": 0,
-    "precipFc": 0
-   },
    {
     "at": "2026-12-20 08:00",
     "obs": 0,
@@ -2910,20 +2895,16 @@
     "fell": 0,
     "precipObs": 0,
     "precipFc": 0.1
+   },
+   {
+    "at": "2026-12-29 08:00",
+    "obs": 0,
+    "fc": 0.1,
+    "kind": "kma_depth",
+    "wet": true
    }
   ],
   "high1": [
-   {
-    "at": "2026-12-19 08:00",
-    "obs": 0.3,
-    "fc": 0,
-    "kind": "kma_depth",
-    "wet": true,
-    "temp": -2.6,
-    "fell": 0,
-    "precipObs": 0,
-    "precipFc": 0
-   },
    {
     "at": "2026-12-20 08:00",
     "obs": 0.5,
@@ -3017,20 +2998,15 @@
     "fell": 0.1,
     "precipObs": 0.1,
     "precipFc": 0.9
+   },
+   {
+    "at": "2026-12-29 08:00",
+    "obs": 1.5,
+    "fc": 0.4,
+    "kind": "kma_depth"
    }
   ],
   "jisan": [
-   {
-    "at": "2026-12-19 08:00",
-    "obs": 0,
-    "fc": 0,
-    "kind": "kma_depth",
-    "wet": true,
-    "temp": -3.5,
-    "fell": 0,
-    "precipObs": 0,
-    "precipFc": 0
-   },
    {
     "at": "2026-12-20 08:00",
     "obs": 0,
@@ -3126,20 +3102,16 @@
     "fell": 0.2,
     "precipObs": 0.2,
     "precipFc": 0.6
+   },
+   {
+    "at": "2026-12-29 08:00",
+    "obs": 0,
+    "fc": 0.3,
+    "kind": "kma_depth",
+    "wet": true
    }
   ],
   "o2": [
-   {
-    "at": "2026-12-19 08:00",
-    "obs": 0.3,
-    "fc": 0,
-    "kind": "kma_depth",
-    "wet": true,
-    "temp": -2.6,
-    "fell": 0,
-    "precipObs": 0,
-    "precipFc": 0
-   },
    {
     "at": "2026-12-20 08:00",
     "obs": 0.5,
@@ -3233,20 +3205,15 @@
     "fell": 0.1,
     "precipObs": 0.1,
     "precipFc": 0.9
+   },
+   {
+    "at": "2026-12-29 08:00",
+    "obs": 1.5,
+    "fc": 0.5,
+    "kind": "kma_depth"
    }
   ],
   "oak": [
-   {
-    "at": "2026-12-19 08:00",
-    "obs": 0,
-    "fc": 0,
-    "kind": "kma_depth",
-    "wet": true,
-    "temp": -2.6,
-    "fell": 0,
-    "precipObs": 0,
-    "precipFc": 0
-   },
    {
     "at": "2026-12-20 08:00",
     "obs": 0,
@@ -3343,19 +3310,16 @@
     "fell": 0,
     "precipObs": 0,
     "precipFc": 0.7
+   },
+   {
+    "at": "2026-12-29 08:00",
+    "obs": 0.3,
+    "fc": 0,
+    "kind": "kma_depth",
+    "wet": true
    }
   ],
   "yongpyong": [
-   {
-    "at": "2026-12-19 08:00",
-    "obs": 0,
-    "fc": 0,
-    "kind": "kma_depth",
-    "temp": -6.5,
-    "fell": 0,
-    "precipObs": 0,
-    "precipFc": 0
-   },
    {
     "at": "2026-12-20 08:00",
     "obs": 0,
@@ -3446,6 +3410,12 @@
     "fell": 0,
     "precipObs": 0,
     "precipFc": 2.2
+   },
+   {
+    "at": "2026-12-29 08:00",
+    "obs": 32.5,
+    "fc": 0.1,
+    "kind": "kma_depth"
    }
   ]
  },
@@ -4587,6 +4557,20 @@
   ],
   "misses": [
    {
+    "id": "yongpyong",
+    "at": "2026-12-29 08:00",
+    "obs": 32.5,
+    "fc": 0.1,
+    "kind": "kma_depth"
+   },
+   {
+    "id": "alpensia",
+    "at": "2026-12-29 08:00",
+    "obs": 32.5,
+    "fc": 0.1,
+    "kind": "kma_depth"
+   },
+   {
     "id": "kokusai",
     "at": "2026-12-28 11:57",
     "obs": 25,
@@ -4942,26 +4926,6 @@
     "fcBase": 24.7,
     "kind": "depth_rise",
     "temp": -8
-   },
-   {
-    "id": "ng_shiga_yakebitai",
-    "at": "2026-12-26 08:00",
-    "obs": 0,
-    "fc": 26,
-    "fcTop": 26.7,
-    "fcBase": 23.3,
-    "kind": "depth_rise",
-    "temp": -8
-   },
-   {
-    "id": "ng_shiga_takamagahara",
-    "at": "2026-12-26 08:00",
-    "obs": 0,
-    "fc": 24.5,
-    "fcTop": 25.1,
-    "fcBase": 20.1,
-    "kind": "depth_rise",
-    "temp": -10
    }
   ],
   "mountainTemp": {
