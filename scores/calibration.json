@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T15:04:11.263Z",
+ "updated": "2026-12-28T15:34:25.276Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -9,9 +9,9 @@
  },
  "note": "Per resort: precipitation multiplier and temperature bias from the resort's own reports. Per region (resorts without reports): multiplier from the reporting resorts of the region. AMeDAS is scored but not applied.",
  "wetCooling": {
-  "value": 0,
+  "value": 0.18,
   "stationDays": 60,
-  "meanErr": -0.38
+  "meanErr": 0.22
  },
  "regions": {
   "hokkaido": {
@@ -65,7 +65,7 @@
  },
  "regimes": {
   "hokkaidoWestCold": {
-   "factor": 1.8,
+   "factor": 1.79,
    "source": "learned"
   }
  },
