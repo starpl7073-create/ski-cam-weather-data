@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T23:55:29.293Z",
+ "updated": "2026-12-28T00:27:24.211Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -23,12 +23,12 @@
    "forecastCm": 577
   },
   "tohoku": {
-   "factor": 0.91,
-   "raw": 0.75,
+   "factor": 0.9,
+   "raw": 0.74,
    "pairs": 9,
    "resorts": 1,
    "observedCm": 50,
-   "forecastCm": 67
+   "forecastCm": 68
   },
   "central": {
    "factor": 1.01,
@@ -72,7 +72,7 @@
  "resorts": {
   "goryu": {
    "pfactor": 1,
-   "tbias": 1.1
+   "tbias": 1.2
   },
   "ng_hakuba47": {
    "pfactor": 1,
