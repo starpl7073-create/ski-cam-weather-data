@@ -1887,7 +1887,13 @@
    "country": "jp",
    "region": "나가노",
    "page": "https://www.togakusi.com/ski/",
-   "batch": 3
+   "batch": 3,
+   "social": [
+    "https://x.com/togacky",
+    "https://www.instagram.com/togakushiskifield_official",
+    "https://page.line.me/467kekvl",
+    "https://ja-jp.facebook.com/togakushi.togacky"
+   ]
   },
   {
    "id": "ng_togari",
@@ -1907,7 +1913,7 @@
    "name": "X-JAM 타카이후지",
    "country": "jp",
    "region": "나가노",
-   "page": "https://x-jam.jp/infomation_list/",
+   "page": "https://x-jam.jp/category/common/",
    "batch": 3,
    "social": [
     "https://www.instagram.com/xjam_takaifuji"
@@ -1930,7 +1936,7 @@
    "name": "요마세 온천",
    "country": "jp",
    "region": "나가노",
-   "page": "https://x-jam.jp/infomation_list/",
+   "page": "https://x-jam.jp/category/common/",
    "batch": 3,
    "social": [
     "https://www.instagram.com/yomase_takaifuji_official.jp"
@@ -2237,7 +2243,7 @@
    "name": "무이카 스노우 리조트",
    "country": "jp",
    "region": "니가타",
-   "page": "https://www.muikamachi.com/ski/",
+   "page": "https://www.muikamachi.com/info-ski/",
    "batch": 3,
    "social": [
     "https://www.facebook.com/muicasnowresort"
@@ -2308,7 +2314,7 @@
    "name": "큐카무라 묘코 룬룬",
    "country": "jp",
    "region": "니가타",
-   "page": "https://www.qkamura.or.jp/sp/myoukou/ski/",
+   "page": "https://www.qkamura.or.jp/myoukou/ski/",
    "batch": 3
   },
   {
@@ -2339,7 +2345,7 @@
    "name": "샤토 시오자와",
    "country": "jp",
    "region": "니가타",
-   "page": "https://chateau-shiozawa.jp/category/news/",
+   "page": "https://chateau-shiozawa.jp/news",
    "batch": 3,
    "social": [
     "https://www.instagram.com/chateau.shiozawa",
@@ -2542,7 +2548,7 @@
    "name": "그란데코",
    "country": "jp",
    "region": "도호쿠",
-   "page": "https://grandecoresort.co.jp/snow/",
+   "page": "https://grandecoresort.co.jp/snow/information/",
    "batch": 3,
    "social": [
     "https://x.com/grandeco",
