@@ -73,12 +73,12 @@
   },
   "kiroro": {
    "at": "2026-12-28 08:00",
-   "snow24": 25,
+   "snow24": 34,
    "temp": -9,
    "depth": 125,
    "depthAt": "base",
    "source": "키로로 공식",
-   "fetched": "2026-12-28T08:55:19+09:00",
+   "fetched": "2026-12-28T18:00:53+09:00",
    "tempTop": -13,
    "tempLevel": "base",
    "tempFetched": "2026-12-28T07:24:35+09:00"

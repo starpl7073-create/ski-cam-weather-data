@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T08:31:49.270Z",
+ "updated": "2026-12-28T09:01:13.808Z",
  "observedDays": 24,
  "from": "2026-12-03",
  "to": "2026-12-27",
@@ -1889,12 +1889,12 @@
    "rawTempDiff": 1.1
   },
   "kiroro": {
-   "pfactor": 1.69,
+   "pfactor": 1.74,
    "tbias": 0,
    "snowyPairs": 17,
-   "observedCm": 273,
+   "observedCm": 282,
    "forecastCm": 135,
-   "rawRatio": 2.02,
+   "rawRatio": 2.08,
    "tempPairs": 40,
    "rawTempDiff": -0.1
   },
@@ -3461,11 +3461,11 @@
  },
  "regionsFromResorts": {
   "hokkaido": {
-   "factor": 1.66,
-   "raw": 1.78,
+   "factor": 1.67,
+   "raw": 1.8,
    "pairs": 82,
    "resorts": 6,
-   "observedCm": 1027,
+   "observedCm": 1036,
    "forecastCm": 577
   },
   "tohoku": {
@@ -4634,6 +4634,13 @@
     "kind": "depth_rise"
    },
    {
+    "id": "kiroro",
+    "at": "2026-12-28 08:00",
+    "obs": 34,
+    "fc": 9,
+    "temp": -9
+   },
+   {
     "id": "ng_hakuba47",
     "at": "2026-12-28 06:59",
     "obs": 15,
@@ -4956,16 +4963,6 @@
     "fcBase": 20.1,
     "kind": "depth_rise",
     "temp": -10
-   },
-   {
-    "id": "ng_shiga_shibutoge",
-    "at": "2026-12-26 08:00",
-    "obs": 0,
-    "fc": 25,
-    "fcTop": 25.2,
-    "fcBase": 24.8,
-    "kind": "depth_rise",
-    "temp": 4
    }
   ],
   "mountainTemp": {
@@ -5191,14 +5188,14 @@
   "days": 21,
   "reportDays": 157,
   "snowyDays": 101,
-  "observed": 1175,
+  "observed": 1184,
   "raw": {
    "total": 746.1,
-   "mae": 7.48
+   "mae": 7.57
   },
   "learned": {
    "total": 1048.7,
-   "mae": 7.8
+   "mae": 7.89
   }
  }
 }
