@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T21:36:00.782Z",
+ "updated": "2026-12-28T22:06:14.326Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -15,12 +15,12 @@
  },
  "regions": {
   "hokkaido": {
-   "factor": 1.74,
-   "raw": 1.88,
+   "factor": 1.73,
+   "raw": 1.86,
    "pairs": 84,
    "resorts": 6,
-   "observedCm": 1095,
-   "forecastCm": 584
+   "observedCm": 1083,
+   "forecastCm": 583
   },
   "tohoku": {
    "factor": 0.88,
@@ -28,7 +28,7 @@
    "pairs": 10,
    "resorts": 1,
    "observedCm": 55,
-   "forecastCm": 78
+   "forecastCm": 77
   },
   "central": {
    "factor": 1.01,
@@ -88,11 +88,11 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 1
+   "tbias": 0.9
   },
   "kiroro": {
-   "pfactor": 1.88,
-   "tbias": 0.1
+   "pfactor": 1.83,
+   "tbias": 0
   },
   "ng_madarao": {
    "pfactor": 1.11,
@@ -100,7 +100,7 @@
   },
   "gt_oze_iwakura": {
    "pfactor": 1,
-   "tbias": 0.4
+   "tbias": 0.3
   },
   "kokusai": {
    "pfactor": 1.72,
