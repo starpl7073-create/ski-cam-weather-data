@@ -1343,7 +1343,7 @@
    "name": "이이즈나 리조트",
    "country": "jp",
    "region": "나가노",
-   "page": "https://iizunaresort.com/",
+   "page": "https://iizunaresort.com/news/",
    "batch": 2
   },
   {
@@ -1516,7 +1516,7 @@
    "name": "마운트 노리쿠라",
    "country": "jp",
    "region": "나가노",
-   "page": "https://www.brnorikura.jp/",
+   "page": "https://www.brnorikura.jp/news/",
    "batch": 2,
    "social": [
     "https://www.instagram.com/mt.norikura_snow_resort",
