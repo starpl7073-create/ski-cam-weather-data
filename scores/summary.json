@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T08:43:15.422Z",
+ "updated": "2026-12-29T09:12:06.991Z",
  "observedDays": 25,
  "from": "2026-12-03",
  "to": "2026-12-28",
@@ -2561,7 +2561,7 @@
    ],
    "depthRise": {
     "days": 4,
-    "observedCm": 35,
+    "observedCm": 45,
     "forecastCm": 61
    }
   },
@@ -4737,16 +4737,6 @@
     "temp": -6
    },
    {
-    "id": "gh_takasu",
-    "at": "2026-12-29 08:00",
-    "obs": 0,
-    "fc": 21.7,
-    "fcTop": 23.1,
-    "fcBase": 20.2,
-    "kind": "depth_rise",
-    "temp": -6
-   },
-   {
     "id": "ng_shiga_higashidate",
     "at": "2026-12-29 08:00",
     "obs": 0,
@@ -5028,6 +5018,16 @@
     "fcBase": 12.3,
     "kind": "depth_rise",
     "temp": -7
+   },
+   {
+    "id": "ng_shiga_yakebitai",
+    "at": "2026-12-27 08:00",
+    "obs": 0,
+    "fc": 18.4,
+    "fcTop": 18.4,
+    "fcBase": 18.3,
+    "kind": "depth_rise",
+    "temp": -10
    }
   ],
   "mountainTemp": {
