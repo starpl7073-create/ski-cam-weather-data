@@ -2955,7 +2955,7 @@
    "name": "미나미후라노 국설 스키장",
    "country": "jp",
    "region": "홋카이도",
-   "page": "https://www.town.minamifurano.hokkaido.jp/all-facility/minamifuranoski/",
+   "page": "https://www.town.minamifurano.hokkaido.jp/?p=4099",
    "batch": 4
   },
   {
@@ -2971,7 +2971,7 @@
    "name": "메무로 스키 리조트",
    "country": "jp",
    "region": "홋카이도",
-   "page": "https://www.memuro.net/administration/soshiki/miryoku/shin-arashiyama/2025-1112-1623-114.html",
+   "page": "https://www.memuro.net/administration/soshiki/kankyoudoboku/shin-arashiyama/2025-1112-1623-114.html",
    "batch": 4
   },
   {
@@ -3399,7 +3399,7 @@
    "name": "곤지암 리조트",
    "country": "kr",
    "region": "경기",
-   "page": "https://konjiamresort.co.kr/main.dev",
+   "page": "https://m.konjiamresort.co.kr/contact/notice.dev",
    "batch": 4,
    "social": [
     "https://www.instagram.com/konjiam_resort"
