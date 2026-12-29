@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-29T04:14:26.953Z",
+ "updated": "2026-12-29T12:45:36.958Z",
  "model": "JMA MSM 5 km via Open-Meteo (jma_msm)",
- "runs": 60,
+ "runs": 61,
  "note": "Scored only: nothing here changes the published forecast.",
  "headToHead": {
   "rule": "raw models, lead 1, same resort and report window; closer = at least 0.5 cm nearer the observation",
@@ -26,14 +26,14 @@
    "ecmwfCloser": 43
   },
   "depthRises": {
-   "days": 562,
-   "observed": 1559.2,
-   "ecmwf": 2437.2,
-   "msm": 2465.3,
+   "days": 563,
+   "observed": 1594.2,
+   "ecmwf": 2460.2,
+   "msm": 2478.2,
    "maeEcmwf": 4.1,
    "maeMsm": 4.4,
    "msmCloser": 152,
-   "ecmwfCloser": 157
+   "ecmwfCloser": 158
   },
   "rows": [
    {
@@ -131,6 +131,14 @@
     "obs": 5,
     "ecmwf": 3.7,
     "msm": 6.8
+   },
+   {
+    "id": "ng_hakuba47",
+    "at": "2026-12-29 08:38",
+    "kind": "depth_rise",
+    "obs": 25,
+    "ecmwf": 23,
+    "msm": 12.9
    },
    {
     "id": "tomamu",
@@ -232,7 +240,7 @@
     "id": "gh_takasu",
     "at": "2026-12-29 08:00",
     "kind": "depth_rise",
-    "obs": 0,
+    "obs": 10,
     "ecmwf": 21.7,
     "msm": 34
    },
@@ -507,14 +515,6 @@
     "obs": 0.1,
     "ecmwf": 2.9,
     "msm": 1.2
-   },
-   {
-    "id": "oak",
-    "at": "2026-12-28 08:00",
-    "kind": "kma_depth",
-    "obs": 0,
-    "ecmwf": 0.8,
-    "msm": 0
    }
   ]
  },
@@ -783,9 +783,9 @@
    "tempPairs": 8,
    "rawTempDiff": 1.8,
    "depthRise": {
-    "days": 18,
-    "observedCm": 73,
-    "forecastCm": 94
+    "days": 19,
+    "observedCm": 98,
+    "forecastCm": 107
    }
   },
   "ng_norikura": {
@@ -1677,7 +1677,7 @@
    ],
    "depthRise": {
     "days": 4,
-    "observedCm": 35,
+    "observedCm": 45,
     "forecastCm": 87
    }
   },
