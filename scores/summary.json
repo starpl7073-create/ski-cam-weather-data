@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T23:18:53.644Z",
+ "updated": "2026-12-29T23:49:09.874Z",
  "observedDays": 26,
  "from": "2026-12-03",
  "to": "2026-12-29",
@@ -1831,7 +1831,7 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.5
+     "meanDiff": 0.4
     },
     {
      "level": "base",
@@ -2061,7 +2061,7 @@
    ],
    "depthRise": {
     "days": 22,
-    "observedCm": 10,
+    "observedCm": 28,
     "forecastCm": 118
    }
   },
@@ -2146,7 +2146,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -3
+     "meanDiff": -3.1
     }
    ],
    "depthRise": {
@@ -2568,17 +2568,17 @@
   "ng_nozawa": {
    "pfactor": 1,
    "tbias": 1.6,
-   "snowyPairs": 1,
+   "snowyPairs": 2,
    "aboveFreezingDays": 1,
-   "observedCm": 25,
-   "forecastCm": 32,
-   "rawRatio": 0.78,
-   "tempPairs": 15,
-   "rawTempDiff": 2.7,
+   "observedCm": 50,
+   "forecastCm": 63,
+   "rawRatio": 0.79,
+   "tempPairs": 16,
+   "rawTempDiff": 2.5,
    "depthRise": {
-    "days": 5,
+    "days": 4,
     "observedCm": 15,
-    "forecastCm": 69
+    "forecastCm": 37
    }
   },
   "ng_kurumayama": {
@@ -2594,15 +2594,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.1
+     "meanDiff": -0.3
     },
     {
      "level": "mid",
-     "meanDiff": 1.1
+     "meanDiff": 0.9
     },
     {
      "level": "top",
-     "meanDiff": 2.2
+     "meanDiff": 2.1
     }
    ],
    "depthRise": {
@@ -2667,7 +2667,7 @@
    ],
    "depthRise": {
     "days": 2,
-    "observedCm": 0,
+    "observedCm": 10,
     "forecastCm": 14
    }
   },
@@ -3578,12 +3578,12 @@
    "forecastCm": 82
   },
   "central": {
-   "factor": 1,
-   "raw": 0.99,
-   "pairs": 8,
+   "factor": 0.98,
+   "raw": 0.95,
+   "pairs": 9,
    "resorts": 2,
-   "observedCm": 113,
-   "forecastCm": 115
+   "observedCm": 138,
+   "forecastCm": 146
   },
   "hokuriku_gifu": {
    "factor": 1,
@@ -4685,7 +4685,7 @@
   "misses": [
    {
     "id": "kokusai",
-    "at": "2026-12-30 08:18",
+    "at": "2026-12-30 08:48",
     "obs": 15,
     "fc": 4.7,
     "temp": -17
@@ -4731,16 +4731,6 @@
     "temp": -11
    },
    {
-    "id": "ng_shiga_maruiike",
-    "at": "2026-12-30 08:00",
-    "obs": 0,
-    "fc": 8.8,
-    "fcTop": 8.9,
-    "fcBase": 8.6,
-    "kind": "depth_rise",
-    "temp": -6
-   },
-   {
     "id": "ng_shiga_higashidate",
     "at": "2026-12-30 08:00",
     "obs": 0,
@@ -4749,16 +4739,6 @@
     "fcBase": 9.1,
     "kind": "depth_rise",
     "temp": -10
-   },
-   {
-    "id": "ng_shiga_yakebitai",
-    "at": "2026-12-30 08:00",
-    "obs": 0,
-    "fc": 11.3,
-    "fcTop": 11.4,
-    "fcBase": 11.1,
-    "kind": "depth_rise",
-    "temp": -6
    },
    {
     "id": "ng_shiga_shibutoge",
@@ -4779,15 +4759,6 @@
     "fcBase": 10.5,
     "kind": "depth_rise",
     "temp": -6
-   },
-   {
-    "id": "ng_nozawa",
-    "at": "2026-12-30 07:32",
-    "obs": 0,
-    "fc": 31.4,
-    "fcTop": 35.3,
-    "fcBase": 29.2,
-    "kind": "depth_rise"
    },
    {
     "id": "gh_takasu",
@@ -5052,6 +5023,36 @@
     "fcBase": 7.3,
     "kind": "depth_rise",
     "temp": -3
+   },
+   {
+    "id": "tsugaike",
+    "at": "2026-12-27 11:08",
+    "obs": 0,
+    "fc": 8.1,
+    "fcTop": 8.5,
+    "fcBase": 7.4,
+    "kind": "depth_rise",
+    "temp": -4
+   },
+   {
+    "id": "ng_sanosaka",
+    "at": "2026-12-27 11:08",
+    "obs": 0,
+    "fc": 5.8,
+    "fcTop": 6,
+    "fcBase": 5.6,
+    "kind": "depth_rise",
+    "temp": -7
+   },
+   {
+    "id": "goryu",
+    "at": "2026-12-27 11:08",
+    "obs": 0,
+    "fc": 7.1,
+    "fcTop": 7.1,
+    "fcBase": 6.4,
+    "kind": "depth_rise",
+    "temp": -2
    }
   ],
   "mountainTemp": {
@@ -5275,16 +5276,16 @@
  "walkForward": {
   "rule": "per-resort precipitation factor learned only from earlier days, applied to the next; snowy = any of the three >= 3 cm",
   "days": 23,
-  "reportDays": 172,
-  "snowyDays": 116,
-  "observed": 1430,
+  "reportDays": 173,
+  "snowyDays": 117,
+  "observed": 1455,
   "raw": {
-   "total": 866.7,
-   "mae": 7.85
+   "total": 897.9,
+   "mae": 7.83
   },
   "learned": {
-   "total": 1208.4,
-   "mae": 7.87
+   "total": 1239.6,
+   "mae": 7.85
   }
  }
 }
