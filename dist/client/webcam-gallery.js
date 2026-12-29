@@ -76,8 +76,8 @@ const resortCameraGallery = {
     ["프린스 슬로프", "Prince slope", "frame", "https://skiday.app/1KVGwsB4NrDmJfB2uFAv/869223047443187/embed"]
   ],
   gt_marunuma: [
-    ["바이올렛 코스", "Violet course", "frame", "https://www.youtube.com/embed/cqvEOhOzN2o"],
-    ["닛코시라네산", "Mt Nikko-Shirane", "frame", "https://www.youtube.com/embed/0Q2YZBnp7vk"],
+    ["바이올렛 코스", "Violet course", "frame", "https://www.youtube.com/embed/ssElC7fQZYI"],
+    ["닛코시라네산", "Mt Nikko-Shirane", "frame", "https://www.youtube.com/embed/NBf5LeevhYQ"],
     ["정상 테라스", "Summit terrace", "frame", "https://www.youtube.com/embed/9jCIRhmuvJc"]
   ],
   gt_oze_iwakura: [
