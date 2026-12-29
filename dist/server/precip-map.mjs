@@ -9,8 +9,17 @@ function parse(s,zone=0){
 }
 const fail=(status=503)=>new Response(null,{status,headers:{'Cache-Control':'no-store'}});
 async function remote(url,ttl){
-  const r=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(8500),
+  const request=(resource,timeout)=>fetch(resource,{redirect:'manual',signal:AbortSignal.timeout(timeout),
     cf:{cacheEverything:true,cacheTtlByStatus:{'200-299':ttl,'400-599':0}}});
+  const qpf=url.startsWith('https://vapi.kma.go.kr/BUFD/qpf_ana_img_');
+  let r;
+  try{
+    r=await request(url,qpf?5500:8500);
+  }catch(error){
+    if(!qpf)throw error;
+    // Retry transport errors once with a separate, stable cache key. Same file, run and lead.
+    r=await request(url+'?v=1',14000);
+  }
   if(!r.ok)throw Error('upstream');
   return r;
 }

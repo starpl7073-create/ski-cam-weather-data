@@ -50,3 +50,19 @@ try{
   assert.deepEqual((await res.json()).frames,[frame('qpf',30)]);
 }finally{Date.now=originalNow;globalThis.fetch=originalFetch}
 console.log('PASS late publication fallback');
+try{
+  const calls=[];
+  Date.now=()=>t;
+  globalThis.fetch=async url=>{
+    calls.push(url);
+    if(calls.length===1)throw new DOMException('Timed out','TimeoutError');
+    return new Response(new Uint8Array([137,80,78,71]),{headers:{'Content-Type':'image/png'}});
+  };
+  const req=new Request(url+'?'+new URLSearchParams(frame('qpf',60)));
+  assert.equal((await precipMap(req)).status,200);
+  assert.deepEqual(calls,[img('qpf',60),img('qpf',60)+'?v=1']);
+  globalThis.fetch=async url=>{calls.push(url);return new Response(null,{status:404})};
+  assert.equal((await precipMap(req)).status,503);
+  assert.equal(calls.length,3);
+}finally{Date.now=originalNow;globalThis.fetch=originalFetch}
+console.log('PASS exact frame transport retry and missing image handling');
