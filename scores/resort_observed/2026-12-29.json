@@ -214,64 +214,59 @@
    "fetched": "2026-12-29T11:40:55+09:00"
   },
   "cortina": {
-   "at": "2026-12-29 10:09",
+   "at": "2026-12-29 11:09",
    "snow24": null,
    "temp": -1,
    "depth": 120,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-29T11:08:18+09:00",
-   "tempFetched": "2026-12-29T10:37:53+09:00"
+   "fetched": "2026-12-29T12:09:45+09:00"
   },
   "goryu": {
-   "at": "2026-12-29 10:08",
+   "at": "2026-12-29 11:08",
    "snow24": null,
-   "temp": null,
+   "temp": 1,
    "depth": 100,
    "depthAt": "base",
    "height": 1515,
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-29T10:37:53+09:00"
+   "fetched": "2026-12-29T12:09:45+09:00"
   },
   "ng_jiigatake": {
-   "at": "2026-12-29 10:08",
+   "at": "2026-12-29 11:08",
    "snow24": null,
-   "temp": -3,
+   "temp": -2,
    "depth": 40,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-29T11:08:18+09:00",
-   "tempFetched": "2026-12-29T10:37:53+09:00"
+   "fetched": "2026-12-29T12:09:45+09:00"
   },
   "ng_norikura": {
-   "at": "2026-12-29 10:08",
+   "at": "2026-12-29 11:08",
    "snow24": null,
    "temp": -5,
    "depth": 50,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-29T11:08:18+09:00",
-   "tempFetched": "2026-12-29T10:37:53+09:00"
+   "fetched": "2026-12-29T12:09:45+09:00"
   },
   "ng_sanosaka": {
-   "at": "2026-12-29 10:08",
+   "at": "2026-12-29 11:08",
    "snow24": null,
    "temp": -4,
    "depth": 40,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-29T11:08:18+09:00",
-   "tempFetched": "2026-12-29T10:37:53+09:00"
+   "fetched": "2026-12-29T12:09:45+09:00"
   },
   "tsugaike": {
-   "at": "2026-12-29 10:08",
+   "at": "2026-12-29 11:08",
    "snow24": null,
    "temp": -2,
    "depth": 120,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-29T11:08:18+09:00",
-   "tempFetched": "2026-12-29T10:37:53+09:00"
+   "fetched": "2026-12-29T12:09:45+09:00"
   },
   "gh_meihou": {
    "at": "2026-12-29 06:01",
