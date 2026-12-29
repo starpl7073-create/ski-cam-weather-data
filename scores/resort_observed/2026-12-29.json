@@ -504,6 +504,17 @@
    "assumedTime": true,
    "tempLate": true,
    "fetched": "2026-12-29T13:41:18+09:00"
+  },
+  "ng_hakuba47": {
+   "at": "2026-12-29 08:38",
+   "snow24": null,
+   "temp": null,
+   "depth": 140,
+   "depthAt": "base",
+   "height": 1450,
+   "source": "Hakuba Valley 공식",
+   "tempLate": true,
+   "fetched": "2026-12-29T15:42:07+09:00"
   }
  }
 }
