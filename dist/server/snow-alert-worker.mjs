@@ -1,3 +1,4 @@
+import { precipMap } from './precip-map.mjs';
 import { jpSensor } from './jp-sensors.mjs';
 import { krCloud } from './kr-cloud.mjs';
 import { resortNow } from './resort-now.mjs';
@@ -78,6 +79,7 @@ export function createSnowAlertWorker(resorts, coordinates, targets = {}, archiv
   return {
     async fetch(request, env) {
       const path = new URL(request.url).pathname;
+      if (path === '/api/weather/precip-map') return precipMap(request);
       if (path === '/api/weather/jp-sensor') return jpSensor(request,catalog);
       if (path.startsWith('/api/webcam-media/')) return webcamMedia(request);
       if (path === '/api/catalog/archive') {
