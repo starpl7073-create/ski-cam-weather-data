@@ -755,7 +755,7 @@ body:has(.resort-map-dialog[open]){overflow:hidden}
 main>footer{word-break:keep-all;overflow-wrap:break-word}
 main>footer .footer-line{display:block}
 .weather-refresh-info{grid-column:1/-1;flex-basis:100%;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
-.weather-refresh-info:not(:has(.resort-updates-button,.refresh-weather-status:not(:empty))):has(.weather-updated[hidden]){display:none}
+.weather-refresh-info:not(:has(.snow-alert-button,.resort-updates-button,.refresh-weather-status:not(:empty))):has(.weather-updated[hidden]){display:none}
 .weather-refresh-info .refresh-weather-status{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;line-height:1.3}
 .weather-updated{flex:none;text-align:right;white-space:nowrap;color:#b4d3e9;font-size:11px;line-height:1.3;font-variant-numeric:tabular-nums}
 .weather-updated[hidden]{display:none}
@@ -1072,7 +1072,24 @@ async function fetchWeatherWithRetry(url,timeoutMs,readBody=response=>response){
 /* Dec 19: list mode already shows the opening/closing line in the card's header row; don't repeat it inside the opened card */
 #grid.resort-list-mode .resort-operation{display:none}
 .weekly-caution{margin:6px 0 0;padding:6px 9px;border-radius:8px;background:rgba(255,170,0,.12);border:1px solid rgba(255,170,0,.35);font-size:12.5px;line-height:1.45}.weekly-caution b{font-weight:700}.weekly-caution small{display:block;opacity:.7;font-size:11px}
-</style><script src="/domestic-cameras.js?v=12" defer></script><script src="/yongpyong-cameras.js" defer></script></head><body><div id="launch-splash" hidden aria-hidden="true"></div><script id="launch-splash-init">
+</style><script src="/domestic-cameras.js?v=12" defer></script><script src="/yongpyong-cameras.js" defer></script><style>
+/* Keep regional updates next to the precipitation map at both toolbar sizes. */
+#pm-open:has(+.resort-updates-button){margin-right:0}
+#pm-open+.resort-updates-button{position:relative;min-height:34px;box-sizing:border-box;margin:0 auto 0 0;border:1px solid #3982a8;border-radius:12px;background:#123e60;color:#d9f4ff;padding:7px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.site-brand #pm-open+.resort-updates-button{min-height:40px;margin:0;padding:9px 16px;font-size:14px}
+.site-brand .resort-updates-button.has-news::after{content:'';position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:#83eee1}
+@media(max-width:390px){
+ .resort-view-controls:has(.resort-updates-button){gap:4px}
+ .resort-view-controls:has(.resort-updates-button) :is(#pm-open,#resortToRank,#resortViewToggle,.resort-updates-button){padding-inline:clamp(4px,2vw,8px);font-size:clamp(10px,3vw,12px)}
+}
+.news-regions{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:6px 0 10px;flex:none}
+.news-regions button{grid-column:span 3;display:grid;place-items:center;min-width:0;min-height:34px;padding:5px 1px;background:#123b5c;color:#deefff;border:1px solid #386687;border-radius:10px;font:650 12px/1.25 system-ui;word-break:keep-all;white-space:normal}
+.news-regions button.wide{grid-column:span 4}
+.news-regions button[aria-pressed=true]{color:#062943;background:#69e4ff;border-color:#69e4ff}
+.news-regions button:focus-visible{outline:2px solid #fff}
+html[lang=en] .news-regions button{font-size:clamp(10px,2.6vw,12px)}
+.news-regions button[hidden]{display:none}
+</style></head><body><div id="launch-splash" hidden aria-hidden="true"></div><script id="launch-splash-init">
 const finishLaunchSplash = (() => {
   // iOS already displays apple-touch-startup-image before the first web paint.
   // A second copy here makes the system crossfade between differently sized photos.
@@ -7238,12 +7255,13 @@ async function showResortWeather(id){
 
 
 const regionEnglishMap={all:'ALL','경기':'GYEONGGI','강원':'GANGWON','전북':'JEONBUK','경남':'GYEONGNAM','홋카이도':'HOKKAIDO','도호쿠':'TOHOKU','니가타':'NIIGATA','나가노':'NAGANO','군마·도치기':'GUNMA · TOCHIGI','기후·호쿠리쿠':'GIFU · HOKURIKU','간사이·주고쿠':'KANSAI · CHUGOKU'};
+const japaneseRegions=['홋카이도','도호쿠','니가타','나가노','군마·도치기','기후·호쿠리쿠','간사이·주고쿠'];
+const koreanRegions=['경기','강원','전북','경남'];
 function renderRegions(){
   window.syncSnowValley?.();
   const bar=document.getElementById('regionBar');
   if(!bar)return;
   bar.hidden=country==='kr';
-  const japaneseRegions=['홋카이도','도호쿠','니가타','나가노','군마·도치기','기후·호쿠리쿠','간사이·주고쿠'];
   const list=bar.hidden?[]:japaneseRegions;
   if(!list.includes(activeRegion))activeRegion='all';
   bar.innerHTML=list.map((v,index)=>{
@@ -7551,19 +7569,45 @@ function labelResortNews(){
 labelResortNews();
 desktopToolbar.addEventListener('change',labelResortNews);
 const newsReadKey='snoweye.read-news.v1';
-let newsCountry=null;
+let newsCountry=null,newsRegion=null;
 const newsCountryButtons=resortUpdates.querySelectorAll('[data-news-country]');
-function visibleNews(item){return newsCountry===null||item.country===newsCountry;}
+const newsRegions=document.createElement('div');
+newsRegions.className='news-regions';
+newsRegions.setAttribute('role','group');
+newsRegions.setAttribute('aria-label',snowEyeLanguage.isEnglish()?'Region':'지역');
+resortUpdates.querySelector('.resort-updates-header').after(newsRegions);
+for(const [code,regions] of [['kr',koreanRegions],['jp',japaneseRegions]]){
+  for(const [index,region] of regions.entries()){
+    const button=document.createElement('button');
+    button.type='button';
+    button.dataset.newsRegion=region;
+    button.dataset.area=code;
+    button.textContent=region;
+    if(index>=4)button.className='wide';
+    button.onclick=()=>selectNews(code,newsRegion===region?null:region);
+    newsRegions.append(button);
+  }
+}
+function visibleNews(item){
+  return (!newsCountry||item.country===newsCountry)&&(!newsRegion||item.region===newsRegion);
+}
+function selectNews(code,region){
+  newsCountry=code;
+  newsRegion=region;
+  regionLimit=50;
+  renderResortUpdates();
+  newsScrollArea().scrollTop=0;
+}
 for(const button of newsCountryButtons){
   button.addEventListener('click',()=>{
-    newsCountry=newsCountry===button.dataset.newsCountry?null:button.dataset.newsCountry;
-    renderResortUpdates();
-    newsScrollArea().scrollTop=0;
+    const code=button.dataset.newsCountry;
+    selectNews(newsCountry===code&&!newsRegion?null:code,null);
   });
 }
 desktopToolbar.addEventListener('change',renderResortUpdates);
 let readNews=new Set();
 try{readNews=new Set(JSON.parse(localStorage.getItem(newsReadKey)||'[]'));}catch{}
+let displayedUpdates=new Set();
 function syncNewsBadge(){
   if(!desktopToolbar.matches)return;
   let unread=false;
@@ -7571,7 +7615,7 @@ function syncNewsBadge(){
   for(const item of resortUpdateItems){
     const key=JSON.stringify([item.id,item.url,item.checkedAt,item.label==='Webcam updated'?'웹캠 업데이트':item.label]);
     if(readNews.has(key))continue;
-    if(resortUpdates.open&&visibleNews(item)){readNews.add(key);changed=true;}
+    if(resortUpdates.open&&displayedUpdates.has(item)){readNews.add(key);changed=true;}
     else unread=true;
   }
   if(changed){try{localStorage.setItem(newsReadKey,JSON.stringify([...readNews]));}catch{}}
@@ -7583,8 +7627,8 @@ let resortUpdatesScrollY=0;
 resortUpdatesButton.addEventListener('click',()=>{
   if(resortUpdates.open)return;
   resortUpdatesScrollY=window.scrollY;
-  newsCountry=null;
-  renderResortUpdates();
+  const region=activeRegion==='all'?null:activeRegion;
+  selectNews(region?'jp':country==='all'?null:country,region);
   resortUpdates.showModal();
   syncNewsBadge();
   resortUpdates.querySelector('h2').focus({preventScroll:true});
@@ -7607,6 +7651,7 @@ addResortUpdate('kc_hachi','웹캠 공식 통합 주소로 변경 · 현재 지�
 addResortUpdate('kc_hachikita','관광협회 공식 카메라 페이지 연결 · 실시간 재생 미확인','https://hachikita.jp/live-camera/','2026-11-18');
 addResortUpdate('ni_gala','공식 웹캠 주소 복구 · 11/18 카메라 이미지 확인','https://gala.co.jp/summer/livecam/','2026-11-18');
 addResortUpdate('high1','공식 웹캠 17개 지점 안내 · 하이원 탑 영상 데이터 수신 확인','https://www.high1.com/ski/slopeView.do?key=748&mode=p','2026-11-18');
+let regionLimit=50, archiveHasMore=true;
 let archivePage=0, archiveBusy=false, archiveLocal=false;
 // oldest server notice loaded so far: until every page is in, other updates older than this stay hidden so the list has no gap
 let archiveFloor=Infinity;
@@ -7625,9 +7670,9 @@ placeMoreUpdates();
 desktopToolbar.addEventListener('change',placeMoreUpdates);
 installedUpdatesApp.addEventListener('change',()=>{placeMoreUpdates();renderResortUpdates();});
 async function loadArchivePage(){
-  if(archiveBusy||moreUpdates.hidden)return;
+  if(archiveBusy||!archiveHasMore)return;
   archiveBusy=true;
-  moreUpdates.disabled=true;
+  moreUpdates.disabled=!newsCountry;
   try{
     const response=await fetch('/api/catalog/archive?page='+archivePage);
     if(!response.ok)throw Error();
@@ -7635,48 +7680,77 @@ async function loadArchivePage(){
     for(const row of page.rows) addArchivedNotice(row);
     for(const row of page.rows){const t=Date.parse(row.checkedAt)||0;if(t&&t<archiveFloor)archiveFloor=t;}
     archivePage++;
-    moreUpdates.hidden=!page.more;
+    archiveHasMore=Boolean(page.more);
     if(!page.more)archiveFloor=0;
     renderResortUpdates();
   }catch{
     // the server list is out: show the notices this page carries (the same list) all at once
-    if(!archiveLocal){archiveLocal=true;for(const row of archivedSeasonNotices)addArchivedNotice(row);moreUpdates.hidden=true;archiveFloor=0;renderResortUpdates();}
+    if(!archiveLocal){archiveLocal=true;for(const row of archivedSeasonNotices)addArchivedNotice(row);archiveHasMore=false;archiveFloor=0;renderResortUpdates();}
     else moreUpdates.textContent=snowEyeLanguage.isEnglish()?'Retry':'다시 시도';
   }
   finally{archiveBusy=false;moreUpdates.disabled=false;}
 }
-moreUpdates.onclick=loadArchivePage;
+moreUpdates.onclick=()=>{
+  if(!newsCountry)return loadArchivePage();
+  regionLimit+=50;
+  renderResortUpdates();
+};
 if(desktopToolbar.matches)loadArchivePage();
 resortUpdatesButton.addEventListener('click',()=>{if(!archivePage)loadArchivePage();});
-function addArchivedNotice(row){
+function addArchivedNotice(row,target){
   const short=date=>date.slice(5).replace('-','/');
   const date=row.openedDate||row.openingDate;
   const opening=row.noticeLabel||(date?(row.openedDate?'개장 ':'개장 예정 ')+short(date):'');
   const closing=!row.noticeLabel&&row.closingDate?(opening?' · ':'')+'폐장 예정 '+short(row.closingDate):'';
-  addResortUpdate(row.id,opening+closing,row.source,row.checkedAt);
+  addResortUpdate(row.id,opening+closing,row.source,row.checkedAt,target);
 }
+let localNews;
 renderResortUpdates();
-function addResortUpdate(id,label,url,checkedAt){
+function addResortUpdate(id,label,url,checkedAt,target=resortUpdateItems){
   const resort=resorts.find(item=>item.id===id);
   if(!resort||typeof url!=='string'||!(url.startsWith('/api/catalog/')||/^https?:\/\//.test(url)))return;
   const updatedAt=Date.parse(checkedAt)||0;
-  const previous=resortUpdateItems.find(item=>item.id===id&&item.label===label);
+  const previous=target.find(item=>item.id===id&&item.label===label);
   if(previous){
     if(updatedAt>previous.updatedAt)Object.assign(previous,{url,checkedAt,updatedAt});
     return;
   }
-  resortUpdateItems.push({id,name:resort.name,country:resort.country,label,url,checkedAt,updatedAt});
+  target.push({id,name:resort.name,country:resort.country,region:resort.region,label,url,checkedAt,updatedAt});
+}
+// The API pages are global. Filter their embedded mirror before slicing by region.
+function scopedUpdates(){
+  if(!localNews){
+    localNews=[];
+    for(const row of archivedSeasonNotices)addArchivedNotice(row,localNews);
+  }
+  const merged=new Map();
+  for(const item of [...resortUpdateItems,...localNews]){
+    if(!visibleNews(item))continue;
+    const key=JSON.stringify([item.id,item.label]);
+    if(!merged.has(key)||merged.get(key).updatedAt<item.updatedAt)merged.set(key,item);
+  }
+  return [...merged.values()];
 }
 function renderResortUpdates(){
-  syncNewsBadge();
+  for(const button of newsRegions.children){
+    button.hidden=Boolean(newsCountry&&button.dataset.area!==newsCountry);
+    button.setAttribute('aria-pressed',String(button.dataset.newsRegion===newsRegion));
+  }
   const list=resortUpdates.querySelector('ul');
   for(const button of newsCountryButtons)button.setAttribute('aria-pressed',String(button.dataset.newsCountry===newsCountry));
   const floor=archiveFloor===Infinity?0:archiveFloor;
-  const items=resortUpdateItems.filter(item=>visibleNews(item)&&item.updatedAt>=floor).sort((a,b)=>b.updatedAt-a.updatedAt);
+  const matches=newsCountry?scopedUpdates():resortUpdateItems.filter(item=>item.updatedAt>=floor);
+  matches.sort((a,b)=>b.updatedAt-a.updatedAt);
+  const items=newsCountry?matches.slice(0,regionLimit):matches;
+  moreUpdates.hidden=newsCountry?matches.length<=regionLimit:!archiveHasMore;
+  moreUpdates.disabled=!newsCountry&&archiveBusy;
+  displayedUpdates=new Set(items);
+  syncNewsBadge();
   const today=snowForecastDate();
   list.replaceChildren();
   for(const item of items){
     const li=document.createElement('li');
+    li.dataset.resortId=item.id;
     const link=document.createElement('a');
     link.href=item.url;
     link.target='_blank';
@@ -7996,4 +8070,4 @@ if(snowAlertResort){
 }
 
 </script><script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js" defer></script><script src="/jp-flurries.js?v=2"></script><script src="/factory-phase.js?v=10"></script>
-<script src="/valley-compare.js?v=8" defer></script><link rel="stylesheet" href="/precip-map.css?v=1"><script src="/precip-map.js?v=1" defer></script></body></html>
+<script src="/valley-compare.js?v=8" defer></script><link rel="stylesheet" href="/precip-map.css?v=1"><script src="/precip-map.js?v=2" defer></script></body></html>
