@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T20:29:38.144Z",
+ "updated": "2026-12-30T21:00:00.034Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -92,7 +92,7 @@
   },
   "kiroro": {
    "pfactor": 1.9,
-   "tbias": 0.1
+   "tbias": 0
   },
   "ng_madarao": {
    "pfactor": 1.11,
