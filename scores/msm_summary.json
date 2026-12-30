@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-30T02:44:56.876Z",
+ "updated": "2026-12-30T11:57:01.431Z",
  "model": "JMA MSM 5 km via Open-Meteo (jma_msm)",
- "runs": 63,
+ "runs": 64,
  "note": "Scored only: nothing here changes the published forecast.",
  "headToHead": {
   "rule": "raw models, lead 1, same resort and report window; closer = at least 0.5 cm nearer the observation",
@@ -27,18 +27,18 @@
   },
   "depthRises": {
    "days": 601,
-   "observed": 1918.4,
+   "observed": 1948.4,
    "ecmwf": 2786.8,
    "msm": 3047.8,
    "maeEcmwf": 4.2,
-   "maeMsm": 4.7,
-   "msmCloser": 161,
-   "ecmwfCloser": 179
+   "maeMsm": 4.6,
+   "msmCloser": 162,
+   "ecmwfCloser": 178
   },
   "rows": [
    {
     "id": "ng_kurumayama",
-    "at": "2026-12-30 11:20",
+    "at": "2026-12-30 11:50",
     "kind": "depth_rise",
     "obs": 0,
     "ecmwf": 2.5,
@@ -46,7 +46,7 @@
    },
    {
     "id": "kokusai",
-    "at": "2026-12-30 11:20",
+    "at": "2026-12-30 11:50",
     "kind": "report",
     "obs": 15,
     "ecmwf": 4.9,
@@ -54,7 +54,7 @@
    },
    {
     "id": "ng_sugadaira",
-    "at": "2026-12-30 11:20",
+    "at": "2026-12-30 11:50",
     "kind": "depth_rise",
     "obs": 0,
     "ecmwf": 2.4,
@@ -62,7 +62,7 @@
    },
    {
     "id": "appi",
-    "at": "2026-12-30 11:20",
+    "at": "2026-12-30 11:50",
     "kind": "report",
     "obs": 18,
     "ecmwf": 7.3,
@@ -232,7 +232,7 @@
     "id": "ng_shiga_okushiga",
     "at": "2026-12-30 08:00",
     "kind": "depth_rise",
-    "obs": 0,
+    "obs": 30,
     "ecmwf": 13.4,
     "msm": 27.1
    },
@@ -900,7 +900,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 4.1
+     "meanDiff": 4
     }
    ]
   },
@@ -1002,7 +1002,7 @@
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 42,
-   "rawTempDiff": 1
+   "rawTempDiff": 0.9
   },
   "kiroro": {
    "pfactor": 1.12,
@@ -1710,15 +1710,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0.7
+     "meanDiff": 0.6
     },
     {
      "level": "mid",
-     "meanDiff": 2.1
+     "meanDiff": 1.9
     },
     {
      "level": "top",
-     "meanDiff": 3.3
+     "meanDiff": 3.2
     }
    ],
    "depthFrozen": 6
@@ -1809,7 +1809,7 @@
    ],
    "depthRise": {
     "days": 2,
-    "observedCm": 0,
+    "observedCm": 30,
     "forecastCm": 35
    }
   },
