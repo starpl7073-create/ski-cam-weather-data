@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T21:00:00.034Z",
+ "updated": "2026-12-30T21:30:05.451Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -28,7 +28,7 @@
    "pairs": 12,
    "resorts": 1,
    "observedCm": 92,
-   "forecastCm": 83
+   "forecastCm": 82
   },
   "central": {
    "factor": 0.97,
@@ -91,7 +91,7 @@
    "tbias": 0.8
   },
   "kiroro": {
-   "pfactor": 1.9,
+   "pfactor": 1.91,
    "tbias": 0
   },
   "ng_madarao": {
