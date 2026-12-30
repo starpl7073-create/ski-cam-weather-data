@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T23:49:09.874Z",
+ "updated": "2026-12-30T00:19:21.123Z",
  "observedDays": 26,
  "from": "2026-12-03",
  "to": "2026-12-29",
@@ -1595,7 +1595,7 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.2
+     "meanDiff": 0.3
     },
     {
      "level": "base",
@@ -1609,7 +1609,7 @@
    "depthRise": {
     "days": 22,
     "observedCm": 160,
-    "forecastCm": 111
+    "forecastCm": 110
    }
   },
   "goryu": {
@@ -1624,7 +1624,7 @@
    "depthRise": {
     "days": 22,
     "observedCm": 85,
-    "forecastCm": 170
+    "forecastCm": 168
    }
   },
   "happo": {
@@ -1699,7 +1699,7 @@
    "depthRise": {
     "days": 22,
     "observedCm": 81,
-    "forecastCm": 127
+    "forecastCm": 126
    }
   },
   "ng_sanosaka": {
@@ -1729,7 +1729,7 @@
    "depthRise": {
     "days": 22,
     "observedCm": 55,
-    "forecastCm": 93
+    "forecastCm": 92
    }
   },
   "tsugaike": {
@@ -1759,7 +1759,7 @@
    "depthRise": {
     "days": 22,
     "observedCm": 81,
-    "forecastCm": 135
+    "forecastCm": 133
    }
   },
   "appi": {
@@ -2152,7 +2152,7 @@
    "depthRise": {
     "days": 22,
     "observedCm": 40,
-    "forecastCm": 57
+    "forecastCm": 56
    }
   },
   "gt_katashina": {
@@ -2206,7 +2206,7 @@
    "snowyPairs": 19,
    "observedCm": 305,
    "forecastCm": 147,
-   "rawRatio": 2.08,
+   "rawRatio": 2.07,
    "tempPairs": 0,
    "rawTempDiff": null,
    "unknownHeightReadings": 23,
@@ -2492,17 +2492,17 @@
     },
     {
      "level": "mid",
-     "meanDiff": -0.4
+     "meanDiff": -0.5
     },
     {
      "level": "base",
-     "meanDiff": -2
+     "meanDiff": -2.1
     }
    ],
    "depthRise": {
     "days": 8,
     "observedCm": 37,
-    "forecastCm": 66
+    "forecastCm": 64
    }
   },
   "ng_shiga_higashidate": {
@@ -4685,30 +4685,30 @@
   "misses": [
    {
     "id": "kokusai",
-    "at": "2026-12-30 08:48",
+    "at": "2026-12-30 09:19",
     "obs": 15,
-    "fc": 4.7,
+    "fc": 4.8,
     "temp": -17
    },
    {
     "id": "tsugaike",
-    "at": "2026-12-30 08:08",
+    "at": "2026-12-30 09:08",
     "obs": 0,
-    "fc": 15.5,
-    "fcTop": 17.4,
-    "fcBase": 13.8,
+    "fc": 14.2,
+    "fcTop": 16,
+    "fcBase": 12.7,
     "kind": "depth_rise",
-    "temp": -5
+    "temp": -4
    },
    {
     "id": "ng_sanosaka",
-    "at": "2026-12-30 08:08",
+    "at": "2026-12-30 09:08",
     "obs": 0,
-    "fc": 16,
-    "fcTop": 16.8,
-    "fcBase": 15.3,
+    "fc": 14.4,
+    "fcTop": 15.1,
+    "fcBase": 13.8,
     "kind": "depth_rise",
-    "temp": -7
+    "temp": -6
    },
    {
     "id": "ng_shiga_bunadaira",
@@ -5280,11 +5280,11 @@
   "snowyDays": 117,
   "observed": 1455,
   "raw": {
-   "total": 897.9,
+   "total": 898,
    "mae": 7.83
   },
   "learned": {
-   "total": 1239.6,
+   "total": 1239.7,
    "mae": 7.85
   }
  }
