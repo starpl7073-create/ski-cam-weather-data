@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T00:51:28.368Z",
+ "updated": "2026-12-30T01:21:06.822Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -100,7 +100,7 @@
   },
   "gt_oze_iwakura": {
    "pfactor": 1,
-   "tbias": 0.4
+   "tbias": 0.5
   },
   "kokusai": {
    "pfactor": 1.76,
