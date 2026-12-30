@@ -1,0 +1,14 @@
+{
+ "date": "2026-12-31",
+ "resorts": {
+  "gh_dynaland": {
+   "at": "2026-12-31 05:00",
+   "snow24": null,
+   "temp": -3,
+   "depth": 100,
+   "depthAt": "base",
+   "source": "다이나랜드 공식",
+   "fetched": "2026-12-31T04:59:13+09:00"
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:29:17.120Z",
+ "updated": "2026-12-30T19:59:26.304Z",
  "observedDays": 27,
  "from": "2026-12-03",
  "to": "2026-12-30",
@@ -1857,25 +1857,25 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 20,
+   "unknownHeightReadings": 21,
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0.2
+     "meanDiff": 0.3
     },
     {
      "level": "mid",
-     "meanDiff": 1.1
+     "meanDiff": 1.2
     },
     {
      "level": "top",
-     "meanDiff": 1.6
+     "meanDiff": 1.5
     }
    ],
    "depthRise": {
-    "days": 22,
+    "days": 23,
     "observedCm": 40,
-    "forecastCm": 82
+    "forecastCm": 83
    }
   },
   "hakkoda": {
