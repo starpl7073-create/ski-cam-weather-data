@@ -755,7 +755,7 @@ body:has(.resort-map-dialog[open]){overflow:hidden}
 main>footer{word-break:keep-all;overflow-wrap:break-word}
 main>footer .footer-line{display:block}
 .weather-refresh-info{grid-column:1/-1;flex-basis:100%;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
-.weather-refresh-info:not(:has(.snow-alert-button,.resort-updates-button,.refresh-weather-status:not(:empty))):has(.weather-updated[hidden]){display:none}
+.weather-refresh-info:not(:has(.resort-updates-button,.refresh-weather-status:not(:empty))):has(.weather-updated[hidden]){display:none}
 .weather-refresh-info .refresh-weather-status{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;line-height:1.3}
 .weather-updated{flex:none;text-align:right;white-space:nowrap;color:#b4d3e9;font-size:11px;line-height:1.3;font-variant-numeric:tabular-nums}
 .weather-updated[hidden]{display:none}
@@ -1073,15 +1073,6 @@ async function fetchWeatherWithRetry(url,timeoutMs,readBody=response=>response){
 #grid.resort-list-mode .resort-operation{display:none}
 .weekly-caution{margin:6px 0 0;padding:6px 9px;border-radius:8px;background:rgba(255,170,0,.12);border:1px solid rgba(255,170,0,.35);font-size:12.5px;line-height:1.45}.weekly-caution b{font-weight:700}.weekly-caution small{display:block;opacity:.7;font-size:11px}
 </style><script src="/domestic-cameras.js?v=12" defer></script><script src="/yongpyong-cameras.js" defer></script><style>
-/* Keep regional updates next to the precipitation map at both toolbar sizes. */
-#pm-open:has(+.resort-updates-button){margin-right:0}
-#pm-open+.resort-updates-button{position:relative;min-height:34px;box-sizing:border-box;margin:0 auto 0 0;border:1px solid #3982a8;border-radius:12px;background:#123e60;color:#d9f4ff;padding:7px 10px;font-size:12px;font-weight:700;white-space:nowrap}
-.site-brand #pm-open+.resort-updates-button{min-height:40px;margin:0;padding:9px 16px;font-size:14px}
-.site-brand .resort-updates-button.has-news::after{content:'';position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:#83eee1}
-@media(max-width:390px){
- .resort-view-controls:has(.resort-updates-button){gap:4px}
- .resort-view-controls:has(.resort-updates-button) :is(#pm-open,#resortToRank,#resortViewToggle,.resort-updates-button){padding-inline:clamp(4px,2vw,8px);font-size:clamp(10px,3vw,12px)}
-}
 .news-regions{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:6px 0 10px;flex:none}
 .news-regions button{grid-column:span 3;display:grid;place-items:center;min-width:0;min-height:34px;padding:5px 1px;background:#123b5c;color:#deefff;border:1px solid #386687;border-radius:10px;font:650 12px/1.25 system-ui;word-break:keep-all;white-space:normal}
 .news-regions button.wide{grid-column:span 4}
@@ -8070,4 +8061,4 @@ if(snowAlertResort){
 }
 
 </script><script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js" defer></script><script src="/jp-flurries.js?v=2"></script><script src="/factory-phase.js?v=10"></script>
-<script src="/valley-compare.js?v=8" defer></script><link rel="stylesheet" href="/precip-map.css?v=1"><script src="/precip-map.js?v=2" defer></script></body></html>
+<script src="/valley-compare.js?v=8" defer></script><link rel="stylesheet" href="/precip-map.css?v=1"><script src="/precip-map.js?v=3" defer></script></body></html>

@@ -13,7 +13,6 @@ open.innerHTML=radar+tr('강수 지도','Radar');
 function place(){
   if(desktopToolbar.matches)document.querySelector('.language-switch').before(open);
   else viewControls.prepend(open);
-  open.after(resortUpdatesButton);
 }
 place();desktopToolbar.addEventListener('change',place);
 const dlg=document.createElement('dialog');
