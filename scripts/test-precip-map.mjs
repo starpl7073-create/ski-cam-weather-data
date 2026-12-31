@@ -66,3 +66,20 @@ try{
   assert.equal(calls.length,3);
 }finally{Date.now=originalNow;globalThis.fetch=originalFetch}
 console.log('PASS exact frame transport retry and missing image handling');
+
+// A valid base map may be outside either provider's footprint. This is
+// neither a failed request nor a reason to move the user back to the resorts.
+const tileSource=src.slice(src.indexOf('function tiles('),src.indexOf('function raster('));
+const krBounds=[[30.6,120.5],[40.4,133.2]];
+function visibleTiles(area,lat,lon){
+  const bounds={
+    intersects:([[south,west],[north,east]])=>lat>=south&&lat<=north&&lon>=west&&lon<=east
+  };
+  const context={area,krBounds,api:url+'?',URLSearchParams,map:{getZoom:()=>6,getBounds:()=>bounds}};
+  return vm.runInNewContext(tileSource+';tiles({kind:"obs"})',context);
+}
+assert.equal(visibleTiles('kr',37,127).length,1);
+assert.equal(visibleTiles('kr',37,140).length,0);
+assert.equal(visibleTiles('jp',37,155).length,0);
+assert.equal(visibleTiles('jp',52,140).length,0);
+console.log('PASS free panning outside KMA and JMA coverage skips out-of-range requests');

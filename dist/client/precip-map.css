@@ -12,11 +12,12 @@
 #pm button:hover:not(:disabled){color:white;background-color:#38749588}
 #pm :focus-visible{outline:2px solid var(--ice);outline-offset:1px}
 #pm svg{width:21px;height:21px;flex-shrink:0}
-#pm .pm-map{position:absolute;inset:0;z-index:0;background:#102e44;outline:none;font-family:inherit}
+#pm .pm-map{touch-action:none;position:absolute;inset:0;z-index:0;background:#102e44;outline:none;font-family:inherit}
 #pm .pm-base{filter:brightness(.46) saturate(.6) contrast(1.13);mix-blend-mode:luminosity}
 #pm .pm-map .leaflet-tile-pane{opacity:.75;mix-blend-mode:luminosity}
 #pm .pm-glass{background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 16px #00142640;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-#pm .pm-top{position:absolute;inset:calc(14px + var(--safe)) 14px auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#pm .pm-top>*{pointer-events:auto}
+#pm .pm-top{pointer-events:none;position:absolute;inset:calc(14px + var(--safe)) 14px auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
 #pm .pm-round{width:44px;height:44px;border-radius:50%;background:var(--panel);border:1px solid var(--line)}
 #pm .pm-switch{display:flex;border-radius:16px;padding:4px;font-size:14px;gap:3px}
 #pm .pm-switch button{min-width:74px;padding:8px 14px}
@@ -65,7 +66,8 @@
 #pm .pm-pick button,#pm .pm-status button{width:32px;height:30px;color:var(--ice)}
 #pm .pm-pick strong{overflow-wrap:anywhere}
 #pm .pm-detail{color:var(--ice);font-size:12px}
-#pm .pm-status{font-size:12px}
+#pm .pm-status{pointer-events:none;font-size:12px}
+#pm .pm-status button{pointer-events:auto}
 #pm .pm-scan{margin-top:10px}
 @media(max-width:720px),(max-height:600px){
  #pm{width:100vw;height:100vh;height:100dvh;border-radius:0;border:0}

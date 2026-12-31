@@ -200,8 +200,11 @@ function paint(img,kr){
   return output;
 }
 function tiles(f){
-  if(area==='kr')return [{bounds:krBounds,key:api+new URLSearchParams(f)}];
+  // Restrict requests to the provider footprint, never the user's viewport.
   const zoom=map.getZoom(),bounds=map.getBounds();
+  const coverage=area==='kr'?krBounds:[[30,127],[46.8,147]];
+  if(!bounds.intersects(coverage))return [];
+  if(area==='kr')return [{bounds:krBounds,key:api+new URLSearchParams(f)}];
   let z=zoom<5.9?4:zoom<8?6:zoom>=10&&f.kind==='radar'?10:8;
   if(f.kind==='late')z=Math.min(6,z);
   const list=[];
@@ -211,7 +214,7 @@ function tiles(f){
     if((se.x-nw.x+1)*(se.y-nw.y+1)>16&&z>4)continue;
     for(let x=nw.x;x<=se.x;x++)for(let y=nw.y;y<=se.y;y++){
       const box=L.latLngBounds(map.unproject([x*256,y*256],z),map.unproject([(x+1)*256,(y+1)*256],z));
-      if(!box.intersects([[30,127],[46.8,147]]))continue;
+      if(!box.intersects(coverage))continue;
       list.push({bounds:box,key:api+new URLSearchParams({...f,z,x,y})});
     }
     return list;
@@ -274,7 +277,11 @@ async function renderFrame(i){
   if(count)layer=group.addTo(map);
   progress(i);$('.pm-time').textContent=stamp(f.at);
   $('.pm-note span').textContent=mode==='past'?tr('현지 시각','Local time'):clock(f.base)+tr(' 기준',' run');
-  if(count!==items.length||!count){
+  if(!items.length){
+    status(tr('강수 자료 범위 밖입니다. 전체 보기로 돌아갈 수 있어요.','Outside radar coverage. Use Fit resorts to return.'));
+    stop();return;
+  }
+  if(count!==items.length){
     status(count?tr('일부 구역 수신 실패','Partial coverage'):tr('강수 영상 수신 실패','Map data unavailable'),true);
     stop();return;
   }
@@ -328,7 +335,7 @@ async function load(resume=false){
 function chooseArea(key){
   area=key;search.value='';hideSearch();visible=true;
   if(!map){buttons();return}
-  ready=false;map.setMaxBounds(area==='kr'?[[30,120],[41,134]]:[[28,123],[49,151]]);
+  ready=false;
   fit();mark();load();
 }
 all('[data-area]').forEach(b=>b.onclick=()=>chooseArea(b.dataset.area));
@@ -343,10 +350,23 @@ async function init(){
   try{
     await loadRegionMapRenderer('raster');
     if(version!==generation||!dlg.open)return;
-    map=L.map($('.pm-map'),{zoomControl:false,attributionControl:false,minZoom:4,maxZoom:13,zoomSnap:.25,zoomAnimation:false,fadeAnimation:false});
+    map=L.map($('.pm-map'),{
+      dragging:true,touchZoom:true,
+      // Limit latitude to the Mercator grid. Adjacent world copies allow east/west wrapping.
+      maxBounds:[[-85.05112878,-540],[85.05112878,540]],
+      zoomControl:false,attributionControl:false,minZoom:4,maxZoom:13,zoomSnap:.25,zoomAnimation:false,fadeAnimation:false});
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:13,maxNativeZoom:9,className:'pm-base'}).addTo(map);
     pins=L.layerGroup().addTo(map);places=L.layerGroup().addTo(map);
-    map.on('moveend',()=>{if(!ready)return;mark();renderFrame(index)});
+    map.on('moveend',()=>{
+      // Keep pins and radar in the same world copy after crossing the date line.
+      const center=map.getCenter();
+      if(Math.abs(center.lng)>180){
+        map.setView(center.wrap(),map.getZoom(),{animate:false,reset:true});
+        return;
+      }
+      mark();
+      if(ready)renderFrame(index);
+    });
     search.disabled=false;
     chooseArea(area);
   }catch{map?.remove();map=null;status(tr('지도를 불러오지 못했어요','Map unavailable'),true)}
