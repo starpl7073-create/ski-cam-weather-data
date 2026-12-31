@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T23:11:18.261Z",
+ "updated": "2026-12-31T23:41:30.236Z",
  "observedDays": 28,
  "from": "2026-12-03",
  "to": "2026-12-31",
@@ -1609,7 +1609,7 @@
    "depthRise": {
     "days": 24,
     "observedCm": 160,
-    "forecastCm": 117
+    "forecastCm": 118
    }
   },
   "goryu": {
@@ -1698,8 +1698,8 @@
    ],
    "depthRise": {
     "days": 24,
-    "observedCm": 81,
-    "forecastCm": 136
+    "observedCm": 91,
+    "forecastCm": 138
    }
   },
   "ng_sanosaka": {
@@ -1729,7 +1729,7 @@
    "depthRise": {
     "days": 24,
     "observedCm": 85,
-    "forecastCm": 95
+    "forecastCm": 96
    }
   },
   "tsugaike": {
@@ -1753,13 +1753,13 @@
     },
     {
      "level": "top",
-     "meanDiff": 3.3
+     "meanDiff": 3.4
     }
    ],
    "depthRise": {
     "days": 24,
     "observedCm": 81,
-    "forecastCm": 146
+    "forecastCm": 148
    }
   },
   "appi": {
@@ -2062,15 +2062,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": -0.2
+     "meanDiff": 0
     },
     {
      "level": "top",
-     "meanDiff": 0.4
+     "meanDiff": 0.6
     },
     {
      "level": "base",
-     "meanDiff": -1.1
+     "meanDiff": -0.9
     }
    ],
    "depthRise": {
@@ -2227,7 +2227,7 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.5
+     "meanDiff": 0.6
     },
     {
      "level": "base",
@@ -2486,12 +2486,12 @@
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 18,
+   "tempPairs": 19,
    "rawTempDiff": 1.4,
    "depthRise": {
-    "days": 18,
+    "days": 19,
     "observedCm": 45,
-    "forecastCm": 130
+    "forecastCm": 138
    }
   },
   "ng_kashimayari": {
@@ -2613,7 +2613,7 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": 0.5
+     "meanDiff": 0.6
     },
     {
      "level": "mid",
@@ -2655,9 +2655,9 @@
     }
    ],
    "depthRise": {
-    "days": 5,
+    "days": 6,
     "observedCm": 80,
-    "forecastCm": 48
+    "forecastCm": 52
    }
   },
   "ng_shiga_maruiike": {
@@ -2669,7 +2669,21 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "stuckThermometer": 4,
+   "unknownHeightReadings": 4,
+   "thermometerFits": [
+    {
+     "level": "base",
+     "meanDiff": -0.3
+    },
+    {
+     "level": "mid",
+     "meanDiff": 0.5
+    },
+    {
+     "level": "top",
+     "meanDiff": 1.1
+    }
+   ],
    "depthRise": {
     "days": 4,
     "observedCm": 10,
@@ -4742,10 +4756,6 @@
   "resortsWithData": 61,
   "flagged": [
    {
-    "id": "ng_shiga_maruiike",
-    "stuckThermometer": true
-   },
-   {
     "id": "ng_shiga_bunadaira",
     "depthFrozen": true
    }
@@ -4760,6 +4770,15 @@
     "fcBase": 9.3,
     "kind": "depth_rise",
     "temp": -6.5
+   },
+   {
+    "id": "asahidake",
+    "at": "2027-01-01 08:00",
+    "obs": 0,
+    "fc": 7.7,
+    "fcTop": 7.7,
+    "fcBase": 7.5,
+    "kind": "depth_rise"
    },
    {
     "id": "gh_dynaland",
@@ -5107,13 +5126,6 @@
     "fcTop": 5,
     "fcBase": 5,
     "kind": "depth_rise"
-   },
-   {
-    "id": "kiroro",
-    "at": "2026-12-28 08:00",
-    "obs": 34,
-    "fc": 9,
-    "temp": -9
    }
   ],
   "mountainTemp": {
