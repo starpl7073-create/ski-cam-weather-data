@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T02:02:47.787Z",
+ "updated": "2026-12-31T02:32:41.178Z",
  "observedDays": 27,
  "from": "2026-12-03",
  "to": "2026-12-30",
@@ -1591,19 +1591,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 16,
+   "unknownHeightReadings": 15,
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0
+     "meanDiff": 0.1
     },
     {
      "level": "base",
-     "meanDiff": -1.7
+     "meanDiff": -1.6
     },
     {
      "level": "top",
-     "meanDiff": 1.9
+     "meanDiff": 2
     }
    ],
    "depthRise": {
@@ -1689,11 +1689,11 @@
     },
     {
      "level": "mid",
-     "meanDiff": -3.2
+     "meanDiff": -3.3
     },
     {
      "level": "base",
-     "meanDiff": -5.7
+     "meanDiff": -5.8
     }
    ],
    "depthRise": {
@@ -1715,15 +1715,15 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -2.5
+     "meanDiff": -2.6
     },
     {
      "level": "mid",
-     "meanDiff": -3.7
+     "meanDiff": -3.8
     },
     {
      "level": "base",
-     "meanDiff": -4.9
+     "meanDiff": -5
     }
    ],
    "depthRise": {
@@ -1745,11 +1745,11 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.4
+     "meanDiff": 0.3
     },
     {
      "level": "base",
-     "meanDiff": -2.5
+     "meanDiff": -2.6
     },
     {
      "level": "top",
@@ -2160,7 +2160,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -3.1
+     "meanDiff": -3.2
     }
    ],
    "depthRise": {
@@ -2227,15 +2227,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.7
+     "meanDiff": 0.6
     },
     {
      "level": "base",
-     "meanDiff": -1.4
+     "meanDiff": -1.5
     },
     {
      "level": "top",
-     "meanDiff": 2.8
+     "meanDiff": 2.7
     }
    ]
   },
@@ -2617,11 +2617,11 @@
     },
     {
      "level": "mid",
-     "meanDiff": -0.7
+     "meanDiff": -0.8
     },
     {
      "level": "base",
-     "meanDiff": -2
+     "meanDiff": -2.1
     }
    ],
    "depthRise": {
@@ -4760,14 +4760,14 @@
   "misses": [
    {
     "id": "appi",
-    "at": "2026-12-31 11:02",
+    "at": "2026-12-31 11:32",
     "obs": 5,
     "fc": 0.9,
     "temp": -4
    },
    {
     "id": "ng_sanosaka",
-    "at": "2026-12-31 10:08",
+    "at": "2026-12-31 11:08",
     "obs": 30,
     "fc": 0.1,
     "fcTop": 0.1,

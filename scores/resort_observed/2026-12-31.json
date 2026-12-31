@@ -12,23 +12,22 @@
    "tempFetched": "2026-12-31T04:59:13+09:00"
   },
   "appi": {
-   "at": "2026-12-31 11:02",
+   "at": "2026-12-31 11:32",
    "snow24": 5,
    "temp": -4,
    "depth": 150,
    "depthAt": "base",
    "source": "앗피고원 공식",
-   "fetched": "2026-12-31T11:02:35+09:00"
+   "fetched": "2026-12-31T11:32:27+09:00"
   },
   "cortina": {
-   "at": "2026-12-31 10:09",
+   "at": "2026-12-31 11:09",
    "snow24": null,
-   "temp": -1,
+   "temp": null,
    "depth": 150,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-31T11:02:35+09:00",
-   "tempFetched": "2026-12-31T10:32:26+09:00"
+   "fetched": "2026-12-31T11:32:27+09:00"
   },
   "goryu": {
    "at": "2026-12-31 10:18",
@@ -38,7 +37,8 @@
    "depthAt": "base",
    "height": 1515,
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-31T11:02:35+09:00"
+   "fetched": "2026-12-31T11:32:27+09:00",
+   "tempFetched": "2026-12-31T11:02:35+09:00"
   },
   "gt_katashina": {
    "at": "2026-12-31 08:00",
@@ -63,14 +63,14 @@
    "tempFetched": "2026-12-31T07:00:07+09:00"
   },
   "hakkoda": {
-   "at": "2026-12-31 11:02",
+   "at": "2026-12-31 11:32",
    "snow24": null,
-   "temp": 0,
-   "tempTop": -7.5,
+   "temp": 1,
+   "tempTop": -6,
    "tempLevel": "base",
    "source": "핫코다 로프웨이 공식 (산정역)",
    "assumedTime": true,
-   "fetched": "2026-12-31T11:02:35+09:00"
+   "fetched": "2026-12-31T11:32:27+09:00"
   },
   "inawashiro": {
    "at": "2026-12-31 08:00",
@@ -96,54 +96,51 @@
    "tempFetched": "2026-12-31T07:30:28+09:00"
   },
   "kokusai": {
-   "at": "2026-12-31 11:02",
+   "at": "2026-12-31 11:32",
    "snow24": 2,
    "temp": -8,
    "depth": 230,
    "depthAt": "top",
    "source": "삿포로 국제 스키장 공식 (신설=전날 밤부터)",
    "assumedTime": true,
-   "fetched": "2026-12-31T11:02:35+09:00"
+   "fetched": "2026-12-31T11:32:27+09:00"
   },
   "ng_jiigatake": {
-   "at": "2026-12-31 10:08",
+   "at": "2026-12-31 11:08",
    "snow24": null,
-   "temp": -2,
+   "temp": -1,
    "depth": 60,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-31T11:02:35+09:00",
-   "tempFetched": "2026-12-31T10:32:26+09:00"
+   "fetched": "2026-12-31T11:32:27+09:00"
   },
   "ng_kurumayama": {
-   "at": "2026-12-31 11:02",
+   "at": "2026-12-31 11:32",
    "snow24": null,
    "temp": -9,
    "depth": 40,
    "depthAt": "base",
    "source": "구루마야마 고원 SKYPARK 공식",
    "assumedTime": true,
-   "fetched": "2026-12-31T11:02:35+09:00"
+   "fetched": "2026-12-31T11:32:27+09:00"
   },
   "ng_norikura": {
-   "at": "2026-12-31 10:08",
+   "at": "2026-12-31 11:08",
    "snow24": null,
-   "temp": -5,
+   "temp": -4,
    "depth": 50,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-31T11:02:35+09:00",
-   "tempFetched": "2026-12-31T10:32:26+09:00"
+   "fetched": "2026-12-31T11:32:27+09:00"
   },
   "ng_sanosaka": {
-   "at": "2026-12-31 10:08",
+   "at": "2026-12-31 11:08",
    "snow24": null,
    "temp": -3,
    "depth": 60,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-31T11:02:35+09:00",
-   "tempFetched": "2026-12-31T10:32:26+09:00"
+   "fetched": "2026-12-31T11:32:27+09:00"
   },
   "ng_shiga_bunadaira": {
    "at": "2026-12-31 08:00",
@@ -276,24 +273,23 @@
    "tempFetched": "2026-12-31T08:30:52+09:00"
   },
   "ng_sugadaira": {
-   "at": "2026-12-31 11:02",
+   "at": "2026-12-31 11:32",
    "snow24": null,
    "temp": -4,
    "depth": 60,
    "depthAt": "base",
    "source": "스가다이라 고원 공식",
    "assumedTime": true,
-   "fetched": "2026-12-31T11:02:35+09:00"
+   "fetched": "2026-12-31T11:32:27+09:00"
   },
   "tsugaike": {
-   "at": "2026-12-31 10:08",
+   "at": "2026-12-31 11:08",
    "snow24": null,
-   "temp": -2,
+   "temp": -1,
    "depth": 120,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-31T11:02:35+09:00",
-   "tempFetched": "2026-12-31T10:32:26+09:00"
+   "fetched": "2026-12-31T11:32:27+09:00"
   },
   "gh_meihou": {
    "at": "2026-12-31 07:02",
@@ -471,7 +467,8 @@
    "depth": 52,
    "depthAt": "base",
    "source": "탄그램 스키서커스 공식",
-   "fetched": "2026-12-31T11:02:35+09:00"
+   "fetched": "2026-12-31T11:32:27+09:00",
+   "tempFetched": "2026-12-31T11:02:35+09:00"
   },
   "niseko": {
    "at": "2026-12-31 07:31",
@@ -521,7 +518,8 @@
    "depth": 200,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2026-12-31T11:02:35+09:00"
+   "fetched": "2026-12-31T11:32:27+09:00",
+   "tempFetched": "2026-12-31T11:02:35+09:00"
   }
  }
 }
