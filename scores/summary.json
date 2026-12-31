@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:31:04.179Z",
+ "updated": "2026-12-31T00:01:06.303Z",
  "observedDays": 27,
  "from": "2026-12-03",
  "to": "2026-12-30",
@@ -1636,19 +1636,19 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 11,
+   "unknownHeightReadings": 12,
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": -0.1
+     "meanDiff": -0.5
     },
     {
      "level": "top",
-     "meanDiff": 1.5
+     "meanDiff": 1
     },
     {
      "level": "base",
-     "meanDiff": -3.6
+     "meanDiff": -4
     }
    ],
    "depthRise": {
@@ -1763,12 +1763,12 @@
    }
   },
   "appi": {
-   "pfactor": 1.09,
+   "pfactor": 1.1,
    "tbias": 0,
    "snowyPairs": 11,
    "aboveFreezingDays": 1,
    "observedCm": 82,
-   "forecastCm": 71,
+   "forecastCm": 70,
    "rawRatio": 1.16,
    "tempPairs": 0,
    "rawTempDiff": null,
@@ -1880,7 +1880,7 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 0.8,
+   "tbias": 0.9,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
@@ -4760,14 +4760,14 @@
   "misses": [
    {
     "id": "appi",
-    "at": "2026-12-31 08:30",
+    "at": "2026-12-31 09:00",
     "obs": 18,
-    "fc": 0.6,
+    "fc": 0.5,
     "temp": -6
    },
    {
     "id": "tomamu",
-    "at": "2026-12-31 08:27",
+    "at": "2026-12-31 08:32",
     "obs": 12,
     "fc": 0.9,
     "fcTop": 0.9,
@@ -5344,11 +5344,11 @@
   "snowyDays": 123,
   "observed": 1524,
   "raw": {
-   "total": 920.3,
+   "total": 920.2,
    "mae": 7.98
   },
   "learned": {
-   "total": 1267.3,
+   "total": 1267.2,
    "mae": 7.96
   }
  }

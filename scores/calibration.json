@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:31:04.179Z",
+ "updated": "2026-12-31T00:01:06.303Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -79,7 +79,7 @@
    "tbias": 0.9
   },
   "appi": {
-   "pfactor": 1.09,
+   "pfactor": 1.1,
    "tbias": 0
   },
   "rusutsu": {
@@ -88,7 +88,7 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 0.8
+   "tbias": 0.9
   },
   "kiroro": {
    "pfactor": 1.84,
