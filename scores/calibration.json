@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T00:01:06.303Z",
+ "updated": "2026-12-31T00:32:32.938Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -23,11 +23,11 @@
    "forecastCm": 677
   },
   "tohoku": {
-   "factor": 1.05,
-   "raw": 1.12,
+   "factor": 0.98,
+   "raw": 0.96,
    "pairs": 12,
    "resorts": 1,
-   "observedCm": 92,
+   "observedCm": 79,
    "forecastCm": 82
   },
   "central": {
@@ -79,7 +79,7 @@
    "tbias": 0.9
   },
   "appi": {
-   "pfactor": 1.1,
+   "pfactor": 0.99,
    "tbias": 0
   },
   "rusutsu": {
@@ -88,7 +88,7 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 0.9
+   "tbias": 0.8
   },
   "kiroro": {
    "pfactor": 1.84,
@@ -124,7 +124,7 @@
   },
   "asahidake": {
    "pfactor": 1,
-   "tbias": 0.8
+   "tbias": 0.9
   },
   "ng_nozawa": {
    "pfactor": 0.91,
