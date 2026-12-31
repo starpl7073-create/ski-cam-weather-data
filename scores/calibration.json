@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T14:38:32.774Z",
+ "updated": "2026-12-31T15:09:43.299Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -11,7 +11,7 @@
  "wetCooling": {
   "value": 0,
   "stationDays": 60,
-  "meanErr": -0.21
+  "meanErr": -0.11
  },
  "regions": {
   "hokkaido": {
@@ -65,7 +65,7 @@
  },
  "regimes": {
   "hokkaidoWestCold": {
-   "factor": 1.83,
+   "factor": 1.73,
    "source": "learned"
   }
  },
