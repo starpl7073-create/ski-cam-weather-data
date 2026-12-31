@@ -170,10 +170,15 @@ function koreaGrid(){
   }
   return lookup;
 }
-const palette=[[58,161,255,148],[51,123,255,196],[78,90,255,218],[159,74,247,226],[233,87,163,237],[255,174,90,246],[255,223,94,250],[255,250,211,255]];
+// Keep the seven light KMA bands distinct. JMA uses the same blue scale
+// at its three native levels. Leave dry and unknown pixels transparent.
+const palette=[
+  [59,211,255,188],[16,177,255,208],[0,140,255,224],
+  [24,105,255,230],[48,80,255,232],[71,61,252,234],[94,53,248,235],
+  [119,60,250,235],[159,74,247,226],[233,87,163,237],[255,174,90,246],[255,223,94,250],[255,250,211,255]];
 const ramps=[
- ['00c8ff 009bf5 0033f5 00ff00 00be00 008c00 005a00 ffff00 ffe100 ffdc1f f9cd00 e0b900 ccaa00 ff6600 ff3200 d20000 b40000 e0a9ff c969ff b329ff 9300e4 b3b4de 4c4eb1 000390 333333',[0,0,0,1,1,1,1,2,2,2,2,2,2,3,3,4,4,5,5,6,6,6,7,7,7]],
- ['f2f2ff a0d2ff 218cff 0041ff faf500 ff9900 ff2800 b40068',[0,1,2,3,4,5,6,7]]
+ ['00c8ff 009bf5 0033f5 00ff00 00be00 008c00 005a00 ffff00 ffe100 ffdc1f f9cd00 e0b900 ccaa00 ff6600 ff3200 d20000 b40000 e0a9ff c969ff b329ff 9300e4 b3b4de 4c4eb1 000390 333333',[0,1,2,3,4,5,6,7,7,7,7,7,7,8,8,9,9,10,10,11,11,11,12,12,12]],
+ ['f2f2ff a0d2ff 218cff 0041ff faf500 ff9900 ff2800 b40068',[0,2,4,8,9,10,11,12]]
 ].map(([s,seq])=>new Map(s.split(' ').map((c,i)=>[parseInt(c,16),palette[seq[i]]])));
 function paint(img,kr){
   const input=document.createElement('canvas'),output=document.createElement('canvas');

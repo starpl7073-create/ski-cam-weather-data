@@ -33,7 +33,7 @@
 #pm .pm-tools button+button{border-top:1px solid var(--line)}
 #pm .pm-legend{position:absolute;left:14px;top:calc(131px + var(--safe));padding:10px;border-radius:14px;font-size:11px;pointer-events:none;color:#e6f5ff}
 #pm .pm-legend div{display:flex;flex-direction:column;justify-content:space-between;position:relative;padding-left:13px;height:100px;margin-top:6px}
-#pm .pm-legend div:before{content:'';position:absolute;top:4px;bottom:4px;width:6px;left:0;border-radius:8px;background:linear-gradient(#fff8d1,#ffd354,#ed6aa8,#a056f8,#4e69ff,#3fbaff)}
+#pm .pm-legend div:before{content:'';position:absolute;top:4px;bottom:4px;width:6px;left:0;border-radius:8px;background:linear-gradient(#fffad3,#ffdf5e,#ffae5a,#e957a3,#9f4af7,#3050ff,#008cff,#3bd3ff)}
 #pm .pm-city{color:#fff;text-shadow:0 1px 3px #00101c,1px 0 2px #00101c,-1px 0 2px #00101c;font-weight:650;white-space:nowrap;font-size:12px;pointer-events:none}
 #pm .pm-city span{position:absolute;transform:translate(-50%,-50%)}
 #pm .pm-pin{background:none;display:grid;place-items:center;outline-offset:1px}

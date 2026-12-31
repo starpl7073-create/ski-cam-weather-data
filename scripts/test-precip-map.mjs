@@ -28,6 +28,16 @@ const url='https://example.com/api/weather/precip-map';
 assert.equal((await precipMap(new Request(url+'?area=bad&mode=long'))).status,400);
 assert.equal((await precipMap(new Request(url,{method:'POST'}))).status,405);
 const src=readFileSync(new URL('../dist/client/precip-map.js',import.meta.url),'utf8');
+const ramps=vm.runInNewContext(src.slice(src.indexOf('const palette'),src.indexOf('function paint('))+';ramps');
+for(const [ramp,count,blue] of [[ramps[0],25,7],[ramps[1],8,3]]){
+  assert.equal(ramp.size,count);
+  assert.ok([...ramp.values()].every(c=>c?.length===4 && c.every(n=>Number.isInteger(n)&&n>=0&&n<=255)));
+  const light=[...ramp.values()].slice(0,blue);
+  assert.equal(new Set(light.map(c=>c.join(','))).size,blue);
+  assert.ok(light.every(([r,g,b,a])=>b>g && b>r && a>=180 && a<255));
+  assert.ok(!ramp.has(0) && !ramp.has(0xffffff));
+}
+console.log('PASS KMA and JMA blue bands, opacity and unclassified colors');
 const grid=vm.runInNewContext(src.slice(src.indexOf('let krLookup'),src.indexOf('const palette'))+';koreaGrid()');
 for(const [lat,lon,u,v] of [[37.646,128.681,419,180],[37.216,127.345,347,211]]){
   const m=y=>Math.asinh(Math.tan(y*Math.PI/180));
