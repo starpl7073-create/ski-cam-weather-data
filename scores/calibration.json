@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T00:32:32.938Z",
+ "updated": "2026-12-31T01:03:56.066Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -28,7 +28,7 @@
    "pairs": 12,
    "resorts": 1,
    "observedCm": 79,
-   "forecastCm": 82
+   "forecastCm": 83
   },
   "central": {
    "factor": 0.96,

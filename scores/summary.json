@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T00:32:32.938Z",
+ "updated": "2026-12-31T01:03:56.066Z",
  "observedDays": 27,
  "from": "2026-12-03",
  "to": "2026-12-30",
@@ -1768,15 +1768,15 @@
    "snowyPairs": 11,
    "aboveFreezingDays": 1,
    "observedCm": 69,
-   "forecastCm": 70,
-   "rawRatio": 0.98,
+   "forecastCm": 71,
+   "rawRatio": 0.97,
    "tempPairs": 0,
    "rawTempDiff": null,
    "unknownHeightReadings": 24,
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 1.1
+     "meanDiff": 1.2
     },
     {
      "level": "base",
@@ -1784,7 +1784,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 3.8
+     "meanDiff": 3.9
     }
    ]
   },
@@ -2015,7 +2015,7 @@
    ],
    "depthRise": {
     "days": 23,
-    "observedCm": 0,
+    "observedCm": 25,
     "forecastCm": 114
    }
   },
@@ -2166,7 +2166,7 @@
    "depthRise": {
     "days": 23,
     "observedCm": 40,
-    "forecastCm": 56
+    "forecastCm": 57
    }
   },
   "gt_katashina": {
@@ -2235,7 +2235,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 2.5
+     "meanDiff": 2.6
     }
    ]
   },
@@ -3653,7 +3653,7 @@
    "pairs": 12,
    "resorts": 1,
    "observedCm": 79,
-   "forecastCm": 82
+   "forecastCm": 83
   },
   "central": {
    "factor": 0.96,
@@ -4760,10 +4760,10 @@
   "misses": [
    {
     "id": "appi",
-    "at": "2026-12-31 09:32",
+    "at": "2026-12-31 10:01",
     "obs": 5,
-    "fc": 0.5,
-    "temp": -6
+    "fc": 0.9,
+    "temp": -5
    },
    {
     "id": "ng_sanosaka",
@@ -4784,6 +4784,16 @@
     "fcBase": 0.9,
     "kind": "depth_rise",
     "temp": -7.3
+   },
+   {
+    "id": "ng_shiga_shibutoge",
+    "at": "2026-12-31 08:00",
+    "obs": 25,
+    "fc": 1.5,
+    "fcTop": 1.5,
+    "fcBase": 1.5,
+    "kind": "depth_rise",
+    "temp": 0
    },
    {
     "id": "rusutsu",
@@ -5110,13 +5120,6 @@
     "fcTop": 3.6,
     "fcBase": 3,
     "kind": "depth_rise"
-   },
-   {
-    "id": "kokusai",
-    "at": "2026-12-27 11:45",
-    "obs": 30,
-    "fc": 7.3,
-    "temp": -13.3
    }
   ],
   "mountainTemp": {
@@ -5344,11 +5347,11 @@
   "snowyDays": 123,
   "observed": 1511,
   "raw": {
-   "total": 920.2,
+   "total": 920.6,
    "mae": 7.87
   },
   "learned": {
-   "total": 1267.2,
+   "total": 1267.6,
    "mae": 7.85
   }
  }
