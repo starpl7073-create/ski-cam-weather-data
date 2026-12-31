@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T01:03:56.066Z",
+ "updated": "2026-12-31T01:32:40.218Z",
  "observedDays": 27,
  "from": "2026-12-03",
  "to": "2026-12-30",
@@ -1685,15 +1685,15 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -0.4
+     "meanDiff": -0.5
     },
     {
      "level": "mid",
-     "meanDiff": -3.1
+     "meanDiff": -3.2
     },
     {
      "level": "base",
-     "meanDiff": -5.6
+     "meanDiff": -5.7
     }
    ],
    "depthRise": {
@@ -1715,15 +1715,15 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -2.4
+     "meanDiff": -2.5
     },
     {
      "level": "mid",
-     "meanDiff": -3.6
+     "meanDiff": -3.7
     },
     {
      "level": "base",
-     "meanDiff": -4.8
+     "meanDiff": -4.9
     }
    ],
    "depthRise": {
@@ -1745,11 +1745,11 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.5
+     "meanDiff": 0.4
     },
     {
      "level": "base",
-     "meanDiff": -2.4
+     "meanDiff": -2.5
     },
     {
      "level": "top",
@@ -2075,7 +2075,7 @@
    ],
    "depthRise": {
     "days": 23,
-    "observedCm": 28,
+    "observedCm": 30,
     "forecastCm": 120
    }
   },
@@ -2156,7 +2156,7 @@
     },
     {
      "level": "mid",
-     "meanDiff": -1.6
+     "meanDiff": -1.7
     },
     {
      "level": "base",
@@ -2227,15 +2227,15 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.5
+     "meanDiff": 0.7
     },
     {
      "level": "base",
-     "meanDiff": -1.6
+     "meanDiff": -1.4
     },
     {
      "level": "top",
-     "meanDiff": 2.6
+     "meanDiff": 2.8
     }
    ]
   },
@@ -2613,15 +2613,15 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": 0.6
+     "meanDiff": 0.5
     },
     {
      "level": "mid",
-     "meanDiff": -0.6
+     "meanDiff": -0.7
     },
     {
      "level": "base",
-     "meanDiff": -1.9
+     "meanDiff": -2
     }
    ],
    "depthRise": {
@@ -4760,20 +4760,20 @@
   "misses": [
    {
     "id": "appi",
-    "at": "2026-12-31 10:01",
+    "at": "2026-12-31 10:27",
     "obs": 5,
     "fc": 0.9,
     "temp": -5
    },
    {
     "id": "ng_sanosaka",
-    "at": "2026-12-31 09:08",
+    "at": "2026-12-31 10:08",
     "obs": 30,
-    "fc": 0.2,
-    "fcTop": 0.2,
+    "fc": 0.1,
+    "fcTop": 0.1,
     "fcBase": 0.1,
     "kind": "depth_rise",
-    "temp": -4
+    "temp": -3
    },
    {
     "id": "tomamu",
