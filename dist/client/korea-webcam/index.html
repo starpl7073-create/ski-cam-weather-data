@@ -195,7 +195,9 @@ async function sourceUrl() {
 const preferHlsJs=id==='high1' && window.MediaSource?.isTypeSupported('video/mp4; codecs="avc1.640028"');
 // iPhone usually has native HLS or ManagedMediaSource, but no MediaSource.
 // Use a recent MP4 clip there, and keep a separate playback path on failure.
-const preferClip = high1 && (!preferHlsJs || params.get('mode')==='clip') && !!video.canPlayType('video/mp4');
+// The camera origin delivers ~300 KB/s in total, below the 3 Mbps live feed,
+// so live HLS stalls on every browser. Start with the clip; ?mode=live keeps HLS first.
+const preferClip = high1 && params.get('mode')!=='live' && !!video.canPlayType('video/mp4');
 function startHigh1(request) {
   if (request!==sequence || !active || viewing) return;
   video.play().catch(error => {
@@ -258,7 +260,7 @@ async function play(retry=false, clip=preferClip) {
       status.textContent = english ? 'Loading latest video…' : '최신 영상 불러오는 중…';
       clipRequest = new AbortController();
       const {signal} = clipRequest;
-      const {high1Clip} = await import('./high1-clip.mjs');
+      const {high1Clip} = await import('./high1-clip.mjs?v=20261231');
       const blob = await high1Clip(camera[0], signal);
       if (request!==sequence) return;
       // Some WebKit builds fail range probes of blob: videos intermittently.

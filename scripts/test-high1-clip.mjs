@@ -55,7 +55,7 @@ test('Parallel mobile ranges preserve unaltered TS bytes and reject offset drift
     return new Response(bytes.subarray(a,end+1),{status:206,headers:{'Content-Range':'bytes '+(a+drift)+'-'+end+'/'+n}});
   });
   assert.deepEqual(Buffer.from(await cameraSegment('test')),bytes);
-  assert.equal(count,4);
+  assert.equal(count,Math.ceil(19600/2048));
   drift=1;
   await assert.rejects(cameraSegment('test'),/range/);
 });

@@ -36,8 +36,9 @@ export async function availablePackets(tasks,signal,grace=1200) {
   return ready.filter(Boolean);
 }
 
-// Keep a single worker invocation below the resource limit even for HD feeds.
-const blockSize=188*6144;
+// The camera origin sends ~90 KB/s per connection, so a 1.1 MB block came
+// close to the relay's 15 s socket limit. Use ~385 KB blocks, several at once.
+const blockSize=188*2048, parallelBlocks=6;
 export async function cameraSegment(url,signal) {
   async function block(start,knownSize) {
     const end=Math.min(start+blockSize,knownSize||Infinity)-1;
@@ -60,10 +61,16 @@ export async function cameraSegment(url,signal) {
   const {data,size}=await block(0);
   const bytes=new Uint8Array(size);
   bytes.set(data);
-  for(let start=blockSize;start<size;start+=3*blockSize){
-    const steps=[start,start+blockSize,start+2*blockSize].filter(i=>i<size);
-    await Promise.all(steps.map(async i=>bytes.set((await block(i,size)).data,i)));
-  }
+  const starts=[];
+  for(let start=blockSize;start<size;start+=blockSize)starts.push(start);
+  let next=0;
+  const worker=async()=>{
+    while(next<starts.length){
+      const i=starts[next++];
+      bytes.set((await block(i,size)).data,i);
+    }
+  };
+  await Promise.all(Array.from({length:Math.min(parallelBlocks,starts.length)},worker));
   return bytes;
 }
 
@@ -79,7 +86,9 @@ export async function high1Clip(channel, signal) {
     read('playlist.m3u8').then(r=>r.text()), import('./mux-mp4-6.3.0.min.js')
   ]);
   const [list] = playlistFiles(master, /^chunklist_w\d+\.m3u8$/);
-  const segments = latestSegments(await (await read(list)).text());
+  // The origin's total bandwidth is shared. Fetch only the newest segment
+  // (about 10 s) so it is not slowed by a second download.
+  const segments = latestSegments(await (await read(list)).text()).slice(-1);
   if (signal.aborted) throw Error('Cancelled');
   const downloads=new AbortController();
   const cancel=()=>downloads.abort();
