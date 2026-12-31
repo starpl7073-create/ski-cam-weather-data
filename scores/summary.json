@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:11:10.259Z",
+ "updated": "2026-12-31T20:40:44.370Z",
  "observedDays": 28,
  "from": "2026-12-03",
  "to": "2026-12-31",
@@ -1591,25 +1591,25 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 15,
+   "unknownHeightReadings": 16,
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.1
-    },
-    {
-     "level": "base",
-     "meanDiff": -1.6
+     "meanDiff": -0.1
     },
     {
      "level": "top",
-     "meanDiff": 2
+     "meanDiff": 1.8
+    },
+    {
+     "level": "base",
+     "meanDiff": -1.8
     }
    ],
    "depthRise": {
-    "days": 23,
+    "days": 24,
     "observedCm": 160,
-    "forecastCm": 112
+    "forecastCm": 116
    }
   },
   "goryu": {
@@ -1681,25 +1681,25 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 18,
+   "unknownHeightReadings": 19,
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -0.5
+     "meanDiff": -0.7
     },
     {
      "level": "mid",
-     "meanDiff": -3.3
+     "meanDiff": -3.4
     },
     {
      "level": "base",
-     "meanDiff": -5.8
+     "meanDiff": -5.9
     }
    ],
    "depthRise": {
-    "days": 23,
+    "days": 24,
     "observedCm": 81,
-    "forecastCm": 128
+    "forecastCm": 134
    }
   },
   "ng_sanosaka": {
@@ -1711,25 +1711,25 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 18,
+   "unknownHeightReadings": 19,
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -2.6
+     "meanDiff": -2.7
     },
     {
      "level": "mid",
-     "meanDiff": -3.8
+     "meanDiff": -3.9
     },
     {
      "level": "base",
-     "meanDiff": -5
+     "meanDiff": -5.1
     }
    ],
    "depthRise": {
-    "days": 23,
+    "days": 24,
     "observedCm": 85,
-    "forecastCm": 91
+    "forecastCm": 94
    }
   },
   "tsugaike": {
@@ -1741,25 +1741,25 @@
    "rawRatio": null,
    "tempPairs": 0,
    "rawTempDiff": null,
-   "unknownHeightReadings": 18,
+   "unknownHeightReadings": 19,
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.3
+     "meanDiff": 0.2
     },
     {
      "level": "base",
-     "meanDiff": -2.6
+     "meanDiff": -2.7
     },
     {
      "level": "top",
-     "meanDiff": 3.5
+     "meanDiff": 3.3
     }
    ],
    "depthRise": {
-    "days": 23,
+    "days": 24,
     "observedCm": 81,
-    "forecastCm": 135
+    "forecastCm": 143
    }
   },
   "appi": {
@@ -1784,7 +1784,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 3.7
+     "meanDiff": 3.8
     }
    ]
   },
@@ -1942,7 +1942,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0.7
+     "meanDiff": 0.6
     },
     {
      "level": "mid",
@@ -2092,7 +2092,7 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 5.9
+     "meanDiff": 6
     },
     {
      "level": "mid",
@@ -2100,7 +2100,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 6.8
+     "meanDiff": 6.9
     }
    ],
    "depthRise": {
@@ -2122,11 +2122,11 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": 0
+     "meanDiff": 0.1
     },
     {
      "level": "mid",
-     "meanDiff": -0.7
+     "meanDiff": -0.6
     },
     {
      "level": "base",
@@ -2719,15 +2719,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 4.4
+     "meanDiff": 4.3
     },
     {
      "level": "mid",
-     "meanDiff": 5.2
+     "meanDiff": 5.1
     },
     {
      "level": "top",
-     "meanDiff": 5.6
+     "meanDiff": 5.5
     }
    ],
    "depthFrozen": 3
@@ -2770,15 +2770,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 2.8
+     "meanDiff": 2.7
     },
     {
      "level": "mid",
-     "meanDiff": 3.3
+     "meanDiff": 3.2
     },
     {
      "level": "top",
-     "meanDiff": 3.5
+     "meanDiff": 3.4
     }
    ],
    "depthRise": {
@@ -4746,14 +4746,14 @@
   "misses": [
    {
     "id": "kokusai",
-    "at": "2027-01-01 05:10",
+    "at": "2027-01-01 05:40",
     "obs": 2,
     "fc": 6.7,
     "temp": -7
    },
    {
     "id": "kiroro",
-    "at": "2027-01-01 05:10",
+    "at": "2027-01-01 05:40",
     "obs": 0,
     "fc": 7.7,
     "temp": -11
