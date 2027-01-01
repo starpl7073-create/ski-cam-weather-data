@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T00:42:22.395Z",
+ "updated": "2027-01-01T01:11:46.241Z",
  "observedDays": 28,
  "from": "2026-12-03",
  "to": "2026-12-31",
@@ -1622,9 +1622,9 @@
    "tempPairs": 18,
    "rawTempDiff": 2,
    "depthRise": {
-    "days": 23,
+    "days": 24,
     "observedCm": 85,
-    "forecastCm": 168
+    "forecastCm": 186
    }
   },
   "happo": {
@@ -1763,13 +1763,13 @@
    }
   },
   "appi": {
-   "pfactor": 0.96,
+   "pfactor": 0.94,
    "tbias": 0,
    "snowyPairs": 12,
    "aboveFreezingDays": 1,
    "observedCm": 70,
-   "forecastCm": 75,
-   "rawRatio": 0.93,
+   "forecastCm": 78,
+   "rawRatio": 0.89,
    "tempPairs": 0,
    "rawTempDiff": null,
    "unknownHeightReadings": 25,
@@ -2166,7 +2166,7 @@
    "depthRise": {
     "days": 24,
     "observedCm": 40,
-    "forecastCm": 62
+    "forecastCm": 63
    }
   },
   "gt_katashina": {
@@ -2215,12 +2215,12 @@
    }
   },
   "kokusai": {
-   "pfactor": 1.73,
+   "pfactor": 1.68,
    "tbias": 0,
    "snowyPairs": 20,
    "observedCm": 320,
-   "forecastCm": 158,
-   "rawRatio": 2.02,
+   "forecastCm": 164,
+   "rawRatio": 1.96,
    "tempPairs": 0,
    "rawTempDiff": null,
    "unknownHeightReadings": 25,
@@ -2627,7 +2627,7 @@
    "depthRise": {
     "days": 9,
     "observedCm": 10,
-    "forecastCm": 34
+    "forecastCm": 36
    }
   },
   "ng_iwatake": {
@@ -3638,20 +3638,20 @@
  },
  "regionsFromResorts": {
   "hokkaido": {
-   "factor": 1.7,
-   "raw": 1.81,
+   "factor": 1.69,
+   "raw": 1.79,
    "pairs": 104,
    "resorts": 6,
    "observedCm": 1354,
-   "forecastCm": 750
+   "forecastCm": 755
   },
   "tohoku": {
-   "factor": 0.96,
-   "raw": 0.92,
+   "factor": 0.95,
+   "raw": 0.89,
    "pairs": 13,
    "resorts": 1,
    "observedCm": 80,
-   "forecastCm": 87
+   "forecastCm": 90
   },
   "central": {
    "factor": 0.96,
@@ -4762,14 +4762,40 @@
   ],
   "misses": [
    {
-    "id": "ng_sugadaira",
-    "at": "2027-01-01 09:42",
+    "id": "ng_kurumayama",
+    "at": "2027-01-01 10:11",
     "obs": 0,
-    "fc": 5.6,
-    "fcTop": 6,
-    "fcBase": 5.4,
+    "fc": 6.9,
+    "fcTop": 7,
+    "fcBase": 6.3,
+    "kind": "depth_rise",
+    "temp": -2
+   },
+   {
+    "id": "ng_sugadaira",
+    "at": "2027-01-01 10:11",
+    "obs": 0,
+    "fc": 6.7,
+    "fcTop": 6.9,
+    "fcBase": 6.4,
     "kind": "depth_rise",
     "temp": 2
+   },
+   {
+    "id": "appi",
+    "at": "2027-01-01 10:11",
+    "obs": 1,
+    "fc": 7.6,
+    "temp": -2
+   },
+   {
+    "id": "goryu",
+    "at": "2027-01-01 09:46",
+    "obs": 0,
+    "fc": 17.9,
+    "fcTop": 18.4,
+    "fcBase": 3.5,
+    "kind": "depth_rise"
    },
    {
     "id": "asahidake",
@@ -5097,36 +5123,6 @@
     "obs": 25,
     "fc": 7.2,
     "temp": -6
-   },
-   {
-    "id": "tsugaike",
-    "at": "2026-12-28 11:08",
-    "obs": 0,
-    "fc": 4.5,
-    "fcTop": 5,
-    "fcBase": 4,
-    "kind": "depth_rise",
-    "temp": -1
-   },
-   {
-    "id": "ng_sanosaka",
-    "at": "2026-12-28 11:08",
-    "obs": 15,
-    "fc": 3.8,
-    "fcTop": 4,
-    "fcBase": 3.7,
-    "kind": "depth_rise",
-    "temp": -3
-   },
-   {
-    "id": "goryu",
-    "at": "2026-12-28 11:08",
-    "obs": 0,
-    "fc": 5.1,
-    "fcTop": 5.3,
-    "fcBase": 4.4,
-    "kind": "depth_rise",
-    "temp": 1
    }
   ],
   "mountainTemp": {
@@ -5354,12 +5350,12 @@
   "snowyDays": 130,
   "observed": 1572,
   "raw": {
-   "total": 998.4,
-   "mae": 7.64
+   "total": 1007.2,
+   "mae": 7.65
   },
   "learned": {
-   "total": 1389.8,
-   "mae": 7.9
+   "total": 1402.7,
+   "mae": 8
   }
  }
 }
