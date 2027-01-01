@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T00:12:36.956Z",
+ "updated": "2027-01-01T00:42:22.395Z",
  "observedDays": 28,
  "from": "2026-12-03",
  "to": "2026-12-31",
@@ -1609,7 +1609,7 @@
    "depthRise": {
     "days": 24,
     "observedCm": 160,
-    "forecastCm": 118
+    "forecastCm": 119
    }
   },
   "goryu": {
@@ -1669,7 +1669,7 @@
    "depthRise": {
     "days": 24,
     "observedCm": 128,
-    "forecastCm": 182
+    "forecastCm": 187
    }
   },
   "ng_norikura": {
@@ -1699,7 +1699,7 @@
    "depthRise": {
     "days": 24,
     "observedCm": 91,
-    "forecastCm": 138
+    "forecastCm": 140
    }
   },
   "ng_sanosaka": {
@@ -1715,15 +1715,15 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -2.7
+     "meanDiff": -2.6
     },
     {
      "level": "mid",
-     "meanDiff": -3.9
+     "meanDiff": -3.8
     },
     {
      "level": "base",
-     "meanDiff": -5.1
+     "meanDiff": -5
     }
    ],
    "depthRise": {
@@ -1759,7 +1759,7 @@
    "depthRise": {
     "days": 24,
     "observedCm": 81,
-    "forecastCm": 148
+    "forecastCm": 150
    }
   },
   "appi": {
@@ -1780,11 +1780,11 @@
     },
     {
      "level": "base",
-     "meanDiff": -1.6
+     "meanDiff": -1.5
     },
     {
      "level": "top",
-     "meanDiff": 3.7
+     "meanDiff": 3.8
     }
    ]
   },
@@ -1880,7 +1880,7 @@
   },
   "hakkoda": {
    "pfactor": 1,
-   "tbias": 0.8,
+   "tbias": 0.9,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
@@ -2152,7 +2152,7 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -0.4
+     "meanDiff": -0.3
     },
     {
      "level": "mid",
@@ -2235,7 +2235,7 @@
     },
     {
      "level": "top",
-     "meanDiff": 2.6
+     "meanDiff": 2.7
     }
    ]
   },
@@ -2612,16 +2612,16 @@
    "unknownHeightReadings": 9,
    "thermometerFits": [
     {
-     "level": "top",
-     "meanDiff": 0.6
+     "level": "mid",
+     "meanDiff": -0.6
     },
     {
-     "level": "mid",
-     "meanDiff": -0.7
+     "level": "top",
+     "meanDiff": 0.7
     },
     {
      "level": "base",
-     "meanDiff": -2
+     "meanDiff": -1.9
     }
    ],
    "depthRise": {
@@ -4763,13 +4763,22 @@
   "misses": [
    {
     "id": "ng_sugadaira",
-    "at": "2027-01-01 09:12",
+    "at": "2027-01-01 09:42",
     "obs": 0,
     "fc": 5.6,
     "fcTop": 6,
     "fcBase": 5.4,
     "kind": "depth_rise",
     "temp": 2
+   },
+   {
+    "id": "asahidake",
+    "at": "2027-01-01 09:00",
+    "obs": 0,
+    "fc": 8.3,
+    "fcTop": 8.3,
+    "fcBase": 8.1,
+    "kind": "depth_rise"
    },
    {
     "id": "tomamu",
@@ -4780,15 +4789,6 @@
     "fcBase": 9.3,
     "kind": "depth_rise",
     "temp": -6.5
-   },
-   {
-    "id": "asahidake",
-    "at": "2027-01-01 08:00",
-    "obs": 0,
-    "fc": 7.7,
-    "fcTop": 7.7,
-    "fcBase": 7.5,
-    "kind": "depth_rise"
    },
    {
     "id": "gh_dynaland",
