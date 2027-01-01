@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T23:21:46.976Z",
+ "updated": "2027-01-01T23:50:33.112Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -124,7 +124,7 @@
   },
   "asahidake": {
    "pfactor": 1,
-   "tbias": 0.9
+   "tbias": 0.8
   },
   "ng_nozawa": {
    "pfactor": 0.9,
@@ -140,11 +140,11 @@
   },
   "high1": {
    "pfactor": 1,
-   "tbias": 0.4
+   "tbias": 0.5
   },
   "jisan": {
    "pfactor": 1,
-   "tbias": -0.5
+   "tbias": -0.6
   },
   "o2": {
    "pfactor": 1,
