@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T01:44:17.309Z",
+ "updated": "2027-01-01T02:14:05.124Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -20,15 +20,15 @@
    "pairs": 104,
    "resorts": 6,
    "observedCm": 1354,
-   "forecastCm": 755
+   "forecastCm": 756
   },
   "tohoku": {
-   "factor": 0.95,
-   "raw": 0.89,
+   "factor": 0.94,
+   "raw": 0.87,
    "pairs": 13,
    "resorts": 1,
    "observedCm": 80,
-   "forecastCm": 90
+   "forecastCm": 92
   },
   "central": {
    "factor": 0.94,
@@ -79,7 +79,7 @@
    "tbias": 0.9
   },
   "appi": {
-   "pfactor": 0.94,
+   "pfactor": 0.93,
    "tbias": 0
   },
   "rusutsu": {

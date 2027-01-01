@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T01:44:17.309Z",
+ "updated": "2027-01-01T02:14:05.124Z",
  "observedDays": 28,
  "from": "2026-12-03",
  "to": "2026-12-31",
@@ -1763,13 +1763,13 @@
    }
   },
   "appi": {
-   "pfactor": 0.94,
+   "pfactor": 0.93,
    "tbias": 0,
    "snowyPairs": 12,
    "aboveFreezingDays": 1,
    "observedCm": 70,
-   "forecastCm": 78,
-   "rawRatio": 0.89,
+   "forecastCm": 80,
+   "rawRatio": 0.87,
    "tempPairs": 0,
    "rawTempDiff": null,
    "unknownHeightReadings": 25,
@@ -2166,7 +2166,7 @@
    "depthRise": {
     "days": 24,
     "observedCm": 40,
-    "forecastCm": 63
+    "forecastCm": 65
    }
   },
   "gt_katashina": {
@@ -2220,7 +2220,7 @@
    "snowyPairs": 20,
    "observedCm": 320,
    "forecastCm": 164,
-   "rawRatio": 1.96,
+   "rawRatio": 1.95,
    "tempPairs": 0,
    "rawTempDiff": null,
    "unknownHeightReadings": 25,
@@ -2627,7 +2627,7 @@
    "depthRise": {
     "days": 9,
     "observedCm": 10,
-    "forecastCm": 36
+    "forecastCm": 37
    }
   },
   "ng_iwatake": {
@@ -3643,15 +3643,15 @@
    "pairs": 104,
    "resorts": 6,
    "observedCm": 1354,
-   "forecastCm": 755
+   "forecastCm": 756
   },
   "tohoku": {
-   "factor": 0.95,
-   "raw": 0.89,
+   "factor": 0.94,
+   "raw": 0.87,
    "pairs": 13,
    "resorts": 1,
    "observedCm": 80,
-   "forecastCm": 90
+   "forecastCm": 92
   },
   "central": {
    "factor": 0.94,
@@ -4763,29 +4763,29 @@
   "misses": [
    {
     "id": "ng_kurumayama",
-    "at": "2027-01-01 10:44",
+    "at": "2027-01-01 11:13",
     "obs": 0,
-    "fc": 6.9,
-    "fcTop": 7,
-    "fcBase": 6.3,
+    "fc": 7.4,
+    "fcTop": 7.6,
+    "fcBase": 6.7,
     "kind": "depth_rise",
     "temp": -2
    },
    {
     "id": "ng_sugadaira",
-    "at": "2027-01-01 10:44",
+    "at": "2027-01-01 11:13",
     "obs": 0,
-    "fc": 6.7,
-    "fcTop": 6.9,
-    "fcBase": 6.4,
+    "fc": 8,
+    "fcTop": 8.3,
+    "fcBase": 7.6,
     "kind": "depth_rise",
     "temp": 2
    },
    {
     "id": "appi",
-    "at": "2027-01-01 10:44",
+    "at": "2027-01-01 11:13",
     "obs": 1,
-    "fc": 7.6,
+    "fc": 9.2,
     "temp": -2
    },
    {
@@ -5356,12 +5356,12 @@
   "snowyDays": 131,
   "observed": 1572,
   "raw": {
-   "total": 1010.8,
-   "mae": 7.62
+   "total": 1013,
+   "mae": 7.63
   },
   "learned": {
-   "total": 1405.9,
-   "mae": 7.96
+   "total": 1408.6,
+   "mae": 7.98
   }
  }
 }
