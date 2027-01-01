@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T21:19:30.485Z",
+ "updated": "2027-01-01T21:50:45.345Z",
  "observedDays": 29,
  "from": "2026-12-03",
  "to": "2027-01-01",
@@ -1595,20 +1595,20 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.1
+     "meanDiff": 0
     },
     {
      "level": "base",
-     "meanDiff": -1.6
+     "meanDiff": -1.7
     },
     {
      "level": "top",
-     "meanDiff": 2
+     "meanDiff": 1.9
     }
    ],
    "depthRise": {
     "days": 25,
-    "observedCm": 160,
+    "observedCm": 200,
     "forecastCm": 189
    }
   },
@@ -1619,12 +1619,12 @@
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
-   "tempPairs": 18,
-   "rawTempDiff": 2,
+   "tempPairs": 19,
+   "rawTempDiff": 1.9,
    "depthRise": {
-    "days": 24,
-    "observedCm": 85,
-    "forecastCm": 186
+    "days": 25,
+    "observedCm": 125,
+    "forecastCm": 251
    }
   },
   "happo": {
@@ -1780,7 +1780,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -1.4
+     "meanDiff": -1.5
     },
     {
      "level": "top",
@@ -2126,7 +2126,7 @@
     },
     {
      "level": "mid",
-     "meanDiff": -0.4
+     "meanDiff": -0.5
     },
     {
      "level": "base",
@@ -2152,20 +2152,20 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": 0.2
+     "meanDiff": -0.2
     },
     {
      "level": "mid",
-     "meanDiff": -0.9
+     "meanDiff": -1.3
     },
     {
      "level": "base",
-     "meanDiff": -2.3
+     "meanDiff": -2.7
     }
    ],
    "depthRise": {
     "days": 25,
-    "observedCm": 40,
+    "observedCm": 50,
     "forecastCm": 81
    }
   },
@@ -2231,7 +2231,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -1.2
+     "meanDiff": -1.3
     },
     {
      "level": "top",
@@ -2537,7 +2537,7 @@
    "thermometerFits": [
     {
      "level": "top",
-     "meanDiff": -1
+     "meanDiff": -1.1
     },
     {
      "level": "mid",
@@ -2613,11 +2613,11 @@
    "thermometerFits": [
     {
      "level": "mid",
-     "meanDiff": 0.5
+     "meanDiff": 0.4
     },
     {
      "level": "base",
-     "meanDiff": -0.8
+     "meanDiff": -0.9
     },
     {
      "level": "top",
@@ -2673,11 +2673,11 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": -0.2
+     "meanDiff": -0.3
     },
     {
      "level": "mid",
-     "meanDiff": 0.5
+     "meanDiff": 0.4
     },
     {
      "level": "top",
@@ -2703,11 +2703,11 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0.3
+     "meanDiff": 0.2
     },
     {
      "level": "mid",
-     "meanDiff": 1.5
+     "meanDiff": 1.4
     },
     {
      "level": "top",
@@ -2745,15 +2745,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 4.8
+     "meanDiff": 4.6
     },
     {
      "level": "mid",
-     "meanDiff": 5.5
+     "meanDiff": 5.3
     },
     {
      "level": "top",
-     "meanDiff": 5.9
+     "meanDiff": 5.7
     }
    ]
   },
@@ -2770,15 +2770,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 4.8
+     "meanDiff": 4.6
     },
     {
      "level": "mid",
-     "meanDiff": 5.4
+     "meanDiff": 5.2
     },
     {
      "level": "top",
-     "meanDiff": 5.8
+     "meanDiff": 5.6
     }
    ],
    "depthFrozen": 3
@@ -2796,15 +2796,15 @@
    "thermometerFits": [
     {
      "level": "base",
-     "meanDiff": 0.8
+     "meanDiff": 0
     },
     {
      "level": "mid",
-     "meanDiff": 0.9
+     "meanDiff": 0.2
     },
     {
      "level": "top",
-     "meanDiff": 1
+     "meanDiff": 0.5
     }
    ],
    "depthRise": {
@@ -4769,7 +4769,7 @@
   "misses": [
    {
     "id": "ng_shiga_sunvalley",
-    "at": "2027-01-02 06:19",
+    "at": "2027-01-02 06:50",
     "obs": 0,
     "fc": 30.4,
     "fcTop": 30.9,
@@ -4779,7 +4779,7 @@
    },
    {
     "id": "ng_shiga_okushiga",
-    "at": "2027-01-02 06:19",
+    "at": "2027-01-02 06:50",
     "obs": 0,
     "fc": 40.7,
     "fcTop": 41.8,
@@ -4789,7 +4789,7 @@
    },
    {
     "id": "ng_shiga_maruiike",
-    "at": "2027-01-02 06:19",
+    "at": "2027-01-02 06:50",
     "obs": 0,
     "fc": 30.5,
     "fcTop": 31.4,
@@ -4799,7 +4799,7 @@
    },
    {
     "id": "ng_kurumayama",
-    "at": "2027-01-02 06:19",
+    "at": "2027-01-02 06:50",
     "obs": 0,
     "fc": 5,
     "fcTop": 5.3,
@@ -4809,7 +4809,7 @@
    },
    {
     "id": "ng_shiga_higashidate",
-    "at": "2027-01-02 06:19",
+    "at": "2027-01-02 06:50",
     "obs": 0,
     "fc": 30.9,
     "fcTop": 31.7,
@@ -4819,27 +4819,17 @@
    },
    {
     "id": "gt_katashina",
-    "at": "2027-01-02 06:19",
+    "at": "2027-01-02 06:50",
     "obs": 0,
     "fc": 22.9,
     "fcTop": 24.7,
     "fcBase": 18.7,
     "kind": "depth_rise",
-    "temp": -11
-   },
-   {
-    "id": "ng_sugadaira",
-    "at": "2027-01-02 06:19",
-    "obs": 0,
-    "fc": 16,
-    "fcTop": 16.7,
-    "fcBase": 15.1,
-    "kind": "depth_rise",
-    "temp": 2
+    "temp": -10
    },
    {
     "id": "ng_shiga_yokoteyama",
-    "at": "2027-01-02 06:19",
+    "at": "2027-01-02 06:50",
     "obs": 0,
     "fc": 28.6,
     "fcTop": 28.7,
@@ -4849,7 +4839,7 @@
    },
    {
     "id": "ng_shiga_yakebitai",
-    "at": "2027-01-02 06:19",
+    "at": "2027-01-02 06:50",
     "obs": 0,
     "fc": 36.4,
     "fcTop": 37.3,
@@ -4859,7 +4849,7 @@
    },
    {
     "id": "ng_shiga_takamagahara",
-    "at": "2027-01-02 06:19",
+    "at": "2027-01-02 06:50",
     "obs": 0,
     "fc": 34.1,
     "fcTop": 35.1,
@@ -4869,7 +4859,7 @@
    },
    {
     "id": "ng_shiga_shibutoge",
-    "at": "2027-01-02 06:19",
+    "at": "2027-01-02 06:50",
     "obs": 0,
     "fc": 28.4,
     "fcTop": 28.6,
@@ -4879,7 +4869,7 @@
    },
    {
     "id": "ng_shiga_kumanoyu",
-    "at": "2027-01-02 06:19",
+    "at": "2027-01-02 06:50",
     "obs": 0,
     "fc": 28.2,
     "fcTop": 28.8,
@@ -4889,7 +4879,7 @@
    },
    {
     "id": "ng_shiga_ichinose",
-    "at": "2027-01-02 06:19",
+    "at": "2027-01-02 06:50",
     "obs": 0,
     "fc": 35.3,
     "fcTop": 36.1,
@@ -4899,20 +4889,10 @@
    },
    {
     "id": "appi",
-    "at": "2027-01-02 06:19",
+    "at": "2027-01-02 06:49",
     "obs": 1,
     "fc": 18.4,
     "temp": -10
-   },
-   {
-    "id": "cortina",
-    "at": "2027-01-02 06:09",
-    "obs": 0,
-    "fc": 61.8,
-    "fcTop": 70.7,
-    "fcBase": 52.9,
-    "kind": "depth_rise",
-    "temp": -9
    },
    {
     "id": "tsugaike",
@@ -5141,6 +5121,26 @@
     "fcBase": 13.3,
     "kind": "depth_rise",
     "temp": -3
+   },
+   {
+    "id": "ng_shiga_higashidate",
+    "at": "2026-12-30 08:00",
+    "obs": 0,
+    "fc": 9.4,
+    "fcTop": 9.4,
+    "fcBase": 9.1,
+    "kind": "depth_rise",
+    "temp": -10
+   },
+   {
+    "id": "ng_shiga_shibutoge",
+    "at": "2026-12-30 08:00",
+    "obs": 0,
+    "fc": 6.6,
+    "fcTop": 6.6,
+    "fcBase": 6.6,
+    "kind": "depth_rise",
+    "temp": 4
    }
   ],
   "mountainTemp": {
