@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T07:31:18.252Z",
+ "updated": "2027-01-01T17:40:30.177Z",
  "source": "YouTube live streams of the resorts (checked: embeddable; live state unknown)",
  "liveChecked": false,
  "resorts": {
@@ -154,6 +154,14 @@
     "youtube": "3FaGQLrDQRA",
     "ko": "시모쿠라",
     "en": "Shimokura",
+    "live": null
+   }
+  ],
+  "gt_marunuma": [
+   {
+    "youtube": "ssElC7fQZYI",
+    "ko": "바이올렛 코스",
+    "en": "Violet course",
     "live": null
    }
   ],
