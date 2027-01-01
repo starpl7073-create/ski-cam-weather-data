@@ -1,7 +1,7 @@
 {
- "updated": "2027-01-01T02:47:01.395Z",
+ "updated": "2027-01-01T12:53:19.174Z",
  "model": "JMA MSM 5 km via Open-Meteo (jma_msm)",
- "runs": 69,
+ "runs": 70,
  "note": "Scored only: nothing here changes the published forecast.",
  "headToHead": {
   "rule": "raw models, lead 1, same resort and report window; closer = at least 0.5 cm nearer the observation",
@@ -27,13 +27,13 @@
   },
   "depthRises": {
    "days": 680,
-   "observed": 2037.7,
+   "observed": 2057.7,
    "ecmwf": 3038.7,
    "msm": 3414.3,
    "maeEcmwf": 4.2,
    "maeMsm": 4.7,
-   "msmCloser": 171,
-   "ecmwfCloser": 219
+   "msmCloser": 172,
+   "ecmwfCloser": 218
   },
   "rows": [
    {
@@ -232,7 +232,7 @@
     "id": "ng_shiga_maruiike",
     "at": "2027-01-01 08:00",
     "kind": "depth_rise",
-    "obs": 0,
+    "obs": 20,
     "ecmwf": 2.5,
     "msm": 6.4
    },
@@ -1768,7 +1768,7 @@
    ],
    "depthRise": {
     "days": 5,
-    "observedCm": 10,
+    "observedCm": 30,
     "forecastCm": 37
    }
   },
