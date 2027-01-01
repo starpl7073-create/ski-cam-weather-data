@@ -254,7 +254,8 @@
    "depth": 140,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2027-01-01T11:43:47+09:00"
+   "fetched": "2027-01-01T12:12:49+09:00",
+   "tempFetched": "2027-01-01T11:43:47+09:00"
   },
   "ng_jiigatake": {
    "at": "2027-01-01 11:08",
@@ -263,7 +264,8 @@
    "depth": 60,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2027-01-01T11:43:47+09:00"
+   "fetched": "2027-01-01T12:12:49+09:00",
+   "tempFetched": "2027-01-01T11:43:47+09:00"
   },
   "ng_norikura": {
    "at": "2027-01-01 11:08",
@@ -272,7 +274,8 @@
    "depth": 60,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2027-01-01T11:43:47+09:00"
+   "fetched": "2027-01-01T12:12:49+09:00",
+   "tempFetched": "2027-01-01T11:43:47+09:00"
   },
   "ng_sanosaka": {
    "at": "2027-01-01 11:08",
@@ -281,7 +284,8 @@
    "depth": 60,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2027-01-01T11:43:47+09:00"
+   "fetched": "2027-01-01T12:12:49+09:00",
+   "tempFetched": "2027-01-01T11:43:47+09:00"
   },
   "tsugaike": {
    "at": "2027-01-01 11:08",
@@ -290,7 +294,8 @@
    "depth": 120,
    "depthAt": "base",
    "source": "Hakuba Valley 공식",
-   "fetched": "2027-01-01T11:43:47+09:00"
+   "fetched": "2027-01-01T12:12:49+09:00",
+   "tempFetched": "2027-01-01T11:43:47+09:00"
   },
   "gh_dynaland": {
    "at": "2027-01-01 06:00",
