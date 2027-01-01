@@ -1,0 +1,13 @@
+[
+  {
+    "date": "2027-01-02",
+    "source_url": "https://www.kiroro.co.jp/dashboard/",
+    "widget_updated_jst": "2027-01-02 07:12",
+    "interval_end_jst": null,
+    "peak_24h_cm": 15.0,
+    "base_24h_cm": 31.0,
+    "peak_depth_cm": 230.0,
+    "base_depth_cm": 135.0,
+    "fetched_at_jst": "2027-01-02T07:19:02+09:00"
+  }
+]
