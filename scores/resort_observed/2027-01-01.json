@@ -153,11 +153,11 @@
    "at": "2027-01-01 08:00",
    "snow24": null,
    "temp": -1,
-   "depth": 30,
+   "depth": 50,
    "depthAt": "base",
    "source": "시가고원 공식",
    "assumedTime": true,
-   "fetched": "2027-01-01T09:12:26+09:00",
+   "fetched": "2027-01-01T16:14:43+09:00",
    "tempFetched": "2027-01-01T08:41:16+09:00"
   },
   "ng_shiga_nishidate": {
@@ -197,11 +197,11 @@
    "at": "2027-01-01 08:00",
    "snow24": null,
    "temp": -1,
-   "depth": 30,
+   "depth": 50,
    "depthAt": "base",
    "source": "시가고원 공식",
    "assumedTime": true,
-   "fetched": "2027-01-01T09:12:26+09:00",
+   "fetched": "2027-01-01T16:14:43+09:00",
    "tempFetched": "2027-01-01T08:41:16+09:00"
   },
   "ng_shiga_takamagahara": {
@@ -543,6 +543,17 @@
    "height": 1515,
    "source": "Hakuba Valley 공식",
    "fetched": "2027-01-01T10:44:00+09:00"
+  },
+  "ng_shiga_hasuiike": {
+   "at": "2027-01-01 08:00",
+   "snow24": null,
+   "temp": null,
+   "depth": 50,
+   "depthAt": "base",
+   "source": "시가고원 공식",
+   "assumedTime": true,
+   "tempLate": true,
+   "fetched": "2027-01-01T16:14:43+09:00"
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T06:43:36.487Z",
+ "updated": "2027-01-01T07:15:04.798Z",
  "observedDays": 28,
  "from": "2026-12-03",
  "to": "2026-12-31",
@@ -2686,7 +2686,7 @@
    ],
    "depthRise": {
     "days": 4,
-    "observedCm": 10,
+    "observedCm": 30,
     "forecastCm": 18
    }
   },
@@ -4847,6 +4847,16 @@
     "temp": -6.5
    },
    {
+    "id": "ng_shiga_maruiike",
+    "at": "2027-01-01 08:00",
+    "obs": 20,
+    "fc": 2.5,
+    "fcTop": 2.5,
+    "fcBase": 2.5,
+    "kind": "depth_rise",
+    "temp": -1
+   },
+   {
     "id": "gh_dynaland",
     "at": "2027-01-01 06:00",
     "obs": 0,
@@ -5119,16 +5129,6 @@
     "fcBase": 5.1,
     "kind": "depth_rise",
     "temp": 4
-   },
-   {
-    "id": "ng_shiga_kumanoyu",
-    "at": "2026-12-29 08:00",
-    "obs": 0,
-    "fc": 4.8,
-    "fcTop": 5,
-    "fcBase": 4.7,
-    "kind": "depth_rise",
-    "temp": -5
    }
   ],
   "mountainTemp": {
