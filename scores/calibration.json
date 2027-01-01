@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T01:11:46.241Z",
+ "updated": "2027-01-01T01:44:17.309Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -31,12 +31,12 @@
    "forecastCm": 90
   },
   "central": {
-   "factor": 0.96,
-   "raw": 0.89,
-   "pairs": 10,
+   "factor": 0.94,
+   "raw": 0.87,
+   "pairs": 11,
    "resorts": 2,
    "observedCm": 138,
-   "forecastCm": 155
+   "forecastCm": 159
   },
   "hokuriku_gifu": {
    "factor": 1,
@@ -128,7 +128,7 @@
   },
   "ng_nozawa": {
    "pfactor": 0.91,
-   "tbias": 1.3
+   "tbias": 1.4
   },
   "alpensia": {
    "pfactor": 1,
