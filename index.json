@@ -1,0 +1,8 @@
+{
+ "run": "2027-01-02T00:00:00.000Z",
+ "built": "2027-01-02T10:08:02.015Z",
+ "model": "ECMWF IFS 0.1° open data",
+ "points": 348,
+ "hours": 360,
+ "attribution": "Contains modified ECMWF IFS open data (CC BY 4.0): point extraction, hourly interpolation. https://www.ecmwf.int/en/forecasts/datasets/open-data"
+}
