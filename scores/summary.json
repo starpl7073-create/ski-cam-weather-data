@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T01:22:13.414Z",
+ "updated": "2027-01-02T01:52:32.241Z",
  "observedDays": 29,
  "from": "2026-12-03",
  "to": "2027-01-01",
@@ -1780,11 +1780,11 @@
     },
     {
      "level": "base",
-     "meanDiff": -1.4
+     "meanDiff": -1.5
     },
     {
      "level": "top",
-     "meanDiff": 4
+     "meanDiff": 3.9
     }
    ]
   },
@@ -2160,7 +2160,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -2.8
+     "meanDiff": -2.9
     }
    ],
    "depthRise": {
@@ -2621,7 +2621,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -1.9
+     "meanDiff": -2
     }
    ],
    "depthRise": {
@@ -2730,7 +2730,11 @@
    "tempPairs": 0,
    "rawTempDiff": null,
    "stuckThermometer": 4,
-   "depthFrozen": 4
+   "depthRise": {
+    "days": 4,
+    "observedCm": 20,
+    "forecastCm": 44
+   }
   },
   "ng_shiga_giant": {
    "pfactor": 1,
@@ -2781,7 +2785,11 @@
      "meanDiff": 5.5
     }
    ],
-   "depthFrozen": 3
+   "depthRise": {
+    "days": 3,
+    "observedCm": 10,
+    "forecastCm": 37
+   }
   },
   "ng_shiga_sunvalley": {
    "pfactor": 1,
@@ -4765,18 +4773,13 @@
   "flagged": [
    {
     "id": "ng_shiga_bunadaira",
-    "stuckThermometer": true,
-    "depthFrozen": true
-   },
-   {
-    "id": "ng_shiga_nishidate",
-    "depthFrozen": true
+    "stuckThermometer": true
    }
   ],
   "misses": [
    {
     "id": "ng_kurumayama",
-    "at": "2027-01-02 10:21",
+    "at": "2027-01-02 10:52",
     "obs": 0,
     "fc": 7,
     "fcTop": 7.4,
@@ -4842,6 +4845,16 @@
     "fcBase": 30.5,
     "kind": "depth_rise",
     "temp": -10
+   },
+   {
+    "id": "ng_shiga_nishidate",
+    "at": "2027-01-02 08:00",
+    "obs": 10,
+    "fc": 32.5,
+    "fcTop": 33.5,
+    "fcBase": 31.5,
+    "kind": "depth_rise",
+    "temp": 0
    },
    {
     "id": "ng_shiga_okushiga",
@@ -5128,16 +5141,6 @@
     "fcBase": 13.3,
     "kind": "depth_rise",
     "temp": -3
-   },
-   {
-    "id": "ng_shiga_higashidate",
-    "at": "2026-12-30 08:00",
-    "obs": 0,
-    "fc": 9.4,
-    "fcTop": 9.4,
-    "fcBase": 9.1,
-    "kind": "depth_rise",
-    "temp": -10
    }
   ],
   "mountainTemp": {
