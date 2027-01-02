@@ -1,7 +1,7 @@
 {
- "updated": "2027-01-02T02:43:18.853Z",
+ "updated": "2027-01-02T11:33:05.401Z",
  "model": "JMA MSM 5 km via Open-Meteo (jma_msm)",
- "runs": 72,
+ "runs": 73,
  "note": "Scored only: nothing here changes the published forecast.",
  "headToHead": {
   "rule": "raw models, lead 1, same resort and report window; closer = at least 0.5 cm nearer the observation",
@@ -26,19 +26,27 @@
    "ecmwfCloser": 52
   },
   "depthRises": {
-   "days": 720,
-   "observed": 2435.6,
-   "ecmwf": 4163.6,
-   "msm": 4554.4,
-   "maeEcmwf": 5,
-   "maeMsm": 5.5,
-   "msmCloser": 187,
-   "ecmwfCloser": 233
+   "days": 721,
+   "observed": 2480.6,
+   "ecmwf": 4227,
+   "msm": 4613.2,
+   "maeEcmwf": 5.1,
+   "maeMsm": 5.6,
+   "msmCloser": 188,
+   "ecmwfCloser": 234
   },
   "rows": [
    {
+    "id": "kamui",
+    "at": "2027-01-02 11:56",
+    "kind": "report",
+    "obs": 10,
+    "ecmwf": 10.3,
+    "msm": 12.9
+   },
+   {
     "id": "ng_kurumayama",
-    "at": "2027-01-02 11:22",
+    "at": "2027-01-02 11:53",
     "kind": "depth_rise",
     "obs": 0,
     "ecmwf": 7.2,
@@ -46,7 +54,7 @@
    },
    {
     "id": "kokusai",
-    "at": "2027-01-02 11:22",
+    "at": "2027-01-02 11:53",
     "kind": "report",
     "obs": 15,
     "ecmwf": 8.9,
@@ -54,7 +62,7 @@
    },
    {
     "id": "ng_sugadaira",
-    "at": "2027-01-02 11:22",
+    "at": "2027-01-02 11:53",
     "kind": "depth_rise",
     "obs": 10,
     "ecmwf": 12.3,
@@ -62,19 +70,19 @@
    },
    {
     "id": "appi",
-    "at": "2027-01-02 11:22",
+    "at": "2027-01-02 11:53",
     "kind": "report",
     "obs": 20,
     "ecmwf": 13.6,
     "msm": 17.3
    },
    {
-    "id": "kamui",
-    "at": "2027-01-02 11:15",
-    "kind": "report",
-    "obs": 10,
-    "ecmwf": 10.3,
-    "msm": 12.9
+    "id": "goryu",
+    "at": "2027-01-02 11:33",
+    "kind": "depth_rise",
+    "obs": 40,
+    "ecmwf": 61.5,
+    "msm": 64.1
    },
    {
     "id": "ng_nozawa",
@@ -397,12 +405,12 @@
     "msm": 39
    },
    {
-    "id": "goryu",
-    "at": "2027-01-02 07:22",
+    "id": "ng_hakuba47",
+    "at": "2027-01-02 06:50",
     "kind": "depth_rise",
-    "obs": 40,
-    "ecmwf": 65.5,
-    "msm": 65.5
+    "obs": 45,
+    "ecmwf": 67.4,
+    "msm": 60.2
    },
    {
     "id": "gh_takasu",
@@ -507,14 +515,6 @@
     "obs": 0,
     "ecmwf": 8.3,
     "msm": 11.5
-   },
-   {
-    "id": "ng_hakuba47",
-    "at": "2027-01-01 08:54",
-    "kind": "depth_rise",
-    "obs": 0,
-    "ecmwf": 16.2,
-    "msm": 12.1
    }
   ]
  },
@@ -730,17 +730,17 @@
   },
   "goryu": {
    "pfactor": 1,
-   "tbias": 1.5,
+   "tbias": 1.4,
    "snowyPairs": 0,
    "observedCm": 0,
    "forecastCm": 0,
    "rawRatio": null,
    "tempPairs": 18,
-   "rawTempDiff": 2.3,
+   "rawTempDiff": 2.2,
    "depthRise": {
     "days": 23,
     "observedCm": 125,
-    "forecastCm": 228
+    "forecastCm": 226
    }
   },
   "happo": {
@@ -783,9 +783,9 @@
    "tempPairs": 10,
    "rawTempDiff": 1.5,
    "depthRise": {
-    "days": 22,
-    "observedCm": 128,
-    "forecastCm": 154
+    "days": 23,
+    "observedCm": 173,
+    "forecastCm": 215
    }
   },
   "ng_norikura": {
@@ -1347,7 +1347,7 @@
     },
     {
      "level": "base",
-     "meanDiff": -1.2
+     "meanDiff": -1.3
     },
     {
      "level": "top",
@@ -1728,12 +1728,12 @@
    "unknownHeightReadings": 9,
    "thermometerFits": [
     {
-     "level": "base",
-     "meanDiff": -0.6
+     "level": "mid",
+     "meanDiff": 0.6
     },
     {
-     "level": "mid",
-     "meanDiff": 0.7
+     "level": "base",
+     "meanDiff": -0.7
     },
     {
      "level": "top",
