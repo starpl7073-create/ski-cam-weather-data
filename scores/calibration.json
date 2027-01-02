@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T02:22:36.100Z",
+ "updated": "2027-01-02T02:53:49.171Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -72,7 +72,7 @@
  "resorts": {
   "goryu": {
    "pfactor": 1,
-   "tbias": 1.2
+   "tbias": 1.1
   },
   "ng_hakuba47": {
    "pfactor": 1,
