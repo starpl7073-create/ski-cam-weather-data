@@ -399,10 +399,11 @@
    "temp": -6,
    "depth": 150,
    "depthAt": "base",
+   "source": "카무이 스키링크스 공식",
+   "fetched": "2027-01-02T12:52:43+09:00",
    "tempTop": -10,
    "tempLevel": "base",
-   "source": "카무이 스키링크스 공식",
-   "fetched": "2027-01-02T12:20:52+09:00"
+   "tempFetched": "2027-01-02T12:20:52+09:00"
   },
   "ng_nozawa": {
    "at": "2027-01-02 11:14",
