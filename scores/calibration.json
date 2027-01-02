@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T01:52:32.241Z",
+ "updated": "2027-01-02T02:22:36.100Z",
  "rule": {
   "minPairs": 10,
   "shrink": 30,
@@ -20,23 +20,23 @@
    "pairs": 110,
    "resorts": 6,
    "observedCm": 1510,
-   "forecastCm": 814
+   "forecastCm": 815
   },
   "tohoku": {
-   "factor": 0.97,
-   "raw": 0.94,
+   "factor": 0.98,
+   "raw": 0.95,
    "pairs": 14,
    "resorts": 1,
    "observedCm": 100,
-   "forecastCm": 107
+   "forecastCm": 105
   },
   "central": {
    "factor": 0.93,
-   "raw": 0.84,
+   "raw": 0.85,
    "pairs": 12,
    "resorts": 2,
    "observedCm": 173,
-   "forecastCm": 206
+   "forecastCm": 204
   },
   "hokuriku_gifu": {
    "factor": 1,
@@ -79,7 +79,7 @@
    "tbias": 0.9
   },
   "appi": {
-   "pfactor": 0.97,
+   "pfactor": 0.98,
    "tbias": 0
   },
   "rusutsu": {
@@ -103,7 +103,7 @@
    "tbias": 0.5
   },
   "kokusai": {
-   "pfactor": 1.66,
+   "pfactor": 1.68,
    "tbias": 0
   },
   "hirafu": {
@@ -115,7 +115,7 @@
    "tbias": 0
   },
   "kamui": {
-   "pfactor": 1.32,
+   "pfactor": 1.3,
    "tbias": -0.6
   },
   "ng_fujimi_panorama": {
@@ -127,7 +127,7 @@
    "tbias": 0.8
   },
   "ng_nozawa": {
-   "pfactor": 0.9,
+   "pfactor": 0.91,
    "tbias": 1.4
   },
   "alpensia": {
